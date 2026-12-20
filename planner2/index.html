@@ -881,6 +881,8 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .clkbg .cc1{width:110px;height:30px;top:18px;right:18%}.clkbg .cc1:before,.clkbg .cc2:before{content:'';position:absolute;width:50%;height:150%;left:22%;bottom:30%;border-radius:50%;background:inherit}
 .clkbg .cc2{width:80px;height:22px;top:58px;left:30%;opacity:.8;animation-duration:30s}.clkbg .cc3{width:60px;height:16px;top:30px;left:6%;opacity:.6}
 .p-night .clkbg .cc1,.p-night .clkbg .cc2,.p-night .clkbg .cc3{background:rgba(148,163,184,.4)}
+.acopt{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:12px;background:var(--t-lav,rgba(123,63,242,.1));color:var(--tx3);margin-inline-start:6px}
+.accard .btn[disabled]{opacity:.6}
 </style>
 </head>
 <body>
@@ -2626,6 +2628,10 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 10, date: '۲۹ آذر ۱۴۰۵', title: 'حساب کاربری و همگام‌سازی', items: [
+    ['☁️', 'ورود با ایمیل (اختیاری)', 'از تنظیمات، با ایمیل و رمز وارد شو تا اطلاعاتت روی گوشی جدید یا دسکتاپ هم بیاد'],
+    ['🔐', 'رمزنگاری روی دستگاه', 'اطلاعات قبل از ارسال روی گوشی خودت رمز می‌شه؛ رمزت رو نگه دار'],
+    ['🔄', 'همگام‌سازی خودکار', 'هر تغییری چند ثانیه بعد روی بقیه‌ی دستگاه‌ها هم میاد']] },
   { v: 9, date: '۲۹ آذر ۱۴۰۵', title: 'شروع خالیِ واقعی', items: [
     ['🧺', 'بدون نمونه', 'انتخاب «شروع خالی» دیگه هیچ تولد، کتاب یا کار گردونه‌ی آماده‌ای نمی‌ذاره'],
     ['🧹', 'پاک کردن نمونه‌ها', 'از تنظیمات، همه‌ی نمونه‌ها یکجا پاک می‌شن']] },
@@ -2686,6 +2692,112 @@ const _onbGo2 = A.onbGo; A.onbGo = (...a) => { const empty = UI.onbSample === 0;
     fetch(PUSH_URL + '/ping', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, inst, ver: WN_LATEST, os }) }).catch(() => localStorage.removeItem('velora2-ping')); };
   setTimeout(ping, 3000); document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); });
 })();
+
+/* ================= VELORA 2: optional account (email + password) with encrypted cloud sync ================= */
+const ACK = 'velora2-acct';
+let acApplying = false;
+let ACCT = (() => { try { return JSON.parse(localStorage.getItem(ACK)) || null; } catch (e) { return null; } })();
+const acSave = () => ACCT ? localStorage.setItem(ACK, JSON.stringify(ACCT)) : localStorage.removeItem(ACK);
+const b64 = u8 => { let s = ''; u8.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function acDerive(email, pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('velora2:' + email), iterations: 150000 }, base, 512));
+  return { k: b64(bits.slice(0, 32)), a: [...bits.slice(32)].map(b => b.toString(16).padStart(2, '0')).join('') };
+}
+const acKey = () => crypto.subtle.importKey('raw', ub64(ACCT.k), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function acEnc(obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await acKey(), new TextEncoder().encode(JSON.stringify(obj)))); const o = new Uint8Array(12 + ct.length); o.set(iv); o.set(ct, 12); return b64(o); }
+async function acDec(s) { const u = ub64(s); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, await acKey(), u.slice(12)); return JSON.parse(new TextDecoder().decode(pt)); }
+const acApi = async (act, body) => { const r = await fetch(PUSH_URL + '/acct/' + act, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ email: ACCT.email, auth: ACCT.a }, body)) }); return r.json(); };
+const acData = () => { const o = JSON.parse(JSON.stringify(S)); if (o.settings) { delete o.settings.pushSub; } return o; };
+function acApply(d) {
+  acApplying = true;
+  const keep = { pushSub: S.settings && S.settings.pushSub };
+  S = Object.assign(defaults(), d, { seeded: true, onboarded: 1 }); S.settings = S.settings || {}; if (keep.pushSub) S.settings.pushSub = keep.pushSub;
+  typeof upgradeState === 'function' && upgradeState();
+  _saveNowA(); applyTheme(); render(); typeof pushSync === 'function' && pushSync(true);
+  setTimeout(() => acApplying = false, 300);
+}
+let acT = 0, acBusy = false;
+async function acPush(force) {
+  if (!ACCT || acBusy) return; acBusy = true;
+  try {
+    const r = await acApi('put', { blob: await acEnc(acData()), base: ACCT.ver, force: !!force });
+    if (r.ok) { ACCT.ver = r.ver; ACCT.upd = r.upd; ACCT.dirty = 0; acSave(); }
+    else if (r.err === 'conflict') { acBusy = false; return acPull(true); }
+    else if (r.err === 'auth' || r.err === 'noacct') { toast('حساب از این دستگاه خارج شد؛ دوباره وارد شو'); ACCT = null; acSave(); }
+  } catch (e) { } acBusy = false; acPaint();
+}
+async function acPull(conflict) {
+  if (!ACCT || acBusy) return; acBusy = true;
+  try {
+    const r = await acApi('get', { have: conflict ? -1 : ACCT.ver });
+    if (r.ok && r.ver > ACCT.ver && r.blob) {
+      if (ACCT.dirty) { acBusy = false; return acPush(true); }   // this device has newer unsynced edits: keep them
+      acApply(await acDec(r.blob)); ACCT.ver = r.ver; ACCT.upd = r.upd; ACCT.dirty = 0; acSave();
+    } else if (r.ok && ACCT.dirty) { acBusy = false; return acPush(); }
+    else if (!r.ok && (r.err === 'auth' || r.err === 'noacct')) { ACCT = null; acSave(); }
+  } catch (e) { } acBusy = false; acPaint();
+}
+const acDirty = () => { if (!ACCT || acApplying) return; ACCT.dirty = 1; acSave(); clearTimeout(acT); acT = setTimeout(() => acPush(), 3500); };
+const _saveA = save, _saveNowA = saveNow;
+save = function () { _saveA.apply(this, arguments); acDirty(); };
+saveNow = function () { _saveNowA.apply(this, arguments); acDirty(); };
+
+/* ---------- UI ---------- */
+const acWhen = t => { if (!t) return 'هنوز نه'; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'همین الان' : m < 60 ? fa(m) + ' دقیقه پیش' : m < 1440 ? fa(Math.round(m / 60)) + ' ساعت پیش' : fmtJ(new Date(t).toISOString().slice(0, 10), 'dm'); };
+function acPaint() { const e = $('#acst'); if (e && ACCT) e.textContent = (ACCT.dirty ? 'در انتظار همگام‌سازی • ' : 'همگام ✓ • ') + acWhen(ACCT.upd); }
+function acCard() {
+  if (!ACCT) return `<div class="card accard"><h3>👤 حساب و همگام‌سازی <span class="acopt">اختیاری</span></h3>
+    <div class="small muted" style="margin-bottom:12px">با ایمیل و رمز وارد شو تا اطلاعاتت روی گوشی جدید یا دسکتاپ هم باشه. اطلاعات قبل از ارسال روی همین دستگاه رمزنگاری می‌شه.</div>
+    <button class="btn pri" style="width:100%" data-act="acOpen">ورود یا ساخت حساب</button></div>`;
+  return `<div class="card accard"><h3>☁️ حساب و همگام‌سازی</h3>
+    <div class="set-row"><span>${esc(ACCT.email)}<div class="small muted" id="acst"></div></span></div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn sm pri" data-act="acSyncNow">همگام‌سازی الان</button><button class="btn sm" data-act="acOut">خروج</button></div></div>`;
+}
+const _vSetA = V.settings;
+V.settings = () => _vSetA().replace('<div class="grid g2 stagger">', '<div class="grid g2 stagger">' + acCard());
+const _afterSet = after.settings; after.settings = () => { _afterSet && _afterSet(); acPaint(); };
+Object.assign(A, {
+  acOpen: () => {
+    openSheet(sheetHead('حساب VELORA') + `<div class="small muted" style="margin-bottom:12px">اگه حساب نداری «ساخت حساب» رو بزن؛ اطلاعات فعلی همین دستگاه داخلش ذخیره می‌شه.</div>
+     <div class="fld"><label>ایمیل</label><input class="inp" id="ac_em" type="email" inputmode="email" autocomplete="username" dir="ltr" placeholder="you@example.com"></div>
+     <div class="fld"><label>رمز (حداقل ۸ حرف)</label><input class="inp" id="ac_pw" type="password" autocomplete="current-password" dir="ltr"></div>
+     <div class="small muted" style="margin:6px 2px 12px">⚠️ رمز رو جایی نگه دار؛ چون اطلاعات رمزنگاری شده، بدون رمز قابل بازیابی نیست.</div>
+     <div class="row" style="gap:8px"><button class="btn pri" style="flex:1" data-act="acDo" data-m="login">ورود</button><button class="btn" style="flex:1" data-act="acDo" data-m="register">ساخت حساب</button></div>`);
+  },
+  acDo: async el => {
+    const m = el.dataset.m, email = $('#ac_em').value.trim().toLowerCase(), pass = $('#ac_pw').value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('ایمیل درست نیست'); if (pass.length < 8) return toast('رمز حداقل ۸ حرف باشه');
+    $$('[data-act=acDo]').forEach(b => b.disabled = true); const old = el.textContent; el.textContent = 'صبر کن…';
+    try {
+      const d = await acDerive(email, pass); ACCT = { email, k: d.k, a: d.a, ver: 0 };
+      if (m === 'register') {
+        const r = await acApi('register', { blob: await acEnc(acData()) });
+        if (!r.ok) { ACCT = null; toast(r.err === 'exists' ? 'این ایمیل حساب داره؛ «ورود» رو بزن' : 'ساخت حساب نشد'); }
+        else { ACCT.ver = r.ver; ACCT.upd = r.upd; acSave(); closeSheet(); render(); toast('حساب ساخته شد ☁️'); beep && beep('done'); }
+      } else {
+        const r = await acApi('login', {});
+        if (!r.ok) { ACCT = null; toast(r.err === 'noacct' ? 'حسابی با این ایمیل نیست؛ «ساخت حساب» رو بزن' : 'ایمیل یا رمز اشتباهه'); }
+        else {
+          let data = null; try { data = r.blob ? await acDec(r.blob) : null; } catch (x) { }
+          if (r.blob && !data) { ACCT = null; toast('رمز اشتباهه'); }
+          else {
+            ACCT.ver = r.ver; ACCT.upd = r.upd; acSave(); closeSheet();
+            if (data && Array.isArray(data.tasks)) { acApply(data); toast('اطلاعات حساب بارگذاری شد ✓'); }
+            else { acPush(true); render(); toast('وارد شدی ✓'); }
+          }
+        }
+      }
+    } catch (e) { ACCT = null; toast('ارتباط برقرار نشد؛ اینترنت رو چک کن'); }
+    $$('[data-act=acDo]').forEach(b => b.disabled = false); el.textContent = old;
+  },
+  acSyncNow: async () => { toast('در حال همگام‌سازی…'); if (ACCT && ACCT.dirty) await acPush(); else await acPull(); toast('همگام شد ✓'); },
+  acOut: () => { if (!confirm('از حساب خارج شوی؟ اطلاعات روی این دستگاه می‌مونه.')) return; ACCT = null; acSave(); render(); toast('خارج شدی'); }
+});
+setTimeout(() => acPull(), 2000);
+document.addEventListener('visibilitychange', () => { if (!ACCT) return; if (document.hidden) { if (ACCT.dirty) acPush(); } else acPull(); });
+setInterval(() => { if (ACCT && !document.hidden) acPull(); }, 60000);
 
 load(); upgradeState(); applyTheme();
 if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
