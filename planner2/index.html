@@ -859,6 +859,28 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .clkbg .cl1,.clkbg .cl2{filter:blur(3px);background:rgba(255,255,255,.28);height:10px}
 .clkcard .sbar{display:block;flex:none}
 .clksb{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:2px}.clksb i{display:block;height:100%;background:#fff;border-radius:4px}
+/* ===== clock weather fx ===== */
+.wxb{font-weight:800;margin-left:6px;white-space:nowrap}.wxb small{font-size:9.5px;opacity:.75;font-weight:600}
+.clkcard.wx-cloudy:after,.clkcard.wx-rain:after,.clkcard.wx-storm:after,.clkcard.wx-fog:after,.clkcard.wx-snow:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+.clkcard.wx-cloudy:after{background:linear-gradient(180deg,rgba(71,85,105,.35),rgba(71,85,105,.1))}
+.clkcard.wx-rain:after{background:linear-gradient(180deg,rgba(30,41,59,.55),rgba(51,65,85,.25))}
+.clkcard.wx-storm:after{background:linear-gradient(180deg,rgba(15,23,42,.7),rgba(30,41,59,.35))}
+.clkcard.wx-fog:after{background:rgba(203,213,225,.28)}
+.clkcard.wx-snow:after{background:linear-gradient(180deg,rgba(186,230,253,.25),rgba(255,255,255,.08))}
+.clkcard.wx-rain .orb,.clkcard.wx-storm .orb,.clkcard.wx-fog .orb,.clkcard.wx-snow .orb{opacity:.18}.clkcard.wx-cloudy .orb{opacity:.6}
+.clkbg .rd{position:absolute;top:-20%;width:1.5px;height:16px;border-radius:2px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.75));transform:rotate(12deg);animation:rain .7s linear infinite}
+@keyframes rain{to{transform:translate(-22px,240px) rotate(12deg)}}
+.clkbg .sf{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.9;animation:snow 5s linear infinite}
+@keyframes snow{0%{transform:translate(0,0)}50%{transform:translate(10px,110px)}100%{transform:translate(-6px,230px)}}
+.clkbg .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 6s infinite}
+@keyframes flash{0%,88%,100%{opacity:0}89%{opacity:.55}90%{opacity:.05}92%{opacity:.4}94%{opacity:0}}
+.clkbg .bolt{position:absolute;top:10px;right:26%;width:18px!important;height:36px!important;fill:#fde68a;stroke:none;opacity:0;filter:drop-shadow(0 0 8px #fde68a);animation:flash 6s infinite}
+.clkbg .fg1,.clkbg .fg2{position:absolute;left:-30%;width:160%;height:36px;border-radius:40px;background:rgba(255,255,255,.35);filter:blur(10px);animation:drift 18s ease-in-out infinite alternate}
+.clkbg .fg1{top:38%}.clkbg .fg2{top:62%;animation-duration:24s;opacity:.7}
+.clkbg .cc1,.clkbg .cc2,.clkbg .cc3{position:absolute;border-radius:40px;background:rgba(255,255,255,.55);filter:blur(1.5px);animation:drift 22s ease-in-out infinite alternate}
+.clkbg .cc1{width:110px;height:30px;top:18px;right:18%}.clkbg .cc1:before,.clkbg .cc2:before{content:'';position:absolute;width:50%;height:150%;left:22%;bottom:30%;border-radius:50%;background:inherit}
+.clkbg .cc2{width:80px;height:22px;top:58px;left:30%;opacity:.8;animation-duration:30s}.clkbg .cc3{width:60px;height:16px;top:30px;left:6%;opacity:.6}
+.p-night .clkbg .cc1,.p-night .clkbg .cc2,.p-night .clkbg .cc3{background:rgba(148,163,184,.4)}
 </style>
 </head>
 <body>
@@ -2459,14 +2481,37 @@ function clockInner(st) {
 }
 const clkPeriod = () => { const h = new Date().getHours(); return h >= 5 && h < 11 ? 'morn' : h < 16 && h >= 11 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night'; };
 const CLKP = { morn: 'صبح بخیر ☀️', day: 'روز خوبی باشه 🌤', dusk: 'عصر آرومی باشه 🌇', night: 'شب بخیر 🌙' };
+/* weather (clock card only) */
+const WXK = 'velora2-wx';
+let WX = (() => { try { return JSON.parse(localStorage.getItem(WXK)) || null; } catch (e) { return null; } })();
+const wxKind = c => c == null ? 'clear' : c <= 1 ? 'clear' : c <= 3 ? 'cloudy' : c === 45 || c === 48 ? 'fog' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 'rain' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : c >= 95 ? 'storm' : 'cloudy';
+const WXI = { clear: ['☀️', 'صاف'], cloudy: ['☁️', 'ابری'], fog: ['🌫️', 'مه'], rain: ['🌧️', 'بارونی'], snow: ['❄️', 'برفی'], storm: ['⛈️', 'رعد و برق'] };
+async function wxLoad(force) {
+  if (!force && WX && Date.now() - WX.at < 30 * 60000) return;
+  const urls = [PUSH_URL + '/wx', 'https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.389&current=temperature_2m,weather_code,is_day&timezone=auto'];
+  for (const u of urls) { try { const d = await (await fetch(u)).json(); if (d && d.current) { WX = { at: Date.now(), code: d.current.weather_code, temp: d.current.temperature_2m }; localStorage.setItem(WXK, JSON.stringify(WX)); if (route === 'dash') render(); return; } } catch (e) { } }
+}
+function wxFx(k) {
+  const R = (n, f) => [...Array(n)].map((_, i) => f(i)).join('');
+  if (k === 'rain' || k === 'storm') return R(k === 'storm' ? 34 : 26, i => `<i class="rd" style="left:${(i * 37 + 11) % 100}%;animation-delay:${((i * 0.137) % 1).toFixed(2)}s;animation-duration:${(0.55 + (i % 5) * 0.07).toFixed(2)}s"></i>`) + (k === 'storm' ? '<i class="flash"></i><svg class="bolt" viewBox="0 0 20 40"><path d="M12 0 2 22h7l-3 18 12-24h-7z"/></svg>' : '');
+  if (k === 'snow') return R(22, i => `<i class="sf" style="left:${(i * 41 + 7) % 100}%;animation-delay:${((i * 0.31) % 4).toFixed(2)}s;animation-duration:${(4 + (i % 4)).toFixed(1)}s;width:${3 + (i % 3)}px;height:${3 + (i % 3)}px"></i>`);
+  if (k === 'fog') return '<i class="fg1"></i><i class="fg2"></i>';
+  if (k === 'cloudy') return '<i class="cc1"></i><i class="cc2"></i><i class="cc3"></i>';
+  return '';
+}
 DC.clock = () => { const st = S.settings.clockStyle || 'digital', pr = clkPeriod(), t = today();
-  return `<div class="card clkcard p-${pr}"><div class="clkbg"><i class="orb"></i><i class="cl1"></i><i class="cl2"></i><svg class="hills" viewBox="0 0 360 60" preserveAspectRatio="none"><path d="M0 60V38Q60 18 120 32T240 26T360 30V60Z"/><path d="M0 60V48Q90 34 180 46T360 42V60Z"/></svg></div>
-  <div class="clktop"><span>${CLKP[pr]}</span><span>${fmtJ(t, 'dm')}</span></div>
+  const qk = (location.search.match(/[?&]wxtest=(\w+)/) || [])[1], wk = qk || (WX ? wxKind(WX.code) : 'clear'), wt = WX && WX.temp != null ? fa(Math.round(WX.temp)) + '°' : '';
+
+  return `<div class="card clkcard p-${pr} wx-${wk}"><div class="clkbg">${wxFx(wk)}<i class="orb"></i><i class="cl1"></i><i class="cl2"></i><svg class="hills" viewBox="0 0 360 60" preserveAspectRatio="none"><path d="M0 60V38Q60 18 120 32T240 26T360 30V60Z"/><path d="M0 60V48Q90 34 180 46T360 42V60Z"/></svg></div>
+  <div class="clktop"><span>${CLKP[pr]}</span><span>${wt || wk !== 'clear' ? `<b class="wxb">${WXI[wk][0]} ${wt} <small>تهران</small></b> ` : ''}${fmtJ(t, 'dm')}</span></div>
   <div class="clkw" id="clkw" data-act="clkNext" data-st="${st}">${clockInner(st)}</div>
   <div class="clks">${CLK.map(([k, l]) => `<button class="${k === st ? 'on' : ''}" data-act="clkSet" data-v="${k}">${l}</button>`).join('')}</div></div>`; };
 A.clkSet = el => { S.settings.clockStyle = el.dataset.v; save(); const w = $('#clkw'); if (w) { w.dataset.st = el.dataset.v; w.innerHTML = clockInner(el.dataset.v); } $$('.clks button').forEach(b => b.classList.toggle('on', b === el)); haptic(); };
 A.clkNext = () => { const i = CLK.findIndex(c => c[0] === (S.settings.clockStyle || 'digital')), nx = CLK[(i + 1) % CLK.length][0], b = $(`.clks button[data-v="${nx}"]`); b && A.clkSet(b); };
 setInterval(() => { const w = $('#clkw'); if (w && !document.hidden) w.innerHTML = clockInner(w.dataset.st); }, 1000);
+
+setTimeout(() => wxLoad(), 2500); setInterval(() => wxLoad(), 10 * 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wxLoad(); });
 
 /* ================= Guided tour (coach marks) ================= */
 const isDesk = () => innerWidth >= 900;
@@ -2581,6 +2626,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 8, date: '۲۹ آذر ۱۴۰۵', title: 'هوای تهران روی ساعت', items: [
+    ['🌦️', 'افکت آب‌وهوا', 'کارت ساعت با هوای واقعی تهران عوض می‌شه: ابر، بارون، رعد و برق، برف و مه'],
+    ['🌡️', 'دما', 'دمای الان تهران کنار تاریخ نشون داده می‌شه']] },
   { v: 7, date: '۲۹ آذر ۱۴۰۵', title: 'ساعت جدید و جذاب‌تر', items: [
     ['🌅', 'آسمون زنده', 'پس‌زمینه‌ی ساعت با زمان روز عوض می‌شه: صبح، روز، عصر و شب پرستاره'],
     ['📏', 'جمع‌وجورتر', 'کارت ساعت کوچیک‌تر شد و نوار ثانیه گرفت']] },
