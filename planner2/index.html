@@ -2531,6 +2531,8 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 6, date: '۲۹ آذر ۱۴۰۵', title: 'پاک کردن کامل نمونه‌ها', items: [
+    ['🧹', 'پاک کردن نمونه‌ها', 'حالا تولدها و کتاب‌های نمونه هم با دکمه‌ی پاک کردن نمونه‌ها در تنظیمات حذف می‌شن']] },
   { v: 5, date: '۲۹ آذر ۱۴۰۵', title: 'دکمه‌ی بازگشت، ساعت و ثبت خرج راحت‌تر', items: [
     ['↩️', 'دکمه‌ی بازگشت', 'یه دکمه‌ی کوچیک و کم‌رنگ بالای صفحه‌های داخلی مثل مالی'],
     ['🕒', 'کارت ساعت', 'ساعت با دقیقه و ثانیه در ۵ مدل: دیجیتال، عقربه‌ای، فلیپ، حلقه‌ای و نوشتاری'],
@@ -2566,6 +2568,8 @@ setTimeout(() => {
   if (qa) { S.seenVer = WN_LATEST; return; }
   if (S.onboarded && (S.seenVer || 0) < WN_LATEST) showWhatsNew();
 }, 1700);
+const _clrS = A.clearSample;
+A.clearSample = () => { const n = S.tasks.length; _clrS(); if (S.tasks.length === 0 && (n || true) && !S.tasks.length && S.fin.tx.length === 0) { S.birthdays = []; S.books = []; S.chores = { items: ['ظرف‌ها', 'جارو', 'خرید', 'زباله'], last: '' }; saveNow(); render(); } };
 
 load(); upgradeState(); applyTheme();
 if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
