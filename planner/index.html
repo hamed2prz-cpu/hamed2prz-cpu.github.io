@@ -60,7 +60,7 @@ input,textarea,select{font-size:16px}
 /* layout */
 .app{display:flex;min-height:100vh;min-height:100dvh}
 .side{display:none}
-.main{flex:1;min-width:0;padding:0 16px calc(170px + var(--safe-b));max-width:1180px;margin:0 auto;width:100%}
+.main{flex:1;min-width:0;padding:0 16px calc(170px + var(--safe-b));max-width:1560px;margin:0 auto;width:100%}
 .top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;margin:0 -16px 12px;padding:calc(var(--safe-t) + 10px) 18px 10px;
   background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
   border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
@@ -102,7 +102,7 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
   .side button.on svg{stroke:url(#g1)}
   .bnav{display:none}
   .fab{bottom:28px;left:28px}
-  .main{padding:0 32px 60px}
+  .main{padding:0 32px 60px;max-width:none}
   .top{margin:0 -32px 16px;padding:18px 32px 14px}
   .top h1{font-size:26px}
 }
@@ -114,7 +114,16 @@ svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-lin
 .card h3 .more{margin-right:auto;font-size:12.5px;font-weight:500;color:var(--tx3);background:none;border:0;cursor:pointer}
 .grid{display:grid;gap:14px}
 @media (min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1100px){.dash{grid-template-columns:1.25fr 1fr}}
+.dash{display:grid;gap:14px}.dcol{display:grid;gap:14px;align-content:start;min-width:0}
+@media (min-width:760px){.dash{grid-template-columns:1fr 1fr}.dash>.dcol:nth-child(3){grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media (min-width:1200px){.dash{grid-template-columns:1.15fr 1fr 1fr}.dash>.dcol:nth-child(3){grid-column:auto;grid-template-columns:1fr}}
+.tlay{display:grid;gap:16px}.tmain{min-width:0}.tside{display:none}
+@media (min-width:1100px){.tlay{grid-template-columns:1fr 360px;align-items:start}.tside{display:grid;gap:14px;position:sticky;top:90px}}
+@media (min-width:1300px){.g2{grid-template-columns:repeat(3,1fr)}.mgrid .mc{min-height:110px}}
+.wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wsd{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-size:11px;color:var(--tx3);transition:.2s}
+.wsd b{font-size:16px;color:var(--tx)}.wsd i{font-style:normal;font-size:11px;color:var(--a2);min-height:16px}
+.wsd.hol b{color:var(--red)}.wsd.on{background:var(--grad);border-color:transparent;color:#fff}.wsd.on b,.wsd.on i{color:#fff}
 .view{animation:vin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes vin{from{opacity:0;transform:translateY(12px)}}
 .stagger>*{animation:vin .5s cubic-bezier(.2,.8,.2,1) backwards}
@@ -298,7 +307,7 @@ textarea.inp{min-height:120px;resize:vertical;line-height:1.9}
 .hbig svg{width:22px;height:22px;stroke:var(--tx3)}
 .hbig.on{background:var(--c);border-color:transparent;box-shadow:0 0 18px -2px var(--c)}
 .hbig.on svg{stroke:#fff;stroke-width:3}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:3px;padding-bottom:4px;direction:rtl;max-width:460px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:3px;padding-bottom:4px;direction:rtl}
 .heat i{aspect-ratio:1;border-radius:3px;background:var(--line);min-width:0}
 .legend{display:flex;gap:3px;align-items:center;font-size:11px;color:var(--tx3);margin-top:6px}
 .legend i{width:11px;height:11px;border-radius:3px}
@@ -736,20 +745,25 @@ V.dash = () => {
   const t = today(), tt = todayTasks(), dn = tt.filter(x => x.done).length, hr = habitRate(t), fm = focusOn(t), fg = S.settings.focusGoal;
   const hol = holiday(t), q = QUOTES[(diffD(t, '2026-01-01') % QUOTES.length + QUOTES.length) % QUOTES.length], ev = eventsOn(t);
   const up = []; for (let i = 1; i <= 7; i++) { const d = addD(t, i); eventsOn(d).forEach(e => up.push([d, e])); }
-  return `<div class="grid dash stagger">
-  <div class="grid" style="align-content:start">
+  const wk = weekDays(t);
+  const weekCard = `<div class="card"><h3>${ic('cal')} این هفته<button class="more" data-act="calWeek">تقویم ←</button></h3><div class="wstrip">${wk.map(d => { const n = tasksOn(d).filter(x => !x.done).length + eventsOn(d).length; return `<button class="wsd ${d === t ? 'on' : ''} ${isOff(d) ? 'hol' : ''}" data-act="calDay" data-d="${d}"><span>${WDS[dow(d)]}</span><b>${fa(jOf(d).jd)}</b><i>${n ? fa(n) : '·'}</i></button>`; }).join('')}</div></div>`;
+  return `<div class="dash stagger">
+  <div class="dcol">
     <div class="card hero"><div class="hi">${greet()}، ${esc(S.settings.name)}</div>
       <div class="day">${fmtJ(t, 'dm')}</div><div class="gd">${fmtG(t)}</div>
       ${hol ? `<div class="hol">🎉 ${hol}</div>` : dow(t) === 5 ? '<div class="hol">جمعه، تعطیل</div>' : ''}
       <div class="rings">${ring(tt.length ? dn / tt.length : 0, 'کارها', fa(dn) + '/' + fa(tt.length))}${ring(hr, 'عادت‌ها', fa(Math.round(hr * 100)) + '٪', 'g2')}${ring(fm / fg, 'دقیقه تمرکز', fa(fm), 'g3')}</div></div>
     <div class="card"><h3>${ic('list')} کارهای امروز<button class="more" data-act="go" data-r="tasks">همه ←</button></h3>
       <ul class="tlist" data-list="today">${tt.length ? tt.slice(0, 7).map(x => taskItem(x, false)).join('') : empty('🌤️', 'برای امروز کاری نداری. یکی اضافه کن!')}</ul></div>
+  </div>
+  <div class="dcol">
     <div class="card"><h3>${ic('cal')} برنامه‌ی امروز<button class="more" data-act="calDay" data-d="${t}">جدول زمانی ←</button></h3>
       <div class="daylist">${ev.length ? ev.map(e => `<div class="it" style="--c:${e.color}" data-act="editEvent" data-id="${e.id}"><i></i><div style="flex:1"><b>${esc(e.title)}</b><div class="small muted ltr" style="text-align:right">${fa(e.start || '')}${e.end ? ' – ' + fa(e.end) : ''}</div></div></div>`).join('') : empty('🗓️', 'رویدادی ثبت نشده')}</div></div>
-  </div>
-  <div class="grid" style="align-content:start">
+    ${weekCard}
     <div class="card"><h3>${ic('flame')} عادت‌های امروز<button class="more" data-act="go" data-r="habits">همه ←</button></h3>
       <div class="minih">${S.habits.map(h => `<div class="mh">${habitBtn(h)}<div>${esc(h.name)}</div><div class="streak">🔥 ${fa(streak(h))}</div></div>`).join('') || empty('🌱', 'هنوز عادتی نساختی')}</div></div>
+  </div>
+  <div class="dcol">
     <div class="card"><h3>${ic('timer')} تمرکز<button class="more" data-act="go" data-r="focus">باز کردن ←</button></h3>
       <div class="mini-f"><button class="fplay" style="width:58px;height:58px;border-radius:20px" data-act="timerToggle" data-tbtn>${ic(S.timer.running ? 'pause' : 'play')}</button>
       <div><div class="tm" data-timer>${fmtClock(timerLeft())}</div><div class="small muted"><span data-tmode>${MODE[S.timer.mode]}</span> • امروز ${fmtMin(fm)}</div></div></div></div>
@@ -769,14 +783,25 @@ V.tasks = () => {
   if (UI.tcat) L = L.filter(x => x.cat === UI.tcat);
   L = f === 'done' ? L.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)).slice(0, 60) : f === 'up' ? L.sort((a, b) => a.due.localeCompare(b.due) || (a.order - b.order)) : sortTasks(L);
   const tabs = [['today', 'امروز'], ['up', 'پیش‌رو'], ['all', 'همه'], ['nodate', 'بدون تاریخ'], ['done', 'انجام‌شده']];
-  return `<div class="qadd"><input class="inp" id="qadd" placeholder="کار جدید… (Enter)" enterkeyhint="done"><button class="btn pri" data-act="quickAdd">${ic('plus')}</button></div>
+  return `<div class="tlay"><div class="tmain"><div class="qadd"><input class="inp" id="qadd" placeholder="کار جدید… (Enter)" enterkeyhint="done"><button class="btn pri" data-act="quickAdd">${ic('plus')}</button></div>
   <div class="tabs">${tabs.map(x => `<button class="tab ${f === x[0] ? 'on' : ''}" data-act="tf" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="tabs"><button class="tab ${!UI.tcat ? 'on' : ''}" data-act="tcat" data-v="" style="font-size:12px">همه دسته‌ها</button>${S.cats.map(c => `<button class="tab ${UI.tcat === c ? 'on' : ''}" data-act="tcat" data-v="${esc(c)}" style="font-size:12px">${esc(c)}</button>`).join('')}</div>
   <ul class="tlist stagger" id="tlist" data-sortable="${f !== 'done' && f !== 'up'}">${L.length ? L.map(x => taskItem(x, f !== 'done' && f !== 'up')).join('') : empty(f === 'done' ? '📭' : '🎯', f === 'done' ? 'هنوز کاری انجام نشده' : 'لیست خالیه؛ یه کار اضافه کن')}</ul>
-  ${f === 'today' ? `<p class="small muted" style="text-align:center;margin-top:14px">برای جابه‌جایی، دستگیره‌ی کنار هر کار را بکشید</p>` : ''}`;
+  ${f === 'today' ? `<p class="small muted" style="text-align:center;margin-top:14px">برای جابه‌جایی، دستگیره‌ی کنار هر کار را بکشید</p>` : ''}</div>${taskSide()}</div>`;
 };
-after.tasks = () => { const q = $('#qadd'); q && q.addEventListener('keydown', e => { if (e.key === 'Enter') A.quickAdd(); }); };
+after.tasks = () => { animRings(); const q = $('#qadd'); q && q.addEventListener('keydown', e => { if (e.key === 'Enter') A.quickAdd(); }); };
 
+function taskSide() {
+  const t = today(), tt = todayTasks(), dn = tt.filter(x => x.done).length, over = S.tasks.filter(x => !x.done && x.due && x.due < t).length;
+  const up = S.tasks.filter(x => !x.done && x.due > t).length, wk = [...Array(7)].map((_, i) => doneOn(addD(t, -i))).reduce((a, b) => a + b, 0), nod = S.tasks.filter(x => !x.done && !x.due).length;
+  const open = S.tasks.filter(x => !x.done), mx = Math.max(1, ...S.cats.map(c => open.filter(x => x.cat === c).length));
+  const next = [1, 2, 3].map(i => addD(t, i));
+  return `<aside class="tside"><div class="card"><h3>${ic('chart')} خلاصه</h3><div class="row" style="gap:14px">${ring(tt.length ? dn / tt.length : 0, 'امروز', fa(dn) + '/' + fa(tt.length))}
+   <div class="kpis" style="flex:1;grid-template-columns:1fr 1fr;gap:8px"><div class="kpi" style="padding:8px 10px"><b style="font-size:20px;color:var(--red)">${fa(over)}</b><span>عقب‌افتاده</span></div><div class="kpi" style="padding:8px 10px"><b style="font-size:20px">${fa(up)}</b><span>پیش‌رو</span></div>
+   <div class="kpi" style="padding:8px 10px"><b style="font-size:20px">${fa(nod)}</b><span>بدون تاریخ</span></div><div class="kpi" style="padding:8px 10px"><b class="gtxt" style="font-size:20px">${fa(wk)}</b><span>انجام در ۷ روز</span></div></div></div></div>
+  <div class="card"><h3>${ic('tag')} دسته‌ها</h3>${S.cats.map(c => { const n = open.filter(x => x.cat === c).length; return `<div class="hbar" data-act="tcat" data-v="${esc(c)}" style="cursor:pointer"><span>${esc(c)}</span><div class="bar"><i style="width:${n / mx * 100}%;--c:var(--a1)"></i></div><b>${fa(n)}</b></div>`; }).join('')}</div>
+  <div class="card"><h3>${ic('cal')} سه روز آینده</h3>${next.map(d => { const L = tasksOn(d).filter(x => !x.done); return `<div class="small muted" style="margin:6px 0 4px">${relDay(d)} • ${fmtJ(d, 'short')}</div>${L.length ? L.map(x => `<div class="pill" style="--c:var(--a2);margin-bottom:4px;cursor:pointer" data-act="editTask" data-id="${x.id}">${esc(x.title)}</div>`).join('') : '<div class="small muted">—</div>'}`; }).join('')}</div></aside>`;
+}
 V.cal = () => {
   const v = UI.calView, sel = UI.calSel;
   if (!UI.calM) { const j = jOf(sel); UI.calM = { y: j.jy, m: j.jm }; }
@@ -830,7 +855,7 @@ after.cal = () => { const w = $('#tlw'); if (w) { const h = d => d === today() ?
 
 V.habits = () => {
   const t = today(), days = [...Array(7)].map((_, i) => addD(t, i - 6));
-  return `<div class="card" style="margin-bottom:14px"><h3>${ic('layers')} نقشه‌ی پیوستگی همه‌ی عادت‌ها</h3>${heatmap(habitRate, 18)}</div>
+  return `<div class="card" style="margin-bottom:14px"><h3>${ic('layers')} نقشه‌ی پیوستگی همه‌ی عادت‌ها</h3>${heatmap(habitRate, innerWidth >= 1100 ? 52 : innerWidth >= 700 ? 30 : 18)}</div>
   <div class="grid g2 stagger">${S.habits.map(h => `<div class="hab" style="--c:${h.color}" data-act="habitDetail" data-id="${h.id}">
     <div class="ic">${h.icon}</div><div class="hb"><div class="hn">${esc(h.name)}</div><div class="streak">🔥 ${fa(streak(h))} روز پیاپی</div>
     <div class="week7" style="margin-top:6px">${days.map(d => `<button class="dd ${hDone(h, d) ? 'on' : ''}" data-act="toggleHabit" data-id="${h.id}" data-d="${d}">${WDS[dow(d)]}<b></b></button>`).join('')}</div></div>
@@ -1093,6 +1118,7 @@ const A = {
   },
   delTask: () => { if (!confirm('این کار حذف شود؟')) return; S.tasks = S.tasks.filter(t => t.id !== F.o.id); save(); closeSheet(); render(); toast('حذف شد'); },
   /* calendar */
+  calWeek: () => { UI.calView = 'week'; UI.calSel = today(); go('cal'); },
   calView: el => { UI.calView = el.dataset.v; render(); },
   calPick: el => { UI.calSel = el.dataset.d; render(); },
   calDay: (el) => { UI.calSel = el.dataset.d; UI.calView = 'day'; const j = jOf(UI.calSel); UI.calM = { y: j.jy, m: j.jm }; if (route !== 'cal') go('cal'); else render(); },
