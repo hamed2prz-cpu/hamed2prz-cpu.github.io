@@ -477,6 +477,36 @@ mark{background:color-mix(in srgb,var(--a2) 35%,transparent);color:inherit;borde
 .onb-in .seg button{color:#cbd5e1}
 .onb-in .btn.pri{padding:14px;font-size:16px;justify-content:center}
 .onb-in .muted{color:#94a3b8}
+
+/* ===== tour ===== */
+#tour{position:fixed;inset:0;z-index:160;transition:opacity .3s}
+#tour.out{opacity:0}
+.tr-spot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(4,6,16,.74),0 0 0 2px var(--a2),0 0 26px 4px color-mix(in srgb,var(--a2) 55%,transparent);transition:all .45s cubic-bezier(.3,.9,.3,1);pointer-events:none;animation:trp 1.8s ease-in-out infinite}
+@keyframes trp{50%{box-shadow:0 0 0 9999px rgba(4,6,16,.74),0 0 0 3px var(--a1),0 0 34px 8px color-mix(in srgb,var(--a1) 50%,transparent)}}
+.tr-tip{position:fixed;z-index:2;padding:16px 16px 12px;border-radius:20px;background:linear-gradient(160deg,#1b1640,#101a33);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.5);color:#f1f5f9;opacity:0;transform:translateY(8px) scale(.97);transition:opacity .3s,transform .35s cubic-bezier(.3,1.3,.5,1),top .45s,left .45s}
+.tr-tip.in{opacity:1;transform:none}
+.tr-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tr-h b{font-size:16px;background:linear-gradient(120deg,#c4a6ff,#5ee7d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr-n{font-size:11.5px;color:#94a3b8}
+.tr-tip p{margin:8px 0 10px;font-size:14px;line-height:1.9;color:#cbd5e1}
+.tr-dots{display:flex;gap:4px;justify-content:center;margin-bottom:10px}.tr-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);transition:.3s}.tr-dots i.on{width:18px;background:var(--grad)}
+.tr-act{display:flex;gap:8px}.tr-act .btn{flex:none}.tr-act .btn.pri{flex:1;justify-content:center}
+.tr-act .btn:not(.pri){background:rgba(255,255,255,.06);color:#cbd5e1;border-color:rgba(255,255,255,.12)}
+.tr-arrow{position:absolute;width:0;height:0;transform:translateX(-50%)}
+.tr-arrow.up{top:-34px;border:0}
+.tr-arrow.up::before,.tr-arrow.down::before{content:'';position:absolute;left:-2px;width:3px;height:22px;border-radius:2px;background:linear-gradient(var(--a2),var(--a1))}
+.tr-arrow.up::after,.tr-arrow.down::after{content:'';position:absolute;left:-7px;border:7px solid transparent}
+.tr-arrow.up::before{top:6px}.tr-arrow.up::after{top:-6px;border-bottom-color:var(--a2)}
+.tr-arrow.down{bottom:-34px}
+.tr-arrow.down::before{bottom:6px;background:linear-gradient(var(--a1),var(--a2))}.tr-arrow.down::after{bottom:-6px;border-top-color:var(--a2)}
+.tr-arrow.up,.tr-arrow.down{animation:trb 1s ease-in-out infinite}
+@keyframes trb{50%{transform:translate(-50%,-4px)}}
+.tr-arrow.down{animation-name:trb2}@keyframes trb2{50%{transform:translate(-50%,4px)}}
+.touring body{overflow:hidden}
+.tr-arrow.side{right:-26px;left:auto!important;transform:translateY(-50%);animation:trs 1s ease-in-out infinite}
+.tr-arrow.side::before{content:'';position:absolute;top:-1.5px;right:4px;width:20px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.tr-arrow.side::after{content:'';position:absolute;top:-7px;right:-8px;border:7px solid transparent;border-left-color:var(--a2)}
+@keyframes trs{50%{transform:translate(4px,-50%)}}
 </style>
 </head>
 <body>
@@ -766,6 +796,7 @@ function render() {
   v.innerHTML = (V[route] || V.dash)();
   if (!QUIET) v.classList.add('view');
   after[route] && after[route]();
+  typeof tourMaybe === 'function' && tourMaybe();
 }
 const after = {}; let QUIET = false, lastR = '';
 
@@ -1022,7 +1053,7 @@ V.settings = () => {
   <div class="card"><h3>دسته‌بندی‌ها</h3><div class="row wrap" style="margin-bottom:10px">${S.cats.map((c, i) => `<span class="chip" style="padding:5px 10px;font-size:13px">${esc(c)}<button class="xbtn" data-act="delCat" data-i="${i}">${ic('x')}</button></span>`).join('')}</div>
    <div class="row"><input class="inp" id="newcat" placeholder="دسته‌ی جدید" style="padding:9px 12px"><button class="btn sm" data-act="addCat">${ic('plus')}</button></div></div>
   <div class="card"><h3>داده‌ها و پشتیبان</h3><p class="small muted" style="margin-top:0">همه‌چیز فقط روی همین دستگاه ذخیره می‌شود. هر چند وقت یک بار پشتیبان بگیرید.</p>
-   <div class="row wrap"><button class="btn" data-act="export">${ic('down')} گرفتن پشتیبان</button><button class="btn" data-act="import">${ic('up')} بازگردانی</button></div>
+   <div class="row wrap"><button class="btn" data-act="tourReset">${ic('sparkle')} نمایش دوباره‌ی راهنما</button><button class="btn" data-act="export">${ic('down')} گرفتن پشتیبان</button><button class="btn" data-act="import">${ic('up')} بازگردانی</button></div>
    <div class="row wrap" style="margin-top:10px"><button class="btn sm dan" data-act="clearSample">پاک کردن نمونه‌ها</button><button class="btn sm dan" data-act="wipe">${ic('trash')} حذف همه</button></div>
    <input type="file" id="impf" accept="application/json,.json" class="hide"></div>
   <div class="card about"><img src="${VMARK}" alt=""><div class="brand big">VELORA</div><div class="tagline">${TAGLINE}</div><div class="small muted" style="margin-top:6px">نسخه‌ی ۱٫۲ • داده‌ها فقط روی دستگاه خودت</div></div>
@@ -1691,7 +1722,7 @@ Object.assign(A, {
   onbSeg: el => { UI.onbSample = +el.dataset.v; $$('[data-act=onbSeg]').forEach(b => b.classList.toggle('on', b === el)); },
   onbGo: () => { const n = $('#onb_name').value.trim(); if (!n) { $('#onb_name').focus(); toast('اسمت رو بنویس 🙂'); return; }
     S.settings.name = n; if (UI.onbSample === 0) { Object.assign(S, { tasks: [], events: [], habits: [], goals: [], notes: [], focus: [], projects: [], countdowns: [] }); S.fin.tx = []; S.fin.bills = []; S.health.days = {}; }
-    S.onboarded = 1; saveNow(); const o = $('#onb'); o.classList.add('out'); setTimeout(() => o.remove(), 600); render(); confetti(innerWidth / 2, innerHeight / 3, 30); beep('done'); },
+    S.onboarded = 1; saveNow(); const o = $('#onb'); o.classList.add('out'); setTimeout(() => { o.remove(); tourMaybe(); }, 600); render(); confetti(innerWidth / 2, innerHeight / 3, 30); beep('done'); },
   /* top3, countdown, mood, dash */
   pickTop: () => { const L = todayTasks().filter(x => !x.done); openSheet(sheetHead('سه کار مهم امروز') + `<p class="small muted" style="margin-top:0">حداکثر سه کار رو ستاره بزن.</p>${L.map(x => `<div class="txr" data-act="togTop" data-id="${x.id}"><span class="star ${x.top ? 'on' : ''}">${ic('star')}</span><span style="flex:1">${esc(x.title)}</span></div>`).join('') || empty('🌤️', 'کار بازی برای امروز نیست')}<div class="sheet-actions"><button class="btn pri" data-act="close">تمام</button></div>`); },
   togTop: el => { const x = findT(el.dataset.id); if (!x.top && S.tasks.filter(t => t.top && !t.done).length >= 3) return toast('حداکثر سه کار'); x.top = !x.top; save(); A.pickTop(); render(); },
@@ -1719,7 +1750,118 @@ function showOnboarding() {
   $('#onb_name').addEventListener('keydown', e => { if (e.key === 'Enter') A.onbGo(); });
 }
 
+/* ================= Guided tour (coach marks) ================= */
+const isDesk = () => innerWidth >= 900;
+const TOURS = {
+  dash: [
+    ['.dash2 .card.hero', 'خلاصه‌ی امروز', 'تاریخ شمسی و میلادی، مناسبت‌ها و سه حلقه‌ی پیشرفت: کارها، عادت‌ها و دقیقه‌های تمرکز امروز.'],
+    ['.dash2 .aicard', 'دستیار هوشمند', 'به زبان خودت بنویس، مثلاً «فردا ساعت ۵ عصر جلسه» یا «خرج ۸۵ هزار اسنپ»؛ خودش کار، رویداد یا خرج می‌سازه. زیرش هم مرور روزت رو می‌بینی.'],
+    ['[data-act=pickTop]', 'سه کار مهم', 'مهم‌ترین کارهای امروزت رو ستاره بزن تا همیشه جلوی چشمت باشن.'],
+    ['.dash2 .tlist', 'کارهای امروز', 'روی دایره بزن تا کار تیک بخوره؛ روی خود کار بزن تا ویرایشش کنی.'],
+    ['.dash2 .cups', 'سلامت سریع', 'هر لیوان آبی که خوردی رو لمس کن. خواب و ورزش هم همین‌جا خلاصه می‌شن.'],
+    ['#dtx', 'خرج سریع', 'مبلغ رو بزن و + رو لمس کن؛ بدون رفتن به بخش مالی ثبت می‌شه.'],
+    ['[data-act=dashEdit]', 'داشبورد مال خودته', 'کارت‌ها رو روشن و خاموش کن یا ترتیبشون رو عوض کن.'],
+    ['#fab', 'دکمه‌ی افزودن', 'از هر صفحه، سریع کار، رویداد، خرج، پروژه، عادت یا یادداشت اضافه کن.'],
+    [() => isDesk() ? '#side' : '#bnav', 'جابه‌جایی بین بخش‌ها', () => isDesk() ? 'همه‌ی بخش‌ها از این منو در دسترسن.' : 'بخش‌های اصلی این پایین هستن و بقیه داخل «بیشتر».'],
+    ['[data-act=search]', 'جست‌وجو', 'هر کار، رویداد، یادداشت، پروژه یا تراکنشی رو پیدا کن.'],
+    ['#thm', 'تم روشن و تیره', 'با یک لمس بین حالت شب و روز جابه‌جا شو.']
+  ],
+  tasks: [
+    ['.qadd', 'افزودن سریع', 'عنوان کار رو بنویس و Enter بزن.'],
+    ['.tmain .tabs', 'فیلترها', 'کارهای امروز، آینده، همه یا انجام‌شده رو ببین؛ ردیف بعدی بر اساس دسته فیلتر می‌کنه.'],
+    ['.tmain .tlist .task', 'هر کار', 'دایره = انجام شد. لمس = ویرایش با اولویت، زیرکار، تکرار، پروژه و یادآور. با نگه داشتن و کشیدن ترتیبش رو عوض کن.']
+  ],
+  cal: [
+    ['#view .seg', 'نماهای تقویم', 'بین نمای ماه، هفته و روز (جدول زمانی) جابه‌جا شو.'],
+    ['.cal-head', 'ماه‌ها', 'با فلش‌ها ماه قبل و بعد رو ببین؛ روی عنوان بزن تا مستقیم به تاریخ دلخواه بری.'],
+    ['.mgrid', 'روزها', 'تعطیلات رسمی قرمزن و نقطه‌ها یعنی اون روز کار یا رویداد داری. روی هر روز بزن تا جزئیاتش پایین بیاد.']
+  ],
+  habits: [
+    ['.hab', 'کارت عادت', 'دکمه‌ی بزرگ = امروز انجام دادم. شعله زنجیره‌ی روزهای پشت‌سرهمه. روی کارت بزن تا تقویم کاملش رو ببینی.'],
+    ['.week7', 'هفته‌ی اخیر', 'روزهای قبل رو هم می‌تونی این‌جا تیک بزنی.'],
+    ['.heat', 'نقشه‌ی پیوستگی', 'هر خونه یک روزه؛ پررنگ‌تر یعنی عادت‌های بیشتری انجام شده.']
+  ],
+  goals: [['.goal', 'هدف و نقاط عطف', 'هر هدف چند قدم داره؛ با تیک زدن قدم‌ها درصد پیشرفت خودش حساب می‌شه. روی هدف بزن تا ویرایشش کنی.']],
+  notes: [['#view .card', 'حال‌وهوا', 'نمودار حال روزهای اخیرت از یادداشت‌ها ساخته می‌شه.'], ['.note', 'یادداشت روزانه', 'هر یادداشت یک حس و یک تاریخ داره. با + یکی جدید بنویس.']],
+  focus: [
+    ['.fwrap .seg', 'حالت‌ها', 'زمان تمرکز، استراحت کوتاه و بلند؛ زمان‌ها رو از تنظیمات عوض کن.'],
+    ['.fring', 'تایمر پومودورو', 'حلقه پیشرفت جلسه رو نشون می‌ده و آخرش صدا و اعلان می‌گیری.'],
+    ['.fctl', 'کنترل‌ها', 'شروع/توقف، از اول، و رد شدن به مرحله‌ی بعد.']
+  ],
+  stats: [['.kpis', 'آمار کلی', 'خلاصه‌ی ۷ روز اخیر: کارها، تمرکز، عادت‌ها و بهترین زنجیره.'], ['#view .grid .card', 'نمودارها', 'روند کارها، دقیقه‌های تمرکز و درصد عادت‌هات رو روز به روز ببین.']],
+  settings: [['[data-act=accent]', 'رنگ برنامه', 'رنگ اصلی رو عوض کن؛ VELORA رنگ برند خودشه.'], ['[data-act=export]', 'پشتیبان', 'داده‌ها فقط روی گوشی‌ان؛ هر چند وقت یک پشتیبان بگیر.'], ['[data-act=tourReset]', 'راهنما', 'هر وقت خواستی، راهنمای همه‌ی بخش‌ها رو از اول ببین.']],
+  projects: [['.goal', 'کارت پروژه', 'درصد پیشرفت از کارهای پروژه حساب می‌شه. لمس کن تا کارهاش رو ببینی و کار جدید اضافه کنی.'], ['#fab', 'پروژه‌ی جدید', 'با + پروژه بساز؛ موقع ساختن هر کار هم می‌تونی پروژه‌اش رو انتخاب کنی.']],
+  finance: [
+    ['.kpis', 'خلاصه‌ی ماه', 'خرج، درآمد، تراز و این‌که تا آخر ماه روزی چقدر می‌تونی خرج کنی.'],
+    ['[data-act=setBudget]', 'بودجه', 'بودجه‌ی ماهانه‌ات رو تعیین کن؛ نمودار دایره‌ای نشون می‌ده پولت کجا می‌ره.'],
+    ['#tx_amt', 'ثبت سریع', 'مبلغ به تومان، نوع و دسته رو بزن و ثبت کن.'],
+    ['[data-act=newBill]', 'قبض‌ها و اقساط', 'روز سررسید رو بده؛ دستیار قبل از موعد یادت می‌ندازه و با تیک، پرداخت ثبت می‌شه.']
+  ],
+  health: [
+    ['.cups', 'آب', 'هر لیوان رو لمس کن؛ هدف روزانه ۸ لیوانه.'],
+    ['[data-k=sq]', 'خواب', 'ساعت خواب دیشب و کیفیتش رو ثبت کن تا میانگینت رو ببینی.'],
+    ['[data-plan]', 'برنامه‌ی تمرین', 'برای هر روز هفته تمرینت رو بنویس؛ برنامه‌ی امروز روی داشبورد میاد.']
+  ],
+  ai: [
+    ['#nl', 'افزودن هوشمند', 'هر چی تو ذهنته بنویس؛ قبل از ثبت، پیش‌نمایش می‌بینی که چی فهمیده.'],
+    ['.brief', 'مرور روزانه', 'صبح‌ها برنامه‌ی روز و شب‌ها جمع‌بندی؛ با یک لمس کارهای مونده رو به فردا ببر.'],
+    ['.chatcard', 'گفت‌وگو با AI', 'با کلید API خودت با هوش مصنوعی درباره‌ی برنامه‌هات حرف بزن؛ پیشنهادهاش رو با یک لمس اضافه کن.']
+  ]
+};
+let TR = null;
+const visEl = sel => { const L = [...document.querySelectorAll(sel)]; return L.find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; }); };
+function tourMaybe() {
+  if (!S.onboarded || TR || $('#onb') || document.querySelector('#sheet.show')) return;
+  S.tour = S.tour || {}; if (S.tour[route] || !TOURS[route]) return;
+  clearTimeout(UI.tourT); UI.tourT = setTimeout(() => { if (!S.tour[route] && !TR) tourStart(route); }, 900);
+}
+function tourStart(r) {
+  const steps = TOURS[r].map(([s, t, d]) => ({ s: typeof s === 'function' ? s() : s, t, d: typeof d === 'function' ? d() : d })).filter(x => visEl(x.s));
+  if (!steps.length) return;
+  TR = { r, steps, i: 0 };
+  document.body.insertAdjacentHTML('beforeend', `<div id="tour"><div class="tr-spot"></div><div class="tr-tip"><div class="tr-arrow"></div><div class="tr-h"><b></b><span class="tr-n"></span></div><p></p><div class="tr-dots"></div><div class="tr-act"><button class="btn sm" data-act="tourSkip">رد کردن</button><button class="btn sm" data-act="tourPrev">قبلی</button><button class="btn sm pri" data-act="tourNext">بعدی</button></div></div></div>`);
+  document.documentElement.classList.add('touring'); tourShow();
+}
+function tourShow() {
+  const st = TR.steps[TR.i], el = visEl(st.s); if (!el) return A.tourNext();
+  const fixed = getComputedStyle(el).position === 'fixed' || el.closest('#bnav,#fab,.top,#side');
+  if (!fixed) { const r0 = el.getBoundingClientRect(), hh = 80; if (r0.top < hh || r0.bottom > innerHeight - 220) scrollTo({ top: scrollY + r0.top - Math.max(hh + 10, (innerHeight - Math.min(r0.height, innerHeight * .45)) / 2 - 60), behavior: 'smooth' }); }
+  const tip = $('.tr-tip'), spot = $('.tr-spot');
+  tip.classList.remove('in'); tip.querySelector('b').textContent = st.t; tip.querySelector('p').textContent = st.d;
+  tip.querySelector('.tr-n').textContent = fa(TR.i + 1) + ' از ' + fa(TR.steps.length);
+  tip.querySelector('.tr-dots').innerHTML = TR.steps.map((_, k) => `<i class="${k === TR.i ? 'on' : ''}"></i>`).join('');
+  tip.querySelector('[data-act=tourPrev]').style.display = TR.i ? '' : 'none';
+  tip.querySelector('[data-act=tourNext]').textContent = TR.i === TR.steps.length - 1 ? 'فهمیدم ✓' : 'بعدی';
+  setTimeout(() => {
+    if (!TR) return; const r = el.getBoundingClientRect(), p = 8, vh = innerHeight, vw = innerWidth;
+    const top = Math.max(6, r.top - p), bot = Math.min(vh - 6, r.bottom + p), L = Math.max(6, r.left - p), R = Math.min(vw - 6, r.right + p);
+    Object.assign(spot.style, { top: top + 'px', left: L + 'px', width: (R - L) + 'px', height: (bot - top) + 'px', borderRadius: getComputedStyle(el).borderRadius === '0px' ? '14px' : `calc(${getComputedStyle(el).borderRadius} + 6px)` });
+    const tw = Math.min(340, vw - 24); tip.style.width = tw + 'px';
+    const th = tip.offsetHeight, below = vh - bot, above = top; let ty, up;
+    if (below >= th + 24) { ty = bot + 16; up = true; } else if (above >= th + 24) { ty = top - th - 16; up = false; } else { ty = vh - th - 16; up = null; }
+    const cx = (L + R) / 2; let tx = clamp(cx - tw / 2, 12, vw - tw - 12); const ar = tip.querySelector('.tr-arrow'); ar.style.top = '';
+    if (up === null && L >= tw + 50) { tx = L - tw - 24; ty = clamp((top + bot) / 2 - th / 2, 12, vh - th - 12); ar.className = 'tr-arrow side'; ar.style.left = ''; ar.style.top = clamp((top + bot) / 2 - ty, 20, th - 20) + 'px'; }
+    else { ar.className = 'tr-arrow ' + (up === true ? 'up' : up === false ? 'down' : 'none'); ar.style.left = clamp(cx - tx, 22, tw - 22) + 'px'; }
+    Object.assign(tip.style, { top: ty + 'px', left: tx + 'px' });
+    tip.classList.add('in');
+  }, fixed ? 30 : 420);
+}
+function tourEnd(done) {
+  if (!TR) return; S.tour = S.tour || {}; S.tour[TR.r] = 1; save();
+  const t = $('#tour'); t.classList.add('out'); setTimeout(() => t.remove(), 300); document.documentElement.classList.remove('touring'); TR = null;
+  if (done) toast('حالا نوبت توئه ✨');
+}
+Object.assign(A, {
+  tourNext: () => { if (!TR) return; if (TR.i >= TR.steps.length - 1) return tourEnd(true); TR.i++; tourShow(); },
+  tourPrev: () => { if (!TR || !TR.i) return; TR.i--; tourShow(); },
+  tourSkip: () => tourEnd(false),
+  tourReset: () => { S.tour = {}; save(); toast('راهنما دوباره فعال شد؛ هر بخش رو باز کنی توضیح داده می‌شه'); setTimeout(() => go('dash'), 500); }
+});
+addEventListener('resize', () => { if (TR) tourShow(); });
+addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tourEnd(false); if (e.key === 'ArrowLeft' || e.key === 'Enter') A.tourNext(); if (e.key === 'ArrowRight') A.tourPrev(); });
+
 load(); upgradeState(); applyTheme();
+if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
 (() => { const sp = $('#splash'); if (!sp) return; if (sessionStorage.getItem('vsp')) { sp.remove(); return; } sessionStorage.setItem('vsp', 1); document.documentElement.classList.add('sp'); setTimeout(() => { sp.classList.add('out'); document.documentElement.classList.remove('sp'); }, 1500); setTimeout(() => sp.remove(), 2200); })();
 { const r = location.hash.slice(1); if (NAV.some(n => n[0] === r)) route = r; }
 render(); showOnboarding(); checkReminders(); setInterval(checkReminders, 20000);
