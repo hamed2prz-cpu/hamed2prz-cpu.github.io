@@ -800,6 +800,21 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .rgc circle{fill:none;stroke-width:8;stroke-linecap:round}.rgc .rb{stroke:color-mix(in srgb,var(--tx3) 18%,transparent)}.rgc .rs{stroke:#FF8A65;transition:stroke-dashoffset .3s}.rgc .rm{stroke:#7C5CFF}
 .rgt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.rgt b{font-size:28px;font-weight:900}.rgt span{font-size:11px;color:var(--tx3)}
 .wrc{text-align:center;direction:rtl}.wrc b{display:block;font-size:26px;font-weight:900;line-height:1.5;background:linear-gradient(135deg,#7C5CFF,#FF8A65);-webkit-background-clip:text;background-clip:text;color:transparent}.wrc span{font-size:13px;color:var(--tx3)}
+/* ===== what's new ===== */
+#wn{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+#wn .wn-bg{position:absolute;inset:0;background:rgba(20,16,40,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s;pointer-events:auto}
+#wn .wn-in{position:relative;width:min(520px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--card);border-radius:28px 28px 0 0;padding:22px 18px calc(18px + var(--safe-b,0px));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.2,1);pointer-events:auto;box-shadow:0 -10px 40px rgba(40,20,120,.25)}
+@media(min-width:700px){#wn{align-items:center}#wn .wn-in{border-radius:28px}}
+#wn.show .wn-bg{opacity:1}#wn.show .wn-in{transform:none}
+.wn-hd{text-align:center;margin-bottom:12px}.wn-hd h2{margin:8px 0 2px;font-size:20px;font-weight:900}
+.wn-badge{display:inline-block;padding:5px 12px;border-radius:20px;background:linear-gradient(135deg,#A88BFF,#5B3BE8);color:#fff;font-size:12px;font-weight:800}
+.wn-body{overflow-y:auto;flex:1;margin:0 -4px;padding:0 4px}
+.wn-it{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:16px;background:var(--t-lav,rgba(123,63,242,.06));margin-bottom:8px}
+.wn-e{width:40px;height:40px;flex:none;border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:20px;box-shadow:0 3px 8px -4px rgba(60,30,160,.3)}
+.wn-it b{font-size:14px}
+.wn-sec{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-size:13px}.wn-sec span{font-size:11px;color:var(--tx3)}
+.wn-ok{width:100%;margin-top:12px}
+.wnrow{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800}
 </style>
 </head>
 <body>
@@ -2512,6 +2527,45 @@ Object.assign(A, {
 });
 addEventListener('resize', () => { if (TR) tourShow(); });
 addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tourEnd(false); if (e.key === 'ArrowLeft' || e.key === 'Enter') A.tourNext(); if (e.key === 'ArrowRight') A.tourPrev(); });
+
+/* ================= VELORA 2: what's new after each update ================= */
+// Add a new entry at the TOP for every published update. v must increase.
+const CHANGELOG = [
+  { v: 5, date: '۲۹ آذر ۱۴۰۵', title: 'دکمه‌ی بازگشت، ساعت و ثبت خرج راحت‌تر', items: [
+    ['↩️', 'دکمه‌ی بازگشت', 'یه دکمه‌ی کوچیک و کم‌رنگ بالای صفحه‌های داخلی مثل مالی'],
+    ['🕒', 'کارت ساعت', 'ساعت با دقیقه و ثانیه در ۵ مدل: دیجیتال، عقربه‌ای، فلیپ، حلقه‌ای و نوشتاری'],
+    ['🧾', 'خرج سریع با دسته', 'بعد از وارد کردن مبلغ می‌پرسه در کدوم دسته ثبت بشه'],
+    ['🔢', 'جداکننده‌ی سه‌رقمی', 'مبلغ‌ها حین تایپ سه‌رقم سه‌رقم جدا می‌شن تا اشتباه نشه'],
+    ['💰', 'بودجه', 'ویرایش بودجه حالا توی یه پنجره‌ی مرتب انجام می‌شه']] },
+  { v: 4, date: '۲۹ آذر ۱۴۰۵', title: 'اعلان حتی وقتی اپ بسته‌ست', items: [
+    ['🔔', 'اعلان پس‌زمینه', 'کارها، رویدادها، تولدها، قبض‌ها، آب و ثبت حال شب'],
+    ['🎡', 'نوشته‌های گردونه و کوه', 'درست و خوانا روی آیفون'],
+    ['📚', 'قفسه‌ی کتاب', 'عطف پهن‌تر و اسم کامل کتاب']] }
+];
+const WN_LATEST = CHANGELOG[0].v;
+function wnHTML(list, all) {
+  return `<div class="wn-in"><div class="wn-hd"><span class="wn-badge">✨ تازه‌ها</span><h2>${all ? 'تاریخچه‌ی به‌روزرسانی‌ها' : esc(list[0].title)}</h2>${all ? '' : `<div class="small muted">${list[0].date}</div>`}</div>
+  <div class="wn-body">${list.map((c, i) => `${all || i ? `<div class="wn-sec"><b>${esc(c.title)}</b><span>${c.date}</span></div>` : ''}${c.items.map(([e, t, d]) => `<div class="wn-it"><span class="wn-e">${e}</span><div><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div></div>`).join('')}`).join('')}</div>
+  <button class="btn pri wn-ok" data-act="wnClose">عالیه، بریم!</button></div>`;
+}
+function showWhatsNew(all) {
+  if ($('#wn')) return; const seen = S.seenVer || 0;
+  const list = all ? CHANGELOG : (seen ? CHANGELOG.filter(c => c.v > seen) : [CHANGELOG[0]]); if (!list.length) return;
+  document.body.insertAdjacentHTML('beforeend', `<div id="wn"><div class="wn-bg" data-act="wnClose"></div>${wnHTML(list, all)}</div>`);
+  requestAnimationFrame(() => $('#wn').classList.add('show'));
+}
+A.wnClose = () => { S.seenVer = WN_LATEST; saveNow(); const w = $('#wn'); if (!w) return; w.classList.remove('show'); setTimeout(() => { w.remove(); typeof tourMaybe === 'function' && tourMaybe(); }, 350); };
+A.wnAll = () => { closeSheet(); showWhatsNew(true); };
+if (typeof tourMaybe === 'function') { const _tm = tourMaybe; tourMaybe = function () { if ($('#wn')) return; return _tm.apply(this, arguments); }; }
+const _onbGo = A.onbGo; A.onbGo = (...a) => { S.seenVer = WN_LATEST; return _onbGo(...a); };
+const _vSetW = V.settings;
+V.settings = () => _vSetW().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow" data-act="wnAll"><span>✨ تازه‌های VELORA</span><span class="small muted">نسخه‌ی ${fa(WN_LATEST)} ←</span></div>`);
+setTimeout(() => {
+  const qa = /[?&]qa\b/.test(location.search), force = /[?&]wn\b/.test(location.search);
+  if (force) return showWhatsNew();
+  if (qa) { S.seenVer = WN_LATEST; return; }
+  if (S.onboarded && (S.seenVer || 0) < WN_LATEST) showWhatsNew();
+}, 1700);
 
 load(); upgradeState(); applyTheme();
 if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
