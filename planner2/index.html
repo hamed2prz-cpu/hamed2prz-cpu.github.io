@@ -815,6 +815,50 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .wn-sec{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-size:13px}.wn-sec span{font-size:11px;color:var(--tx3)}
 .wn-ok{width:100%;margin-top:12px}
 .wnrow{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800}
+/* ===== clock redesign ===== */
+.dash2>.card.clkcard,.card.clkcard{position:relative;overflow:hidden;isolation:isolate;padding:12px 14px 10px;border:0;color:#fff;background:linear-gradient(160deg,#2a1f6e,#4b2fc9 55%,#7C5CFF)!important;box-shadow:0 14px 30px -16px rgba(60,30,180,.6)}
+.clkcard.p-morn{background:linear-gradient(165deg,#7dd3fc,#a78bfa 60%,#f9a8d4)!important}
+.clkcard.p-day{background:linear-gradient(165deg,#38bdf8,#6366f1 70%,#818cf8)!important}
+.clkcard.p-dusk{background:linear-gradient(165deg,#fb923c,#e11d48 45%,#6d28d9)!important}
+.clkcard.p-night{background:linear-gradient(165deg,#0f0c29,#302b63 55%,#4b2fc9)!important}
+.clkbg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.clkcard.p-night .clkbg{background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 18%,#fff,transparent),radial-gradient(1px 1px at 70% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 15%,#fff,transparent),radial-gradient(1px 1px at 42% 35%,#fff,transparent),radial-gradient(1px 1px at 8% 50%,#fff,transparent);animation:twk 4s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.55}}
+.clkbg .orb{position:absolute;top:14px;left:18px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#fde047);box-shadow:0 0 30px 10px rgba(253,224,71,.45)}
+.p-dusk .clkbg .orb{background:radial-gradient(circle at 35% 35%,#ffedd5,#fb923c);box-shadow:0 0 30px 10px rgba(251,146,60,.5);top:auto;bottom:22px}
+.p-night .clkbg .orb{width:34px;height:34px;background:#f5f3ff;box-shadow:0 0 22px 6px rgba(245,243,255,.35),inset -9px -4px 0 0 #c4b5fd}
+.clkbg .cl1,.clkbg .cl2{position:absolute;height:14px;border-radius:14px;background:rgba(255,255,255,.35);animation:drift 26s linear infinite alternate}
+.clkbg .cl1{width:70px;top:26px;right:30%}.clkbg .cl2{width:46px;top:52px;right:12%;opacity:.7;animation-duration:34s}
+.p-night .clkbg .cl1,.p-night .clkbg .cl2{opacity:.12}
+.clkbg .hills{position:absolute;left:0;right:0;bottom:0;width:100%!important;height:46px!important;stroke:none;fill:rgba(255,255,255,.12)}
+.clkbg .hills path+path{fill:rgba(20,10,60,.22)}
+.clktop{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;opacity:.9;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.clkcard .clkw{min-height:96px;padding:4px 0}
+.clkcard .dgc{flex-direction:column;align-items:center;gap:6px}.clkcard .dgc>div:first-child{display:flex;align-items:baseline;gap:6px}
+.clkcard .dgc b{font-size:46px;color:#fff;background:none;-webkit-text-fill-color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.clkcard .dgc span{font-size:18px;color:rgba(255,255,255,.75)}
+.sbar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}.sbar i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .9s linear}
+.clkcard .anc{width:100px;height:100px;border-width:4px}.clkcard .ctk{transform-origin:1px 42px;height:6px;top:3px}
+.clkcard .anc .hh{height:26px;width:5px;margin-left:-2.5px}.clkcard .anc .mh{height:36px;width:3px;margin-left:-1.5px}.clkcard .anc .sh{height:40px}.clkcard .cnum{font-size:10px}
+.clkcard .cnum.n0{top:8px}.clkcard .cnum.n2{bottom:6px}.clkcard .cnum.n1{right:9px}.clkcard .cnum.n3{left:9px}
+.clkcard .flp .fg b{width:30px;height:44px;font-size:28px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.22) 50%,rgba(255,255,255,.14) 50%);box-shadow:0 3px 0 rgba(0,0,0,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.clkcard .flp .fg:last-child b{width:24px;height:36px;font-size:21px;background:rgba(255,255,255,.9);color:#4b2fc9;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.clkcard .flp .fc{color:rgba(255,255,255,.7);font-size:24px}
+.clkcard .rgc{width:100px;height:100px}.clkcard .rgc .rb{stroke:rgba(255,255,255,.2)}.clkcard .rgc .rs{stroke:#fde68a}.clkcard .rgc .rm{stroke:#fff}
+.clkcard .rgt b{font-size:20px}.clkcard .rgt span{color:rgba(255,255,255,.75);font-size:10px}
+.clkcard .wrc b{font-size:21px;background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.25)}.clkcard .wrc span{color:rgba(255,255,255,.8)}
+.clkcard .clks{margin-top:4px;gap:4px}
+.clkcard .clks button{font-size:10.5px;padding:3px 9px;background:rgba(255,255,255,.16);color:rgba(255,255,255,.85);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.clkcard .clks button.on{background:#fff;color:#3b2a8a}
+.dash2>.card.clkcard.p-morn,.card.clkcard.p-morn{background:linear-gradient(165deg,#60a5fa,#a78bfa 60%,#f472b6)!important}
+.dash2>.card.clkcard.p-day,.card.clkcard.p-day{background:linear-gradient(165deg,#0ea5e9,#6366f1 70%,#818cf8)!important}
+.dash2>.card.clkcard.p-dusk,.card.clkcard.p-dusk{background:linear-gradient(165deg,#f97316,#e11d48 50%,#6d28d9)!important}
+.dash2>.card.clkcard.p-night,.card.clkcard.p-night{background:linear-gradient(165deg,#0f0c29,#302b63 55%,#4b2fc9)!important}
+.clkbg .orb,.p-dusk .clkbg .orb{top:34px;bottom:auto;left:16px;width:30px;height:30px}
+.p-night .clkbg .orb{width:26px;height:26px;box-shadow:0 0 18px 4px rgba(245,243,255,.35),inset -7px -3px 0 0 #c4b5fd}
+.clkbg .cl1,.clkbg .cl2{filter:blur(3px);background:rgba(255,255,255,.28);height:10px}
+.clkcard .sbar{display:block;flex:none}
+.clksb{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:2px}.clksb i{display:block;height:100%;background:#fff;border-radius:4px}
 </style>
 </head>
 <body>
@@ -2411,9 +2455,15 @@ function clockInner(st) {
   if (st === 'flip') return `<div class="flp">${[p2(h), p2(m), p2(s)].map((v, i) => `${i ? '<span class="fc">:</span>' : ''}<span class="fg"><b>${fa(v[0])}</b><b>${fa(v[1])}</b></span>`).join('')}</div>`;
   if (st === 'ring') { const C = 2 * Math.PI * 52; return `<div class="rgc"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rb"/><circle cx="60" cy="60" r="52" class="rs" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - s / 60)}"/><circle cx="60" cy="60" r="42" class="rb"/><circle cx="60" cy="60" r="42" class="rm" style="stroke-dasharray:${2 * Math.PI * 42};stroke-dashoffset:${2 * Math.PI * 42 * (1 - m / 60)}"/></svg><div class="rgt"><b>${fa(p2(h))}:${fa(p2(m))}</b><span>${fa(p2(s))} ثانیه</span></div></div>`; }
   if (st === 'words') { const part = h < 5 ? 'بامداد' : h < 12 ? 'صبح' : h < 17 ? 'بعدازظهر' : h < 20 ? 'عصر' : 'شب'; return `<div class="wrc"><b>ساعت ${HWORDS[h % 12]}${m ? ' و ' + fa(m) + ' دقیقه' : ''}</b><span>${part} • ${fa(s)} ثانیه</span></div>`; }
-  return `<div class="dgc"><b>${fa(p2(h))}<i>:</i>${fa(p2(m))}</b><span>${fa(p2(s))}</span></div>`;
+  return `<div class="dgc"><div><b>${fa(p2(h))}<i>:</i>${fa(p2(m))}</b><span>${fa(p2(s))}</span></div><div class="clksb"><i style="width:${(s / 59 * 100).toFixed(1)}%"></i></div></div>`;
 }
-DC.clock = () => { const st = S.settings.clockStyle || 'digital'; return `<div class="card clkcard"><div class="clkw" id="clkw" data-act="clkNext" data-st="${st}">${clockInner(st)}</div><div class="clks">${CLK.map(([k, l]) => `<button class="${k === st ? 'on' : ''}" data-act="clkSet" data-v="${k}">${l}</button>`).join('')}</div></div>`; };
+const clkPeriod = () => { const h = new Date().getHours(); return h >= 5 && h < 11 ? 'morn' : h < 16 && h >= 11 ? 'day' : h >= 16 && h < 19 ? 'dusk' : 'night'; };
+const CLKP = { morn: 'صبح بخیر ☀️', day: 'روز خوبی باشه 🌤', dusk: 'عصر آرومی باشه 🌇', night: 'شب بخیر 🌙' };
+DC.clock = () => { const st = S.settings.clockStyle || 'digital', pr = clkPeriod(), t = today();
+  return `<div class="card clkcard p-${pr}"><div class="clkbg"><i class="orb"></i><i class="cl1"></i><i class="cl2"></i><svg class="hills" viewBox="0 0 360 60" preserveAspectRatio="none"><path d="M0 60V38Q60 18 120 32T240 26T360 30V60Z"/><path d="M0 60V48Q90 34 180 46T360 42V60Z"/></svg></div>
+  <div class="clktop"><span>${CLKP[pr]}</span><span>${fmtJ(t, 'dm')}</span></div>
+  <div class="clkw" id="clkw" data-act="clkNext" data-st="${st}">${clockInner(st)}</div>
+  <div class="clks">${CLK.map(([k, l]) => `<button class="${k === st ? 'on' : ''}" data-act="clkSet" data-v="${k}">${l}</button>`).join('')}</div></div>`; };
 A.clkSet = el => { S.settings.clockStyle = el.dataset.v; save(); const w = $('#clkw'); if (w) { w.dataset.st = el.dataset.v; w.innerHTML = clockInner(el.dataset.v); } $$('.clks button').forEach(b => b.classList.toggle('on', b === el)); haptic(); };
 A.clkNext = () => { const i = CLK.findIndex(c => c[0] === (S.settings.clockStyle || 'digital')), nx = CLK[(i + 1) % CLK.length][0], b = $(`.clks button[data-v="${nx}"]`); b && A.clkSet(b); };
 setInterval(() => { const w = $('#clkw'); if (w && !document.hidden) w.innerHTML = clockInner(w.dataset.st); }, 1000);
@@ -2531,6 +2581,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 7, date: '۲۹ آذر ۱۴۰۵', title: 'ساعت جدید و جذاب‌تر', items: [
+    ['🌅', 'آسمون زنده', 'پس‌زمینه‌ی ساعت با زمان روز عوض می‌شه: صبح، روز، عصر و شب پرستاره'],
+    ['📏', 'جمع‌وجورتر', 'کارت ساعت کوچیک‌تر شد و نوار ثانیه گرفت']] },
   { v: 6, date: '۲۹ آذر ۱۴۰۵', title: 'پاک کردن کامل نمونه‌ها', items: [
     ['🧹', 'پاک کردن نمونه‌ها', 'حالا تولدها و کتاب‌های نمونه هم با دکمه‌ی پاک کردن نمونه‌ها در تنظیمات حذف می‌شن']] },
   { v: 5, date: '۲۹ آذر ۱۴۰۵', title: 'دکمه‌ی بازگشت، ساعت و ثبت خرج راحت‌تر', items: [
