@@ -2228,6 +2228,70 @@ DC.hero = c => {
 };
 
 
+/* ================= VELORA 2: background push (works when app is closed) ================= */
+const PUSH_URL = 'https://velora2-push.hamed2prz.workers.dev';
+const pushOK = () => PUSH_URL.startsWith('https://') && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ub64k = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const atMs = (d, hm) => { const [y, m, dd] = d.split('-').map(Number), [h, mi] = hm.split(':').map(Number); return new Date(y, m - 1, dd, h, mi).getTime(); };
+
+function pushItems() {
+  const out = [], now = Date.now(), t = today(), P = S.settings.pushPrefs || {};
+  for (let i = 0; i < 8; i++) {
+    const d = addD(t, i);
+    S.tasks.filter(x => !x.done && x.due === d && x.time).forEach(x => out.push({ id: 't' + x.id + d, at: atMs(d, x.time), title: '⏰ ' + x.title, body: 'یادآوری کار • ساعت ' + fa(x.time) }));
+    eventsOn(d).filter(e => e.start).forEach(e => out.push({ id: 'e' + e.id + d, at: atMs(d, e.start) - 10 * 60000, title: '📅 ' + e.title, body: '۱۰ دقیقه‌ی دیگه شروع می‌شه • ساعت ' + fa(e.start) }));
+    if (P.bday !== false) (S.birthdays || []).forEach(b => { if (nextAnnual(b.jm, b.jd) === d) out.push({ id: 'b' + b.id + d, at: atMs(d, '09:00'), title: '🎂 تولد ' + b.name, body: 'امروز تولد ' + b.name + 'ه! یه تبریک یادت نره.' }); });
+    if (P.bill !== false && S.fin) S.fin.bills.forEach(b => { const s = billDue(b); if (!s.paid && s.d === d) out.push({ id: 'p' + b.id + d, at: atMs(d, '10:00'), title: '🧾 ' + b.title, body: 'سررسید امروزه • ' + fmtT(b.amt) + ' تومان' }); });
+    if (P.water !== false) ['11:00', '15:00', '19:00'].forEach(h => out.push({ id: 'w' + d + h, at: atMs(d, h), title: '💧 یه لیوان آب', body: 'وقت آب خوردنه. بطریت رو پر کن!' }));
+    if (P.mood !== false) out.push({ id: 'm' + d, at: atMs(d, '21:30'), title: '🌙 امروز چطور بود؟', body: 'حال امروزت رو توی پیکسل‌ها ثبت کن.' });
+  }
+  if (S.timer && S.timer.running && S.timer.endAt) out.push({ id: 'timer' + S.timer.endAt, at: S.timer.endAt, title: '⏱️ زمان تموم شد', body: S.timer.mode === 'work' ? 'آفرین! جلسه‌ی تمرکز تموم شد، یه استراحت کوتاه بکن.' : 'استراحت تموم شد؛ بریم سراغ کار بعدی.' });
+  return out.filter(x => x.at > now).sort((a, b) => a.at - b.at).slice(0, 250);
+}
+let pushT = 0, pushLast = '';
+function pushSync(force) {
+  if (!pushOK() || !S.settings.pushSub) return;
+  clearTimeout(pushT); pushT = setTimeout(() => {
+    const items = pushItems(), sig = JSON.stringify(items.map(x => x.id + x.at + x.title));
+    if (!force && sig === pushLast) return; pushLast = sig;
+    fetch(PUSH_URL + '/sync', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sub: S.settings.pushSub, items }) }).catch(() => { pushLast = ''; });
+  }, force ? 50 : 2500);
+}
+async function pushEnable() {
+  if (!pushOK()) { if (!isStandalone() && /iPhone|iPad/.test(navigator.userAgent)) toast('اول VELORA رو با Share ← Add to Home Screen به صفحه‌ی اصلی اضافه کن و از اونجا بازش کن'); else toast('این مرورگر اعلان پس‌زمینه رو پشتیبانی نمی‌کنه'); return false; }
+  const p = await Notification.requestPermission(); if (p !== 'granted') { toast('اجازه‌ی اعلان داده نشد'); return false; }
+  try {
+    const reg = await navigator.serviceWorker.ready, { key } = await (await fetch(PUSH_URL + '/vapid')).json();
+    let sub = await reg.pushManager.getSubscription(); if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: ub64k(key) });
+    S.settings.pushSub = sub.toJSON(); S.settings.notif = true; save(); pushLast = ''; pushSync(true);
+    fetch(PUSH_URL + '/test', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sub: S.settings.pushSub }) }).catch(() => { });
+    toast('اعلان‌های پس‌زمینه فعال شد 🔔'); return true;
+  } catch (e) { toast('فعال‌سازی ناموفق بود؛ دوباره امتحان کن'); return false; }
+}
+async function pushDisable() {
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) { fetch(PUSH_URL + '/unsub', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => { }); await sub.unsubscribe(); } } catch (e) { }
+  delete S.settings.pushSub; save(); toast('اعلان‌های پس‌زمینه خاموش شد');
+}
+const _saveP = save;
+save = function () { _saveP(); pushSync(); };
+Object.assign(A, {
+  notif: async () => { if (S.settings.pushSub) await pushDisable(); else if (pushOK()) await pushEnable(); else { await pushEnable(); if ('Notification' in window && Notification.permission !== 'granted') { const p = await Notification.requestPermission(); S.settings.notif = p === 'granted'; save(); } } render(); },
+  pushPref: el => { const k = el.dataset.k; S.settings.pushPrefs = S.settings.pushPrefs || {}; S.settings.pushPrefs[k] = S.settings.pushPrefs[k] === false; save(); render(); }
+});
+const _vSet = V.settings;
+V.settings = () => {
+  const on = !!S.settings.pushSub, P = S.settings.pushPrefs || {};
+  const box = `<div class="card pushcard"><h3>${ic('bell')} اعلان‌ها</h3>
+   <div class="set-row"><span>اعلان حتی وقتی اپ بسته‌ست<div class="small muted">${on ? 'فعاله ✅' : pushOK() ? 'خاموش' : isStandalone() ? 'این دستگاه پشتیبانی نمی‌کنه' : 'روی آیفون: اول به صفحه‌ی اصلی اضافه کن'}</div></span><button class="tgl ${on ? 'on' : ''}" data-act="notif"></button></div>
+   ${on ? [['bday', 'تولدها (ساعت ۹ صبح)'], ['bill', 'قبض‌ها و اقساط'], ['water', 'یادآور آب (۱۱، ۱۵، ۱۹)'], ['mood', 'ثبت حال شب (۲۱:۳۰)']].map(([k, l]) => `<div class="set-row"><span>${l}</span><button class="tgl ${P[k] !== false ? 'on' : ''}" data-act="pushPref" data-k="${k}"></button></div>`).join('') + '<div class="small muted" style="margin-top:6px">کارهای ساعت‌دار و رویدادها همیشه اعلان دارن.</div>' : ''}</div>`;
+  return _vSet().replace(/<div class="set-row"><span>یادآورها \(اعلان\)[\s\S]*?<\/button><\/div>/, '').replace('<div class="grid g2 stagger">', '<div class="grid g2 stagger">' + box);
+};
+setTimeout(() => pushSync(true), 3000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pushSync(true); });
+const _notifyP = notify;
+notify = function (t, b) { if (S.settings.pushSub) { toast('🔔 ' + t); beep('end'); return; } _notifyP(t, b); };
+
 /* ================= Guided tour (coach marks) ================= */
 const isDesk = () => innerWidth >= 900;
 const TOURS = {
