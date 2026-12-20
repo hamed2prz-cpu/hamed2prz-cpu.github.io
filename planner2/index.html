@@ -2310,7 +2310,7 @@ DC.wheel = () => {
   <div class="whr" id="whr">${S.chores.last ? `نتیجه: <b>${esc(S.chores.last)}</b>` : 'منتظر چرخش…'}</div></div>`;
 };
 Object.assign(A, {
-  wSpin: () => { const it = S.chores.items; if (!it.length) return; const w = $('#wh'); if (!w || w.dataset.sp) return; const n = it.length, i = Math.floor(Math.random() * n), a = 360 / n; const target = 360 - (i + .5) * a + (Math.random() - .5) * a * .6; WROT = WROT - (WROT % 360) + 360 * 5 + target; w.dataset.sp = 1; w.style.transform = `rotate(${WROT}deg)`; $('#whr').textContent = 'گردونه می‌چرخه…'; haptic();
+  wSpin: () => { const it = S.chores.items; if (!it.length) { toast('اول کارهای گردونه رو اضافه کن'); return A.wEdit && A.wEdit(); } const w = $('#wh'); if (!w || w.dataset.sp) return; const n = it.length, i = Math.floor(Math.random() * n), a = 360 / n; const target = 360 - (i + .5) * a + (Math.random() - .5) * a * .6; WROT = WROT - (WROT % 360) + 360 * 5 + target; w.dataset.sp = 1; w.style.transform = `rotate(${WROT}deg)`; $('#whr').textContent = 'گردونه می‌چرخه…'; haptic();
     setTimeout(() => { S.chores.last = it[i]; save(); const r = $('#whr'); if (r) r.innerHTML = `نتیجه: <b>${esc(it[i])}</b> 🎯`; delete w.dataset.sp; beep('done'); }, 3600); },
   wEdit: () => openSheet(sheetHead('کارهای گردونه') + `<p class="small muted" style="margin-top:0">هر کار یا اسم یک نفر رو توی یه خط بنویس (۲ تا ۱۰ مورد).</p><textarea class="inp" id="f_wh" rows="7">${esc(S.chores.items.join('\n'))}</textarea>` + actions('wSave')),
   wSave: () => { const L = $('#f_wh').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 10); if (L.length < 2) return toast('حداقل ۲ مورد لازمه'); S.chores.items = L; save(); closeSheet(); render(); }
@@ -2626,6 +2626,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 9, date: '۲۹ آذر ۱۴۰۵', title: 'شروع خالیِ واقعی', items: [
+    ['🧺', 'بدون نمونه', 'انتخاب «شروع خالی» دیگه هیچ تولد، کتاب یا کار گردونه‌ی آماده‌ای نمی‌ذاره'],
+    ['🧹', 'پاک کردن نمونه‌ها', 'از تنظیمات، همه‌ی نمونه‌ها یکجا پاک می‌شن']] },
   { v: 8, date: '۲۹ آذر ۱۴۰۵', title: 'هوای تهران روی ساعت', items: [
     ['🌦️', 'افکت آب‌وهوا', 'کارت ساعت با هوای واقعی تهران عوض می‌شه: ابر، بارون، رعد و برق، برف و مه'],
     ['🌡️', 'دما', 'دمای الان تهران کنار تاریخ نشون داده می‌شه']] },
@@ -2669,8 +2672,10 @@ setTimeout(() => {
   if (qa) { S.seenVer = WN_LATEST; return; }
   if (S.onboarded && (S.seenVer || 0) < WN_LATEST) showWhatsNew();
 }, 1700);
+const clearExtras = () => { S.birthdays = []; S.books = []; S.chores = Object.assign(S.chores || {}, { items: [] }); (S.countdowns || []).forEach(c => c.items = []); };
 const _clrS = A.clearSample;
-A.clearSample = () => { const n = S.tasks.length; _clrS(); if (S.tasks.length === 0 && (n || true) && !S.tasks.length && S.fin.tx.length === 0) { S.birthdays = []; S.books = []; S.chores = { items: ['ظرف‌ها', 'جارو', 'خرید', 'زباله'], last: '' }; saveNow(); render(); } };
+A.clearSample = () => { const n0 = JSON.stringify(S.tasks); _clrS(); if (!S.tasks.length && !S.fin.tx.length) { clearExtras(); saveNow(); render(); } };
+const _onbGo2 = A.onbGo; A.onbGo = (...a) => { const empty = UI.onbSample === 0; const r = _onbGo2(...a); if (empty && S.onboarded) { clearExtras(); saveNow(); render(); } return r; };
 /* anonymous usage ping (users / installs) */
 (function () {
   if (/[?&]qa\b/.test(location.search) || location.protocol === 'file:') return;
