@@ -883,6 +883,25 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .p-night .clkbg .cc1,.p-night .clkbg .cc2,.p-night .clkbg .cc3{background:rgba(148,163,184,.4)}
 .acopt{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:12px;background:var(--t-lav,rgba(123,63,242,.1));color:var(--tx3);margin-inline-start:6px}
 .accard .btn[disabled]{opacity:.6}
+/* ===== tools: date + unit converter ===== */
+.tools{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.dcseg{margin-bottom:12px}.dclbl{font-size:12px;color:var(--tx3);font-weight:700;margin:0 2px 6px;display:block}
+.dcrow{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:8px}
+.dsel,.uccard select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;font-size:15px;text-align:center;text-align-last:center;padding:12px 8px;cursor:pointer}
+.dcres{position:relative;text-align:center;padding:22px 16px 18px;background:linear-gradient(150deg,#7C5CFF,#5B3BE8)!important;color:#fff;border:0}
+.dcres .dclbl{color:rgba(255,255,255,.75)}.dcres b{display:block;font-size:28px;font-weight:900;margin:4px 0}.dcres>span:not(.dclbl){font-size:13px;opacity:.85}
+.dcrel{display:inline-block;font-style:normal;margin-top:10px;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,.18);font-size:12px;font-weight:700}
+.dccopy{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.18)!important;color:#fff!important;border:0!important}
+.uccats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.uccats::-webkit-scrollbar{display:none}
+.uccats button{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:700;font-size:13px;color:var(--tx2);cursor:pointer}
+.uccats button i{font-style:normal}.uccats button.on{background:#1f1b2e;color:#fff;border-color:#1f1b2e}
+.uccard{position:relative;display:flex;flex-direction:column;gap:10px}
+.ucbox{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center}
+.ucin{font-size:22px;font-weight:900;text-align:center;direction:ltr}
+.ucout{font-size:22px;font-weight:900;text-align:center;padding:10px;border-radius:14px;background:linear-gradient(150deg,#7C5CFF,#5B3BE8);color:#fff;overflow-wrap:anywhere;direction:ltr}
+.ucswap{align-self:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;box-shadow:0 4px 10px -6px rgba(60,30,160,.4)}
+.ucall{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:14px}.ucall:last-child{border:0}.ucall b{direction:ltr}
+.dcres>span:not(.dclbl){display:block}.dcrel{display:table;margin:10px auto 0}
 </style>
 </head>
 <body>
@@ -2628,6 +2647,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 11, date: '۳۰ آذر ۱۴۰۵', title: 'ابزارهای تبدیل', items: [
+    ['📅', 'تبدیل تاریخ', 'میلادی به شمسی و برعکس، با روز هفته و فاصله تا امروز؛ از منوی بیشتر'],
+    ['📏', 'تبدیل واحد', 'طول، وزن (حتی مثقال و سیر)، دما، مساحت، حجم، سرعت، زمان و داده']] },
   { v: 10, date: '۲۹ آذر ۱۴۰۵', title: 'حساب کاربری و همگام‌سازی', items: [
     ['☁️', 'ورود با ایمیل (اختیاری)', 'از تنظیمات، با ایمیل و رمز وارد شو تا اطلاعاتت روی گوشی جدید یا دسکتاپ هم بیاد'],
     ['🔐', 'رمزنگاری روی دستگاه', 'اطلاعات قبل از ارسال روی گوشی خودت رمز می‌شه؛ رمزت رو نگه دار'],
@@ -2798,6 +2820,84 @@ Object.assign(A, {
 setTimeout(() => acPull(), 2000);
 document.addEventListener('visibilitychange', () => { if (!ACCT) return; if (document.hidden) { if (ACCT.dirty) acPush(); } else acPull(); });
 setInterval(() => { if (ACCT && !document.hidden) acPull(); }, 60000);
+
+/* ================= VELORA 2: date converter + unit converter ================= */
+IC.dconv = '<rect x="3" y="4.5" width="18" height="17" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 15h8M13.5 12.8 16 15l-2.5 2.2"/>';
+IC.ruler = '<rect x="2.5" y="7" width="19" height="10" rx="2.5" transform="rotate(-30 12 12)"/><path d="m7.3 10.6 1.3 2.2M10.2 8.9l1.8 3.1M13.2 7.2l1.3 2.2M16.1 5.5l1.8 3.1"/>';
+NAV.splice(NAV.findIndex(n => n[0] === 'stats'), 0, ['dconv', 'تبدیل تاریخ', 'dconv'], ['uconv', 'تبدیل واحد', 'ruler']);
+const GMN = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];
+const GMN_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const glen = (y, m) => new Date(y, m, 0).getDate();
+UI.dc = UI.dc || null;
+function dcInit() { if (UI.dc) return; const t = new Date(), j = J.toJ(t.getFullYear(), t.getMonth() + 1, t.getDate()); UI.dc = { dir: 'g2j', gy: t.getFullYear(), gm: t.getMonth() + 1, gd: t.getDate(), jy: j.jy, jm: j.jm, jd: j.jd }; }
+const sel = (id, opts, v) => `<select class="inp dsel" id="${id}" data-dc>${opts.map(([k, l]) => `<option value="${k}" ${+k === +v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+const rng = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+V.dconv = () => {
+  dcInit(); const D = UI.dc, g2j = D.dir === 'g2j';
+  let res, iso, err = '';
+  if (g2j) { const d = Math.min(D.gd, glen(D.gy, D.gm)); const j = J.toJ(D.gy, D.gm, d); iso = `${D.gy}-${pad(D.gm)}-${pad(d)}`; res = { big: `${fa(j.jd)} ${MONTHS[j.jm - 1]} ${fa(j.jy)}`, sub: `${WD[dow(iso)]} • ${fa(j.jy)}/${fa(pad(j.jm))}/${fa(pad(j.jd))}` }; }
+  else { const d = Math.min(D.jd, J.mlen(D.jy, D.jm)); const g = J.toG(D.jy, D.jm, d); iso = `${g.gy}-${pad(g.gm)}-${pad(g.gd)}`; res = { big: `${fa(g.gd)} ${GMN[g.gm - 1]} ${fa(g.gy)}`, sub: `${GMN_EN[g.gm - 1]} ${g.gd}, ${g.gy} • ${WD[dow(iso)]}` }; }
+  const diff = Math.round((pISO(iso) - pISO(today())) / 864e5);
+  const rel = diff === 0 ? 'امروز' : diff > 0 ? `${fa(diff)} روز دیگه` : `${fa(-diff)} روز پیش`;
+  const inputs = g2j
+    ? `<div class="dcrow">${sel('dc_d', rng(1, glen(D.gy, D.gm)).map(i => [i, fa(i)]), D.gd)}${sel('dc_m', GMN.map((m, i) => [i + 1, m]), D.gm)}${sel('dc_y', rng(1900, 2100).map(i => [i, fa(i)]), D.gy)}</div>`
+    : `<div class="dcrow">${sel('dc_d', rng(1, J.mlen(D.jy, D.jm)).map(i => [i, fa(i)]), D.jd)}${sel('dc_m', MONTHS.map((m, i) => [i + 1, m]), D.jm)}${sel('dc_y', rng(1280, 1480).map(i => [i, fa(i)]), D.jy)}</div>`;
+  return `<div class="tools"><div class="card dccard">
+   <div class="seg dcseg"><button class="${g2j ? 'on' : ''}" data-act="dcDir" data-v="g2j">میلادی ← شمسی</button><button class="${!g2j ? 'on' : ''}" data-act="dcDir" data-v="j2g">شمسی ← میلادی</button></div>
+   <div class="dclbl">تاریخ ${g2j ? 'میلادی' : 'شمسی'}</div>${inputs}
+   <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-act="dcToday">امروز</button><button class="btn sm" data-act="dcSwap">⇄ برعکس کن</button></div></div>
+   <div class="card dcres"><span class="dclbl">${g2j ? 'به شمسی' : 'به میلادی'}</span><b>${res.big}</b><span>${res.sub}</span><i class="dcrel">${rel}</i>
+   <button class="btn sm dccopy" data-act="dcCopy" data-v="${esc(res.big)}">کپی</button></div></div>`;
+};
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.matches || !t.matches('[data-dc]')) return; const D = UI.dc, g = D.dir === 'g2j', v = +t.value;
+  if (t.id === 'dc_d') g ? D.gd = v : D.jd = v; if (t.id === 'dc_m') g ? D.gm = v : D.jm = v; if (t.id === 'dc_y') g ? D.gy = v : D.jy = v;
+  render();
+});
+Object.assign(A, {
+  dcDir: el => { UI.dc.dir = el.dataset.v; render(); },
+  dcToday: () => { const d = UI.dc.dir; UI.dc = null; dcInit(); UI.dc.dir = d; render(); },
+  dcSwap: () => { const D = UI.dc; if (D.dir === 'g2j') { const j = J.toJ(D.gy, D.gm, Math.min(D.gd, glen(D.gy, D.gm))); Object.assign(D, { dir: 'j2g', jy: j.jy, jm: j.jm, jd: j.jd }); } else { const g = J.toG(D.jy, D.jm, Math.min(D.jd, J.mlen(D.jy, D.jm))); Object.assign(D, { dir: 'g2j', gy: g.gy, gm: g.gm, gd: g.gd }); } render(); },
+  dcCopy: el => { navigator.clipboard && navigator.clipboard.writeText(el.dataset.v).then(() => toast('کپی شد ✓')).catch(() => toast(el.dataset.v)); }
+});
+
+/* ---------- unit converter ---------- */
+const UNITS = {
+  len: ['طول', '📏', { mm: ['میلی‌متر', .001], cm: ['سانتی‌متر', .01], m: ['متر', 1], km: ['کیلومتر', 1000], in: ['اینچ', .0254], ft: ['فوت', .3048], yd: ['یارد', .9144], mi: ['مایل', 1609.344], nmi: ['مایل دریایی', 1852] }],
+  mass: ['وزن', '⚖️', { mg: ['میلی‌گرم', 1e-6], g: ['گرم', .001], kg: ['کیلوگرم', 1], t: ['تن', 1000], oz: ['اونس', .028349523125], lb: ['پوند', .45359237], mesghal: ['مثقال', .0046875], sir: ['سیر', .075] }],
+  temp: ['دما', '🌡️', { c: ['سلسیوس', 0], f: ['فارنهایت', 0], k: ['کلوین', 0] }],
+  area: ['مساحت', '🗺️', { cm2: ['سانتی‌متر مربع', 1e-4], m2: ['متر مربع', 1], km2: ['کیلومتر مربع', 1e6], ha: ['هکتار', 1e4], ft2: ['فوت مربع', .09290304], ac: ['ایکر', 4046.8564224], mi2: ['مایل مربع', 2589988.110336] }],
+  vol: ['حجم', '🧪', { ml: ['میلی‌لیتر', .001], l: ['لیتر', 1], m3: ['متر مکعب', 1000], cup: ['پیمانه (cup)', .2365882365], floz: ['اونس مایع', .0295735295625], gal: ['گالن آمریکا', 3.785411784], tsp: ['قاشق چای‌خوری', .00492892159375], tbsp: ['قاشق غذاخوری', .01478676478125] }],
+  speed: ['سرعت', '🚗', { kmh: ['کیلومتر بر ساعت', 1 / 3.6], ms: ['متر بر ثانیه', 1], mph: ['مایل بر ساعت', .44704], kn: ['گره دریایی', .514444] }],
+  time: ['زمان', '⏱️', { s: ['ثانیه', 1], min: ['دقیقه', 60], h: ['ساعت', 3600], d: ['روز', 86400], w: ['هفته', 604800], mo: ['ماه (۳۰ روز)', 2592000], y: ['سال', 31536000] }],
+  data: ['داده', '💾', { b: ['بایت', 1], kb: ['کیلوبایت', 1024], mb: ['مگابایت', 1048576], gb: ['گیگابایت', 1073741824], tb: ['ترابایت', 1099511627776] }]
+};
+UI.uc = UI.uc || { cat: 'len', from: 'm', to: 'cm', v: '1' };
+const tempConv = (v, f, t) => { const c = f === 'c' ? v : f === 'f' ? (v - 32) * 5 / 9 : v - 273.15; return t === 'c' ? c : t === 'f' ? c * 9 / 5 + 32 : c + 273.15; };
+const ucConv = (cat, v, f, t) => cat === 'temp' ? tempConv(v, f, t) : v * UNITS[cat][2][f][1] / UNITS[cat][2][t][1];
+const ucFmt = n => { if (!isFinite(n)) return '—'; const a = Math.abs(n); let s = a !== 0 && (a < 1e-6 || a >= 1e15) ? n.toExponential(4) : (+n.toPrecision(10)).toString(); const [i, d] = s.split('.'); if (s.includes('e')) return fa(s); return fa(i.replace(/\B(?=(\d{3})+(?!\d))/g, '٬') + (d ? '٫' + d : '')); };
+const ucNum = s => +unfa(String(s)).replace(/[٬,\s]/g, '').replace('٫', '.') || 0;
+V.uconv = () => {
+  const U = UI.uc, cat = UNITS[U.cat], us = cat[2], n = ucNum(U.v), out = ucConv(U.cat, n, U.from, U.to);
+  const opt = k => Object.entries(us).map(([x, [l]]) => `<option value="${x}" ${x === k ? 'selected' : ''}>${l}</option>`).join('');
+  const others = Object.keys(us).filter(k => k !== U.from).map(k => `<div class="ucall"><span>${us[k][0]}</span><b>${ucFmt(ucConv(U.cat, n, U.from, k))}</b></div>`).join('');
+  return `<div class="tools"><div class="uccats">${Object.entries(UNITS).map(([k, [l, e]]) => `<button class="${k === U.cat ? 'on' : ''}" data-act="ucCat" data-v="${k}"><i>${e}</i>${l}</button>`).join('')}</div>
+   <div class="card uccard"><div class="ucbox"><select class="inp" id="uc_from" data-uc>${opt(U.from)}</select><input class="inp ucin" id="uc_v" inputmode="decimal" value="${esc(U.v)}" placeholder="عدد"></div>
+   <button class="ucswap" data-act="ucSwap" aria-label="جابجا">⇅</button>
+   <div class="ucbox out"><select class="inp" id="uc_to" data-uc>${opt(U.to)}</select><div class="ucout" id="uc_out">${ucFmt(out)}</div></div></div>
+   <div class="card"><h3>${cat[1]} همه‌ی واحدها</h3><div id="uc_all">${others}</div></div></div>`;
+};
+document.addEventListener('change', e => { const t = e.target; if (!t.matches || !t.matches('[data-uc]')) return; if (t.id === 'uc_from') UI.uc.from = t.value; else UI.uc.to = t.value; render(); });
+document.addEventListener('input', e => {
+  if (!e.target || e.target.id !== 'uc_v') return; UI.uc.v = e.target.value; const U = UI.uc, n = ucNum(U.v), us = UNITS[U.cat][2];
+  $('#uc_out').textContent = ucFmt(ucConv(U.cat, n, U.from, U.to));
+  $('#uc_all').innerHTML = Object.keys(us).filter(k => k !== U.from).map(k => `<div class="ucall"><span>${us[k][0]}</span><b>${ucFmt(ucConv(U.cat, n, U.from, k))}</b></div>`).join('');
+});
+Object.assign(A, {
+  ucCat: el => { const k = el.dataset.v, ks = Object.keys(UNITS[k][2]); UI.uc = { cat: k, from: k === 'len' ? 'm' : ks[1] || ks[0], to: k === 'len' ? 'cm' : ks[ks.length > 2 ? 2 : 0], v: UI.uc.v || '1' }; if (k === 'temp') Object.assign(UI.uc, { from: 'c', to: 'f' }); render(); },
+  ucSwap: () => { const U = UI.uc; [U.from, U.to] = [U.to, U.from]; render(); }
+});
+const _renderT = render; render = function () { _renderT(); if (['dconv', 'uconv'].includes(route)) $('#fab')?.classList.add('hide'); };
 
 load(); upgradeState(); applyTheme();
 if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
