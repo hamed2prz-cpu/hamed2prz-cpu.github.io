@@ -758,6 +758,16 @@ body{letter-spacing:-.1px}
 .wb svg{width:84px!important;height:168px!important}
 svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-width:1}
 .smsvg circle[fill=transparent]{stroke:none}
+/* fix: html labels instead of svg text (iOS Persian shaping) */
+.smw{position:relative}
+.sml{position:absolute;transform:translateY(-50%);font-size:11px;font-weight:800;color:#fff;background:rgba(30,41,59,.72);padding:2px 7px;border-radius:8px;white-space:nowrap;cursor:pointer;max-width:46%;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.sml.on{background:#7B3FF2;color:#fff}.sml.on:before{content:'✓ '}
+.whr2{position:absolute;inset:0;transition:transform 3.5s cubic-bezier(.12,.75,.12,1)}
+.whr2 .wh{transition:none;transform:none!important}
+.wl{position:absolute;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;max-width:31%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.3);pointer-events:none;text-align:center}
+.wb{position:relative}.wbp{position:absolute;left:0;right:0;top:56%;text-align:center;font-weight:900;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(37,99,235,.7)}
+.shelf{min-height:170px;gap:6px}
+.bk{width:46px}.bk span{white-space:normal;font-size:11.5px;line-height:1.25;inset:8px 3px;text-align:center}
 </style>
 </head>
 <body>
@@ -2134,13 +2144,14 @@ DC.summit = () => {
   pts[n] = [150, 38];
   const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
   const dn = M.filter(m => m.done).length, cl = pts[Math.min(dn, n)];
-  const flags = M.map((m, i) => { const p = pts[i + 1]; return `<g class="smf ${m.done ? 'on' : ''}" data-act="toggleMs" data-g="${g.id}" data-id="${m.id}"><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="transparent"/><line x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="${p[1] - 18}" stroke="#334" stroke-width="1.6"/><path d="M${p[0]} ${p[1] - 18}l12 4-12 4z" fill="${m.done ? '#ef4444' : '#cbd5e1'}"/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${m.done ? g.color || '#7B3FF2' : '#fff'}" stroke="${g.color || '#7B3FF2'}" stroke-width="2"/></g><text x="${p[0] + (p[0] > 150 ? -10 : 10)}" y="${p[1] + 4}" text-anchor="${p[0] > 150 ? 'end' : 'start'}" class="smt ${m.done ? 'on' : ''}">${esc(m.t.length > 16 ? m.t.slice(0, 15) + '…' : m.t)}</text>`; }).join('');
+  const labs = M.map((m, i) => { const p = pts[i + 1], rt = p[0] > 150; return `<span class="sml ${m.done ? 'on' : ''} ${rt ? 'r' : 'l'}" style="top:${(p[1] / 210 * 100).toFixed(2)}%;${rt ? 'right' : 'left'}:${((rt ? 300 - p[0] + 12 : p[0] + 12) / 300 * 100).toFixed(2)}%" data-act="toggleMs" data-g="${g.id}" data-id="${m.id}">${esc(m.t)}</span>`; }).join('');
+  const flags = M.map((m, i) => { const p = pts[i + 1]; return `<g class="smf ${m.done ? 'on' : ''}" data-act="toggleMs" data-g="${g.id}" data-id="${m.id}"><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="transparent"/><line x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="${p[1] - 18}" stroke="#334" stroke-width="1.6"/><path d="M${p[0]} ${p[1] - 18}l12 4-12 4z" fill="${m.done ? '#ef4444' : '#cbd5e1'}"/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${m.done ? g.color || '#7B3FF2' : '#fff'}" stroke="${g.color || '#7B3FF2'}" stroke-width="2"/></g>`; }).join('');
   return `<div class="card smcard"><h3>${ic('target')} قدم‌به‌قدم تا هدف<button class="more" data-act="go" data-r="goals">همه ←</button></h3>
   ${G.length > 1 ? `<div class="chips" style="margin:-2px 0 8px">${G.slice(0, 4).map(x => `<button class="chip ${x.id === g.id ? 'on' : ''}" data-act="smPick" data-id="${x.id}">${esc(x.title)}</button>`).join('')}</div>` : ''}
   <div class="smw"><svg viewBox="0 0 300 210" class="smsvg"><defs><linearGradient id="smsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#f5f3ff"/></linearGradient><linearGradient id="smm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient></defs>
   <rect width="300" height="210" fill="url(#smsky)"/><path d="M-10 210 L150 22 L310 210Z" fill="url(#smm)"/><path d="M150 22 L124 54 L138 50 L150 62 L162 50 L176 54Z" fill="#fff"/><path d="M-10 210 L60 120 L120 210Z" fill="#475569" opacity=".6"/><path d="M0 210 Q80 176 150 196 T300 186 V210Z" fill="#86efac"/>
   <path d="${path}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" opacity=".9"/>${flags}
-  <g transform="translate(${cl[0]} ${cl[1] - 10})"><circle r="9" fill="${g.color || '#7B3FF2'}" stroke="#fff" stroke-width="2.5"/><text y="4" text-anchor="middle" font-size="10">🧗</text></g></svg></div>
+  <g transform="translate(${cl[0]} ${cl[1] - 10})"><circle r="9" fill="${g.color || '#7B3FF2'}" stroke="#fff" stroke-width="2.5"/></g></svg>${labs}</div>
   <div class="row between small" style="margin-top:8px"><b>${esc(g.title)}</b><span class="muted">${fa(dn)} از ${fa(n)} مرحله • ${fa(pc)}٪${g.deadline ? ' • ' + fa(Math.max(0, diffD(g.deadline, today()))) + ' روز مانده' : ''}</span></div>
   <div class="small muted" style="margin-top:2px">روی هر پرچم بزن تا اون مرحله تیک بخوره.</div></div>`;
 };
@@ -2152,7 +2163,7 @@ waterW = function () {
   return `<div class="wbw"><button class="wb" data-act="hStep" data-k="water" data-n="1" aria-label="یک لیوان"><svg viewBox="0 0 80 160"><defs><clipPath id="wbc"><path d="M24 22h32v10c10 6 14 14 14 24v86a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12V56c0-10 4-18 14-24z"/></clipPath><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
    <rect x="26" y="6" width="28" height="16" rx="4" fill="#6d5dfc"/><g clip-path="url(#wbc)"><rect width="80" height="160" fill="rgba(186,230,253,.25)"/><g class="wv" style="transform:translateY(${y}px)"><path d="M-80 6 Q-60 0 -40 6 T0 6 T40 6 T80 6 T120 6 T160 6 V200 H-80Z" fill="url(#wbg)" opacity=".95"/></g></g>
    <path d="M24 22h32v10c10 6 14 14 14 24v86a12 12 0 0 1-12 12H22a12 12 0 0 1-12-12V56c0-10 4-18 14-24z" fill="none" stroke="color-mix(in srgb,#2563eb 45%,transparent)" stroke-width="2.5"/><path d="M18 64v60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-   <text x="40" y="104" text-anchor="middle" class="wbt">${fa(Math.round(p * 100))}٪</text></svg></button>
+   </svg><span class="wbp">${fa(Math.round(p * 100))}٪</span></button>
    <div class="wbi"><b>${fa(h.water)} <span>از ${fa(g)} لیوان</span></b><div class="wbd">${[...Array(g)].map((_, i) => `<i class="${i < h.water ? 'on' : ''}"></i>`).join('')}</div><div class="small muted">${h.water >= g ? 'آفرین! هدف امروز کامل شد 🎉' : 'روی بطری بزن تا یه لیوان اضافه شه'}</div>
    <div class="row" style="margin-top:6px"><button class="ibtn" style="width:34px;height:34px" data-act="hStep" data-k="water" data-n="-1">−</button><button class="btn sm" data-act="hStep" data-k="water" data-n="1">+ یه لیوان</button></div></div></div>`;
 };
@@ -2179,9 +2190,10 @@ let WROT = 0;
 DC.wheel = () => {
   const it = S.chores.items, n = it.length || 1, a = 360 / n, R = 100;
   const seg = it.map((t, i) => { const a0 = (i * a - 90) * Math.PI / 180, a1 = ((i + 1) * a - 90) * Math.PI / 180, mid = ((i + .5) * a - 90) * Math.PI / 180, lg = a > 180 ? 1 : 0;
-    return `<path d="M0 0 L${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 ${lg} 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}Z" fill="${WCOL[i % WCOL.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${(i + .5) * a - 90}) translate(${R * .58} 0) rotate(${((i + .5) * a) % 360 > 180 ? 180 : 0})" text-anchor="middle" dy="4" class="wtx">${esc(t.length > 10 ? t.slice(0, 9) + '…' : t)}</text>`; }).join('');
+    return `<path d="M0 0 L${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 ${lg} 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}Z" fill="${WCOL[i % WCOL.length]}" stroke="#fff" stroke-width="2"/>`; }).join('');
+  const labs = it.map((t, i) => { const ang = (i + .5) * a - 90, rad = ang * Math.PI / 180, x = 50 + 29 * Math.cos(rad), y = 50 + 29 * Math.sin(rad); return `<span class="wl" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;transform:translate(-50%,-50%) rotate(${(ang + (Math.cos(rad) < -0.01 ? 180 : 0)).toFixed(1)}deg)">${esc(t)}</span>`; }).join('');
   return `<div class="card"><h3>${ic('sparkle')} نوبت کیه؟<button class="more" data-act="wEdit">ویرایش</button></h3><div class="small muted" style="margin:-4px 0 10px">گردونه رو بچرخون تا کار بعدی خونه انتخاب شه.</div>
-  <div class="whw"><div class="whp"></div><svg viewBox="-104 -104 208 208" class="wh" id="wh" style="transform:rotate(${WROT}deg)">${seg}<circle r="16" fill="#fff" stroke="#e5e7eb" stroke-width="2"/></svg><button class="whb" data-act="wSpin">بچرخون</button></div>
+  <div class="whw"><div class="whp"></div><div class="whr2" id="wh" style="transform:rotate(${WROT}deg)"><svg viewBox="-104 -104 208 208" class="wh">${seg}<circle r="16" fill="#fff" stroke="#e5e7eb" stroke-width="2"/></svg>${labs}</div><button class="whb" data-act="wSpin">بچرخون</button></div>
   <div class="whr" id="whr">${S.chores.last ? `نتیجه: <b>${esc(S.chores.last)}</b>` : 'منتظر چرخش…'}</div></div>`;
 };
 Object.assign(A, {
@@ -2195,7 +2207,7 @@ Object.assign(A, {
 const BKC = ['#7B3FF2', '#f5a524', '#00B8A9', '#ef6b8a', '#2F7BFF', '#22c55e', '#f97316', '#64748b'];
 DC.books = () => {
   const B = S.books, now = B.find(b => b.st === 'now'), dn = B.filter(b => b.st === 'done').length;
-  const spines = B.map((b, i) => { const h = 70 + Math.min(50, b.pages / 10), pc = b.pages ? b.read / b.pages : 0; return `<button class="bk ${b.st}" style="--c:${b.color};height:${h}px" data-act="bkEdit" data-id="${b.id}" title="${esc(b.title)}"><span>${esc(b.title)}</span>${b.st === 'now' ? `<i style="height:${pc * 100}%"></i>` : ''}</button>`; }).join('');
+  const spines = B.map((b, i) => { const h = Math.min(165, Math.max(118, 70 + b.title.length * 5)), pc = b.pages ? b.read / b.pages : 0; return `<button class="bk ${b.st}" style="--c:${b.color};height:${h}px" data-act="bkEdit" data-id="${b.id}" title="${esc(b.title)}"><span>${esc(b.title)}</span>${b.st === 'now' ? `<i style="height:${pc * 100}%"></i>` : ''}</button>`; }).join('');
   return `<div class="card"><h3>${ic('book')} قفسه‌ی کتاب<button class="more" data-act="bkNew">+ کتاب</button></h3><div class="small muted" style="margin:-4px 0 10px">${fa(B.length)} کتاب • ${fa(dn)} تموم‌شده • روی هر کتاب بزن</div>
   <div class="shelf">${spines || '<span class="small muted">قفسه خالیه</span>'}</div>
   ${now ? `<div class="bkn"><div style="flex:1;min-width:0"><div class="small muted">در حال مطالعه</div><b>${esc(now.title)}</b><div class="bar" style="height:7px;margin:6px 0 2px"><i style="width:${now.pages ? now.read / now.pages * 100 : 0}%;--c:${now.color}"></i></div><div class="small muted">${fa(now.read)} از ${fa(now.pages)} صفحه • ${fa(now.pages ? Math.round(now.read / now.pages * 100) : 0)}٪</div></div><button class="btn sm pri" data-act="bkPlus" data-id="${now.id}">+۱۰ صفحه</button></div>` : ''}</div>`;
