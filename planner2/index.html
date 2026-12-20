@@ -2671,6 +2671,16 @@ setTimeout(() => {
 }, 1700);
 const _clrS = A.clearSample;
 A.clearSample = () => { const n = S.tasks.length; _clrS(); if (S.tasks.length === 0 && (n || true) && !S.tasks.length && S.fin.tx.length === 0) { S.birthdays = []; S.books = []; S.chores = { items: ['ظرف‌ها', 'جارو', 'خرید', 'زباله'], last: '' }; saveNow(); render(); } };
+/* anonymous usage ping (users / installs) */
+(function () {
+  if (/[?&]qa\b/.test(location.search) || location.protocol === 'file:') return;
+  let id = localStorage.getItem('velora2-did'); if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : uid() + uid()); localStorage.setItem('velora2-did', id); }
+  const ua = navigator.userAgent, os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Other';
+  const ping = () => { const last = +localStorage.getItem('velora2-ping') || 0; if (Date.now() - last < 20 * 60000) return; localStorage.setItem('velora2-ping', Date.now());
+    const inst = !!(navigator.standalone || matchMedia('(display-mode: standalone)').matches);
+    fetch(PUSH_URL + '/ping', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, inst, ver: WN_LATEST, os }) }).catch(() => localStorage.removeItem('velora2-ping')); };
+  setTimeout(ping, 3000); document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); });
+})();
 
 load(); upgradeState(); applyTheme();
 if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
