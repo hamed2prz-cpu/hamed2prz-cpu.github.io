@@ -465,6 +465,18 @@ mark{background:color-mix(in srgb,var(--a2) 35%,transparent);color:inherit;borde
 .drow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .drow .ibtn[disabled]{opacity:.3}
 .star{display:grid}.star svg{width:20px;height:20px;stroke:var(--tx3)}.star.on svg{stroke:var(--amber);fill:var(--amber)}
+
+#onb{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:24px;background-color:#0a0e1c;background-image:radial-gradient(circle at 20% 10%,rgba(123,63,242,.5),transparent 55%),radial-gradient(circle at 85% 95%,rgba(0,213,196,.3),transparent 50%);transition:opacity .6s,visibility .6s;color:#f1f5f9}
+#onb.out{opacity:0;visibility:hidden}
+.onb-in{width:100%;max-width:380px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.onb-in img{width:110px;align-self:center;filter:drop-shadow(0 0 26px rgba(0,213,196,.5));animation:vfloat 5s ease-in-out infinite}
+.onb-in .brand{font-size:30px;background:linear-gradient(120deg,#b08cff,#5ea8ff,#00D5C4,#30F49D);-webkit-background-clip:text;background-clip:text}
+.onb-in .tagline{color:#94a3b8;margin-top:-6px}
+.onb-in h2{margin:18px 0 0;font-size:24px}.onb-in p{margin:0}
+.onb-in .inp{text-align:center;font-size:18px;font-weight:700;padding:14px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff}
+.onb-in .seg button{color:#cbd5e1}
+.onb-in .btn.pri{padding:14px;font-size:16px;justify-content:center}
+.onb-in .muted{color:#94a3b8}
 </style>
 </head>
 <body>
@@ -628,16 +640,18 @@ const KEY = 'hamed-planner-v1';
 const COLORS = ['#8b5cf6', '#22d3ee', '#ec4899', '#34e3a3', '#ffc65c', '#ff7a59', '#3b82f6', '#a3e635'];
 let defaults = () => ({
   v: 1, seeded: false,
-  settings: { theme: 'dark', accent: 'velora', weekStart: 6, sounds: true, name: 'حامد', notif: false, focusGoal: 120, pomo: { work: 25, short: 5, long: 15, rounds: 4 } },
+  settings: { theme: 'dark', accent: 'velora', weekStart: 6, sounds: true, name: '', notif: false, focusGoal: 120, pomo: { work: 25, short: 5, long: 15, rounds: 4 } },
   cats: ['شخصی', 'کار', 'مطالعه', 'سلامت', 'خرید'],
   tasks: [], events: [], habits: [], goals: [], notes: [], focus: [],
   timer: { mode: 'work', running: false, endAt: 0, left: 25 * 60, round: 1, label: '' }
 });
 let S;
 function load() {
+  const fresh = !localStorage.getItem(KEY);
   try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch (e) { S = defaults(); }
   S.settings = Object.assign(defaults().settings, S.settings); S.settings.pomo = Object.assign(defaults().settings.pomo, S.settings.pomo);
   if (!S.seeded) seed();
+  if (S.onboarded == null) S.onboarded = fresh ? 0 : 1;
   if (!S.brand) { S.brand = 'velora'; S.settings.accent = 'velora'; S.tasks.forEach(t => { if (t.title === 'به پلنر جدیدت خوش اومدی ✨') t.title = 'به VELORA خوش اومدی ✨'; }); saveNow(); }
 }
 let saveT;
@@ -744,7 +758,7 @@ function render() {
   $('#bnav').innerHTML = BNAV.map(k => { const n = NAV.find(x => x[0] === k); return `<button class="${route === k ? 'on' : ''}" data-act="go" data-r="${k}">${ic(n[2])}<span>${n[1]}</span></button>`; }).join('') +
     `<button class="${BNAV.includes(route) ? '' : 'on'}" data-act="more">${ic('grid')}<span>بیشتر</span></button>`;
   const sub = route === 'dash' ? `${fmtJ(today(), 'dm')}` : '';
-  $('#title').innerHTML = (route === 'dash' ? 'سلام ' + esc(S.settings.name) + ' 👋' : nav[1]) + (sub ? `<small>${sub}</small>` : '');
+  $('#title').innerHTML = (route === 'dash' ? 'سلام' + (S.settings.name ? ' ' + esc(S.settings.name) : '') + ' 👋' : nav[1]) + (sub ? `<small>${sub}</small>` : '');
   $('#thm').innerHTML = ic(S.settings.theme === 'dark' ? 'sun' : 'moon');
   $('#fab').classList.toggle('hide', ['stats', 'settings', 'focus', 'ai'].includes(route));
   QUIET = lastR === route + UI.calView; lastR = route + UI.calView;
@@ -1015,7 +1029,7 @@ V.settings = () => {
   <div class="card"><h3>نصب روی آیفون</h3><p class="small" style="margin:0;line-height:2">در Safari دکمه‌ی <b>Share</b> را بزنید و <b>Add to Home Screen</b> را انتخاب کنید تا VELORA مثل یک اپ تمام‌صفحه باز شود. اعلان‌ها روی آیفون فقط در حالت نصب‌شده کار می‌کنند.</p></div>
   </div>`;
 };
-after.settings = () => { const n = $('#sname'); n && n.addEventListener('change', () => { S.settings.name = n.value.trim() || 'حامد'; save(); toast('ذخیره شد'); }); const f = $('#impf'); f && f.addEventListener('change', A.doImport); };
+after.settings = () => { const n = $('#sname'); n && n.addEventListener('change', () => { S.settings.name = n.value.trim(); save(); toast('ذخیره شد'); }); const f = $('#impf'); f && f.addEventListener('change', A.doImport); };
 
 /* ========== sheets ========== */
 function openSheet(html, id = 'sheet') {
@@ -1370,14 +1384,14 @@ function seed2() {
   }
   for (let i = 0; i < 10; i++) { const d = y(-i); S.health.days[d] = Object.assign({ sleep: [7, 6.5, 8, 7.5, 6, 7, 8.5, 7, 6.5, 7.5][i], sq: [4, 3, 5, 4, 2, 4, 5, 3, 3, 4][i], water: i ? [8, 6, 7, 9, 5, 8, 7, 6, 8][i - 1] : 3, workout: [0, 45, 0, 30, 60, 0, 40, 0, 35, 0][i], weight: i % 3 ? null : [78.4, 78.9, 79.1, 79.5][i / 3] }, S.health.days[d] || {}); }
   if (!S.projects.length) {
-    const p1 = { id: uid(), title: 'بازی کرونیکا', desc: 'نسخه‌ی بعدی بازی', color: '#7B3FF2', deadline: y(45), status: 'active', created: Date.now() };
+    const p1 = { id: uid(), title: 'اپ موبایل', desc: 'نسخه‌ی اول', color: '#7B3FF2', deadline: y(45), status: 'active', created: Date.now() };
     const p2 = { id: uid(), title: 'سایت شخصی', desc: 'پورتفولیو', color: '#00D5C4', deadline: y(20), status: 'active', created: Date.now() };
     S.projects.push(p1, p2);
     const mk = (title, pid, o = {}) => S.tasks.push(Object.assign({ id: uid(), title, notes: '', done: false, priority: 1, cat: 'کار', tags: [], due: '', time: '', subtasks: [], repeat: 'none', order: 500 + S.tasks.length, created: Date.now(), project: pid }, o));
     mk('طراحی مرحله‌ی جدید', p1.id, { due: y(2) }); mk('موسیقی منو', p1.id, { done: true, doneAt: Date.now() - 864e5 }); mk('تست روی آیفون', p1.id); mk('رفع باگ‌های گزارش‌شده', p1.id, { done: true, doneAt: Date.now() - 2 * 864e5 });
     mk('انتخاب قالب', p2.id, { done: true, doneAt: Date.now() - 3 * 864e5 }); mk('نوشتن متن درباره‌ی من', p2.id, { due: y(4) }); mk('انتشار روی GitHub Pages', p2.id);
   }
-  if (!S.countdowns.length) S.countdowns.push({ id: uid(), title: 'نوروز ۱۴۰۶', date: isoJ(1406, 1, 1), emoji: '🌸' }, { id: uid(), title: 'تولد حامد', date: nextAnnual(6, 29), emoji: '🎂' });
+  if (!S.countdowns.length) S.countdowns.push({ id: uid(), title: 'نوروز ۱۴۰۶', date: isoJ(1406, 1, 1), emoji: '🌸' }, { id: uid(), title: 'سفر بعدی', date: addD(t, 45), emoji: '✈️' });
 }
 function nextAnnual(jm, jd) { const j = jOf(today()); let s = isoJ(j.jy, jm, jd); if (s < today()) s = isoJ(j.jy + 1, jm, jd); return s; }
 
@@ -1584,7 +1598,7 @@ const DCARDS_DEFAULT = ['hero', 'ai', 'top3', 'tasks', 'sched', 'week', 'habits'
 const DNAME = { hero: 'خلاصه‌ی روز', ai: 'دستیار هوشمند', top3: 'سه کار مهم', tasks: 'کارهای امروز', sched: 'برنامه‌ی امروز', week: 'این هفته', habits: 'عادت‌ها', health: 'سلامت امروز', finance: 'مالی', projects: 'پروژه‌ها', focus: 'تمرکز', countdown: 'شمارش معکوس', mood: 'حال امروز', quote: 'جمله‌ی امروز', upcoming: 'پیش رو' };
 const DC = {};
 DC.hero = c => { const t = today(), tt = todayTasks(), dn = tt.filter(x => x.done).length, hr = habitRate(t), fm = focusOn(t), hol = holiday(t);
-  return `<div class="card hero"><img class="hero-v" src="${VMARK}" alt=""><div class="hi">${greet()}، ${esc(S.settings.name)}</div><div class="day">${fmtJ(t, 'dm')}</div><div class="gd">${fmtG(t)}</div>
+  return `<div class="card hero"><img class="hero-v" src="${VMARK}" alt=""><div class="hi">${greet()}${S.settings.name ? '، ' + esc(S.settings.name) : ''}</div><div class="day">${fmtJ(t, 'dm')}</div><div class="gd">${fmtG(t)}</div>
   ${hol ? `<div class="hol">🎉 ${hol}</div>` : dow(t) === 5 ? '<div class="hol">جمعه، تعطیل</div>' : ''}<div class="tagline">${TAGLINE}</div>
   <div class="rings">${ring(tt.length ? dn / tt.length : 0, 'کارها', fa(dn) + '/' + fa(tt.length))}${ring(hr, 'عادت‌ها', fa(Math.round(hr * 100)) + '٪', 'g2')}${ring(fm / S.settings.focusGoal, 'دقیقه تمرکز', fa(fm), 'g3')}</div></div>`; };
 DC.ai = () => `<div class="card aicard"><h3>${ic('sparkle')} دستیار<button class="more" data-act="go" data-r="ai">باز کردن ←</button></h3>${aiBox('nld')}<ul class="brief" style="margin-top:10px">${briefing()}</ul></div>`;
@@ -1674,6 +1688,10 @@ Object.assign(A, {
     } catch (e) { S.ai.chat.push({ role: 'assistant', content: '⚠️ ارتباط برقرار نشد: ' + e.message }); }
     S.ai.chat = S.ai.chat.slice(-30); UI.aiBusy = false; save(); render();
   },
+  onbSeg: el => { UI.onbSample = +el.dataset.v; $$('[data-act=onbSeg]').forEach(b => b.classList.toggle('on', b === el)); },
+  onbGo: () => { const n = $('#onb_name').value.trim(); if (!n) { $('#onb_name').focus(); toast('اسمت رو بنویس 🙂'); return; }
+    S.settings.name = n; if (UI.onbSample === 0) { Object.assign(S, { tasks: [], events: [], habits: [], goals: [], notes: [], focus: [], projects: [], countdowns: [] }); S.fin.tx = []; S.fin.bills = []; S.health.days = {}; }
+    S.onboarded = 1; saveNow(); const o = $('#onb'); o.classList.add('out'); setTimeout(() => o.remove(), 600); render(); confetti(innerWidth / 2, innerHeight / 3, 30); beep('done'); },
   /* top3, countdown, mood, dash */
   pickTop: () => { const L = todayTasks().filter(x => !x.done); openSheet(sheetHead('سه کار مهم امروز') + `<p class="small muted" style="margin-top:0">حداکثر سه کار رو ستاره بزن.</p>${L.map(x => `<div class="txr" data-act="togTop" data-id="${x.id}"><span class="star ${x.top ? 'on' : ''}">${ic('star')}</span><span style="flex:1">${esc(x.title)}</span></div>`).join('') || empty('🌤️', 'کار بازی برای امروز نیست')}<div class="sheet-actions"><button class="btn pri" data-act="close">تمام</button></div>`); },
   togTop: el => { const x = findT(el.dataset.id); if (!x.top && S.tasks.filter(t => t.top && !t.done).length >= 3) return toast('حداکثر سه کار'); x.top = !x.top; save(); A.pickTop(); render(); },
@@ -1692,10 +1710,19 @@ Object.assign(A, {
 function txSheet() { openSheet(sheetHead('ثبت تراکنش') + txQuick()); bindAmt(); setTimeout(() => $('#tx_amt')?.focus(), 300); }
 function billForm(b) { F = { k: 'bill', o: JSON.parse(JSON.stringify(b)) }; const o = F.o; openSheet(sheetHead(b.id ? 'ویرایش قبض' : 'قبض / قسط جدید', b.id ? 'delBill' : '') + `<div class="fld"><input class="inp" id="f_title" placeholder="مثلاً: اجاره" value="${esc(o.title)}"></div><div class="grid" style="grid-template-columns:1.4fr 1fr;gap:10px"><div class="fld"><label>مبلغ (تومان)</label><input class="inp" id="f_amt" inputmode="numeric" value="${o.amt ? fa(o.amt) : ''}"></div><div class="fld"><label>روز ماه</label><input class="inp" id="f_day" inputmode="numeric" value="${fa(o.day)}"></div></div>` + actions('saveBill')); }
 
+function showOnboarding() {
+  if (S.onboarded) return; UI.onbSample = 1;
+  document.body.insertAdjacentHTML('beforeend', `<div id="onb"><div class="onb-in"><img src="${VMARK}" alt=""><div class="brand">VELORA</div><div class="tagline">${TAGLINE}</div>
+  <h2>خوش اومدی! 👋</h2><p class="muted">برای شروع، اسمت چیه؟</p><input class="inp" id="onb_name" placeholder="اسم تو" autocomplete="given-name" enterkeyhint="go">
+  <div class="seg"><button class="on" data-act="onbSeg" data-v="1">با چند نمونه</button><button data-act="onbSeg" data-v="0">شروع خالی</button></div>
+  <button class="btn pri" data-act="onbGo">بزن بریم ${ic('send')}</button><div class="small muted" style="margin-top:12px">همه‌چیز فقط روی دستگاه خودت ذخیره می‌شه 🔒</div></div></div>`);
+  $('#onb_name').addEventListener('keydown', e => { if (e.key === 'Enter') A.onbGo(); });
+}
+
 load(); upgradeState(); applyTheme();
 (() => { const sp = $('#splash'); if (!sp) return; if (sessionStorage.getItem('vsp')) { sp.remove(); return; } sessionStorage.setItem('vsp', 1); document.documentElement.classList.add('sp'); setTimeout(() => { sp.classList.add('out'); document.documentElement.classList.remove('sp'); }, 1500); setTimeout(() => sp.remove(), 2200); })();
 { const r = location.hash.slice(1); if (NAV.some(n => n[0] === r)) route = r; }
-render(); checkReminders(); setInterval(checkReminders, 20000);
+render(); showOnboarding(); checkReminders(); setInterval(checkReminders, 20000);
 let lastDay = today(); setInterval(() => { if (today() !== lastDay) { lastDay = today(); render(); } }, 60000);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
 </script>
