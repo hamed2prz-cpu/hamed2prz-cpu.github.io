@@ -619,7 +619,25 @@
       .sh-btn.pf-btn { margin-inline: 8px 2px; background: linear-gradient(#ffe066, #f0a020); }
       .ac-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px;font-size:14px} .ac-row small{opacity:.8;direction:ltr}
       .ac-in{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px 14px;border-radius:14px;border:3px solid #2a0f45;font:inherit;font-size:16px;background:#fff;color:#222}
+      #lbSheet{z-index:57} .x-lb-g{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none} .x-lb-g::-webkit-scrollbar{display:none}
+      .x-lb-g button{flex:none;display:flex;align-items:center;gap:5px;min-height:var(--tap);padding:4px 12px 4px 8px;border:3px solid #2a0f45;border-radius:var(--r-pill);background:#5a1fa6;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+      .x-lb-g button img{width:28px;height:28px;object-fit:contain} .x-lb-g button[aria-pressed="true"]{background:#ffc21a;color:#3d2000;border-color:#a86c00}
+      .x-lb-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-height:80px} .x-lb-l li{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:4px 12px;background:#5a1fa6;border-radius:var(--r-m);font-size:16px;font-weight:700}
+      .x-lb-l li.x-me{background:#ffc21a;color:#3d2000} .x-lb-l .x-r{min-width:28px;text-align:center} .x-lb-l .x-av{font-size:22px} .x-lb-l .x-n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .x-lb-l li.x-msg{justify-content:center;background:none;font-weight:600;opacity:.9}
+      .x-lb-me{margin:0;text-align:center;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px} .x-lb-add{display:flex;gap:8px;align-items:center} .x-lb-add .ac-in{margin:0;flex:1;text-transform:uppercase}
+      .rc-tabs .x-lb-tb{border-radius:50%;padding:0;font-size:20px}
       .ac-note{font-size:13px;opacity:.85;margin:4px 0 6px} .ac-msg{min-height:20px;font-size:14px;color:#ffd84d;margin:4px 0} .ac-bts{display:flex;gap:8px;justify-content:center}
+      .x-wn-list{margin:6px 0 12px;padding:0 18px 0 0;text-align:start;font-size:15px;line-height:1.7} .x-wn-txt{white-space:pre-line;text-align:start;font-size:15px;line-height:1.7;margin:6px 0 12px}
+      #wnBar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483647;display:none;align-items:center;gap:12px;background:#1a2768;color:#fff;border-radius:18px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100% - 24px)} #wnBar.on{display:flex} #wnBar p{margin:0;font-size:15px}
+      .pn-av{width:48px;height:48px;border-radius:50%;border:3px solid #2a0f45;background:#fff;font-size:26px;line-height:1;padding:0;cursor:pointer}
+      .pn-box{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;font:inherit;letter-spacing:normal}
+      .pn-ln{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+      .pn-ed{min-width:44px;min-height:44px;background:none;border:0;font-size:18px;cursor:pointer}
+      .pn-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+      .pn-g button{min-height:48px;border-radius:14px;border:3px solid transparent;background:rgba(255,255,255,.7);font-size:26px;cursor:pointer}
+      .pn-g button.on{border-color:#f5b81c;background:#fff6cf}
+      .pn-fg{min-height:44px;background:none;border:0;color:inherit;font:inherit;font-size:13px;opacity:.8;text-decoration:underline;cursor:pointer;letter-spacing:normal}
+      #pnRs[hidden]{display:none}
       .ac-x{margin-top:10px;min-height:44px;min-width:44px;background:none;border:0;color:inherit;opacity:.7;font:inherit;text-decoration:underline}
       .pf-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
       .pf-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border: 3px solid #2a0f45; border-radius: var(--r-m); background: #5a1fa8; text-align: center; }
@@ -674,12 +692,12 @@
   <body>
     <img src="icon-512.png" alt="" hidden />
     <div class="page x-app" id="top">
-      <img class="x-bg" src="bg_lobby.jpg" alt="" />
+      <img class="x-bg" src="bg_lobby.webp" alt="" />
 
       <div class="x-load" id="load" role="progressbar" aria-label="در حال بارگذاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <img class="x-bg" src="bg_lobby.jpg" alt="" />
+        <img class="x-bg" src="bg_lobby.webp" alt="" />
         <h1 class="x-logo"><img src="logo.webp?v=2" alt="RIVAL RUSH" width="1052" height="583" /></h1>
-        <div class="x-mini"><span class="sh-box"><img src="mascot_blue.png?v=2" alt="" data-sh="blue" /></span><span class="sh-box"><img src="mascot_red.png?v=2" alt="" data-sh="red" /></span></div>
+        <div class="x-mini"><span class="sh-box"><img src="mascot_blue.webp?v=2" alt="" data-sh="blue" /></span><span class="sh-box"><img src="mascot_red.webp?v=2" alt="" data-sh="red" /></span></div>
         <div class="x-bar"><i id="ldBar"></i></div>
         <p class="x-pct" id="ldPct">۰٪</p>
         <p class="x-tip" id="ldTip">۴۰ بازی دونفره منتظرته!</p>
@@ -697,8 +715,8 @@
         <h1 class="x-logo"><img src="logo.webp?v=2" alt="RIVAL RUSH" width="1052" height="583" /></h1>
         <p class="x-tag" data-t="tag">بازی دونفره، رو در رو</p>
         <div class="x-duo" id="duo">
-          <span class="sh-box x-l"><img src="mascot_red.png?v=2" alt="قهرمان قرمز" data-sh="red" /></span>
-          <span class="sh-box x-r"><img src="mascot_blue.png?v=2" alt="قهرمان آبی" data-sh="blue" /></span>
+          <span class="sh-box x-l"><img src="mascot_red.webp?v=2" alt="قهرمان قرمز" data-sh="red" /></span>
+          <span class="sh-box x-r"><img src="mascot_blue.webp?v=2" alt="قهرمان آبی" data-sh="blue" /></span>
         </div>
         <div class="x-btns">
           <button class="x-candy" id="bHost" data-t="host">ساخت بازی</button>
@@ -717,7 +735,7 @@
       <section class="x-scr" id="pickG" aria-label="انتخاب بازی">
         <div class="x-cnpill" id="cnPillG" data-ta="coins" aria-label="سکه"><i class="cn-ic" aria-hidden="true"></i><b data-cn>۰</b></div>
         <h2 class="x-ttl-img" data-ta="pickG" aria-label="انتخاب بازی"><img data-ttl="fa" data-alt="pickG" src="title_pick_fa.webp" alt="انتخاب بازی" width="1000" height="398" /><img data-ttl="en" data-alt="pickG" src="title_pick_en.webp" alt="انتخاب بازی" width="1000" height="398" hidden /></h2>
-        <div class="x-seg rc-tabs" id="rcTabs"><button data-rc-tab="d" aria-pressed="true" data-t="rcTabD">دونفره</button><button data-rc-tab="r" aria-pressed="false" data-t="rcTabR">🏆 رکوردی</button></div>
+        <div class="x-seg rc-tabs" id="rcTabs"><button data-rc-tab="d" aria-pressed="true" data-t="rcTabD">دونفره</button><button data-rc-tab="r" aria-pressed="false" data-t="rcTabR">🏆 رکوردی</button><button class="x-lb-tb" id="lbTb" aria-label="رتبه‌بندی">🏆</button></div>
         <div class="x-tiles" id="gTiles"></div>
         <button class="x-x" data-back data-ta="back" aria-label="بازگشت">✕</button>
       </section>
@@ -737,6 +755,7 @@
           <p class="rc-ln" id="rcRS"></p><p class="rc-ln" id="rcRB"></p>
           <p class="rc-cn" id="rcRC"><i class="cn-ic" aria-hidden="true"></i><b></b></p>
           <button class="x-candy x-candy--gold" id="rcRA" data-t="rcAgain">دوباره</button>
+          <button class="x-candy x-candy--gold x-candy--sm" id="rcRL">🏆 رتبه‌بندی</button>
           <button class="x-candy x-candy--sm" id="rcRH" data-t="rcHome">خانه</button>
         </div></div>
       </section>
@@ -776,15 +795,15 @@
       </section>
 
       <section class="x-scr" id="duel" aria-label="دوئل کلانتر">
-        <img class="x-bg x-sh" src="bg_sheriff.jpg" alt="" />
-        <img class="x-bg x-bo" src="bg_lobby.jpg" alt="" />
+        <img class="x-bg x-sh" src="bg_sheriff.webp" alt="" />
+        <img class="x-bg x-bo" src="bg_lobby.webp" alt="" />
         <div class="x-hud">
           <div class="x-side"><b id="nmOp">ربات</b><span class="x-badge" id="bdg" hidden></span><span class="x-pips" id="pipOp"></span></div>
           <div class="x-round" id="rnd">دور ۱<br /><small data-t="bestOf">بهترین از ۵</small></div>
           <div class="x-side"><b id="nmMe">تو</b><span class="x-pips" id="pipMe"></span></div>
         </div>
-        <div class="x-fig x-fig--me" id="figR"><img src="mascot_red.png?v=2" alt="قرمز" data-sh="red" /><span class="x-stars">💫</span></div>
-        <div class="x-fig x-fig--op" id="figB"><img src="mascot_blue.png?v=2" alt="آبی" data-sh="blue" /><span class="x-stars">💫</span></div>
+        <div class="x-fig x-fig--me" id="figR"><img src="mascot_red.webp?v=2" alt="قرمز" data-sh="red" /><span class="x-stars">💫</span></div>
+        <div class="x-fig x-fig--op" id="figB"><img src="mascot_blue.webp?v=2" alt="آبی" data-sh="blue" /><span class="x-stars">💫</span></div>
         <p class="x-call" id="call"></p>
         <p class="x-sub" id="sub"></p>
         <p class="x-hint x-sh" data-t="hint">با «آتش!» هرچه سریع‌تر صفحه را لمس کن</p>
@@ -802,20 +821,20 @@
         <canvas id="db" aria-hidden="true"></canvas>
         <canvas id="dt" aria-hidden="true"></canvas>
         <canvas id="ar" aria-hidden="true"></canvas>
-        <div hidden><img id="arG0" src="arg0.jpg" alt="" /><img id="arG1" src="arg1.jpg" alt="" /><img id="arG2" src="arg2.jpg" alt="" /><img id="arG3" src="arg3.jpg" alt="" /><img id="arG4" src="arg4.jpg" alt="" /><img id="arG5" src="arg5.jpg" alt="" /><img id="arG6" src="arg6.jpg" alt="" /><img id="arG7" src="arg7.jpg" alt="" /><img id="arG8" src="arg8.jpg" alt="" /></div>
+        <div hidden><img id="arG0" src="arg0.webp" alt="" /><img id="arG1" src="arg1.webp" alt="" /><img id="arG2" src="arg2.webp" alt="" /><img id="arG3" src="arg3.webp" alt="" /><img id="arG4" src="arg4.webp" alt="" /><img id="arG5" src="arg5.webp" alt="" /><img id="arG6" src="arg6.webp" alt="" /><img id="arG7" src="arg7.webp" alt="" /><img id="arG8" src="arg8.webp" alt="" /></div>
         <canvas id="tw" aria-hidden="true"></canvas>
-        <img id="twI_bg" src="twc_bg.jpg" alt="" hidden />
-        <img id="snBgI" src="sn_bg.jpg" alt="" hidden />
-        <img id="fiBgI" src="fi_bg.jpg" alt="" hidden />
-        <img id="bwBgI" src="bw_bg.jpg" alt="" hidden />
-        <img id="bwPinI" src="bw_pin.png" alt="" hidden />
-        <img id="cuBgI" src="cu_bg.jpg" alt="" hidden />
-        <img id="vbBgI" src="vb_bg.jpg" alt="" hidden />
-        <img id="wzBgI" src="wz_bg.jpg" alt="" hidden />
-        <img id="bxBgI" src="bx_bg.jpg" alt="" hidden />
-        <img id="dfBgI" src="df_bg.jpg" alt="" hidden />
-        <img id="dfPlI" src="df_plane.png" alt="" hidden />
-        <img id="bmBgI" src="bm_bg.jpg" alt="" hidden />
+        <img id="twI_bg" src="twc_bg.webp" alt="" hidden />
+        <img id="snBgI" src="sn_bg.webp" alt="" hidden />
+        <img id="fiBgI" src="fi_bg.webp" alt="" hidden />
+        <img id="bwBgI" src="bw_bg.webp" alt="" hidden />
+        <img id="bwPinI" src="bw_pin.webp" alt="" hidden />
+        <img id="cuBgI" src="cu_bg.webp" alt="" hidden />
+        <img id="vbBgI" src="vb_bg.webp" alt="" hidden />
+        <img id="wzBgI" src="wz_bg.webp" alt="" hidden />
+        <img id="bxBgI" src="bx_bg.webp" alt="" hidden />
+        <img id="dfBgI" src="df_bg.webp" alt="" hidden />
+        <img id="dfPlI" src="df_plane.webp" alt="" hidden />
+        <img id="bmBgI" src="bm_bg.webp" alt="" hidden />
         <canvas id="bc" aria-hidden="true"></canvas>
         <canvas id="pp" aria-hidden="true"></canvas>
         <canvas id="gf" aria-hidden="true"></canvas>
@@ -882,9 +901,9 @@
       <section class="x-scr" id="tnBoard" aria-label="تورنمنت">
         <h2 class="tn-h" data-t="tnT">تورنمنت</h2>
         <div class="x-board">
-          <div class="x-pl x-pl--b" id="tnPb"><span class="sh-box tn-m"><img src="mascot_blue.png?v=2" alt="" data-sh="blue" /></span><b></b><span class="tn-sc">۰</span></div>
+          <div class="x-pl x-pl--b" id="tnPb"><span class="sh-box tn-m"><img src="mascot_blue.webp?v=2" alt="" data-sh="blue" /></span><b></b><span class="tn-sc">۰</span></div>
           <span class="x-vs">×</span>
-          <div class="x-pl x-pl--r" id="tnPr"><span class="sh-box tn-m"><img src="mascot_red.png?v=2" alt="" data-sh="red" /></span><b></b><span class="tn-sc">۰</span></div>
+          <div class="x-pl x-pl--r" id="tnPr"><span class="sh-box tn-m"><img src="mascot_red.webp?v=2" alt="" data-sh="red" /></span><b></b><span class="tn-sc">۰</span></div>
         </div>
         <div class="tn-sl" id="tnSl"></div>
         <div class="x-wheelbox"><b class="x-ptr">▼</b><div class="x-wheel" id="tnWh"></div></div>
@@ -893,7 +912,7 @@
         <button class="x-x" id="tnX" data-ta="exit" aria-label="خروج">✕</button>
       </section>
       <section class="x-scr" id="tnFin" aria-label="قهرمان تورنمنت">
-        <div class="tn-fw"><img class="tn-cr" src="acc_crown.png" alt="" /><span class="sh-box" id="tnFb"><img src="mascot_blue.png?v=2" alt="" data-sh="blue" /></span><span class="sh-box" id="tnFr" hidden><img src="mascot_red.png?v=2" alt="" data-sh="red" /></span></div>
+        <div class="tn-fw"><img class="tn-cr" src="acc_crown.webp" alt="" /><span class="sh-box" id="tnFb"><img src="mascot_blue.webp?v=2" alt="" data-sh="blue" /></span><span class="sh-box" id="tnFr" hidden><img src="mascot_red.webp?v=2" alt="" data-sh="red" /></span></div>
         <h2 class="tn-fh" id="tnFT"></h2>
         <p class="tn-fs" id="tnFS"></p>
         <p class="x-cnwin" id="tnFC" hidden></p>
@@ -938,76 +957,76 @@
         <div class="x-cards" id="gCards"></div>
         <!-- game icons, named statically so they ship with the page; JS clones them by data-icon (add new game icons here) -->
         <div id="gIcons" hidden>
-          <img data-icon="icon_sheriff.png" src="icon_sheriff.png" alt="" />
-          <img data-icon="icon_penalty.png" src="icon_penalty.png" alt="" />
-          <img data-icon="icon_hockey.png" src="icon_hockey.png" alt="" />
-          <img data-icon="icon_bomb.png" src="icon_bomb.png" alt="" />
-          <img data-icon="icon_connect4.png" src="icon_connect4.png" alt="" />
-          <img data-icon="icon_paint.png" src="icon_paint.png" alt="" />
-          <img data-icon="icon_hippo.png" src="icon_hippo.png" alt="" />
-          <img data-icon="icon_spin.png" src="icon_spin.png" alt="" />
-          <img data-icon="icon_bubbles.png" src="icon_bubbles.png" alt="" />
-          <img data-icon="icon_stack.png" src="icon_stack.png" alt="" />
-          <img data-icon="icon_dots.png" src="icon_dots.png" alt="" />
-          <img data-icon="icon_darts.png" src="icon_darts.png" alt="" />
-          <img data-icon="icon_arm.png" src="icon_arm.png" alt="" />
-          <img data-icon="icon_tug.png" src="icon_tug.png" alt="" />
-          <img data-icon="icon_bugs.png" src="icon_bugs.png" alt="" />
-          <img data-icon="icon_pong.png" src="icon_pong.png" alt="" />
-          <img data-icon="icon_golf.png" src="icon_golf.png" alt="" />
-          <img data-icon="icon_pool.png" src="icon_pool.png" alt="" />
-          <img data-icon="icon_archery.png" src="icon_archery.png" alt="" />
-          <img data-icon="icon_sumo.png" src="icon_sumo.png" alt="" />
-          <img data-icon="icon_tron.png" src="icon_tron.png" alt="" />
-          <img data-icon="icon_tanks.png" src="icon_tanks.png" alt="" />
-          <img data-icon="icon_race.png" src="icon_race.png" alt="" />
-          <img data-icon="icon_hide.png" src="icon_hide.png" alt="" />
-          <img data-icon="icon_ships.png" src="icon_ships.png" alt="" />
-          <img data-icon="icon_magic.png" src="icon_magic.png" alt="" />
-          <img data-icon="icon_memory.png" src="icon_memory.png" alt="" />
-          <img data-icon="icon_tower.png" src="icon_tower.png" alt="" />
-          <img data-icon="icon_slap.png" src="icon_slap.png" alt="" />
-          <img data-icon="icon_balloon.png" src="icon_balloon.png" alt="" />
-          <img data-icon="icon_cookie.png" src="icon_cookie.png" alt="" />
-          <img data-icon="icon_flappy.png" src="icon_flappy.png" alt="" />
-          <img data-icon="icon_math.png" src="icon_math.png" alt="" />
-          <img data-icon="icon_stroop.png" src="icon_stroop.png" alt="" />
-          <img data-icon="icon_spot.png" src="icon_spot.png" alt="" />
-          <img data-icon="icon_othello.png" src="icon_othello.png" alt="" />
-          <img data-icon="icon_hoops.png" src="icon_hoops.png" alt="" />
-          <img data-icon="icon_knife.png" src="icon_knife.png" alt="" />
-          <img data-icon="icon_mole.png" src="icon_mole.png" alt="" />
-          <img data-icon="icon_snake.png" src="icon_snake.png" alt="" />
-          <img data-icon="icon_fish.png" src="icon_fish.png" alt="" />
-          <img data-icon="icon_bowl.png" src="icon_bowl.png" alt="" />
-          <img data-icon="icon_curl.png" src="icon_curl.png" alt="" />
-          <img data-icon="icon_volley.png" src="icon_volley.png" alt="" />
-          <img data-icon="icon_box.png" src="icon_box.png" alt="" />
-          <img data-icon="icon_heads.png" src="icon_heads.png" alt="" />
-          <img data-icon="icon_bomber.png" src="icon_bomber.png" alt="" />
-          <img data-icon="icon_land.png" src="icon_land.png" alt="" />
-          <img data-icon="icon_wizard.png" src="icon_wizard.png" alt="" />
-          <img data-icon="icon_dogfight.png" src="icon_dogfight.png" alt="" />
-          <img data-icon="icon_r_helix.png" src="icon_r_helix.png" alt="" />
-          <img data-icon="icon_r_colorsw.png" src="icon_r_colorsw.png" alt="" />
-          <img data-icon="icon_r_2048.png" src="icon_r_2048.png" alt="" />
-          <img data-icon="icon_r_blocks.png" src="icon_r_blocks.png" alt="" />
-          <img data-icon="icon_r_skyjump.png" src="icon_r_skyjump.png" alt="" />
-          <img data-icon="icon_r_runner.png" src="icon_r_runner.png" alt="" />
-          <img data-icon="icon_r_fruit.png" src="icon_r_fruit.png" alt="" />
-          <img data-icon="icon_r_bricks.png" src="icon_r_bricks.png" alt="" />
-          <img data-icon="icon_r_shooter.png" src="icon_r_shooter.png" alt="" />
-          <img data-icon="icon_r_zigzag.png" src="icon_r_zigzag.png" alt="" />
-          <img data-icon="icon_r_piano.png" src="icon_r_piano.png" alt="" />
-          <img data-icon="icon_r_crossy.png" src="icon_r_crossy.png" alt="" />
-          <img data-icon="icon_r_timber.png" src="icon_r_timber.png" alt="" />
-          <img data-icon="icon_r_stick.png" src="icon_r_stick.png" alt="" />
-          <img data-icon="icon_r_rope.png" src="icon_r_rope.png" alt="" />
-          <img data-icon="icon_r_neon.png" src="icon_r_neon.png" alt="" />
-          <img data-icon="icon_r_pinball.png" src="icon_r_pinball.png" alt="" />
-          <img data-icon="icon_r_hill.png" src="icon_r_hill.png" alt="" />
-          <img data-icon="icon_r_zombie.png" src="icon_r_zombie.png" alt="" />
-          <img data-icon="icon_r_tunnel.png" src="icon_r_tunnel.png" alt="" />
+          <img data-icon="icon_sheriff.webp" src="icon_sheriff.webp" alt="" />
+          <img data-icon="icon_penalty.webp" src="icon_penalty.webp" alt="" />
+          <img data-icon="icon_hockey.webp" src="icon_hockey.webp" alt="" />
+          <img data-icon="icon_bomb.webp" src="icon_bomb.webp" alt="" />
+          <img data-icon="icon_connect4.webp" src="icon_connect4.webp" alt="" />
+          <img data-icon="icon_paint.webp" src="icon_paint.webp" alt="" />
+          <img data-icon="icon_hippo.webp" src="icon_hippo.webp" alt="" />
+          <img data-icon="icon_spin.webp" src="icon_spin.webp" alt="" />
+          <img data-icon="icon_bubbles.webp" src="icon_bubbles.webp" alt="" />
+          <img data-icon="icon_stack.webp" src="icon_stack.webp" alt="" />
+          <img data-icon="icon_dots.webp" src="icon_dots.webp" alt="" />
+          <img data-icon="icon_darts.webp" src="icon_darts.webp" alt="" />
+          <img data-icon="icon_arm.webp" src="icon_arm.webp" alt="" />
+          <img data-icon="icon_tug.webp" src="icon_tug.webp" alt="" />
+          <img data-icon="icon_bugs.webp" src="icon_bugs.webp" alt="" />
+          <img data-icon="icon_pong.webp" src="icon_pong.webp" alt="" />
+          <img data-icon="icon_golf.webp" src="icon_golf.webp" alt="" />
+          <img data-icon="icon_pool.webp" src="icon_pool.webp" alt="" />
+          <img data-icon="icon_archery.webp" src="icon_archery.webp" alt="" />
+          <img data-icon="icon_sumo.webp" src="icon_sumo.webp" alt="" />
+          <img data-icon="icon_tron.webp" src="icon_tron.webp" alt="" />
+          <img data-icon="icon_tanks.webp" src="icon_tanks.webp" alt="" />
+          <img data-icon="icon_race.webp" src="icon_race.webp" alt="" />
+          <img data-icon="icon_hide.webp" src="icon_hide.webp" alt="" />
+          <img data-icon="icon_ships.webp" src="icon_ships.webp" alt="" />
+          <img data-icon="icon_magic.webp" src="icon_magic.webp" alt="" />
+          <img data-icon="icon_memory.webp" src="icon_memory.webp" alt="" />
+          <img data-icon="icon_tower.webp" src="icon_tower.webp" alt="" />
+          <img data-icon="icon_slap.webp" src="icon_slap.webp" alt="" />
+          <img data-icon="icon_balloon.webp" src="icon_balloon.webp" alt="" />
+          <img data-icon="icon_cookie.webp" src="icon_cookie.webp" alt="" />
+          <img data-icon="icon_flappy.webp" src="icon_flappy.webp" alt="" />
+          <img data-icon="icon_math.webp" src="icon_math.webp" alt="" />
+          <img data-icon="icon_stroop.webp" src="icon_stroop.webp" alt="" />
+          <img data-icon="icon_spot.webp" src="icon_spot.webp" alt="" />
+          <img data-icon="icon_othello.webp" src="icon_othello.webp" alt="" />
+          <img data-icon="icon_hoops.webp" src="icon_hoops.webp" alt="" />
+          <img data-icon="icon_knife.webp" src="icon_knife.webp" alt="" />
+          <img data-icon="icon_mole.webp" src="icon_mole.webp" alt="" />
+          <img data-icon="icon_snake.webp" src="icon_snake.webp" alt="" />
+          <img data-icon="icon_fish.webp" src="icon_fish.webp" alt="" />
+          <img data-icon="icon_bowl.webp" src="icon_bowl.webp" alt="" />
+          <img data-icon="icon_curl.webp" src="icon_curl.webp" alt="" />
+          <img data-icon="icon_volley.webp" src="icon_volley.webp" alt="" />
+          <img data-icon="icon_box.webp" src="icon_box.webp" alt="" />
+          <img data-icon="icon_heads.webp" src="icon_heads.webp" alt="" />
+          <img data-icon="icon_bomber.webp" src="icon_bomber.webp" alt="" />
+          <img data-icon="icon_land.webp" src="icon_land.webp" alt="" />
+          <img data-icon="icon_wizard.webp" src="icon_wizard.webp" alt="" />
+          <img data-icon="icon_dogfight.webp" src="icon_dogfight.webp" alt="" />
+          <img data-icon="icon_r_helix.webp" src="icon_r_helix.webp" alt="" />
+          <img data-icon="icon_r_colorsw.webp" src="icon_r_colorsw.webp" alt="" />
+          <img data-icon="icon_r_2048.webp" src="icon_r_2048.webp" alt="" />
+          <img data-icon="icon_r_blocks.webp" src="icon_r_blocks.webp" alt="" />
+          <img data-icon="icon_r_skyjump.webp" src="icon_r_skyjump.webp" alt="" />
+          <img data-icon="icon_r_runner.webp" src="icon_r_runner.webp" alt="" />
+          <img data-icon="icon_r_fruit.webp" src="icon_r_fruit.webp" alt="" />
+          <img data-icon="icon_r_bricks.webp" src="icon_r_bricks.webp" alt="" />
+          <img data-icon="icon_r_shooter.webp" src="icon_r_shooter.webp" alt="" />
+          <img data-icon="icon_r_zigzag.webp" src="icon_r_zigzag.webp" alt="" />
+          <img data-icon="icon_r_piano.webp" src="icon_r_piano.webp" alt="" />
+          <img data-icon="icon_r_crossy.webp" src="icon_r_crossy.webp" alt="" />
+          <img data-icon="icon_r_timber.webp" src="icon_r_timber.webp" alt="" />
+          <img data-icon="icon_r_stick.webp" src="icon_r_stick.webp" alt="" />
+          <img data-icon="icon_r_rope.webp" src="icon_r_rope.webp" alt="" />
+          <img data-icon="icon_r_neon.webp" src="icon_r_neon.webp" alt="" />
+          <img data-icon="icon_r_pinball.webp" src="icon_r_pinball.webp" alt="" />
+          <img data-icon="icon_r_hill.webp" src="icon_r_hill.webp" alt="" />
+          <img data-icon="icon_r_zombie.webp" src="icon_r_zombie.webp" alt="" />
+          <img data-icon="icon_r_tunnel.webp" src="icon_r_tunnel.webp" alt="" />
         </div>
         <div class="x-row">
           <button class="x-candy x-candy--gold" id="bReady" disabled>آماده‌ام</button>
@@ -1042,8 +1061,8 @@
       <div class="x-sheet" id="nmSheet" role="dialog" aria-modal="true" aria-labelledby="nmT">
         <div class="x-sheet__card">
           <h2 id="nmT" data-t="nmT">اسم بازیکن‌ها</h2>
-          <div class="nm-row"><span class="sh-box"><img src="mascot_blue.png?v=2" alt="" data-sh="blue" /></span><input class="nm-in" id="nmB" maxlength="12" dir="auto" autocomplete="off" /></div>
-          <div class="nm-row"><span class="sh-box"><img src="mascot_red.png?v=2" alt="" data-sh="red" /></span><input class="nm-in nm-in--r" id="nmR" maxlength="12" dir="auto" autocomplete="off" /></div>
+          <div class="nm-row"><span class="sh-box"><img src="mascot_blue.webp?v=2" alt="" data-sh="blue" /></span><input class="nm-in" id="nmB" maxlength="12" dir="auto" autocomplete="off" /></div>
+          <div class="nm-row"><span class="sh-box"><img src="mascot_red.webp?v=2" alt="" data-sh="red" /></span><input class="nm-in nm-in--r" id="nmR" maxlength="12" dir="auto" autocomplete="off" /></div>
           <button class="x-candy x-candy--gold x-candy--sm" id="nmGo" data-t="nmGo">شروع</button>
         </div>
       </div>
@@ -1071,7 +1090,7 @@
           <h2 id="shT" data-t="shop">فروشگاه</h2>
           <div class="sh-top"><div class="x-seg"><button data-sh-tab="blue" aria-pressed="true" data-t="shBlue">آبی</button><button data-sh-tab="red" aria-pressed="false" data-t="shRed">قرمز</button><button data-sh-tab="games" aria-pressed="false" data-t="shGames">بازی‌ها</button></div>
             <p class="sh-bal"><i class="cn-ic" aria-hidden="true"></i><b data-cn>۰</b></p></div>
-          <div class="sh-prev"><span class="sh-box"><img src="mascot_blue.png?v=2" alt="" data-sh="blue" /></span><span class="sh-box" hidden><img src="mascot_red.png?v=2" alt="" data-sh="red" /></span></div>
+          <div class="sh-prev"><span class="sh-box"><img src="mascot_blue.webp?v=2" alt="" data-sh="blue" /></span><span class="sh-box" hidden><img src="mascot_red.webp?v=2" alt="" data-sh="red" /></span></div>
           <div class="sh-grid" id="shGrid"></div>
           <button class="x-candy x-candy--gold x-candy--sm" id="shClose" data-t="done">باشه</button>
         </div>
@@ -1108,11 +1127,46 @@
           <input class="ac-in" id="acPw" type="password" autocomplete="current-password" placeholder="رمز (حداقل ۶ حرف)" dir="ltr" />
           <p class="ac-msg" id="acMsg" role="status"></p>
           <div class="ac-bts"><button class="x-candy x-candy--blue x-candy--sm" id="acIn">ورود</button><button class="x-candy x-candy--gold x-candy--sm" id="acNew">ساخت حساب</button></div>
+          <button class="pn-fg" id="pnFg" type="button">رمز رو فراموش کردی؟</button>
+          <div id="pnRs" hidden>
+            <p class="ac-note">به سازنده بازی (کسی که لینک رو برات فرستاده) ایمیلت رو بگو تا یه کد ۶ رقمی بهت بده.</p>
+            <input class="ac-in" id="pnCode" inputmode="numeric" maxlength="6" dir="ltr" placeholder="کد ۶ رقمی" autocomplete="one-time-code" />
+            <input class="ac-in" id="pnNew" type="password" dir="ltr" placeholder="رمز جدید (حداقل ۶ حرف)" autocomplete="new-password" />
+            <button class="x-candy x-candy--gold x-candy--sm" id="pnRsGo" type="button">تغییر رمز و ورود</button>
+          </div>
           <button class="ac-x" id="acClose">بستن</button>
         </div>
       </div>
+      <div class="x-sheet" id="pnSheet" role="dialog" aria-modal="true" aria-labelledby="pnT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="pnT">اسم و آواتار</h2>
+          <input class="ac-in" id="pnName" type="text" maxlength="16" placeholder="اسمت" />
+          <div class="pn-g" id="pnGrid"></div>
+          <button class="x-candy x-candy--gold x-candy--sm" id="pnSave" type="button">ذخیره</button>
+          <button class="ac-x" id="pnClose" type="button">بستن</button>
+        </div>
+      </div>
+      <div class="x-sheet" id="wnSheet" role="dialog" aria-modal="true" aria-labelledby="wnT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="wnT"></h2>
+          <ul class="x-wn-list" id="wnList"></ul>
+          <p class="x-wn-txt" id="wnTxt"></p>
+          <button class="x-candy x-candy--gold x-candy--sm" id="wnGo">بزن بریم!</button>
+        </div>
+      </div>
+      <div class="x-sheet" id="lbSheet" role="dialog" aria-modal="true" aria-labelledby="lbT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="lbT">🏆 رتبه‌بندی</h2>
+          <div class="x-lb-g" id="lbG"></div>
+          <div class="x-seg" id="lbTabs"><button data-lb="w" aria-pressed="true">این هفته</button><button data-lb="a" aria-pressed="false">همه‌ی زمان‌ها</button><button data-lb="f" aria-pressed="false">دوستان</button></div>
+          <ol class="x-lb-l" id="lbL"></ol>
+          <div class="x-lb-me" id="lbMe"></div>
+          <button class="x-candy x-candy--sm" id="lbX">بستن</button>
+        </div>
+      </div>
+      <div id="wnBar" role="status" aria-live="polite"><p>نسخه جدید آماده‌ست ✨</p><button class="x-candy x-candy--gold x-candy--sm" id="wnUp">به‌روزرسانی</button></div>
       <div class="pf-ban" id="pfBan" role="status" aria-live="polite"></div>
-      <div id="shLib" hidden><img data-acc="crown" src="acc_crown.png" alt="" /><img data-acc="cowboy" src="acc_cowboy.png" alt="" /><img data-acc="party" src="acc_party.png" alt="" /><img data-acc="chef" src="acc_chef.png" alt="" /><img data-acc="wizard" src="acc_wizard.png" alt="" /><img data-acc="shades" src="acc_shades.png" alt="" /></div>
+      <div id="shLib" hidden><img data-acc="crown" src="acc_crown.webp" alt="" /><img data-acc="cowboy" src="acc_cowboy.webp" alt="" /><img data-acc="party" src="acc_party.webp" alt="" /><img data-acc="chef" src="acc_chef.webp" alt="" /><img data-acc="wizard" src="acc_wizard.webp" alt="" /><img data-acc="shades" src="acc_shades.webp" alt="" /></div>
       <div class="x-hx" aria-hidden="true"><input type="checkbox" switch id="hx" tabindex="-1" /><label for="hx" id="hxl">.</label></div>
 
       <div class="x-busy" id="busy" role="status"><i></i><p data-t="busy">در حال آماده‌سازی بازی آنلاین…</p></div>
@@ -1122,6 +1176,7 @@
       /* canvas text: no stroked outline; strokeText draws a dark offset shadow under the fill that follows */
       (function () { const P = CanvasRenderingContext2D.prototype; P.strokeText = function (s, x, y, m) { this.save(); this.shadowColor = "transparent"; this.fillStyle = "rgba(10,15,45,.85)"; if (m === undefined) this.fillText(s, x, y + 4); else this.fillText(s, x, y + 4, m); this.restore(); }; })();
       /* settings, strings and haptics, shared by every script below */
+      var wnOld = false; try { wnOld = localStorage.getItem("dd_save") != null; } catch (e) {}
       var S = { lang: "fa", sound: true, music: true, vib: true, voice: true };
       /* cn: save data, one localStorage key "dd_save"; SV is the save object, save() writes it (debounced, save(true) now) */
       var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d" };
@@ -1140,15 +1195,70 @@
       }
       setTimeout(rrPing, 1500); setInterval(rrPing, 120000);
       document.addEventListener("visibilitychange", function () { if (!document.hidden) rrPing(); });
+      /* wn: offline service worker, update bar, what's new and admin news sheet */
+      function wnUpd() { document.getElementById("wnBar").classList.add("on"); }
+      document.getElementById("wnUp").addEventListener("click", function () { location.reload(); });
+      if ("serviceWorker" in navigator && location.protocol === "https:" && !/hark\.com/.test(location.hostname)) {
+        navigator.serviceWorker.register("sw.js").then(function (reg) {
+          reg.addEventListener("updatefound", function () { var w = reg.installing; if (!w) return; w.addEventListener("statechange", function () { if (w.state === "activated" && navigator.serviceWorker.controller) wnUpd(); }); });
+        }).catch(function () {});
+      }
+      const WN_VER = 2;
+      const WN_LIST = ["ورود با ایمیل و ذخیره ابری سکه‌ها، خریدها و رکوردها", "بارگذاری خیلی سریع‌تر (عکس‌ها سبک‌تر شدن)", "اجرا بدون اینترنت بعد از اولین بار"];
+      var wnSh = document.getElementById("wnSheet"), wnQ = [], wnCur = null;
+      function wnNum(k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }
+      function wnSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+      function wnFree() { var sp = document.getElementById("splash"); return !!(sp && sp.classList.contains("on")) && !document.querySelector(".x-sheet.on"); }
+      function wnNext() {
+        if (wnCur || !wnQ.length) return;
+        if (!wnFree()) { setTimeout(wnNext, 3000); return; }
+        wnCur = wnQ.shift();
+        var ul = document.getElementById("wnList"), tx = document.getElementById("wnTxt");
+        document.getElementById("wnT").textContent = wnCur.title;
+        ul.textContent = ""; tx.textContent = wnCur.text || "";
+        (wnCur.list || []).forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+        ul.hidden = !wnCur.list; tx.hidden = !wnCur.text;
+        wnSh.classList.add("on");
+      }
+      function wnClose() {
+        if (!wnCur) return;
+        try { if (typeof sfx !== "undefined" && sfx.tap) sfx.tap(); } catch (e) {}
+        wnSet(wnCur.key, wnCur.val); wnCur = null; wnSh.classList.remove("on");
+        setTimeout(wnNext, 400);
+      }
+      document.getElementById("wnGo").addEventListener("click", wnClose);
+      wnSh.addEventListener("click", function (e) { if (e.target === wnSh) wnClose(); });
+      if (wnNum("wn_seen") < WN_VER) {
+        if (wnOld) wnQ.push({ title: "چی تازه‌ست؟ 🎉", list: WN_LIST, key: "wn_seen", val: WN_VER });
+        else wnSet("wn_seen", WN_VER);
+      }
+      setTimeout(function () {
+        wnNext();
+        fetch(RR_API + "/news").then(function (r) { return r.json(); }).then(function (d) {
+          if (d && d.news && +d.news.id > wnNum("wn_news")) { wnQ.push({ title: "📢 پیام از RIVAL RUSH", text: String(d.news.text || ""), key: "wn_news", val: +d.news.id }); wnNext(); }
+        }).catch(function () {});
+      }, 1500);
       /* ac: email sign-in with cloud save */
       var acLock = false; var acS = null; try { acS = JSON.parse(localStorage.getItem("rr_acct") || "null"); } catch (e) {}
       function acStore() { try { localStorage.setItem("rr_acct", JSON.stringify(acS)); } catch (e) {} }
       async function acAuth(em, pw) { var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]); var b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode("rivalrush:" + em), iterations: 100000, hash: "SHA-256" }, k, 256); return Array.from(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
       function acCall(act, body) { return fetch(RR_API + "/acct/" + act, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), keepalive: act === "put" }).then(function (r) { return r.json(); }); }
+      function evSend(g, k, secs) { try { fetch(RR_API + "/ev", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ g: String(g || ""), k: k, secs: secs || 0 }), keepalive: true }).catch(function () {}); } catch (e) {} }
+      var evT0 = 0;
+      function gfTake(list) {
+        var tot = 0, ids = [];
+        list.forEach(function (g) { tot += +g.coins || 0; ids.push(g.id); });
+        if (!tot) return;
+        addCoins(tot); save(true);
+        var note = list.map(function (g) { return g.note; }).filter(Boolean).join(" • ");
+        setTimeout(function () { try { toast("🎁 " + fa(tot) + " سکه هدیه گرفتی!" + (note ? " — " + note : "")); } catch (e) {} try { confetti(); } catch (e) {} }, 1200);
+        acCall("claim", { email: acS.email, auth: acS.auth, ids: ids }).catch(function () {});
+      }
       function acApply(blob, ver) { try { JSON.parse(blob); acLock = true; clearTimeout(cnT); clearTimeout(acT); localStorage.setItem("dd_save", blob); } catch (e) { acLock = false; return; } acS.ver = ver; acStore(); try { sessionStorage.setItem("acRl", "1"); } catch (e) {} location.reload(); }
       var acT; function acPush(now) { if (!acS) return; clearTimeout(acT); var go = function () { if (acLock) return; acCall("put", { email: acS.email, auth: acS.auth, blob: JSON.stringify(SV) }).then(function (r) { if (r.ok) { acS.ver = r.ver; acStore(); } }).catch(function () {}); }; if (now) go(); else acT = setTimeout(go, 6000); }
       var acSave0 = save; save = function (now) { if (acLock) return; acSave0(now); acPush(now); };
-      if (acS) acCall("get", { email: acS.email, auth: acS.auth }).then(function (r) { var rl = false; try { rl = !!sessionStorage.getItem("acRl"); } catch (e) {} if (r.ok && r.blob && r.ver > (acS.ver || 0) && !rl) acApply(r.blob, r.ver); else if (r.ok && !r.blob) acPush(true); }).catch(function () {});
+      function pnTake(r) { if (!acS || !r) return; ["name", "av", "fcode"].forEach(function (k) { if (r[k] != null) acS[k] = r[k]; }); acStore(); }
+      if (acS) acCall("get", { email: acS.email, auth: acS.auth }).then(function (r) { if (r.ok) { pnTake(r); try { acRow(); } catch (e) {} } var rl = false; try { rl = !!sessionStorage.getItem("acRl"); } catch (e) {} if (r.ok && r.blob && r.ver > (acS.ver || 0) && !rl) acApply(r.blob, r.ver); else { if (r.ok && r.gifts && r.gifts.length) gfTake(r.gifts); if (r.ok && !r.blob) acPush(true); } }).catch(function () {});
       var acSh = document.getElementById("acSheet"), acMsgEl = document.getElementById("acMsg"), acBIn = document.getElementById("acIn"), acBNew = document.getElementById("acNew");
       function acTap() { try { if (typeof sfx !== "undefined" && sfx.tap) sfx.tap(); } catch (e) {} }
       function acMsg(t) { acMsgEl.textContent = t; }
@@ -1157,10 +1267,25 @@
         var row = document.getElementById("acRow"); if (!row) return; row.textContent = "";
         var b = document.createElement("button"); b.className = "x-candy x-candy--sm";
         if (acS) {
+          var bx = document.createElement("div"); bx.className = "pn-box";
+          var av = document.createElement("button"); av.className = "pn-av"; av.id = "pnAv"; av.type = "button"; av.textContent = acS.av || "🙂"; av.setAttribute("aria-label", "آواتار");
+          av.addEventListener("click", function () { acTap(); pnOpen(); });
+          var ln = document.createElement("div"); ln.className = "pn-ln";
+          var nm = document.createElement("b"); nm.textContent = acS.name || "بازیکن";
+          var ed = document.createElement("button"); ed.className = "pn-ed"; ed.type = "button"; ed.textContent = "✏️"; ed.setAttribute("aria-label", "ویرایش اسم");
+          ed.addEventListener("click", function () { acTap(); pnOpen(); });
+          ln.append(nm, ed);
           var sm = document.createElement("small"); sm.textContent = acS.email;
+          var fc = document.createElement("div"); fc.className = "pn-ln";
+          if (acS.fcode) {
+            var cd = document.createElement("b"); cd.dir = "ltr"; cd.textContent = acS.fcode;
+            var cp = document.createElement("button"); cp.className = "x-candy x-candy--sm"; cp.type = "button"; cp.textContent = "کپی";
+            cp.addEventListener("click", function () { acTap(); try { navigator.clipboard.writeText(acS.fcode).then(function () { toast("کپی شد"); }).catch(function () {}); } catch (e) {} });
+            fc.append("کد دوستی: ", cd, cp);
+          }
           b.id = "acOut"; b.textContent = "خروج";
           b.addEventListener("click", function () { acTap(); if (!confirm("از حساب خارج بشی؟ اطلاعات روی این گوشی می‌مونه.")) return; acS = null; try { localStorage.removeItem("rr_acct"); } catch (e) {} acRow(); });
-          row.append("✅ ", sm, " ", b);
+          fc.append(b); bx.append(av, ln, sm, fc); row.append(bx);
         } else {
           b.className += " x-candy--blue"; b.id = "acOpen"; b.textContent = "🔐 ورود با ایمیل";
           b.addEventListener("click", function () { acTap(); acShow(true); });
@@ -1177,14 +1302,14 @@
           if (isNew) {
             r = await acCall("register", { email: em, auth: auth, blob: JSON.stringify(SV) });
             if (r.err === "exists") acMsg("این ایمیل قبلاً ثبت شده؛ «ورود» رو بزن");
-            else if (r.ok) { acS = { email: em, auth: auth, ver: r.ver }; acStore(); acMsg("حساب ساخته شد ✅"); setTimeout(function () { acShow(false); acRow(); }, 700); }
+            else if (r.ok) { acS = { email: em, auth: auth, ver: r.ver }; pnTake(r); acCall("profile", { email: em, auth: auth }).then(function (p) { if (p.ok) { pnTake(p); acRow(); } }).catch(function () {}); acMsg("حساب ساخته شد ✅"); setTimeout(function () { acShow(false); acRow(); }, 700); }
             else acMsg("اینترنت رو چک کن و دوباره بزن");
           } else {
             r = await acCall("login", { email: em, auth: auth });
             if (r.err === "noacct") acMsg("حسابی با این ایمیل نیست؛ «ساخت حساب» رو بزن");
             else if (r.err === "auth") acMsg("رمز اشتباهه");
             else if (r.ok) {
-              acS = { email: em, auth: auth, ver: 0 }; acStore();
+              acS = { email: em, auth: auth, ver: 0 }; pnTake(r);
               if (r.blob) { acMsg("اطلاعاتت برگشت! ✅"); setTimeout(function () { acApply(r.blob, r.ver); }, 700); }
               else { acS.ver = r.ver; acStore(); acPush(true); acShow(false); acRow(); }
             } else acMsg("اینترنت رو چک کن و دوباره بزن");
@@ -1196,6 +1321,34 @@
       acBNew.addEventListener("click", function () { acGo(true); });
       document.getElementById("acClose").addEventListener("click", function () { acTap(); acShow(false); });
       acSh.addEventListener("click", function (e) { if (e.target === acSh) acShow(false); });
+      /* pn: profile name/avatar + forgot password */
+      var pnSh = document.getElementById("pnSheet"), pnSel = "", pnAvs = ["😎", "🤠", "🦊", "🐼", "🐯", "🦁", "🐸", "🐵", "🦄", "🐲", "👻", "🤖", "👽", "🎃", "🐙", "🦖"];
+      function pnGrid() { var g = document.getElementById("pnGrid"); g.textContent = ""; pnAvs.forEach(function (a) { var x = document.createElement("button"); x.type = "button"; x.textContent = a; x.className = a === pnSel ? "on" : ""; x.setAttribute("aria-pressed", a === pnSel); x.addEventListener("click", function () { acTap(); pnSel = a; pnGrid(); }); g.appendChild(x); }); }
+      function pnOpen() { if (!acS) return; document.getElementById("pnName").value = acS.name || ""; pnSel = acS.av || ""; pnGrid(); pnSh.classList.add("on"); }
+      function pnClose() { pnSh.classList.remove("on"); }
+      document.getElementById("pnClose").addEventListener("click", function () { acTap(); pnClose(); });
+      pnSh.addEventListener("click", function (e) { if (e.target === pnSh) pnClose(); });
+      document.getElementById("pnSave").addEventListener("click", function () {
+        acTap(); if (!acS) return; var sb = this; sb.disabled = true;
+        acCall("profile", { email: acS.email, auth: acS.auth, name: document.getElementById("pnName").value.trim(), av: pnSel })
+          .then(function (r) { if (!r.ok) throw 0; pnTake(r); pnClose(); acRow(); })
+          .catch(function () { toast("اینترنت رو چک کن"); }).then(function () { sb.disabled = false; });
+      });
+      document.getElementById("pnFg").addEventListener("click", function () { acTap(); var rs = document.getElementById("pnRs"); rs.hidden = !rs.hidden; });
+      document.getElementById("pnRsGo").addEventListener("click", async function () {
+        acTap(); var sb = this;
+        var em = document.getElementById("acEm").value.toLowerCase().trim(), code = document.getElementById("pnCode").value.trim(), np = document.getElementById("pnNew").value;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || code.length !== 6 || np.length < 6) return acMsg("ایمیل، کد یا رمز درست نیست");
+        acMsg("صبر کن…"); sb.disabled = true;
+        try {
+          var auth = await acAuth(em, np), r = await acCall("reset", { email: em, code: code, auth: auth });
+          if (r.err === "code") acMsg("کد اشتباهه یا منقضی شده");
+          else if (r.err === "noacct") acMsg("حسابی با این ایمیل نیست");
+          else if (r.ok) { document.getElementById("acPw").value = np; document.getElementById("pnRs").hidden = true; sb.disabled = false; return acGo(false); }
+          else acMsg("اینترنت رو چک کن و دوباره بزن");
+        } catch (e) { acMsg("اینترنت رو چک کن و دوباره بزن"); }
+        sb.disabled = false;
+      });
       var I18N = { fa: {}, en: {} };
       [["docTitle", "RIVAL RUSH · بازی دونفره", "RIVAL RUSH · 2-Player Games"], ["title", "RIVAL RUSH", "RIVAL RUSH"], ["tag", "بازی دونفره، رو در رو", "Two players, face to face"],
        ["coins", "سکه", "Coins"], ["host", "ساخت بازی", "Create game"], ["join", "پیوستن با کد", "Join with code"], ["solo", "بازی با ربات", "Play vs bot"],
@@ -1975,6 +2128,7 @@
         if (!smp("chips_stack", 0.9)) sfx.coin(); haptic("success");
       });
       function cnAward(won) {
+        evSend(G.game, "e", evT0 ? Math.round((Date.now() - evT0) / 1000) : 0); evT0 = Date.now();
         const n = G.mode === "solo" ? (won ? CN_SOLO[G.lvl] || 20 : 3) : G.mode === "local" ? 8 : G.mode === "online" ? (won ? 25 : 5) : 0;
         const st = SV.stats, g = (st[G.game] = st[G.game] || { p: 0, w: 0 });
         st.played = (st.played || 0) + 1; g.p++; if (won && G.mode !== "local") { st.wins = (st.wins || 0) + 1; g.w++; }
@@ -2102,7 +2256,7 @@
         show("pickG"); box.scrollTop = 0; requestAnimationFrame(() => { box.scrollTop = 0; });
       }
       function pickMode(g) {
-        G.game = g.id;
+        G.game = g.id; evT0 = Date.now(); evSend(g.id, "s");
         const ic = $("modeIc"); ic.textContent = ""; const el = gameEl(g, "x-tile", "x-tile__ic"); el.tabIndex = -1; el.style.pointerEvents = "none"; el.setAttribute("aria-hidden", "true"); ic.appendChild(el);
         const m = g.modes || ["solo", "local"];
         $("b1P").hidden = !m.includes("solo"); $("b2P").hidden = !m.includes("local");
@@ -2120,7 +2274,7 @@
       const rcSheets = () => ["rcP", "rcR"].forEach((s) => $(s).classList.remove("on"));
       function rcPlay(id) {
         const g = REC.find((r) => r.id === id); if (!g) return;
-        cancelAnimationFrame(RCE.raf); rcSheets(); G.game = id;
+        cancelAnimationFrame(RCE.raf); rcSheets(); G.game = id; evSend(id, "s");
         Object.assign(RCE, { g, id, score: 0, t: 0, run: true, paused: false });
         show("rec"); rcSize(); g.init(RCE.W, RCE.H); rcHud();
         RCE.last = performance.now(); RCE.raf = requestAnimationFrame(rcFrame);
@@ -2136,9 +2290,10 @@
         s.classList.remove("rc-pop"); void s.offsetWidth; s.classList.add("rc-pop");
       }
       function rcOver() {
-        if (!RCE.run) return; RCE.run = false; cancelAnimationFrame(RCE.raf);
+        if (!RCE.run) return; RCE.run = false; evSend(RCE.id, "e", Math.round(RCE.t)); cancelAnimationFrame(RCE.raf);
         const id = RCE.id, sc = RCE.score, b = rcBest(id), nw = sc > b;
         if (!SV.best) SV.best = {}; if (nw) SV.best[id] = sc;
+        if (acS && sc > 0) lbPost("/lb/submit", { email: acS.email, auth: acS.auth, g: id, score: sc }).catch(() => {});
         const c = sc > 0 ? 3 + (nw ? 15 : 0) : 0; if (c) addCoins(c); save(true);
         $("rcRT").textContent = t(nw ? "rcNew" : "rcOverT");
         $("rcRS").textContent = t("rcScore").replace("{n}", fa(sc)); $("rcRB").textContent = t("rcBestL").replace("{n}", fa(Math.max(b, sc)));
@@ -2158,6 +2313,63 @@
       bind("rcPGo", () => { sfx.tap(); rcPause(false); });
       bind("rcPRe", () => { sfx.tap(); rcPlay(RCE.id); });
       bind("rcRA", () => { sfx.tap(); rcPlay(RCE.id); });
+      /* lb: online leaderboard sheet (#lbSheet) — week / all time / friends per record game */
+      const lbPost = (path, body) => fetch(RR_API + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+      const LB = { g: "", p: "w", n: 0 };
+      const lbEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+      function lbMsg(txt) { const l = $("lbL"); l.textContent = ""; l.append(lbEl("li", "x-msg", txt)); }
+      function lbRows(rows) {
+        const l = $("lbL"); l.textContent = "";
+        if (!rows || !rows.length) return lbMsg("هنوز کسی امتیاز نیاورده — اولین نفر باش!");
+        rows.forEach((r, i) => { const li = lbEl("li", r.me ? "x-me" : ""); li.append(lbEl("b", "x-r", i < 3 ? ["🥇", "🥈", "🥉"][i] : fa(i + 1)), lbEl("span", "x-av", r.av || "🙂"), lbEl("span", "x-n", r.name || "بازیکن"), lbEl("b", "", fa(r.score || 0))); l.append(li); });
+      }
+      function lbSignIn() {
+        const m = $("lbMe"); m.textContent = ""; m.append(lbEl("span", "", "برای ثبت امتیاز با ایمیل وارد شو"));
+        const b = lbEl("button", "x-candy x-candy--blue x-candy--sm", "🔐 ورود با ایمیل"); b.type = "button";
+        b.addEventListener("click", () => { acTap(); $("lbSheet").classList.remove("on"); acShow(true); }); m.append(b);
+      }
+      function lbChips() {
+        const box = $("lbG"); box.textContent = "";
+        REC.forEach((g) => {
+          const b = lbEl("button"); b.type = "button"; b.setAttribute("aria-pressed", String(g.id === LB.g));
+          const src = g.icon && [...document.querySelectorAll("#gIcons img")].find((x) => x.dataset.icon === g.icon);
+          if (src) { const im = src.cloneNode(); im.removeAttribute("data-icon"); im.alt = ""; b.append(im); } else b.append(lbEl("span", "", g.emoji));
+          b.append(lbEl("span", "", t(g.nameKey)));
+          b.addEventListener("click", () => { acTap(); LB.g = g.id; lbChips(); lbLoad(); }); box.append(b);
+        });
+        const on = box.querySelector('[aria-pressed="true"]'); if (on) on.scrollIntoView({ block: "nearest", inline: "center" });
+      }
+      function lbLoad() {
+        const n = ++LB.n, ok = () => n === LB.n, me = $("lbMe"), err = () => { if (ok()) lbMsg("اینترنت رو چک کن"); };
+        document.querySelectorAll("[data-lb]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lb === LB.p)));
+        lbMsg("…"); me.textContent = "";
+        if (LB.p === "f") {
+          if (!acS) { $("lbL").textContent = ""; return lbSignIn(); }
+          lbPost("/lb/me", { email: acS.email, auth: acS.auth, g: LB.g }).then((d) => { if (!ok()) return; if (!d || !d.ok) return err(); lbRows(d.friends); lbAdd(); }).catch(err);
+          return;
+        }
+        fetch(RR_API + "/lb/top?g=" + encodeURIComponent(LB.g) + "&p=" + LB.p).then((r) => r.json()).then((d) => { if (!ok()) return; if (!d || !d.ok) return err(); lbRows(d.top); }).catch(err);
+        if (!acS) return lbSignIn();
+        me.textContent = "…";
+        lbPost("/lb/me", { email: acS.email, auth: acS.auth, g: LB.g }).then((d) => { if (!ok()) return; const s = d && d.ok ? d[LB.p] : null;
+          me.textContent = s ? "رتبه‌ی تو: " + fa(s.rank) + " (امتیاز " + fa(s.score) + ")" : d && d.ok ? "هنوز امتیازی ثبت نکردی" : ""; }).catch(() => { if (ok()) me.textContent = ""; });
+      }
+      function lbAdd() {
+        const m = $("lbMe"), row = lbEl("div", "x-lb-add"), inp = lbEl("input", "ac-in"), b = lbEl("button", "x-candy x-candy--gold x-candy--sm", "افزودن");
+        inp.placeholder = "کد دوستی رفیقت"; inp.dir = "ltr"; inp.autocapitalize = "characters"; inp.setAttribute("aria-label", "کد دوستی رفیقت"); b.type = "button";
+        const go = () => { const code = inp.value.trim().toUpperCase(); if (!code || b.disabled) return; b.disabled = true;
+          lbPost("/friend/add", { email: acS.email, auth: acS.auth, code }).then((d) => { b.disabled = false;
+            if (d && d.ok) { toast((d.name || code) + " اضافه شد ✅"); lbLoad(); }
+            else toast(d && d.err === "self" ? "این کد خودته 😄" : d && d.err === "nocode" ? "این کد پیدا نشد" : "اینترنت رو چک کن"); })
+            .catch(() => { b.disabled = false; toast("اینترنت رو چک کن"); }); };
+        b.addEventListener("click", () => { acTap(); go(); }); inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+        row.append(inp, b); m.textContent = ""; m.append(row);
+      }
+      function lbOpen(id) { LB.g = REC.some((g) => g.id === id) ? id : (REC[0] || {}).id || ""; $("lbSheet").classList.add("on"); lbChips(); lbLoad(); }
+      document.querySelectorAll("[data-lb]").forEach((b) => bind(b, () => { sfx.tap(); LB.p = b.dataset.lb; lbLoad(); }));
+      bind("rcRL", () => { sfx.tap(); lbOpen(RCE.id); });
+      bind("lbTb", () => { sfx.tap(); lbOpen(RCE.id); });
+      bind("lbX", () => { sfx.tap(); $("lbSheet").classList.remove("on"); });
       ["rcX", "rcPH", "rcRH"].forEach((k) => bind(k, () => { sfx.tap(); rcHome(); }));
       document.addEventListener("visibilitychange", () => { if (document.hidden && cur() === "rec" && RCE.run && !RCE.paused) rcPause(true); });
       /* ---- record games: append REC.push({ id: "r_…", icon, emoji, nameKey, price?, init, step, draw, down, move, up }) below ---- */
@@ -2228,7 +2440,7 @@
         c.fillStyle = bg; c.beginPath(); c.arc(0, -r, r, 0, hx_T); c.fill(); c.shadowBlur = 0; c.strokeStyle = "rgba(90,30,0,.5)"; c.lineWidth = 2; c.stroke();
         c.fillStyle = "rgba(255,255,255,.75)"; c.beginPath(); c.ellipse(-r * 0.35, -r * 1.45, r * 0.3, r * 0.18, -0.5, 0, hx_T); c.fill(); c.restore();
       }
-      REC.push({ id: "r_helix", icon: "icon_r_helix.png", emoji: "🌀", nameKey: "rH1", init: hx_init, step: hx_step, draw: hx_draw,
+      REC.push({ id: "r_helix", icon: "icon_r_helix.webp", emoji: "🌀", nameKey: "rH1", init: hx_init, step: hx_step, draw: hx_draw,
         down(px) { HXD.dr = 1; HXD.lx = px; }, move(px) { if (!HXD.dr) return; HXD.A += (px - HXD.lx) * 0.012; HXD.lx = px; }, up() { HXD.dr = 0; } });
       /* r_colorsw: Color Switch */
       const CSW = { C: ["#35e0ff", "#ffd23f", "#ff3d9a", "#8e5bff"] }, cs_T = Math.PI * 2, cs_Q = Math.PI / 2;
@@ -2297,7 +2509,7 @@
           c.save(); c.shadowColor = col; c.shadowBlur = 18; c.fillStyle = col; c.beginPath(); c.arc(cx, s.by - s.cam, r, 0, cs_T); c.fill(); c.restore(); }
         if (!s.go) { const z = 1 + 0.08 * Math.sin(s.tm * 5); c.save(); c.translate(cx, H * 0.9); c.scale(z, z); c.globalAlpha = 0.7 + 0.3 * Math.sin(s.tm * 5); c.fillStyle = "#fff"; c.font = `600 ${Math.round(W * 0.06)}px sans-serif`; c.fillText(t("csTap"), 0, 0); c.restore(); }
       }
-      REC.push({ id: "r_colorsw", icon: "icon_r_colorsw.png", emoji: "🎨", nameKey: "rCS1", init: cs_init, step: cs_step, draw: cs_draw,
+      REC.push({ id: "r_colorsw", icon: "icon_r_colorsw.webp", emoji: "🎨", nameKey: "rCS1", init: cs_init, step: cs_step, draw: cs_draw,
         down() { const s = CSW; if (s.dead) return; s.go = 1; s.vy = -0.95 * RCE.H; } });
       /* r_2048: 2048 */
       const TFG = { C: { 2: "#eee4da", 4: "#ede0c8", 8: "#f2b179", 16: "#f59563", 32: "#f67c5f", 64: "#f65e3b", 128: "#edcf72", 256: "#edcc61", 512: "#edc850", 1024: "#edc53f", 2048: "#edc22e" } };
@@ -2359,7 +2571,7 @@
           c.save(); c.translate(bx + gp + gx * (cs + gp) + cs / 2, by + gp + gy * (cs + gp) + cs / 2); c.scale(z, z); tf_tile(c, -cs / 2, -cs / 2, cs, q.v); c.restore(); });
         if (s.ov >= 0) { c.fillStyle = `rgba(40,20,10,${Math.min(0.5, s.ov * 0.8)})`; c.fillRect(0, 0, W, H); }
       }
-      REC.push({ id: "r_2048", icon: "icon_r_2048.png", emoji: "🔢", nameKey: "r48", init: tf_init, step: tf_step, draw: tf_draw,
+      REC.push({ id: "r_2048", icon: "icon_r_2048.webp", emoji: "🔢", nameKey: "r48", init: tf_init, step: tf_step, draw: tf_draw,
         down(x, y) { TFG.sx = [x, y]; },
         up(x, y) { const s = TFG; if (!s.sx) return; const dx = x - s.sx[0], dy = y - s.sx[1]; s.sx = null; if (Math.max(Math.abs(dx), Math.abs(dy)) <= 24) return;
           if (Math.abs(dx) > Math.abs(dy)) tf_move(Math.sign(dx), 0); else tf_move(0, Math.sign(dy)); } });
@@ -2420,7 +2632,7 @@
         if (s.cb) { const k = s.cb.t; c.save(); c.globalAlpha = Math.min(1, k * 2.5); c.textAlign = "center"; c.textBaseline = "middle"; c.font = `800 ${Math.round(W * 0.1)}px 'Baloo Bhaijaan 2', sans-serif`;
           c.lineWidth = W * 0.012; c.strokeStyle = "#3a1f7a"; const tx = t("bkCb").replace("{n}", fa(s.cb.n)), ty = by + B / 2 - (1.1 - k) * 40; c.strokeText(tx, W / 2, ty); c.fillStyle = "#ffd23f"; c.fillText(tx, W / 2, ty); c.restore(); }
       }
-      REC.push({ id: "r_blocks", icon: "icon_r_blocks.png", emoji: "🧩", nameKey: "rBK1", init: bk_init, step: bk_step, draw: bk_draw,
+      REC.push({ id: "r_blocks", icon: "icon_r_blocks.webp", emoji: "🧩", nameKey: "rBK1", init: bk_init, step: bk_step, draw: bk_draw,
         down(x, y) { const s = BKP, L = s.L; if (!L || s.ov >= 0 || y < L.by + L.B) return; const i = Math.min(2, Math.max(0, Math.floor(x / (L.W / 3)))); if (s.tr[i].used) return; s.tr[i].fb = null; s.dr = { i, x, y }; },
         move(x, y) { if (BKP.dr) { BKP.dr.x = x; BKP.dr.y = y; } },
         up(x, y) { const s = BKP; if (!s.dr) return; s.dr.x = x; s.dr.y = y; const D = bk_drag(s.L); s.dr = null;
@@ -2450,7 +2662,7 @@
         for (let i = 0; i <= 6; i++) c.lineTo(X + (i % 2 ? w / 2 : -w / 2), Y - (ht * i) / 6); c.stroke(); c.fillStyle = "#ffd23f"; tf_rr(c, X - w * 0.75, Y - ht - h * 0.3, w * 1.5, h * 0.38, h * 0.16); c.fill();
       }
       function sj_boy(c, X, Y, w, fl, sx, sy, rot) {
-        const im = (SKJ.im = SKJ.im || document.querySelector('img[src^="mascot_blue.png"]')), ok = im && im.complete && im.naturalWidth, h = ok ? (w * im.naturalHeight) / im.naturalWidth : w * 1.2;
+        const im = (SKJ.im = SKJ.im || document.querySelector('img[src^="mascot_blue.webp"]')), ok = im && im.complete && im.naturalWidth, h = ok ? (w * im.naturalHeight) / im.naturalWidth : w * 1.2;
         c.save(); c.translate(X, Y); c.scale((fl < 0 ? -1 : 1) * sx, sy); c.translate(0, -h / 2); c.rotate(rot);
         if (ok) c.drawImage(im, -w / 2, -h / 2, w, h); else { c.fillStyle = "#3d7bff"; c.beginPath(); c.arc(0, 0, w / 2, 0, 7); c.fill(); } c.restore();
       }
@@ -2480,7 +2692,7 @@
         const st = s.dead ? 0 : Math.min(0.15, Math.max(0, -s.vy - 0.6) * 0.15), sx = 1 + 0.22 * s.sq - st * 0.5, sy = 1 - 0.22 * s.sq + st, X = s.x * W, Y = (s.y - s.cam) * H;
         [-W, 0, W].forEach((o) => { if (Math.abs(X + o - W / 2) < W / 2 + bw) sj_boy(c, X + o, Y, bw, s.fl, sx, sy, s.rot); });
       }
-      REC.push({ id: "r_skyjump", icon: "icon_r_skyjump.png", emoji: "☁️", nameKey: "rSJ1", init: sj_init, step: sj_step, draw: sj_draw,
+      REC.push({ id: "r_skyjump", icon: "icon_r_skyjump.webp", emoji: "☁️", nameKey: "rSJ1", init: sj_init, step: sj_step, draw: sj_draw,
         down(x) { SKJ.hd = 1; SKJ.dir = x < SKJ.W / 2 ? -1 : 1; }, move(x) { if (SKJ.hd) SKJ.dir = x < SKJ.W / 2 ? -1 : 1; }, up() { SKJ.hd = 0; SKJ.dir = 0; } });
       /* r_runner: Endless Runner (x in W, y in H, world x = distance; 1 m = .1W) */
       const RNR = { W: 1, H: 1, G: 0.72 };
@@ -2506,7 +2718,7 @@
       function rn_coin(c, X, Y, r, t) { const k = Math.abs(Math.cos(t * 4 + X * 0.02)); c.fillStyle = "#e0a800"; c.beginPath(); c.ellipse(X, Y, r * Math.max(0.15, k), r, 0, 0, 7); c.fill();
         c.fillStyle = "#ffd84a"; c.beginPath(); c.ellipse(X, Y, r * 0.7 * Math.max(0.1, k), r * 0.7, 0, 0, 7); c.fill(); }
       function rn_boy(c, X, Y, h, rot) {
-        const im = (RNR.im = RNR.im || document.querySelector('img[src^="mascot_blue.png"]')), ok = im && im.complete && im.naturalWidth, w = ok ? (h * im.naturalWidth) / im.naturalHeight : h * 0.8;
+        const im = (RNR.im = RNR.im || document.querySelector('img[src^="mascot_blue.webp"]')), ok = im && im.complete && im.naturalWidth, w = ok ? (h * im.naturalWidth) / im.naturalHeight : h * 0.8;
         c.save(); c.translate(X, Y - h / 2); c.rotate(rot); if (ok) c.drawImage(im, -w / 2, -h / 2, w, h); else { c.fillStyle = "#3d7bff"; c.beginPath(); c.arc(0, 0, h * 0.38, 0, 7); c.fill(); } c.restore();
       }
       function rn_init(W, H) { Object.assign(RNR, { W, H, d: 0, v: 0.55, t: 0, y: RNR.G, vy: 0, on: 1, dj: 0, ob: [], co: [], ps: [], nx: 1.6, m: 0, dead: 0, ov: 0, sh: 0, rot: 0, done: 0, ph: 0 }); }
@@ -2546,7 +2758,7 @@
         rn_boy(c, 0.22 * W, s.y * H - (s.on ? Math.abs(Math.sin(s.ph)) * H * 0.012 : 0), H * 0.16, s.dead ? s.rot : s.on ? 0.12 : 0.12 + s.vy * 0.08);
         c.restore();
       }
-      REC.push({ id: "r_runner", icon: "icon_r_runner.png", emoji: "🏃", nameKey: "rRN1", init: rn_init, step: rn_step, draw: rn_draw,
+      REC.push({ id: "r_runner", icon: "icon_r_runner.webp", emoji: "🏃", nameKey: "rRN1", init: rn_init, step: rn_step, draw: rn_draw,
         down() { const s = RNR; if (s.dead) return; if (s.on) { s.vy = -1.35; s.on = 0; } else if (!s.dj) { s.dj = 1; s.vy = -1.05; } }, move() {}, up() {} });
       /* r_fruit: Fruit Slice (x in W, y in H, fruit r in W; trail in px) */
       const FRS = { W: 1, H: 1, K: [["#2e8b3a", "#ff4a5a", "#1b5e20"], ["#ff9a1a", "#ffc46b", "#c96a00"], ["#e8283a", "#fff2c8", "#9a1020"], ["#ffd93a", "#fff6c0", "#b89400"], ["#8a5a2b", "#8fd640", "#5a3a1a"], ["#f2b52a", "#ffe680", "#a87010"]] };
@@ -2614,7 +2826,7 @@
         s.tx.forEach((p) => { const tx = t("rFS2").replace("{n}", fa(p.n)); c.globalAlpha = Math.min(1, p.l * 2); c.strokeText(tx, p.x * W, p.y * H); c.fillText(tx, p.x * W, p.y * H); }); c.globalAlpha = 1;
         if (s.fl) { c.fillStyle = "rgba(255,255,255," + s.fl + ")"; c.fillRect(0, 0, W, H); }
       }
-      REC.push({ id: "r_fruit", icon: "icon_r_fruit.png", emoji: "🍉", nameKey: "rFS1", init: fs_init, step: fs_step, draw: fs_draw,
+      REC.push({ id: "r_fruit", icon: "icon_r_fruit.webp", emoji: "🍉", nameKey: "rFS1", init: fs_init, step: fs_step, draw: fs_draw,
         down(x, y) { const s = FRS; if (s.dead) return; s.dn = 1; s.cn = 0; s.tr = [{ x, y, t: performance.now() / 1000 }]; },
         move(x, y) { const s = FRS; if (!s.dn || s.dead) return; const now = performance.now() / 1000, p = s.tr[s.tr.length - 1]; s.tr.push({ x, y, t: now }); if (s.tr.length > 8) s.tr.shift();
           if (!p) return; const dx = x - p.x, dy = y - p.y, L = Math.hypot(dx, dy); if (L < 1 || L / Math.max(now - p.t, 0.001) / s.W < 0.9) return; const a = Math.atan2(dy, dx);
@@ -2683,7 +2895,7 @@
         if (s.bn) { const tx = t("rBB2").replace("{n}", fa(s.lv)); c.globalAlpha = Math.min(1, s.bn * 2); c.font = "bold " + W * 0.1 + "px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
           c.lineWidth = W * 0.014; c.strokeStyle = "#2a0f5a"; c.fillStyle = "#ffd23f"; c.strokeText(tx, W / 2, H * 0.5); c.fillText(tx, W / 2, H * 0.5); c.globalAlpha = 1; }
       }
-      REC.push({ id: "r_bricks", icon: "icon_r_bricks.png", emoji: "🧱", nameKey: "rBB1", init: bb_init, step: bb_step, draw: bb_draw,
+      REC.push({ id: "r_bricks", icon: "icon_r_bricks.webp", emoji: "🧱", nameKey: "rBB1", init: bb_init, step: bb_step, draw: bb_draw,
         down(x, y) { const s = BRK; if (s.over) return; s.dn = 1; s.px = Math.max(0, Math.min(s.W, x));
           if (s.stk) { s.stk = 0; const a = (Math.random() - 0.5) * 0.6, sp = bb_sp(); s.bl[0].vx = sp * Math.sin(a); s.bl[0].vy = -sp * Math.cos(a); } },
         move(x, y) { const s = BRK; if (s.dn && !s.over) s.px = Math.max(0, Math.min(s.W, x)); },
@@ -2755,7 +2967,7 @@
         c.font = "bold " + W * 0.06 + "px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#fff38a"; s.tx.forEach((q) => { c.globalAlpha = Math.min(1, q.l * 2); c.fillText("+" + fa(q.n), q.x, q.y); });
         c.globalAlpha = 1; c.restore(); for (let i = 0; i < s.li; i++) sp_ship(c, W * 0.06 + i * W * 0.07, H * 0.1, W * 0.045, s.T);
       }
-      REC.push({ id: "r_shooter", icon: "icon_r_shooter.png", emoji: "🚀", nameKey: "rSS1", init: sp_init, step: sp_step, draw: sp_draw,
+      REC.push({ id: "r_shooter", icon: "icon_r_shooter.webp", emoji: "🚀", nameKey: "rSS1", init: sp_init, step: sp_step, draw: sp_draw,
         down(x, y) { const s = SPS; s.dn = 1; s.lx = x; s.ly = y; },
         move(x, y) { const s = SPS; if (!s.dn || s.over) return; const w = s.W * 0.06; s.x = Math.max(w, Math.min(s.W - w, s.x + x - s.lx)); s.y = Math.max(s.H * 0.15, Math.min(s.H - w * 1.2, s.y + y - s.ly)); s.lx = x; s.ly = y; },
         up() { SPS.dn = 0; } });
@@ -2805,7 +3017,7 @@
         s.tx.forEach((q) => { const [x, y] = P(q.gx, q.gy); c.globalAlpha = Math.min(1, q.l * 2); c.fillText("+" + fa(2), x - s.cx, y - s.cy - W * 0.08 - (0.8 - q.l) * W * 0.1); }); c.globalAlpha = 1;
         if (!s.st) { c.fillStyle = "rgba(255,255,255,.92)"; c.font = "bold " + W * 0.065 + "px sans-serif"; c.fillText(S.lang === "en" ? "Tap to start" : "بزن تا شروع کنی", W / 2, H * 0.3); }
       }
-      REC.push({ id: "r_zigzag", icon: "icon_r_zigzag.png", emoji: "💎", nameKey: "rZZ1", init: zg_init, step: zg_step, draw: zg_draw,
+      REC.push({ id: "r_zigzag", icon: "icon_r_zigzag.webp", emoji: "💎", nameKey: "rZZ1", init: zg_init, step: zg_step, draw: zg_draw,
         down() { const s = ZGZ; if (!s.st) { s.st = 1; return; } if (s.over) return; s.dir ^= 1; sfx.tap(); }, move() {}, up() {} });
       /* r_piano: Piano Tiles — 4 columns, rows of H/4 scroll down; row i top on screen = H-(i+1)*rh+off */
       const PNO = { MEL: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0, 4, 4, 3, 3, 2, 2, 1, 4, 4, 3, 3, 2, 2, 1], HZ: [523.25, 587.33, 659.25, 698.46, 783.99, 880] };
@@ -2832,7 +3044,7 @@
       function pn_draw(c, W, H) { const s = PNO; if (s.H && s.H !== H) s.off *= H / s.H; s.W = W; s.H = H; const r0 = s.rows[0]; r0.lbl = s.st ? "" : S.lang === "en" ? "Start" : "شروع";
         pn_board(c, W, H, s.off, (i) => s.rows[i], s.T);
         s.rp.forEach((q) => { const a = 1 - q.t / 0.45; c.strokeStyle = `rgba(110,160,255,${a})`; c.lineWidth = W * 0.012 * a + 1; c.beginPath(); c.arc(q.x, q.y, W * 0.05 + q.t * W * 0.45, 0, 7); c.stroke(); }); pn_hud(c, W, H); }
-      REC.push({ id: "r_piano", icon: "icon_r_piano.png", emoji: "🎹", nameKey: "rPT1", init: pn_init, step: pn_step, draw: pn_draw,
+      REC.push({ id: "r_piano", icon: "icon_r_piano.webp", emoji: "🎹", nameKey: "rPT1", init: pn_init, step: pn_step, draw: pn_draw,
         down(x, y) { const s = PNO; if (s.over) return; const rh = s.H / 4, cw = s.W / 4, i = Math.floor((s.H + s.off - y) / rh), col = Math.max(0, Math.min(3, Math.floor(x / cw))), r = s.rows[i];
           if (!r || i < s.ni) return;
           if (col === r.c) { if (i !== s.ni) return; r.hit = 1; s.ni++; pn_note(); s.hits++; s.st = 1; rcAdd(1); s.rp.push({ x: (col + 0.5) * cw, y: H0(i), t: 0 }); pn_gen(); }
@@ -2901,7 +3113,7 @@
         if (s.dead && s.kind === "w") { const x = (P.x + 0.5) * u, y = H - (P.r - s.cam + 0.5) * u; for (let k = 0; k < 3; k++) { const t = s.dt0 * 1.4 - k * 0.2; if (t <= 0 || t > 1) continue; c.strokeStyle = `rgba(255,255,255,${1 - t})`; c.lineWidth = 3; c.beginPath(); c.ellipse(x, y, u * (0.2 + t * 0.7), u * (0.1 + t * 0.35), 0, 0, 7); c.stroke(); } }
         const g = c.createLinearGradient(0, 0, 0, H * 0.12); g.addColorStop(0, "rgba(10,12,25,.4)"); g.addColorStop(1, "rgba(10,12,25,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H * 0.12); }
       function cx_draw(c, W, H) { CRX.W = W; CRX.H = H; cx_scene(c, CRX); }
-      REC.push({ id: "r_crossy", icon: "icon_r_crossy.png", emoji: "🐔", nameKey: "rCR1", init: cx_init, step: cx_step, draw: cx_draw,
+      REC.push({ id: "r_crossy", icon: "icon_r_crossy.webp", emoji: "🐔", nameKey: "rCR1", init: cx_init, step: cx_step, draw: cx_draw,
         down(x, y) { CRX.sx = x; CRX.sy = y; CRX.dn = 1; }, move() {},
         up(x, y) { const s = CRX; if (!s.dn) return; s.dn = 0; const dx = x - s.sx, dy = y - s.sy; if (Math.max(Math.abs(dx), Math.abs(dy)) < s.W * 0.06) cx_hop(s, 0, 1);
           else if (Math.abs(dx) > Math.abs(dy)) cx_hop(s, dx > 0 ? 1 : -1, 0); else cx_hop(s, 0, dy > 0 ? -1 : 1); } });
@@ -2935,7 +3147,7 @@
         s.sg.forEach((b, i) => { const y = G - (i + s.off) * sh; if (y > 0) tm_seg(c, cx, y, tw, sh, b, W); });
         s.fly.forEach((f) => { c.save(); c.translate(cx + f.x, G - sh / 2 + f.y); c.rotate(f.r); tm_seg(c, 0, sh / 2, tw, sh, f.b, W); c.fillStyle = "#e0b77a"; c.beginPath(); c.ellipse(0, -sh / 2, tw / 2, sh * 0.12, 0, 0, 7); c.fill();
           c.strokeStyle = "#b8874a"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, -sh / 2, tw / 4, sh * 0.06, 0, 0, 7); c.stroke(); c.restore(); });
-        const px = cx + s.side * (tw / 2 + W * 0.1), ph = H * 0.15, img = document.querySelector('img[src^="mascot_blue.png"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.5;
+        const px = cx + s.side * (tw / 2 + W * 0.1), ph = H * 0.15, img = document.querySelector('img[src^="mascot_blue.webp"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.5;
         c.save(); c.translate(px, G); if (s.kind === "b") c.scale(1.3, 0.3); if (s.kind === "z") c.rotate(-s.side * Math.min(1, s.dt0 * 2) * 0.25); if (s.side > 0) c.scale(-1, 1);
         if (ok) c.drawImage(img, -pw / 2, -ph, pw, ph);
         else { c.fillStyle = "#33415c"; c.fillRect(-pw * 0.3, -ph * 0.35, pw * 0.25, ph * 0.35); c.fillRect(pw * 0.05, -ph * 0.35, pw * 0.25, ph * 0.35); c.fillStyle = "#d33a2c"; c.fillRect(-pw * 0.35, -ph * 0.72, pw * 0.7, ph * 0.4);
@@ -2946,7 +3158,7 @@
         c.fillStyle = "#b07a3e"; s.pt.forEach((p) => c.fillRect(p.x, p.y, W * 0.012, W * 0.008)); c.restore();
         const bw = W * 0.6, bx = (W - bw) / 2, by = H * 0.2, bh = H * 0.025; c.fillStyle = "rgba(0,0,0,.25)"; c.fillRect(bx - 3, by - 3, bw + 6, bh + 6); c.fillStyle = s.t < 0.25 ? "#ff4d4d" : "#ffcc33"; c.fillRect(bx, by, bw * s.t, bh); }
       function tm_draw(c, W, H) { TMB.W = W; TMB.H = H; tm_scene(c, TMB); }
-      REC.push({ id: "r_timber", icon: "icon_r_timber.png", emoji: "🪓", nameKey: "rTM1", init: tm_init, step: tm_step, draw: tm_draw,
+      REC.push({ id: "r_timber", icon: "icon_r_timber.webp", emoji: "🪓", nameKey: "rTM1", init: tm_init, step: tm_step, draw: tm_draw,
         down(x) { tm_chop(TMB, x < TMB.W / 2 ? -1 : 1); }, move() {}, up() {} });
       /* r_stick: Stick Hero — pillars in world x, top at .66H; camera keeps the current pillar's left edge at .15W; stick grows at .9H/s, falls right in 300ms */
       const SBG = {};
@@ -2975,7 +3187,7 @@
           for (let x = 0; x <= W + 1; x += W / 40) { const u = (x + cam * k) / W; c.lineTo(x, b - a * (0.55 + 0.3 * Math.sin(u * (4 + L) + L * 2) + 0.15 * Math.sin(u * (11 + 2 * L) + L))); } c.lineTo(W, H); c.fill(); }); }
       function sb_pil(c, x, w, top, W, H) { const r = Math.min(8, w * 0.2); c.fillStyle = "#1f1636"; c.beginPath(); c.moveTo(x, H); c.lineTo(x, top + r); c.quadraticCurveTo(x, top, x + r, top); c.lineTo(x + w - r, top); c.quadraticCurveTo(x + w, top, x + w, top + r); c.lineTo(x + w, H); c.fill();
         const tw = W * 0.03; c.fillStyle = "#ff3b4d"; c.fillRect(x + w / 2 - tw / 2, top, tw, tw * 0.5); }
-      function sb_hero(c, x, y, H, r, bob) { const ph = H * 0.09, img = document.querySelector('img[src^="mascot_blue.png"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.55;
+      function sb_hero(c, x, y, H, r, bob) { const ph = H * 0.09, img = document.querySelector('img[src^="mascot_blue.webp"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.55;
         c.save(); c.translate(x, y - ph / 2 - bob); c.rotate(r); c.translate(0, ph / 2);
         if (ok) c.drawImage(img, -pw / 2, -ph, pw, ph);
         else { c.fillStyle = "#15121f"; c.fillRect(-pw * 0.35, -ph * 0.7, pw * 0.7, ph * 0.7); c.beginPath(); c.arc(0, -ph * 0.78, pw * 0.38, 0, 7); c.fill(); c.fillStyle = "#e23b4a"; c.fillRect(-pw * 0.4, -ph * 0.86, pw * 0.8, ph * 0.08); c.fillStyle = "#fff"; c.fillRect(pw * 0.05, -ph * 0.8, pw * 0.2, ph * 0.04); }
@@ -2988,7 +3200,7 @@
         if (s.mt > 0) { c.globalAlpha = Math.min(1, s.mt * 2); c.fillStyle = "#fff"; c.font = `bold ${H * 0.05}px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
           c.shadowColor = "rgba(0,0,0,.35)"; c.shadowBlur = 8; c.fillText(s.msg, W / 2, H * 0.28 - (1.2 - s.mt) * H * 0.04); c.shadowBlur = 0; c.globalAlpha = 1; } }
       function sb_draw(c, W, H) { SBG.W = W; SBG.H = H; sb_scene(c, SBG); }
-      REC.push({ id: "r_stick", icon: "icon_r_stick.png", emoji: "🥢", nameKey: "rSB1", init: sb_init, step: sb_step, draw: sb_draw,
+      REC.push({ id: "r_stick", icon: "icon_r_stick.webp", emoji: "🥢", nameKey: "rSB1", init: sb_init, step: sb_step, draw: sb_draw,
         down() { if (SBG.ph === "idle") { SBG.ph = "grow"; tone(300, 0.08, "sine", 0.06, 360); } }, move() {}, up() { if (SBG.ph === "grow") { SBG.ph = "rot"; SBG.t = 0; } } });
       /* r_rope: Rope Swing — world x, anchors .12-.38H every .35-.6W; hero centre (x,y), camera keeps hero at .35W; gravity 1.8H/s², lava floor .92H, 1 m = .1W */
       const RPS = {};
@@ -3022,7 +3234,7 @@
         const ly = H * 0.92, lg = c.createLinearGradient(0, ly - H * 0.1, 0, ly); lg.addColorStop(0, "rgba(255,120,0,0)"); lg.addColorStop(1, "rgba(255,120,0,.6)"); c.fillStyle = lg; c.fillRect(0, ly - H * 0.1, W, H * 0.1);
         c.fillStyle = "#5a2a1a"; c.beginPath(); c.moveTo(0, H); const sw = W * 0.04; for (let x = -((cm % sw) + sw) % sw; x < W + sw; x += sw) { c.lineTo(x, ly); c.lineTo(x + sw / 2, ly - H * 0.025); c.lineTo(x + sw, ly); } c.lineTo(W, H); c.fill();
         const lv = c.createLinearGradient(0, ly, 0, H); lv.addColorStop(0, "#ffb020"); lv.addColorStop(1, "#d8260e"); c.fillStyle = lv; c.fillRect(0, ly + H * 0.008, W, H); }
-      function rp_hero(c, x, y, H, r) { const ph = H * 0.09, img = document.querySelector('img[src^="mascot_red.png"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.6;
+      function rp_hero(c, x, y, H, r) { const ph = H * 0.09, img = document.querySelector('img[src^="mascot_red.webp"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.6;
         c.save(); c.translate(x, y); c.rotate(r);
         if (ok) c.drawImage(img, -pw / 2, -ph / 2, pw, ph); else { c.fillStyle = "#ff3b4d"; c.beginPath(); c.arc(0, 0, ph * 0.4, 0, 7); c.fill(); }
         c.restore(); }
@@ -3037,7 +3249,7 @@
           rp_hero(c, hx, hy, H, Math.max(-1, Math.min(1, s.vx / (H * 2))) * 0.7); }
         s.pt.forEach((p) => { c.globalAlpha = 1 - p.t / 0.8; c.fillStyle = p.col; c.fillRect(p.x - cm - 2.5, p.y - 2.5, 5, 5); }); c.globalAlpha = 1; }
       function rp_draw(c, W, H) { RPS.W = W; RPS.H = H; rp_scene(c, RPS); }
-      REC.push({ id: "r_rope", icon: "icon_r_rope.png", emoji: "🪢", nameKey: "rRP1", init: rp_init, step: rp_step, draw: rp_draw,
+      REC.push({ id: "r_rope", icon: "icon_r_rope.webp", emoji: "🪢", nameKey: "rRP1", init: rp_init, step: rp_step, draw: rp_draw,
         down() { RPS.hold = 1; if (RPS.ph === "fly" && !RPS.rope) rp_hook(RPS); }, move() {}, up() { RPS.hold = 0; if (RPS.ph === "dead") return; if (RPS.ph === "hang") RPS.ph = "fly"; RPS.rope = null; } });
       /* r_neon: Neon Dash — auto-runner; world x, cam = distance, cube b=.07W at screen .25W, floor F=.72H; jump -1.45H/s, g 4.2H/s² */
       const NDS = {};
@@ -3092,7 +3304,7 @@
         for (const p of s.pt) { c.globalAlpha = 1 - p.t / 0.8; c.save(); c.translate(p.x - cm, p.y); c.rotate(p.r); c.fillRect(-b * 0.12, -b * 0.12, b * 0.24, b * 0.24); c.restore(); }
         c.restore(); if (s.fl > 0) { c.fillStyle = `rgba(255,255,255,${s.fl * 0.6})`; c.fillRect(0, 0, W, H); } }
       function nd_draw(c, W, H) { NDS.W = W; NDS.H = H; nd_scene(c, NDS); }
-      REC.push({ id: "r_neon", icon: "icon_r_neon.png", emoji: "🟦", nameKey: "rND1", price: 300, init: nd_init, step: nd_step, draw: nd_draw,
+      REC.push({ id: "r_neon", icon: "icon_r_neon.webp", emoji: "🟦", nameKey: "rND1", price: 300, init: nd_init, step: nd_step, draw: nd_draw,
         down() { NDS.hold = 1; if (NDS.ph === "run" && NDS.gr) nd_jump(NDS, 1); }, move() {}, up() { NDS.hold = 0; } });
       /* r_pinball: Pinball — table under HUD (T=.14H), arch top; ball r .028W, g .9H/s², 4 substeps; flippers pivot .3W/.7W y .86H len .2W; plunger lane x .87–.96W */
       const PNB = {};
@@ -3151,14 +3363,14 @@
         if (s.b) { const b = s.b, bg = c.createRadialGradient(b.x - r * 0.35, b.y - r * 0.35, r * 0.1, b.x, b.y, r); bg.addColorStop(0, "#fff"); bg.addColorStop(0.45, "#c9ced8"); bg.addColorStop(1, "#5d6472"); c.fillStyle = bg; c.beginPath(); c.arc(b.x, b.y, r, 0, 6.283); c.fill(); }
         for (let i = 0; i < 3; i++) { c.fillStyle = i < s.balls ? "#e6e9f0" : "rgba(255,255,255,.2)"; c.beginPath(); c.arc(W * (0.08 + i * 0.045), H * 0.975, W * 0.014, 0, 6.283); c.fill(); } }
       function pb_draw(c, W, H) { pb_scene(c, PNB); }
-      REC.push({ id: "r_pinball", icon: "icon_r_pinball.png", emoji: "🎰", nameKey: "rPB1", price: 500, init: pb_init, step: pb_step, draw: pb_draw,
+      REC.push({ id: "r_pinball", icon: "icon_r_pinball.webp", emoji: "🎰", nameKey: "rPB1", price: 500, init: pb_init, step: pb_step, draw: pb_draw,
         down(x) { const s = PNB; if (s.ov) return; s.fl[x < s.W / 2 ? 0 : 1].n++; if (s.b && s.ph === "lane" && Math.abs(s.b.vy) < s.H * 0.1) { s.b.vy = -s.H * (1.25 + 0.75 * (1 - Math.abs(s.pw - 1))); s.ph = "play"; if (s.fresh) { s.sv = 5; s.fresh = 0; } pb_snd(300); haptic("medium"); } else pb_snd(220); },
         move() {}, up(x) { const f = PNB.fl, i = x < PNB.W / 2 ? 0 : 1; if (f[i].n > 0) f[i].n--; else if (f[1 - i].n > 0) f[1 - i].n--; } });
       /* r_hill: Hill Climb — terrain = sines sampled every .05W (amp grows w/ distance); chassis rigid body + 2 spring wheels; 1 m = .1W; fuel 30u drains 1/s, ⛽ every 250 m; coin arcs every 60 m */
       const HCL = {}, HC_O = [-0.085, 0.085];
       function hc_r(s, i) { const d = i * 0.05, A = s.H * (0.05 + Math.min(0.17, d * 0.004)) * Math.min(1, Math.max(0, d - 1) / 3); return s.H * 0.66 - A * (Math.sin(d * 1.1) + 0.55 * Math.sin(d * 2.7 + 1) + 0.25 * Math.sin(d * 5.3 + 2)); }
       function hc_g(s, x) { const st = s.W * 0.05, i = Math.floor(x / st), f = x / st - i; return hc_r(s, i) * (1 - f) + hc_r(s, i + 1) * f; }
-      function hc_mk(W, H) { const s = { W, H, x0: W * 0.5, x: W * 0.5, vx: 0, vy: 0, a: 0, w: 0, n: [0, 0], fuel: 30, coins: new Set(), cans: new Set(), best: 0, air: 0, gnd: 0, wc: [0, 0], stop: 0, spin: 0, t: 0, ov: 0, done: 0, pop: 0, dead: 0, img: document.querySelector('img[src^="mascot_blue.png"]') };
+      function hc_mk(W, H) { const s = { W, H, x0: W * 0.5, x: W * 0.5, vx: 0, vy: 0, a: 0, w: 0, n: [0, 0], fuel: 30, coins: new Set(), cans: new Set(), best: 0, air: 0, gnd: 0, wc: [0, 0], stop: 0, spin: 0, t: 0, ov: 0, done: 0, pop: 0, dead: 0, img: document.querySelector('img[src^="mascot_blue.webp"]') };
         s.y = hc_g(s, s.x) - W * 0.1; s.cy = s.y - H * 0.55; return s; }
       function hc_init(W, H) { for (const k in HCL) delete HCL[k]; Object.assign(HCL, hc_mk(W, H)); }
       function hc_coin(s, gi, i) { const x = s.x0 + gi * s.W * 6 + s.W * 3 + i * s.W * 0.07; return [x, hc_g(s, x) - s.W * 0.09 - Math.sin((i / 4) * Math.PI) * s.W * 0.06]; }
@@ -3208,10 +3420,10 @@
         c.font = `${H * 0.022}px sans-serif`; c.textAlign = "left"; c.fillText("⛽", W * 0.41, H * 0.17);
         if (s.pop > 0) { c.globalAlpha = Math.min(1, s.pop * 2); c.font = `800 ${W * 0.09}px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif`; c.textAlign = "center"; c.fillStyle = "#ffd84a"; c.strokeStyle = "#2a0f45"; c.lineWidth = 5; c.strokeText(t("rHCF"), W / 2, H * 0.32); c.fillText(t("rHCF"), W / 2, H * 0.32); c.globalAlpha = 1; } }
       function hc_draw(c, W, H) { hc_scene(c, HCL); }
-      REC.push({ id: "r_hill", icon: "icon_r_hill.png", emoji: "🚙", nameKey: "rHC1", price: 500, init: hc_init, step: hc_step, draw: hc_draw,
+      REC.push({ id: "r_hill", icon: "icon_r_hill.webp", emoji: "🚙", nameKey: "rHC1", price: 500, init: hc_init, step: hc_step, draw: hc_draw,
         down(x) { if (!HCL.dead) HCL.n[x < HCL.W / 2 ? 0 : 1]++; }, move() {}, up(x) { const n = HCL.n, i = x < HCL.W / 2 ? 0 : 1; if (n[i] > 0) n[i]--; else if (n[1 - i] > 0) n[1 - i]--; } });
       const ZMB = {}, ZMB_T = { w: [2, 0.12, 0.045, 1, "#8f86a6"], r: [1, 0.25, 0.04, 2, "#a08fb5"], t: [8, 0.08, 0.075, 5, "#6c6288"] };
-      function zb_mk(W, H) { const s = { W, H, AW: W * 2, AH: H * 2, x: W, y: H, a: 0, hp: 5, inv: 0, t: 0, fire: 0.3, z: [], b: [], fx: [], g: [], pu: [], wave: 1, ban: 1.6, sp: 1, put: 12, tri: 0, spd: 0, j: null, dead: 0, ov: 0, done: 0, kx: 0, ky: 0, cx: 0, cy: 0, obs: [], img: document.querySelector('img[src^="mascot_blue.png"]') };
+      function zb_mk(W, H) { const s = { W, H, AW: W * 2, AH: H * 2, x: W, y: H, a: 0, hp: 5, inv: 0, t: 0, fire: 0.3, z: [], b: [], fx: [], g: [], pu: [], wave: 1, ban: 1.6, sp: 1, put: 12, tri: 0, spd: 0, j: null, dead: 0, ov: 0, done: 0, kx: 0, ky: 0, cx: 0, cy: 0, obs: [], img: document.querySelector('img[src^="mascot_blue.webp"]') };
         for (let i = 0; i < 14; i++) { const k = i % 3, x = W * (0.15 + Math.random() * 1.7), y = H * (0.1 + Math.random() * 1.8); if (Math.hypot(x - s.x, y - s.y) > W * 0.25) s.obs.push({ k, x, y, r: W * (k === 0 ? 0.06 + Math.random() * 0.03 : k === 1 ? 0.06 : 0.018) }); }
         zb_cam(s); return s; }
       function zb_cam(s) { s.cx = Math.max(0, Math.min(s.AW - s.W, s.x - s.W / 2)); s.cy = Math.max(0, Math.min(s.AH - s.H, s.y - s.H / 2)); }
@@ -3263,7 +3475,7 @@
         if (s.ban) { c.globalAlpha = Math.min(1, s.ban * 2); c.textAlign = "center"; c.font = `900 ${W * 0.1}px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif`; c.fillStyle = "#ffe14d"; c.strokeStyle = "#2a0f45"; c.lineWidth = 6; const tx = t("rZBW").replace("{n}", fa(s.wave)); c.strokeText(tx, W / 2, H * 0.3); c.fillText(tx, W / 2, H * 0.3); c.globalAlpha = 1; }
         if (s.j) { c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 3; c.beginPath(); c.arc(s.j.ox, s.j.oy, W * 0.1, 0, 6.283); c.stroke(); const dx = s.j.x - s.j.ox, dy = s.j.y - s.j.oy, d = Math.hypot(dx, dy), m = Math.min(d, W * 0.1) / (d || 1); c.fillStyle = "rgba(255,255,255,.45)"; c.beginPath(); c.arc(s.j.ox + dx * m, s.j.oy + dy * m, W * 0.04, 0, 6.283); c.fill(); } }
       function zb_draw(c, W, H) { zb_scene(c, ZMB); }
-      REC.push({ id: "r_zombie", icon: "icon_r_zombie.png", emoji: "🧟", nameKey: "rZB1", price: 800, init: zb_init, step: zb_step, draw: zb_draw,
+      REC.push({ id: "r_zombie", icon: "icon_r_zombie.webp", emoji: "🧟", nameKey: "rZB1", price: 800, init: zb_init, step: zb_step, draw: zb_draw,
         down(x, y) { if (!ZMB.dead) ZMB.j = { ox: x, oy: y, x, y }; }, move(x, y) { if (ZMB.j) { ZMB.j.x = x; ZMB.j.y = y; } }, up() { ZMB.j = null; } });
       const TNL = {}, TNL_P = Math.PI / 3, tl_md = (n) => ((n % 6) + 6) % 6, tl_rn = (i) => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
       function tl_mk(W, H) { const s = { W, H, f: Math.min(W * 0.5, H * 0.42), cx: W * 0.5, cy: H * 0.48, R: 0, t: 0, v: 8, d: 0, nx: 0, obs: [], fx: [], sh: [], st: [], sp: [], px: null, bank: 0, dead: 0, ov: 0, done: 0, fl: 0, snap: null };
@@ -3314,7 +3526,7 @@
         if (!s.dead) tl_scene(c, s); else { if (!s.snap) { tl_scene(c, s); const o = document.createElement("canvas"); o.width = c.canvas.width; o.height = c.canvas.height; o.getContext("2d").drawImage(c.canvas, 0, 0); s.snap = o; }
           c.fillStyle = "#000"; c.fillRect(0, 0, W, H); for (const h of s.sh) { c.save(); c.translate(h.cx + h.x, h.cy + h.y); c.rotate(h.r); c.translate(-h.cx, -h.cy); tl_poly(c, h.p); c.clip(); c.drawImage(s.snap, 0, 0, W, H); c.restore(); } }
         if (s.fl > 0) { c.fillStyle = `rgba(255,255,255,${s.fl})`; c.fillRect(0, 0, W, H); } }
-      REC.push({ id: "r_tunnel", icon: "icon_r_tunnel.png", emoji: "🌀", nameKey: "rTN1", price: 1200, init: tl_init, step: tl_step, draw: tl_draw,
+      REC.push({ id: "r_tunnel", icon: "icon_r_tunnel.webp", emoji: "🌀", nameKey: "rTN1", price: 1200, init: tl_init, step: tl_step, draw: tl_draw,
         down(x) { if (!TNL.dead) TNL.px = x; }, move(x) { if (TNL.px !== null && !TNL.dead) { const d = (x - TNL.px) * 0.012; TNL.R += d; TNL.bank = Math.max(-0.5, Math.min(0.5, TNL.bank + d * 2)); TNL.px = x; } }, up() { TNL.px = null; } });
       /* ---- end record games ---- */
       bind("b1P", () => { ac(); sfx.tap(); tutGate(() => { G.loc = false; show("diff"); }); });
@@ -5863,24 +6075,24 @@
       /* ---------- game registry entries ---------- */
       const ALL = ["solo", "local", "online"];
       GAMES.push(
-        { id: "sheriff", icon: "icon_sheriff.png", emoji: "🤠", nameKey: "g1", pickKey: "picked", cls: "", modes: ALL,
+        { id: "sheriff", icon: "icon_sheriff.webp", emoji: "🤠", nameKey: "g1", pickKey: "picked", cls: "", modes: ALL,
           start() {},
           first(mode) { mode === "solo" ? soloRound() : mode === "local" ? locRound() : hostRound(); },
           recv: { round: (m) => beginRound(m.fireAt - G.off), tap: (m) => { if (G.host && G.taps && !("g" in G.taps)) { G.taps.g = m.ms; check(); } }, res: (m) => applyRes(m) } },
-        { id: "penalty", icon: "icon_penalty.png", emoji: "⚽", nameKey: "g2", pickKey: "pickedP", cls: "x-pk", modes: ALL,
+        { id: "penalty", icon: "icon_penalty.webp", emoji: "⚽", nameKey: "g2", pickKey: "pickedP", cls: "x-pk", modes: ALL,
           start() { pkStart(); },
           first() { pkKick(0); },
           recv: { pkick: (m) => { if (!G.host) pkKick(m.k); }, pshot: (m) => { if (m.k === PK.k) pkShot({ tx: m.tx, ty: m.ty, p: m.power }, false); },
             pzone: (m) => { if (G.host && m.k === PK.k && PK.zone == null) PK.zone = m.zone; }, pres: (m) => { if (!G.host) pkRes(m); } } },
-        { id: "hockey", icon: "icon_hockey.png", emoji: "🏒", nameKey: "g3", pickKey: "pickedH", cls: "x-hk", modes: ALL,
+        { id: "hockey", icon: "icon_hockey.webp", emoji: "🏒", nameKey: "g3", pickKey: "pickedH", cls: "x-hk", modes: ALL,
           start() { hkStart(); },
           first(mode) { mode === "solo" ? hkGo(true) : mode === "local" ? hkGo() : hkScore(null); },
           recv: { hk: (m) => hkRecv(m), hgoal: () => { if (G.host) hkScore("h"); }, hsc: (m) => hkApply(m), hpause: (m) => hkPause(m.on, true) } },
-        { id: "bomb", icon: "icon_bomb.png", emoji: "💣", nameKey: "g4", pickKey: "pickedB", cls: "x-bomb", modes: ALL,
+        { id: "bomb", icon: "icon_bomb.webp", emoji: "💣", nameKey: "g4", pickKey: "pickedB", cls: "x-bomb", modes: ALL,
           start() { bombLoop(Bm.id); },
           first(mode) { mode === "online" ? hostBomb() : bombRound(); },
           recv: { bround: (m) => beginBomb(!m.hf, m.fuse), bomb: () => bGot(), boom: (m) => bBoom(!m.hl) } },
-        { id: "c4", icon: "icon_connect4.png", emoji: "🟣", nameKey: "g5", pickKey: "pickedC", cls: "x-c4", modes: ALL,
+        { id: "c4", icon: "icon_connect4.webp", emoji: "🟣", nameKey: "g5", pickKey: "pickedC", cls: "x-c4", modes: ALL,
           start() { c4Start(); },
           first() { c4Nop(); },
           recv: { c4: (m) => c4Recv(m) } }
@@ -6013,7 +6225,7 @@
       });
       const pwUp = (e) => { const s = PW.pid[e.pointerId]; if (s && PW.p[s.p]) PW.p[s.p].jx = PW.p[s.p].jy = 0; delete PW.pid[e.pointerId]; };
       pwc.addEventListener("pointerup", pwUp); pwc.addEventListener("pointercancel", pwUp);
-      GAMES.push({ id: "paint", icon: "icon_paint.png", emoji: "🎨", nameKey: "g6", pickKey: "pickedPW", cls: "x-pw", modes: ["solo", "local"], start() { pwStart(); }, first() { pwGo(); } });
+      GAMES.push({ id: "paint", icon: "icon_paint.webp", emoji: "🎨", nameKey: "g6", pickKey: "pickedPW", cls: "x-pw", modes: ["solo", "local"], start() { pwStart(); }, first() { pwGo(); } });
 
       /* ---------- hungry hippos: tap to lunge and eat marbles; most eaten when they run out takes the round, best of 3 ---------- */
       const HP = { id: 0, W: 1, H: 1, m: [], h: [], fl: [], bp: 0 };
@@ -6131,7 +6343,7 @@
         })(now());
       }
       hpc.addEventListener("pointerdown", (e) => { ac(); hpLunge(G.mode === "local" && e.clientY < HP.H / 2 ? 1 : 0); });
-      GAMES.push({ id: "hippo", icon: "icon_hippo.png", emoji: "🦛", nameKey: "g7", pickKey: "pickedHP", cls: "x-hp", modes: ["solo", "local"], start() { hpStart(); }, first() { hpGo(); } });
+      GAMES.push({ id: "hippo", icon: "icon_hippo.webp", emoji: "🦛", nameKey: "g7", pickKey: "pickedHP", cls: "x-hp", modes: ["solo", "local"], start() { hpStart(); }, first() { hpGo(); } });
 
       /* ---------- spin war: steer a slippery saw blade, knock the other out of a shrinking arena; best of 3 ---------- */
       const SW = { id: 0, W: 1, H: 1, b: [], t0: 0, R: 1, cl: 0, ptr: {}, be: 0 };
@@ -6226,7 +6438,7 @@
         b.ax = dx / 60; b.ay = dy / 60; });
       const swUp = (e) => { const p = SW.ptr[e.pointerId]; if (!p) return; delete SW.ptr[e.pointerId]; const b = SW.b[p.i]; if (b) { b.ax = 0; b.ay = 0; } };
       swc.addEventListener("pointerup", swUp); swc.addEventListener("pointercancel", swUp);
-      GAMES.push({ id: "spin", icon: "icon_spin.png", emoji: "🪚", nameKey: "g8", pickKey: "pickedSW", cls: "x-sw", modes: ["solo", "local"], start() { swStart(); }, first() { swGo(); } });
+      GAMES.push({ id: "spin", icon: "icon_spin.webp", emoji: "🪚", nameKey: "g8", pickKey: "pickedSW", cls: "x-sw", modes: ["solo", "local"], start() { swStart(); }, first() { swGo(); } });
 
       /* ---------- skull bubbles: take turns popping bubbles in your own half; pop a skull and lose the round; best of 3 ---------- */
       const BB = { id: 0, W: 1, H: 1, b: [[], []], turn: 0, first: 0, bg: [], sk: null };
@@ -6301,7 +6513,7 @@
         ac(); if (G.st !== "bb") return; const who = G.mode === "local" && e.clientY < BB.H / 2 ? 1 : 0; if (who !== BB.turn) return;
         const g = bgeoB(); BB.b[who].forEach((b, n) => { if (b.pop) return; const [x, y] = bbPos(who, n, g); if (Math.hypot(e.clientX - x, e.clientY - y) < g.r * 1.15 && G.st === "bb" && BB.turn === who) bbPop(who, n); });
       });
-      GAMES.push({ id: "bubbles", icon: "icon_bubbles.png", emoji: "💀", nameKey: "g9", pickKey: "pickedBB", cls: "x-bb", modes: ["solo", "local"], start() { bbStart(); }, first() { bbGo(); } });
+      GAMES.push({ id: "bubbles", icon: "icon_bubbles.webp", emoji: "💀", nameKey: "g9", pickKey: "pickedBB", cls: "x-bb", modes: ["solo", "local"], start() { bbStart(); }, first() { bbGo(); } });
 
       /* ---------- animal stack: take turns dropping a swinging animal onto the tower; topple it and lose the round; best of 3 ---------- */
       const ST = { id: 0, W: 1, H: 1, u: 1, gy: 1, tw: [], cur: null, drop: null, fall: [], turn: 0, first: 0, cam: 0, bot: null, cl: [], sq: 0 };
@@ -6396,7 +6608,7 @@
       }
       function stLoop(id) { let lt = now(); (function f() { if (id !== ST.id || G.game !== "stack" || !$("duel").classList.contains("on")) return; const tn = now(), dt = Math.min(0.05, (tn - lt) / 1000); lt = tn; stStep(dt); stDraw(); requestAnimationFrame(f); })(); }
       stc.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "st") return; stDrop(G.mode === "local" && e.clientY < ST.H / 2 ? 1 : 0); });
-      GAMES.push({ id: "stack", icon: "icon_stack.png", emoji: "🐮", nameKey: "g10", pickKey: "pickedST", cls: "x-st", modes: ["solo", "local"], start() { stStart(); }, first() { stGo(); } });
+      GAMES.push({ id: "stack", icon: "icon_stack.webp", emoji: "🐮", nameKey: "g10", pickKey: "pickedST", cls: "x-st", modes: ["solo", "local"], start() { stStart(); }, first() { stGo(); } });
 
       /* ---------- dots & boxes: 5x5 boxes, draw a line per turn, close a box to claim it and go again; most boxes wins; best of 3 ---------- */
       const DB = { id: 0, W: 1, H: 1, cs: 1, ox: 0, oy: 0, e: [], b: [], turn: 0, first: 0, bt: 0, last: -1 };
@@ -6484,7 +6696,7 @@
         const rc = dbc.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top; let bk = -1, bd = DB.cs * 0.45;
         for (let k = 0; k < 60; k++) if (!DB.e[k]) { const [a, b] = dbEnds(k), d = Math.hypot(x - DB.ox - (a[0] + b[0]) / 2 * DB.cs, y - DB.oy - (a[1] + b[1]) / 2 * DB.cs); if (d < bd) { bd = d; bk = k; } }
         if (bk >= 0) dbMove(bk, DB.turn); });
-      GAMES.push({ id: "dots", icon: "icon_dots.png", emoji: "🔲", nameKey: "g11", pickKey: "pickedDB", cls: "x-db", modes: ["solo", "local"], start() { dbStart(); }, first() { dbGo(); } });
+      GAMES.push({ id: "dots", icon: "icon_dots.webp", emoji: "🔲", nameKey: "g11", pickKey: "pickedDB", cls: "x-db", modes: ["solo", "local"], start() { dbStart(); }, first() { dbGo(); } });
 
       /* ---------- darts: 3 darts a turn, 3 turns each per round, highest total wins the round; best of 3 ---------- */
       const DT = { id: 0, W: 1, H: 1, cx: 0, cy: 0, R: 1, turn: 0, first: 0, k: 0, n: [0, 0], tot: [0, 0], darts: [], pops: [], aim: null, fly: null, busy: false, bt: 0, ba: null };
@@ -6576,7 +6788,7 @@
       dtc.addEventListener("pointermove", (e) => { if (DT.aim && e.pointerId === DT.aim.id) [DT.aim.x, DT.aim.y] = dtPt(e); });
       const dtRel = (e) => { const a = DT.aim; if (!a || e.pointerId !== a.id) return; if (G.st !== "dt") { DT.aim = null; return; } const [x, y] = dtCross(a, now()); dtThrow(a.p, x, y, a.x, a.y); };
       dtc.addEventListener("pointerup", dtRel); dtc.addEventListener("pointercancel", dtRel);
-      GAMES.push({ id: "darts", icon: "icon_darts.png", emoji: "🎯", nameKey: "g12", pickKey: "pickedDT", cls: "x-dt", modes: ["solo", "local"], start() { dtStart(); }, first() { dtGo(); } });
+      GAMES.push({ id: "darts", icon: "icon_darts.webp", emoji: "🎯", nameKey: "g12", pickKey: "pickedDT", cls: "x-dt", modes: ["solo", "local"], start() { dtStart(); }, first() { dtGo(); } });
 
       /* ---------- arm wrestle: tap in your half to push the clasped hands your way; steady rhythm hits ×1.6; best of 3 ---------- */
       const AR = { id: 0, W: 1, H: 1, cx: 0, cy: 0, L: 1, bal: 0, lt: [0, 0], iv: [0, 0], pops: [], sw: [], bt: 0, lf: 0, slam: 0, fp: 2, ld: 0, dust: [], dA: 0, mf: ["none", "none"] };
@@ -6681,7 +6893,7 @@
       }
       function arLoop(id) { (function f() { if (id !== AR.id || G.game !== "arm" || !$("duel").classList.contains("on")) return; arStep(); arDraw(); requestAnimationFrame(f); })(); }
       arcv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "ar") return; const rc = arcv.getBoundingClientRect(), y = e.clientY - rc.top, p = G.mode === "local" && y < AR.H / 2 ? 1 : 0; arTap(p, now(), true); });
-      GAMES.push({ id: "arm", icon: "icon_arm.png", emoji: "💪", nameKey: "g13", pickKey: "pickedAR", cls: "x-ar", modes: ["solo", "local"], start() { arStart(); }, first() { arGo(); } });
+      GAMES.push({ id: "arm", icon: "icon_arm.webp", emoji: "💪", nameKey: "g13", pickKey: "pickedAR", cls: "x-ar", modes: ["solo", "local"], start() { arStart(); }, first() { arGo(); } });
 
       /* ---------- tug of war: tap your half to pull the rope; alternate left/right for ×1.5 rhythm; >12 taps/s for >1s tires you; best of 3 ---------- */
       const TW = { id: 0, W: 1, H: 1, cx: 0, cy: 0, L: 1, bal: 0, lt: [0, 0], sd: [-1, -1], tq: [[], []], fast: [0, 0], tr: [false, false], ln: [0, 0], pops: [], mud: [], bt: 0, bs: 0, lf: 0, slam: 0 };
@@ -6803,7 +7015,7 @@
       }
       function twLoop(id) { (function f() { if (id !== TW.id || G.game !== "tug" || !$("duel").classList.contains("on")) return; twStep(); twDraw(); requestAnimationFrame(f); })(); }
       twcv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "tw") return; const rc = twcv.getBoundingClientRect(), y = e.clientY - rc.top, x = e.clientX - rc.left, p = G.mode === "local" && y < TW.H / 2 ? 1 : 0; twTap(p, x < TW.W / 2 ? 0 : 1, now()); });
-      GAMES.push({ id: "tug", icon: "icon_tug.png", emoji: "🪢", nameKey: "g14", pickKey: "pickedTW", cls: "x-tw", modes: ["solo", "local"], start() { twStart(); }, first() { twGo(); } });
+      GAMES.push({ id: "tug", icon: "icon_tug.webp", emoji: "🪢", nameKey: "g14", pickKey: "pickedTW", cls: "x-tw", modes: ["solo", "local"], start() { twStart(); }, first() { twGo(); } });
 
       /* ---------- bug catch: bugs fly across the whole lawn; tap one while it is in your half; bees cost 3 and stun 0.8s; 30s rounds, best of 3 ---------- */
       const BG = { id: 0, W: 1, H: 1, R: 24, bugs: [], fx: [], sc: [0, 0], stun: [0, 0], t0: 0, ns: 0, bt: 0, bh: [0, 0], deco: [] };
@@ -6902,7 +7114,7 @@
       }
       function bgLoop(id) { (function f() { if (id !== BG.id || G.game !== "bugs" || !$("duel").classList.contains("on")) return; bgStep(); bgDraw(); requestAnimationFrame(f); })(); }
       bccv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "bg") return; const rc = bccv.getBoundingClientRect(), y = e.clientY - rc.top, x = e.clientX - rc.left, loc = G.mode === "local"; if (!loc && y < BG.H / 2) return; bgTap(loc && y < BG.H / 2 ? 1 : 0, x, y, now()); });
-      GAMES.push({ id: "bugs", icon: "icon_bugs.png", emoji: "🐞", nameKey: "g15", pickKey: "pickedBG", cls: "x-bc", modes: ["solo", "local"], start() { bgStart(); }, first() { bgGo(); } });
+      GAMES.push({ id: "bugs", icon: "icon_bugs.webp", emoji: "🐞", nameKey: "g15", pickKey: "pickedBG", cls: "x-bc", modes: ["solo", "local"], start() { bgStart(); }, first() { bgGo(); } });
 
       /* ---------- ping-pong: top-down table, round paddles follow fingers in each half; paddle speed sets the shot, sideways motion = spin, fast forward swipe = smash; 7 points a game, best of 3 ---------- */
       const PP = { id: 0, W: 1, H: 1, R: 30, r: 10, m: 12, pad: [], b: {}, sc: [0, 0], pts: 0, first: 0, srv: 0, mode: "", sa: 0, ptr: {}, trail: [], fx: [], shake: 0, flash: 0, lt: 0, be: 0, bsm: false, bmiss: false, bms: 1 };
@@ -6997,7 +7209,7 @@
         PP.ptr[e.pointerId] = p; try { ppcv.setPointerCapture(e.pointerId); } catch (er) {} ppAim(p, x, y); });
       ppcv.addEventListener("pointermove", (e) => { const p = PP.ptr[e.pointerId]; if (p === undefined) return; const rc = ppcv.getBoundingClientRect(); ppAim(p, e.clientX - rc.left, e.clientY - rc.top); });
       ["pointerup", "pointercancel"].forEach((n) => ppcv.addEventListener(n, (e) => { delete PP.ptr[e.pointerId]; }));
-      GAMES.push({ id: "pong", icon: "icon_pong.png", emoji: "🏓", nameKey: "g16", pickKey: "pickedPP", cls: "x-pp", modes: ["solo", "local"], start() { ppStart(); }, first() { ppGo(); } });
+      GAMES.push({ id: "pong", icon: "icon_pong.webp", emoji: "🏓", nameKey: "g16", pickKey: "pickedPP", cls: "x-pp", modes: ["solo", "local"], start() { ppStart(); }, first() { ppGo(); } });
 
       /* ---------- mini golf: top-down course, 3 holes a round, turn-based slingshot shots; fewest strokes (max 6 a hole) wins the round, best of 3 ---------- */
       const GFL = [
@@ -7109,7 +7321,7 @@
         if (L < 2) return; const pw = Math.min(1, L / (Math.min(GF.W, GF.H) * 0.35)); if (Math.floor(pw * 10) !== Math.floor(GF.aim.pw * 10)) tone(300 + pw * 500, 0.02, "sine", 0.03); GF.aim = { p: GF.aim.p, dx: dx / L, dy: dy / L, pw }; });
       ["pointerup", "pointercancel"].forEach((n) => gfcv.addEventListener(n, (e) => { const q = GF.ptr; if (!q || q.id !== e.pointerId) return; GF.ptr = null; const a = GF.aim; GF.aim = null;
         if (n === "pointerup" && a && a.pw > 0.06) gfShoot(a.p, a.dx, a.dy, a.pw); }));
-      GAMES.push({ id: "golf", icon: "icon_golf.png", emoji: "⛳", nameKey: "g17", pickKey: "pickedGF", cls: "x-gf", modes: ["solo", "local"], start() { gfStart(); }, first() { gfGo(); } });
+      GAMES.push({ id: "golf", icon: "icon_golf.webp", emoji: "⛳", nameKey: "g17", pickKey: "pickedGF", cls: "x-gf", modes: ["solo", "local"], start() { gfStart(); }, first() { gfGo(); } });
 
       /* ---------- mini billiards: portrait table, 6 pockets, cue + 3 blue (P1) + 3 red (P2) + the 8; pot yours (shoot again), then the 8; early 8 loses; best of 3 ---------- */
       const PL = { id: 0, W: 1, H: 1, m: 20, r: 10, pr: 18, b: [], turn: 0, first: 0, mode: "", aim: null, ptr: null, fx: [], lt: 0, kt: 0, pot: [], scr: false };
@@ -7223,7 +7435,7 @@
         if (L < 2) return; const pw = Math.min(1, L / (Math.min(PL.W, PL.H) * 0.4)); if (Math.floor(pw * 10) !== Math.floor(PL.aim.pw * 10)) tone(300 + pw * 500, 0.02, "sine", 0.03); PL.aim = { p: PL.aim.p, dx: dx / L, dy: dy / L, pw }; });
       ["pointerup", "pointercancel"].forEach((n) => plcv.addEventListener(n, (e) => { const q = PL.ptr; if (!q || q.id !== e.pointerId) return; PL.ptr = null; const a = PL.aim; PL.aim = null;
         if (n === "pointerup" && a && a.pw > 0.06) plShoot(a.p, a.dx, a.dy, a.pw); }));
-      GAMES.push({ id: "pool", icon: "icon_pool.png", emoji: "🎱", nameKey: "g18", pickKey: "pickedPL", cls: "x-pl", modes: ["solo", "local"], start() { plStart(); }, first() { plGo(); } });
+      GAMES.push({ id: "pool", icon: "icon_pool.webp", emoji: "🎱", nameKey: "g18", pickKey: "pickedPL", cls: "x-pl", modes: ["solo", "local"], start() { plStart(); }, first() { plGo(); } });
 
       /* ---------- archery with wind: target in the centre, random wind each shot; draw toward your edge, release; 5 arrows each, highest total, best of 3 ---------- */
       const AQ = { id: 0, W: 1, H: 1, R: 50, turn: 0, first: 0, mode: "", wind: { d: 1, s: 0 }, sc: [[], []], st: [], fly: null, aim: null, ptr: null, fx: [], lv: [], lt: 0, flash: 0 };
@@ -7313,7 +7525,7 @@
         const pull = clp(p ? -dy : dy, 0, AQ.H * 0.36); if (Math.floor(pull / 25) !== Math.floor(AQ.aim.pull / 25)) tone(180 + pull * 1.5, 0.03, "sawtooth", 0.025); AQ.aim = { p, dx, pull }; });
       ["pointerup", "pointercancel"].forEach((n) => aqcv.addEventListener(n, (e) => { const q = AQ.ptr; if (!q || q.id !== e.pointerId) return; AQ.ptr = null; const a = AQ.aim; AQ.aim = null;
         if (n === "pointerup" && a && a.pull > 12) { const [ax, ay] = aqPt(a); aqShoot(a.p, ax, ay); } }));
-      GAMES.push({ id: "archery", icon: "icon_archery.png", emoji: "🏹", nameKey: "g19", pickKey: "pickedAQ", cls: "x-aq", modes: ["solo", "local"], start() { aqStart(); }, first() { aqGo(); } });
+      GAMES.push({ id: "archery", icon: "icon_archery.webp", emoji: "🏹", nameKey: "g19", pickKey: "pickedAQ", cls: "x-aq", modes: ["solo", "local"], start() { aqStart(); }, first() { aqGo(); } });
 
       /* ---------- ice sumo: slippery wrestlers on a shrinking ice disc; drag in your half to slide, double-tap to charge; push the rival into the water, best of 3 ---------- */
       const SU = { id: 0, W: 1, H: 1, R0: 100, R: 100, Rt: 100, r: 13, pl: [], fx: [], ch: [], cr: [], ptr: {}, lt: 0, t0: 0, nx: 0, fall: null };
@@ -7393,7 +7605,7 @@
       sucv.addEventListener("pointermove", (e) => { const q = SU.ptr[e.pointerId]; if (!q) return; const rc = sucv.getBoundingClientRect(), P = SU.pl[q.p]; let dx = (e.clientX - rc.left - q.sx) / 50, dy = (e.clientY - rc.top - q.sy) / 50;
         const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } P.jx = dx; P.jy = dy; if (m > 0.25) { P.lx = dx; P.ly = dy; } });
       ["pointerup", "pointercancel"].forEach((n) => sucv.addEventListener(n, (e) => { const q = SU.ptr[e.pointerId]; if (!q) return; delete SU.ptr[e.pointerId]; const P = SU.pl[q.p]; if (P) { P.jx = 0; P.jy = 0; } }));
-      GAMES.push({ id: "sumo", icon: "icon_sumo.png", emoji: "🧊", nameKey: "g20", pickKey: "pickedSU", cls: "x-su", modes: ["solo", "local"], start() { suStart(); }, first() { suGo(); } });
+      GAMES.push({ id: "sumo", icon: "icon_sumo.webp", emoji: "🧊", nameKey: "g20", pickKey: "pickedSU", cls: "x-su", modes: ["solo", "local"], start() { suStart(); }, first() { suGo(); } });
 
       /* ---------- light snake: neon light cycles on a grid; swipe in your half to turn 90°; a wall, any trail or the rival head = crash; best of 3 ---------- */
       const TR = { id: 0, W: 1, H: 1, C: 30, R: 50, cs: 10, ox: 0, oy: 0, g: new Uint8Array(1500), pl: [], fx: [], ptr: {}, t0: 0, nt: 0, lt: 0, tc: document.createElement("canvas") };
@@ -7455,7 +7667,7 @@
         const d = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)], P = TR.pl[q.p], L = P.q.length ? P.q[P.q.length - 1] : [P.dx, P.dy];
         if (P.q.length > 2 || (d[0] === L[0] && d[1] === L[1]) || (d[0] === -L[0] && d[1] === -L[1])) return; P.q.push(d); tone(q.p ? 520 : 660, 0.06, "square", 0.06, 880); haptic("light"); });
       ["pointerup", "pointercancel"].forEach((n) => trcv.addEventListener(n, (e) => { delete TR.ptr[e.pointerId]; }));
-      GAMES.push({ id: "tron", icon: "icon_tron.png", emoji: "🐍", nameKey: "g21", pickKey: "pickedTR", cls: "x-tr", modes: ["solo", "local"], start() { trStart(); }, first() { trGo(); } });
+      GAMES.push({ id: "tron", icon: "icon_tron.webp", emoji: "🐍", nameKey: "g21", pickKey: "pickedTR", cls: "x-tr", modes: ["solo", "local"], start() { trStart(); }, first() { trGo(); } });
 
       /* ---------- paper tanks: turn-based artillery on notebook paper; drag back + release to fire; wind; destructible heightmap; best of 3 ---------- */
       const TK = { id: 0, W: 1, H: 1, s: 1, ox: 0, oy: 0, LW: 360, LH: 640, N: 180, h: new Float32Array(181), tk: [], turn: 0, wind: 0, sh: null, fx: [], aim: null, lt: 0 };
@@ -7532,7 +7744,7 @@
         if (l < 8) { A.p = 0; return; } A.a = Math.atan2(dy, dx); A.p = Math.min(1, l / 150); TK.tk[TK.turn].a = A.a; });
       tkcv.addEventListener("pointerup", (e) => { const A = TK.aim; if (!A || A.pid !== e.pointerId) return; if (G.st === "tk" && A.p >= 0.1) tkFire(TK.turn, A.a, A.p); else TK.aim = null; });
       tkcv.addEventListener("pointercancel", (e) => { if (TK.aim && TK.aim.pid === e.pointerId) TK.aim = null; });
-      GAMES.push({ id: "tanks", icon: "icon_tanks.png", emoji: "🪖", nameKey: "g22", pickKey: "pickedTK", cls: "x-tk", modes: ["solo", "local"], start() { tkStart(); }, first() { tkGo(); } });
+      GAMES.push({ id: "tanks", icon: "icon_tanks.webp", emoji: "🪖", nameKey: "g22", pickKey: "pickedTK", cls: "x-tk", modes: ["solo", "local"], start() { tkStart(); }, first() { tkGo(); } });
 
       /* ---------- car race: top-down track, cars auto-accelerate; hold left/right third of your half to steer; double-tap = nitro; oil + boost pads; 3 laps, best of 3 ---------- */
       const RC = { id: 0, W: 1, H: 1, s: 1, ox: 0, oy: 0, LW: 360, LH: 640, N: 96, P: [], TW: 58, cars: [], oil: [], pad: [], lt: 0, ptr: new Map(), tap: [{ t: 0, z: 9 }, { t: 0, z: 9 }], bump: 0 };
@@ -7611,7 +7823,7 @@
         if (tm - T.t < 300 && T.z === q.z) { rcNitro(RC.cars[p]); T.t = 0; } else { T.t = tm; T.z = q.z; } try { rccv.setPointerCapture(e.pointerId); } catch (er) {} });
       rccv.addEventListener("pointermove", (e) => { const q = RC.ptr.get(e.pointerId); if (!q) return; const r = rccv.getBoundingClientRect(); rcZ(q, e.clientX - r.left, r.width); });
       ["pointerup", "pointercancel"].forEach((ev) => rccv.addEventListener(ev, (e) => RC.ptr.delete(e.pointerId)));
-      GAMES.push({ id: "race", icon: "icon_race.png", emoji: "🏎️", nameKey: "g23", pickKey: "pickedRC", cls: "x-rc", modes: ["solo", "local"], start() { rcStart(); }, first() { rcGo(); } });
+      GAMES.push({ id: "race", icon: "icon_race.webp", emoji: "🏎️", nameKey: "g23", pickKey: "pickedRC", cls: "x-rc", modes: ["solo", "local"], start() { rcStart(); }, first() { rcGo(); } });
       /* ---------- dark hide & seek: top-down haunted room, drag in your half to walk; seeker's 60° flashlight is blocked by furniture; catch the lit hider or survive 25s ---------- */
       const HS = { id: 0, W: 1, H: 1, s: 1, ox: 0, oy: 0, LW: 360, LH: 640, pl: [], furn: [], seek: 0, left: 25, lt: 0, ptr: new Map(), puff: [], seen: null, lit: false, rounds: 0, fin: 0 };
       const hscv = $("hs"), hsx = hscv.getContext("2d"), hsCol = ["#2f6fe0", "#e0353f"], hsLt = ["#9cc0ff", "#ffa3a8"], HSV = 92;
@@ -7693,7 +7905,7 @@
         const p = G.mode === "solo" ? 0 : y > r.height / 2 ? 0 : 1, q = { p, sx: x, sy: y, dx: 0, dy: 0 }; HS.ptr.set(e.pointerId, q); try { hscv.setPointerCapture(e.pointerId); } catch (er) {} });
       hscv.addEventListener("pointermove", (e) => { const q = HS.ptr.get(e.pointerId); if (!q) return; const r = hscv.getBoundingClientRect(); hsVec(q, e.clientX - r.left, e.clientY - r.top); });
       ["pointerup", "pointercancel"].forEach((ev) => hscv.addEventListener(ev, (e) => HS.ptr.delete(e.pointerId)));
-      GAMES.push({ id: "hide", icon: "icon_hide.png", emoji: "🔦", nameKey: "g24", pickKey: "pickedHS", cls: "x-hs", modes: ["solo", "local"], start() { hsStart(); }, first() { hsGo(); } });
+      GAMES.push({ id: "hide", icon: "icon_hide.webp", emoji: "🔦", nameKey: "g24", pickKey: "pickedHS", cls: "x-hs", modes: ["solo", "local"], start() { hsStart(); }, first() { hsGo(); } });
 
       /* ---------- battleship: each half is that player's TARGET sea (rival's hidden fleet), 6×6, ships 3,2,2,1 no touching; tap to fire, a hit fires again; best of 3 ---------- */
       const BS = { id: 0, W: 1, H: 1, b: [null, null], turn: 0, busy: false, pre: false, fx: [], ban: null, rounds: 0 };
@@ -7783,7 +7995,7 @@
         if (BS.pre) { if (lx > L.gx + L.gs - 110 && lx < L.gx + L.gs && ly > h - 46 && ly < h - 10) { BS.b[p] = bsFleet(); sfx.beep(false); haptic("light"); } return; }
         if (G.st !== "bs" || BS.turn !== p || BS.busy) return; const cc = Math.floor((lx - L.gx) / L.cs), rr = Math.floor((ly - L.gy) / L.cs);
         if (rr >= 0 && rr < BN && cc >= 0 && cc < BN) bsFire(p, rr, cc); });
-      GAMES.push({ id: "ships", icon: "icon_ships.png", emoji: "🚢", nameKey: "g25", pickKey: "pickedBS", cls: "x-bs", modes: ["solo", "local"], start() { bsStart(); }, first() { bsGo(); } });
+      GAMES.push({ id: "ships", icon: "icon_ships.webp", emoji: "🚢", nameKey: "g25", pickKey: "pickedBS", cls: "x-bs", modes: ["solo", "local"], start() { bsStart(); }, first() { bsGo(); } });
 
       /* ---------- magic duel: both secretly pick Fire/Water/Ice (Fire>Ice>Water>Fire); hold 0.6s = charge (once a round); 5 hearts, best of 3 ---------- */
       const MD = { id: 0, W: 1, H: 1, hp: [5, 5], pk: [null, null], ch: [false, false], used: [false, false], ph: "pre", ft: 0, res: -1, parts: [], shk: [0, 0], hist: [], hold: [null, null], rounds: 0, tok: 0 };
@@ -7877,7 +8089,7 @@
         if (MD.pk[p] !== null || MD.hold[p]) return; const L = mdL(h); if (ly < L.cy || ly > L.cy + L.ch) return;
         for (let k = 0; k < 3; k++) { const cx = L.cx(k); if (lx >= cx && lx <= cx + L.cw) { MD.hold[p] = { k, t: now(), pid: e.pointerId }; try { mdcv.setPointerCapture(e.pointerId); } catch (er) {} haptic("light"); return; } } });
       ["pointerup", "pointercancel"].forEach((ev) => mdcv.addEventListener(ev, (e) => { for (let p = 0; p < 2; p++) { const hd = MD.hold[p]; if (hd && hd.pid === e.pointerId) { MD.hold[p] = null; if (ev === "pointerup") mdPick(p, hd.k, false); } } }));
-      GAMES.push({ id: "magic", icon: "icon_magic.png", emoji: "🔮", nameKey: "g26", pickKey: "pickedMD", cls: "x-md", modes: ["solo", "local"], start() { mdStart(); }, first() { mdGo(); } });
+      GAMES.push({ id: "magic", icon: "icon_magic.webp", emoji: "🔮", nameKey: "g26", pickKey: "pickedMD", cls: "x-md", modes: ["solo", "local"], start() { mdStart(); }, first() { mdGo(); } });
 
       /* ---------- memory race: shared 4x5 grid, both flip at once (max 2 open each); pair = +1; most pairs wins round, best of 3 ---------- */
       const MR = { id: 0, W: 1, H: 1, cards: [], open: [[], []], lock: [0, 0], pts: [0, 0], mem: {}, parts: [], ptr: {}, tok: 0 };
@@ -7946,7 +8158,7 @@
         if (i >= 0) { mrFlip(p, i); return; } MR.ptr[e.pointerId] = p; try { mrcv.setPointerCapture(e.pointerId); } catch (er) {} });
       mrcv.addEventListener("pointerup", (e) => { const p = MR.ptr[e.pointerId]; delete MR.ptr[e.pointerId]; if (p === undefined) return; const r = mrcv.getBoundingClientRect(), i = mrHit(e.clientX - r.left, e.clientY - r.top); if (i >= 0) mrFlip(p, i); });
       mrcv.addEventListener("pointercancel", (e) => { delete MR.ptr[e.pointerId]; });
-      GAMES.push({ id: "memory", icon: "icon_memory.png", emoji: "🃏", nameKey: "g27", pickKey: "pickedMR", cls: "x-mr", modes: ["solo", "local"], start() { mrStart(); }, first() { mrGo(); } });
+      GAMES.push({ id: "memory", icon: "icon_memory.webp", emoji: "🃏", nameKey: "g27", pickKey: "pickedMR", cls: "x-mr", modes: ["solo", "local"], start() { mrStart(); }, first() { mrGo(); } });
 
       /* ---------- tower stack: split screen, each stacks own tower at once; tap to drop, overhang sliced; 40s or both miss; taller wins, best of 3 ---------- */
       const TS = { id: 0, W: 1, H: 1, P: [], t0: 0, last: 0, tok: 0, bw: 160 };
@@ -8017,7 +8229,7 @@
       function tsLoop(id) { (function f() { if (id !== TS.id || G.game !== "tower" || !$("duel").classList.contains("on")) return; tsDraw(); requestAnimationFrame(f); })(); }
       tscv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "ts") return; const r = tscv.getBoundingClientRect(), y = e.clientY - r.top;
         if (y > r.height / 2) tsDrop(0); else if (G.mode === "local") tsDrop(1); });
-      GAMES.push({ id: "tower", icon: "icon_tower.png", emoji: "🧱", nameKey: "g28", pickKey: "pickedTS", cls: "x-ts", modes: ["solo", "local"], start() { tsStart(); }, first() { tsGo(); } });
+      GAMES.push({ id: "tower", icon: "icon_tower.webp", emoji: "🧱", nameKey: "g28", pickKey: "pickedTS", cls: "x-ts", modes: ["solo", "local"], start() { tsStart(); }, first() { tsGo(); } });
 
       /* ---------- slap battle: attacker hovers, defender's hand flat in the middle; tap = slap, short swipe = feint; defender taps to pull; first to 5 ---------- */
       const SL = { id: 0, W: 1, H: 1, att: 0, ph: "res", aT: 0, sT: 0, pT: 0, fT: 0, hitT: -9999, fx: [], bS: 0, bF: 0, bP: 0, ptr: {} };
@@ -8083,7 +8295,7 @@
       slcv.addEventListener("pointermove", (e) => { const q = SL.ptr[e.pointerId]; if (q && !q.f && Math.hypot(e.clientX - q.x, e.clientY - q.y) > 22) { q.f = true; slFeint(q.p); } });
       slcv.addEventListener("pointerup", (e) => { const q = SL.ptr[e.pointerId]; delete SL.ptr[e.pointerId]; if (q && !q.f) slSlap(q.p); });
       slcv.addEventListener("pointercancel", (e) => { delete SL.ptr[e.pointerId]; });
-      GAMES.push({ id: "slap", icon: "icon_slap.png", emoji: "🖐️", nameKey: "g29", pickKey: "pickedSL", cls: "x-sl", modes: ["solo", "local"], start() { slStart(); }, first() { slGo(); } });
+      GAMES.push({ id: "slap", icon: "icon_slap.webp", emoji: "🖐️", nameKey: "g29", pickKey: "pickedSL", cls: "x-sl", modes: ["solo", "local"], start() { slStart(); }, first() { slGo(); } });
 
       /* ---------- balloon pump: tap your half to pump, Stop to bank; each balloon pops at a hidden random size; bigger banked balloon wins; best of 3 ---------- */
       const BP = { id: 0, W: 1, H: 1, P: [] }, bpcv = $("bp"), bpx = bpcv.getContext("2d"), BPCOL = [[218, 90], [356, 88]], BPSTEP = 0.03;
@@ -8148,7 +8360,7 @@
       bpcv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "bp") return; const r = bpcv.getBoundingClientRect(); let x = e.clientX - r.left, y = e.clientY - r.top;
         const p = y > r.height / 2 ? 0 : G.mode === "local" ? 1 : -1; if (p < 0) return; if (p) { x = r.width - x; y = r.height - y; }
         const b = bpBtn(r.width, r.height); if (x >= b.x - 8 && x <= b.x + b.w + 8 && y >= b.y - 8 && y <= b.y + b.h + 8) bpBank(p); else bpPump(p); });
-      GAMES.push({ id: "balloon", icon: "icon_balloon.png", emoji: "🎈", nameKey: "g30", pickKey: "pickedBP", cls: "x-bp", modes: ["solo", "local"], start() { bpStart(); }, first() { bpGo(); } });
+      GAMES.push({ id: "balloon", icon: "icon_balloon.webp", emoji: "🎈", nameKey: "g30", pickKey: "pickedBP", cls: "x-bp", modes: ["solo", "local"], start() { bpStart(); }, first() { bpGo(); } });
 
       /* ---------- cookie grab: hold your half to sneak a mitt to the jar; freeze when grandma opens her eyes or get slippered; first cookie wins; best of 3 ---------- */
       const CG = { id: 0, W: 1, H: 1, P: [], gm: {}, ptr: {}, lt: 0, win: -1, wT: 0, crumbs: [] }, cgcv = $("cg"), cgx = cgcv.getContext("2d"), CGCOL = ["#3d7be0", "#e0453d"];
@@ -8235,7 +8447,7 @@
         if (p < 0 || CG.P[p].hit) return; CG.ptr[e.pointerId] = p; CG.P[p].hold = true; try { cgcv.setPointerCapture(e.pointerId); } catch (_) {} haptic("light"); });
       const cgUp = (e) => { const p = CG.ptr[e.pointerId]; if (p === undefined) return; delete CG.ptr[e.pointerId]; if (!Object.values(CG.ptr).includes(p)) CG.P[p].hold = false; };
       ["pointerup", "pointercancel", "lostpointercapture"].forEach((k) => cgcv.addEventListener(k, cgUp));
-      GAMES.push({ id: "cookie", icon: "icon_cookie.png", emoji: "🍪", nameKey: "g31", pickKey: "pickedCG", cls: "x-cg", modes: ["solo", "local"], start() { cgStart(); }, first() { cgGo(); } });
+      GAMES.push({ id: "cookie", icon: "icon_cookie.webp", emoji: "🍪", nameKey: "g31", pickKey: "pickedCG", cls: "x-cg", modes: ["solo", "local"], start() { cgStart(); }, first() { cgGo(); } });
 
       /* ---------- flappy chicken: split lanes, same seeded pipes; tap your half to flap; pipe or ground = out; more pipes wins; best of 3 ---------- */
       const FC = { id: 0, W: 1, H: 1, P: [], lt: 0, seed: 1 }, fccv = $("fc"), fcx = fccv.getContext("2d"), FCCOL = ["#3d7be0", "#e0453d"];
@@ -8309,7 +8521,7 @@
         c.fillStyle = "#2a2140"; c.fillRect(0, H / 2 - 2, W, 4); }
       function fcLoop(id) { (function f() { if (id !== FC.id || G.game !== "flappy" || !$("duel").classList.contains("on")) return; fcDraw(); requestAnimationFrame(f); })(); }
       fccv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "fc") return; const r = fccv.getBoundingClientRect(), p = e.clientY - r.top > r.height / 2 ? 0 : G.mode === "local" ? 1 : -1; if (p < 0 || FC.P[p].out) return; fcFlap(p); haptic("light"); });
-      GAMES.push({ id: "flappy", icon: "icon_flappy.png", emoji: "🐔", nameKey: "g32", pickKey: "pickedFC", cls: "x-fc", modes: ["solo", "local"], start() { fcStart(); }, first() { fcGo(); } });
+      GAMES.push({ id: "flappy", icon: "icon_flappy.webp", emoji: "🐔", nameKey: "g32", pickKey: "pickedFC", cls: "x-fc", modes: ["solo", "local"], start() { fcStart(); }, first() { fcGo(); } });
 
       /* ---------- math duel: one shared equation, same 4 answers shuffled per player; first correct tap scores, wrong = 1s lock; 10 questions, best of 3 ---------- */
       const MC = { id: 0, W: 1, H: 1, P: [], q: null, k: -1, qt: 0, win: -1 }, mccv = $("mc"), mcx = mccv.getContext("2d"), MCCOL = [["#ffa14d", "#e0561d"], ["#4dc3ff", "#1d74e0"], ["#c07bff", "#7a3de0"], ["#ff6fa8", "#d02f6e"]];
@@ -8371,7 +8583,7 @@
       function mcLoop(id) { (function f() { if (id !== MC.id || G.game !== "math" || !$("duel").classList.contains("on")) return; mcDraw(); requestAnimationFrame(f); })(); }
       mccv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "mc") return; const r = mccv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, H = r.height, p = y > H / 2 ? 0 : G.mode === "local" ? 1 : -1; if (p < 0) return;
         const lx = p ? r.width - x : x, ly = p ? H / 2 - y : y - H / 2, j = mcLay(r.width, H / 2).b.findIndex((b) => lx >= b.x && lx <= b.x + b.w && ly >= b.y && ly <= b.y + b.h); if (j >= 0) mcTap(p, j); });
-      GAMES.push({ id: "math", icon: "icon_math.png", emoji: "➕", nameKey: "g33", pickKey: "pickedMC", cls: "x-mc", modes: ["solo", "local"], start() { mcStart(); }, first() { mcGo(); } });
+      GAMES.push({ id: "math", icon: "icon_math.webp", emoji: "➕", nameKey: "g33", pickKey: "pickedMC", cls: "x-mc", modes: ["solo", "local"], start() { mcStart(); }, first() { mcGo(); } });
 
       /* ---------- color trick (stroop): a colour word in a different ink; the tag asks for INK or WORD; same 4 swatches shuffled per player; first correct tap scores, wrong = 1s lock; 12 prompts, best of 3 ---------- */
       const SC = { id: 0, W: 1, H: 1, P: [], q: null, k: -1, qt: 0, win: -1 }, sccv = $("sc"), scx = sccv.getContext("2d"),
@@ -8427,7 +8639,7 @@
       function scLoop(id) { (function f() { if (id !== SC.id || G.game !== "stroop" || !$("duel").classList.contains("on")) return; scDraw(); requestAnimationFrame(f); })(); }
       sccv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "sc") return; const r = sccv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, H = r.height, p = y > H / 2 ? 0 : G.mode === "local" ? 1 : -1; if (p < 0) return;
         const lx = p ? r.width - x : x, ly = p ? H / 2 - y : y - H / 2, Y = scLay(r.width, H / 2), j = Y.b.findIndex((b) => Math.hypot(lx - b.x, ly - b.y) <= Y.rad + 8); if (j >= 0) scTap(p, j); });
-      GAMES.push({ id: "stroop", icon: "icon_stroop.png", emoji: "🧠", nameKey: "g34", pickKey: "pickedSC", cls: "x-sc", modes: ["solo", "local"], start() { scStart(); }, first() { scGo(); } });
+      GAMES.push({ id: "stroop", icon: "icon_stroop.webp", emoji: "🧠", nameKey: "g34", pickKey: "pickedSC", cls: "x-sc", modes: ["solo", "local"], start() { scStart(); }, first() { scGo(); } });
 
       /* ---------- emoji spot (spot): a grid of one emoji with one subtly different; each player has their own grid, odd one elsewhere; first correct tap scores, wrong = 1s lock; grid grows 5×4 → 6×5 → 7×6; 10 questions, best of 3 ---------- */
       const SP = { id: 0, W: 1, H: 1, P: [], q: null, k: -1, qt: 0, win: -1 }, spcv = $("sp"), spx = spcv.getContext("2d"),
@@ -8484,7 +8696,7 @@
       spcv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "sp") return; const r = spcv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, H = r.height, p = y > H / 2 ? 0 : G.mode === "local" ? 1 : -1; if (p < 0) return;
         const lx = p ? r.width - x : x, ly = p ? H / 2 - y : y - H / 2, Y = spLay(r.width, H / 2), cx = Math.floor((lx - Y.x0) / Y.cs), cy = Math.floor((ly - Y.y0) / Y.cs);
         if (cx >= 0 && cx < Y.c && cy >= 0 && cy < Y.r) spTap(p, cy * Y.c + cx); });
-      GAMES.push({ id: "spot", icon: "icon_spot.png", emoji: "🔍", nameKey: "g35", pickKey: "pickedSP", cls: "x-sp", modes: ["solo", "local"], start() { spStart(); }, first() { spGo(); } });
+      GAMES.push({ id: "spot", icon: "icon_spot.webp", emoji: "🔍", nameKey: "g35", pickKey: "pickedSP", cls: "x-sp", modes: ["solo", "local"], start() { spStart(); }, first() { spGo(); } });
 
       /* ---------- othello (othello): shared 8×8 felt board, blue (P1) vs red (P2); standard Reversi, outflank to flip, no move = pass, more discs wins; best of 3, loser starts next ---------- */
       const OT = { id: 0, W: 1, H: 1, b: [], turn: 0, st0: 0, A: {}, last: -1, mv: [], bt: 0 }, otcv = $("ot"), otx = otcv.getContext("2d"),
@@ -8562,7 +8774,7 @@
       function otLoop(id) { (function f() { if (id !== OT.id || G.game !== "othello" || !$("duel").classList.contains("on")) return; otDraw(); requestAnimationFrame(f); })(); }
       otcv.addEventListener("pointerdown", (e) => { ac(); if (G.st !== "ot" || (OT.turn && otBot())) return; const r = otcv.getBoundingClientRect(), Y = otLay(r.width, r.height),
         x = Math.floor((e.clientX - r.left - Y.x0) / Y.cs), y = Math.floor((e.clientY - r.top - Y.y0) / Y.cs); if (x >= 0 && x < 8 && y >= 0 && y < 8) otPlay(OT.turn, y * 8 + x); });
-      GAMES.push({ id: "othello", icon: "icon_othello.png", emoji: "⚫", nameKey: "g36", pickKey: "pickedOT", cls: "x-ot", modes: ["solo", "local"], start() { otStart(); }, first() { otGo(); } });
+      GAMES.push({ id: "othello", icon: "icon_othello.webp", emoji: "⚫", nameKey: "g36", pickKey: "pickedOT", cls: "x-ot", modes: ["solo", "local"], start() { otStart(); }, first() { otGo(); } });
 
       /* ---------- hoops (hoops): split screen, swipe the ball into your hoop; +2, after 20s the hoop slides and baskets are +3; 40s round, tie = 10s overtime; best of 3 ---------- */
       const HB = { id: 0, W: 1, H: 1, P: [], t0: 0, end: 0, bt: 0, dr: {} }, hbcv = $("hb"), hbx = hbcv.getContext("2d");
@@ -8619,7 +8831,7 @@
         HB.dr[e.pointerId] = { i, x: e.clientX, y: e.clientY, t: now() }; });
       hbcv.addEventListener("pointerup", (e) => { const d = HB.dr[e.pointerId]; delete HB.dr[e.pointerId]; if (!d || G.st !== "hb") return; const g = hbGeo(), sg = d.i ? -1 : 1,
         dx = (e.clientX - d.x) * sg, dy = (e.clientY - d.y) * sg; if (dy > -25) return; hbShoot(d.i, HB.W / 2 + dx * ((g.by - g.ry) / -dy), -dy / Math.max(40, now() - d.t)); });
-      GAMES.push({ id: "hoops", icon: "icon_hoops.png", emoji: "🏀", nameKey: "g37", pickKey: "pickedHB", cls: "x-hb", modes: ["solo", "local"], start() { hbStart(); }, first() { hbGo(); } });
+      GAMES.push({ id: "hoops", icon: "icon_hoops.webp", emoji: "🏀", nameKey: "g37", pickKey: "pickedHB", cls: "x-hb", modes: ["solo", "local"], start() { hbStart(); }, first() { hbGo(); } });
 
       /* ---------- knife (knife throw): split screen, tap to throw at your spinning log; knife +1, apple +2, hit a knife = out; 25s or both out; best of 3 ---------- */
       const KT = { id: 0, W: 1, H: 1, P: [], fx: [], end: 0, bt: 0, lt: 0 }, ktcv = $("kt"), ktx = ktcv.getContext("2d"), TAU = Math.PI * 2;
@@ -8678,7 +8890,7 @@
         c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(0, H / 2 - 1, W, 2); }
       function ktLoop(id) { (function f() { if (id !== KT.id || G.game !== "knife" || !$("duel").classList.contains("on")) return; ktDraw(); requestAnimationFrame(f); })(); }
       ktcv.addEventListener("pointerdown", (e) => { ac(); const r = ktcv.getBoundingClientRect(), i = e.clientY - r.top > r.height / 2 ? 0 : 1; if (i && ktBot()) return; ktThrow(i); });
-      GAMES.push({ id: "knife", icon: "icon_knife.png", emoji: "🔪", nameKey: "g38", pickKey: "pickedKT", cls: "x-kt", modes: ["solo", "local"], start() { ktStart(); }, first() { ktGo(); } });
+      GAMES.push({ id: "knife", icon: "icon_knife.webp", emoji: "🔪", nameKey: "g38", pickKey: "pickedKT", cls: "x-kt", modes: ["solo", "local"], start() { ktStart(); }, first() { ktGo(); } });
 
       /* ---------- heads (head soccer): top-down pitch, drag your head, double-tap = headbutt dash; 60s or first to 3, golden goal on tie; best of 3 ---------- */
       (() => {
@@ -8756,7 +8968,7 @@
         const tm = now(); if (tm - P.tap < 300) { hsDash(i, tm); P.tap = 0; } else P.tap = tm; });
       hscv.addEventListener("pointermove", (e) => { const i = HS.ptr[e.pointerId], P = HS.P[i]; if (i === undefined || !P) return; const [x, y] = hsXY(e); P.tx = x; P.ty = y; });
       ["pointerup", "pointercancel"].forEach((n) => hscv.addEventListener(n, (e) => { delete HS.ptr[e.pointerId]; }));
-      GAMES.push({ id: "heads", icon: "icon_heads.png", emoji: "⚽", nameKey: "g39", pickKey: "pickedHZ", cls: "x-hz", modes: ["solo", "local"], start() { hsStart(); }, first() { hsGo(); } });
+      GAMES.push({ id: "heads", icon: "icon_heads.webp", emoji: "⚽", nameKey: "g39", pickKey: "pickedHZ", cls: "x-hz", modes: ["solo", "local"], start() { hsStart(); }, first() { hsGo(); } });
 
       /* ---------- mole (whack-a-mole): split screen, same pop sequence on both 3×3 fields; mole +1, gold +3, bomb −2; 30s; best of 3 ---------- */
       const WM = { id: 0, W: 1, H: 1, P: [], E: [], fx: [], st: 0, end: 0 }, wmcv = $("wm"), wmx = wmcv.getContext("2d");
@@ -8824,7 +9036,7 @@
       function wmLoop(id) { (function f() { if (id !== WM.id || G.game !== "mole" || !$("duel").classList.contains("on")) return; wmDraw(); requestAnimationFrame(f); })(); }
       wmcv.addEventListener("pointerdown", (e) => { ac(); const r = wmcv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, i = y > r.height / 2 ? 0 : 1; if (i && wmBot()) return;
         wmWhack(i, i ? r.width - x : x, i ? r.height / 2 - y : y - r.height / 2, now()); });
-      GAMES.push({ id: "mole", icon: "icon_mole.png", emoji: "🔨", nameKey: "g40", pickKey: "pickedWM", cls: "x-wm", modes: ["solo", "local"], start() { wmStart(); }, first() { wmGo(); } });
+      GAMES.push({ id: "mole", icon: "icon_mole.webp", emoji: "🔨", nameKey: "g40", pickKey: "pickedWM", cls: "x-wm", modes: ["solo", "local"], start() { wmStart(); }, first() { wmGo(); } });
       // ── Snake Duel (#41): one shared arena, swipe to turn, best of 3 ──
       const SNK = { id: 0, W: 1, H: 1, R: 20, s: [], ap: null, gd: null, ng: 0, st: 0, end: 0, lt: 0, dt: 150, fx: [], shk: 0, pt: {} }, snkCv = $("sn"), snkX = snkCv.getContext("2d"), snkBg = $("snBgI"), SNC = 12;
       function snkFit() { const d = devicePixelRatio || 1; SNK.W = innerWidth; SNK.H = innerHeight; snkCv.width = SNK.W * d; snkCv.height = SNK.H * d; snkX.setTransform(d, 0, 0, d, 0, 0); }
@@ -8920,7 +9132,7 @@
       snkCv.addEventListener("pointerdown", (e) => { ac(); const r = snkCv.getBoundingClientRect(); SNK.pt[e.pointerId] = { x: e.clientX, y: e.clientY, i: G.mode === "local" && e.clientY - r.top < r.height / 2 ? 1 : 0 }; });
       snkCv.addEventListener("pointermove", snkSw);
       ["pointerup", "pointercancel"].forEach((k) => snkCv.addEventListener(k, (e) => { if (k === "pointerup") snkSw(e); delete SNK.pt[e.pointerId]; }));
-      GAMES.push({ id: "snake", icon: "icon_snake.png", emoji: "🐍", nameKey: "g41", pickKey: "pickedSN", cls: "x-sn", price: 300, modes: ["solo", "local"], start() { snkStart(); }, first() { snkGo(); } });
+      GAMES.push({ id: "snake", icon: "icon_snake.webp", emoji: "🐍", nameKey: "g41", pickKey: "pickedSN", cls: "x-sn", price: 300, modes: ["solo", "local"], start() { snkStart(); }, first() { snkGo(); } });
       // ── Fishing Duel (#42): split screen like mole; hold/release to cast, tap on the bite, tap to reel without snapping; 45s; best of 3 ──
       const FSH = { id: 0, W: 1, H: 1, P: [], fx: [], pp: [], st: 0, end: 0, lt: 0, pt: {} }, fshCv = $("fi"), fshX = fshCv.getContext("2d"), fshBg = $("fiBgI");
       const FSK = [{ v: 1, c: "#ffb74d", s: 0.6, z: [0, 0.35], pl: 0.04, tn: 0.08, sp: 25 }, { v: 2, c: "#4fc3f7", s: 0.85, z: [0.3, 0.65], pl: 0.08, tn: 0.11, sp: 35 }, { v: 3, c: "#81c784", s: 1, z: [0.5, 0.85], pl: 0.12, tn: 0.14, sp: 45 },
@@ -9020,7 +9232,7 @@
       function fshLoop(id) { (function f() { if (id !== FSH.id || G.game !== "fish" || !$("duel").classList.contains("on")) return; fshDraw(); requestAnimationFrame(f); })(); }
       fshCv.addEventListener("pointerdown", (e) => { ac(); const r = fshCv.getBoundingClientRect(), i = G.mode === "local" && e.clientY - r.top < r.height / 2 ? 1 : 0; FSH.pt[e.pointerId] = i; fshDown(i, now()); });
       ["pointerup", "pointercancel"].forEach((k) => fshCv.addEventListener(k, (e) => { const i = FSH.pt[e.pointerId]; delete FSH.pt[e.pointerId]; const x = e.clientX - fshCv.getBoundingClientRect().left; if (i !== undefined) fshUp(i, now(), i ? FSH.W - x : x); }));
-      GAMES.push({ id: "fish", icon: "icon_fish.png", emoji: "🎣", nameKey: "g42", pickKey: "pickedFI", cls: "x-fi", price: 300, modes: ["solo", "local"], start() { fshStart(); }, first() { fshGo(); } });
+      GAMES.push({ id: "fish", icon: "icon_fish.webp", emoji: "🎣", nameKey: "g42", pickKey: "pickedFI", cls: "x-fi", price: 300, modes: ["solo", "local"], start() { fshStart(); }, first() { fshGo(); } });
       // ---- Bowling (BWL) core ----
       const BWL = { id: 0, W: 1, H: 1, pins: [], ball: null, thr: 0, ready: 0, drag: null, endT: 0, d0: 0, roll: 0, lt: 0, pts: [0, 0], fr: [0, 0], rn: 1, first: 0 }, bwlCv = $("bw"), bwlX = bwlCv.getContext("2d"), bwlBg = $("bwBgI"), bwlPin = $("bwPinI"), BTAU = Math.PI * 2;
       const bwlL = (a, b, k) => a + (b - a) * k, bwlC = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -9088,8 +9300,8 @@
         b.vv = bwlC(0.35 + up * 0.25, 0.55, 1.25); b.vu = (vx / sp) * 0.5; b.spin = bwlC(lat * 0.9, -1, 1); b.go = 1; BWL.ready = 0; BWL.d0 = BWL.pins.filter((p) => p.down).length; sfx.beep(true); noise(1.2, 0.15, 300, "lowpass"); haptic("medium"); }));
       function bwlStart() { bwlFit(); BWL.id++; bwlRack(); bwlBall(); BWL.thr = 0; $("sub").textContent = t("hintBW"); BWL.lt = now(); bwlLoop(BWL.id); }
       function bwlGo() { setCall(""); $("sub").textContent = ""; G.round++; G.st = "bw"; haptic("medium"); BWL.pts = [0, 0]; BWL.fr = [0, 0]; BWL.thr = 0; BWL.rn = 1; BWL.first = 0; BWL.drag = null; bwlRack(); bwlBall(); bwlTurn(); }
-      GAMES.push({ id: "bowl", icon: "icon_bowl.png", emoji: "🎳", nameKey: "g43", pickKey: "pickedBW", cls: "x-bw", price: 300, modes: ["solo", "local"], start() { bwlStart(); }, first() { bwlGo(); } });
-      // ---- Curling (#44) core: world coords = cu_bg.jpg pixels (768x1376) ----
+      GAMES.push({ id: "bowl", icon: "icon_bowl.webp", emoji: "🎳", nameKey: "g43", pickKey: "pickedBW", cls: "x-bw", price: 300, modes: ["solo", "local"], start() { bwlStart(); }, first() { bwlGo(); } });
+      // ---- Curling (#44) core: world coords = cu_bg.webp pixels (768x1376) ----
       const CRL = { id: 0, W: 1, H: 1, k: 1, ox: 0, oy: 0, st: [], thr: 0, drag: null, sw: 0, go: 0, lt: 0, pm: null, swT: 0 }, crlCv = $("cu"), crlX = crlCv.getContext("2d"), crlBg = $("cuBgI");
       const CR_R = 0.035 * 768, CR_HX = 384, CR_HY = 0.18 * 1376, CR_HR = 0.27 * 768, CR_HOG = 0.5 * 1376, CR_HK = 0.87 * 1376, CR_X0 = 0.085 * 768, CR_X1 = 0.92 * 768, CR_MAXP = 160, CR_PF = 2.25;
       function crlFit() { const d = devicePixelRatio || 1; CRL.W = innerWidth; CRL.H = innerHeight; crlCv.width = CRL.W * d; crlCv.height = CRL.H * d; crlX.setTransform(d, 0, 0, d, 0, 0);
@@ -9161,7 +9373,7 @@
       function crlReset() { CRL.st = []; CRL.thr = (G.round || 1) % 2 ? 0 : 1; CRL.thrown = [0, 0]; CRL.ln = null; CRL.drag = null; CRL.go = 0; CRL.sw = 0; crlNew(); }
       function crlStart() { crlFit(); CRL.id++; crlReset(); $("sub").textContent = t("hintCU"); CRL.lt = now(); crlLoop(CRL.id); }
       function crlGo() { setCall(""); $("sub").textContent = ""; G.round++; G.st = "cu"; haptic("medium"); crlReset(); crlTurn(); }
-      GAMES.push({ id: "curl", icon: "icon_curl.png", emoji: "🥌", nameKey: "g44", pickKey: "pickedCU", cls: "x-cu", price: 500, modes: ["solo", "local"], start() { crlStart(); }, first() { crlGo(); } });
+      GAMES.push({ id: "curl", icon: "icon_curl.webp", emoji: "🥌", nameKey: "g44", pickKey: "pickedCU", cls: "x-cu", price: 500, modes: ["solo", "local"], start() { crlStart(); }, first() { crlGo(); } });
       const VBL = { id: 0, W: 1, H: 1, k: 1, ox: 0, oy: 0, gy: 0, nt: 0, R: 30, S: [], b: null, pts: [0, 0], live: 0, hold: 0, lt: 0, tch: {}, bt: 0, btx: null, err: 0 }, vblCv = $("vb"), vblX = vblCv.getContext("2d"), vblBg = $("vbBgI");
       const vblBot = () => G.mode === "solo", vblCl = (v, a, b) => Math.max(a, Math.min(b, v));
       const vblLim = (i) => (i ? [VBL.W / 2 + 4 + VBL.R, VBL.W - VBL.R] : [VBL.R, VBL.W / 2 - 4 - VBL.R]);
@@ -9226,7 +9438,7 @@
       function vblReset() { VBL.S = [0, 1].map((i) => ({ x: VBL.W * (i ? 0.75 : 0.25), y: VBL.gy, vx: 0, vy: 0, tx: null, sq: 0, m: 1 })); VBL.pts = [0, 0]; VBL.tch = {}; VBL.btx = null; vblServe((G.round || 1) % 2 ? 0 : 1); }
       function vblStart() { vblFit(); VBL.id++; vblReset(); $("sub").textContent = t("hintVB"); VBL.lt = now(); vblLoop(VBL.id); }
       function vblGo() { setCall(""); $("sub").textContent = ""; G.round++; G.st = "vb"; haptic("medium"); vblReset(); }
-      GAMES.push({ id: "volley", icon: "icon_volley.png", emoji: "🏐", nameKey: "g45", pickKey: "pickedVB", cls: "x-vb", price: 500, modes: ["solo", "local"], start() { vblStart(); }, first() { vblGo(); } });
+      GAMES.push({ id: "volley", icon: "icon_volley.webp", emoji: "🏐", nameKey: "g45", pickKey: "pickedVB", cls: "x-vb", price: 500, modes: ["solo", "local"], start() { vblStart(); }, first() { vblGo(); } });
       // ---- #46 Boxing (PART 1: core) ----
       const BXG = { id: 0, W: 1, H: 1, k: 1, ox: 0, oy: 0, u: 1, by: 0, B: [], fx: [], tch: {}, lt: 0, M: null }, bxgCv = $("bx"), bxgX = bxgCv.getContext("2d"), bxgBg = $("bxBgI"), bxgCol = ["#2f7fe8", "#e8413a"];
       function bxgFit() { const d = devicePixelRatio || 1, W = (BXG.W = innerWidth), H = (BXG.H = innerHeight); bxgCv.width = W * d; bxgCv.height = H * d; bxgX.setTransform(d, 0, 0, d, 0, 0);
@@ -9305,7 +9517,7 @@
       function bxgStart() { bxgFit(); BXG.id++; bxgReset(); $("sub").textContent = t("hintBX"); BXG.lt = now(); bxgLoop(BXG.id); }
       function bxgGo() { setCall(""); $("sub").textContent = ""; G.round++; G.st = "bx"; haptic("medium"); bxgReset(); const tm = now(); BXG.end = tm + 45000; BXG.rs = 45; BXG.bt = tm + 600; BXG.gu = 0;
         if (G.mode === "solo") { const s = "🤖 " + t(G.lvl); $("sub").textContent = s; later(() => { if ($("sub").textContent === s) $("sub").textContent = ""; }, 2000); } }
-      GAMES.push({ id: "box", icon: "icon_box.png", emoji: "🥊", nameKey: "g46", pickKey: "pickedBX", cls: "x-bx", price: 500, modes: ["solo", "local"], start() { bxgStart(); }, first() { bxgGo(); } });
+      GAMES.push({ id: "box", icon: "icon_box.webp", emoji: "🥊", nameKey: "g46", pickKey: "pickedBX", cls: "x-bx", price: 500, modes: ["solo", "local"], start() { bxgStart(); }, first() { bxgGo(); } });
       // ===== Bomber Duel (PART 1: core) =====
       const BMB = { id: 0, W: 1, H: 1, k: 1, ox: 0, oy: 0, fx: 0, fy: 0, cs: 1, C: 11, R: 11, g: [], P: [], bombs: [], fl: [], pu: [], tch: {}, lt: 0, M: null }, bmbCv = $("bm"), bmbX = bmbCv.getContext("2d"), bmbBg = $("bmBgI"), BMPU = ["🔥", "💣", "👟"];
       function bmbFit() { const d = devicePixelRatio || 1, W = (BMB.W = innerWidth), H = (BMB.H = innerHeight); bmbCv.width = W * d; bmbCv.height = H * d; bmbX.setTransform(d, 0, 0, d, 0, 0);
@@ -9411,7 +9623,7 @@
       function bmbGo() { setCall(""); $("sub").textContent = ""; G.st = "bm"; G.round++; haptic("medium"); bmbNew(); const { C, R } = BMB, sp = (BMB.sp = []); Object.assign(BMB, { dieT: 0, t0: now(), sd: 0, bt: 0, lf: 90 });
         for (let k = 0; k * 2 < Math.min(C, R); k++) { const a = k, b = C - 1 - k, u = k, d = R - 1 - k; for (let c = a; c <= b; c++) sp.push([c, u]); for (let r = u + 1; r <= d; r++) sp.push([b, r]); if (d > u) for (let c = b - 1; c >= a; c--) sp.push([c, d]); if (a < b) for (let r = d - 1; r > u; r--) sp.push([a, r]); }
         if (G.mode === "solo") { const s = "🤖 " + t(G.lvl); $("sub").textContent = s; later(() => { if ($("sub").textContent === s) $("sub").textContent = ""; }, 2000); } }
-      GAMES.push({ id: "bomber", icon: "icon_bomber.png", emoji: "💣", nameKey: "g47", pickKey: "pickedBM", cls: "x-bm", price: 800, modes: ["solo", "local"], start() { bmbStart(); }, first() { bmbGo(); } });
+      GAMES.push({ id: "bomber", icon: "icon_bomber.webp", emoji: "💣", nameKey: "g47", pickKey: "pickedBM", cls: "x-bm", price: 800, modes: ["solo", "local"], start() { bmbStart(); }, first() { bmbGo(); } });
       // ===== Territory (land) =====
       const TRR = { id: 0, W: 1, H: 1, C: 30, R: 20, cs: 1, ox: 0, oy: 56, o: null, tr: null, P: [], fl: [], tch: {}, B: { plan: [] }, acc: 0, lt: 0, t0: 0, lf: 60 }, trrCv = $("ld"), trrX = trrCv.getContext("2d"), TRD = [[1, 0], [-1, 0], [0, 1], [0, -1]];
       function trrFit() { const d = devicePixelRatio || 1, W = (TRR.W = innerWidth), H = (TRR.H = innerHeight); trrCv.width = W * d; trrCv.height = H * d; trrX.setTransform(d, 0, 0, d, 0, 0);
@@ -9473,7 +9685,7 @@
       function trrStart() { trrFit(); TRR.id++; trrNew(); $("sub").textContent = t("hintLD"); TRR.lt = now(); trrLoop(TRR.id); }
       function trrGo() { setCall(""); $("sub").textContent = ""; trrFit(); trrNew(); G.st = "ld"; G.round++; haptic("medium"); Object.assign(TRR, { t0: now(), lf: 60, acc: 0 });
         if (G.mode === "solo") { const s = "🤖 " + t(G.lvl); $("sub").textContent = s; later(() => { if ($("sub").textContent === s) $("sub").textContent = ""; }, 2000); } }
-      GAMES.push({ id: "land", icon: "icon_land.png", emoji: "🟦", nameKey: "g48", pickKey: "pickedLD", cls: "x-ld", price: 800, modes: ["solo", "local"], start() { trrStart(); }, first() { trrGo(); } });
+      GAMES.push({ id: "land", icon: "icon_land.webp", emoji: "🟦", nameKey: "g48", pickKey: "pickedLD", cls: "x-ld", price: 800, modes: ["solo", "local"], start() { trrStart(); }, first() { trrGo(); } });
       /* ---------- wizard duel ---------- */
       const WZD = { id: 0, W: 1, H: 1, P: [], pr: [], fx: [], pp: [], tr: [], tch: {}, B: { nt: 0 }, lt: 0 }, wzdCv = $("wz"), wzdX = wzdCv.getContext("2d"), wzdBg = $("wzBgI");
       const WZK = { b: { cd: 0.6, e: "⚡", v: 1.6, dm: 8, n: "wzBolt" }, s: { cd: 3, e: "🛡", n: "wzShield" }, f: { cd: 2.5, e: "🔥", v: 0.55, dm: 18, n: "wzFire" }, z: { cd: 3, e: "❄", v: 0.9, dm: 10, n: "wzFrost" } }, WZC = ["#4aa3ff", "#ff4a5a"];
@@ -9552,7 +9764,7 @@
       function wzdStart() { wzdFit(); WZD.id++; wzdNew(); $("sub").textContent = t("hintWZ"); WZD.lt = now(); wzdLoop(WZD.id); }
       function wzdGo() { setCall(""); $("sub").textContent = ""; wzdFit(); wzdNew(); G.st = "wz"; G.round++; haptic("medium"); sfx.beep(true);
         if (G.mode === "solo") { const s = "🤖 " + t(G.lvl); $("sub").textContent = s; later(() => { if ($("sub").textContent === s) $("sub").textContent = ""; }, 2000); } }
-      GAMES.push({ id: "wizard", icon: "icon_wizard.png", emoji: "🪄", nameKey: "g49", pickKey: "pickedWZ", cls: "x-wz", price: 800, modes: ["solo", "local"], start() { wzdStart(); }, first() { wzdGo(); } });
+      GAMES.push({ id: "wizard", icon: "icon_wizard.webp", emoji: "🪄", nameKey: "g49", pickKey: "pickedWZ", cls: "x-wz", price: 800, modes: ["solo", "local"], start() { wzdStart(); }, first() { wzdGo(); } });
       /* ---------- dogfight ---------- */
       const DFG = { id: 0, W: 1, H: 1, P: [], bl: [], pp: [], pu: [], cl: [], tch: {}, tn: [], B: {}, lt: 0, t0: 0, np: 0, fl: 0, st: 0 }, dfgCv = $("df"), dfgX = dfgCv.getContext("2d"), dfgBg = $("dfBgI"), dfgPl = $("dfPlI"), DFC = ["#2f7fe8", "#e8413a"];
       const dfgLoc = () => G.mode === "local", dfgWr = (v, m) => ((v % m) + m) % m, dfgD = (d, m) => d - Math.round(d / m) * m, dfgAn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -9612,7 +9824,7 @@
       function dfgStart() { dfgFit(); DFG.id++; dfgNew(); $("sub").textContent = t("hintDF"); DFG.lt = now(); dfgLoop(DFG.id); }
       function dfgGo() { setCall(""); $("sub").textContent = ""; dfgFit(); dfgNew(); G.st = "df"; G.round++; haptic("medium"); sfx.beep(true);
         if (G.mode === "solo") { const s = "🤖 " + t(G.lvl); $("sub").textContent = s; later(() => { if ($("sub").textContent === s) $("sub").textContent = ""; }, 2000); } }
-      GAMES.push({ id: "dogfight", icon: "icon_dogfight.png", emoji: "✈️", nameKey: "g50", pickKey: "pickedDF", cls: "x-df", price: 1200, modes: ["solo", "local"], start() { dfgStart(); }, first() { dfgGo(); } });
+      GAMES.push({ id: "dogfight", icon: "icon_dogfight.webp", emoji: "✈️", nameKey: "g50", pickKey: "pickedDF", cls: "x-df", price: 1200, modes: ["solo", "local"], start() { dfgStart(); }, first() { dfgGo(); } });
       })();
       // GAMES.push({ id: "mygame", icon: "icon_mygame.png", emoji: "🎯", nameKey: "g6", pickKey: "pickedX", cls: "x-mg",
       //   modes: ["solo", "local", "online"], start(mode) {}, first(mode) {}, recv: { mgmove: (m) => {} } });
