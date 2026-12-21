@@ -2263,6 +2263,7 @@
       const CN_SOLO = { easy: 10, mid: 20, hard: 35, insane: 50 };
       const cnDraw = (n) => document.querySelectorAll("[data-cn]").forEach((e) => { e.textContent = fa(n == null ? SV.coins : n); });
       function addCoins(n) { SV.coins = Math.max(0, (SV.coins || 0) + n); save(); cnDraw(); return n; }
+      window.addCoins = addCoins; window.toast = toast; window.fa = fa; window.confetti = confetti; window.sfx = sfx;
       let chN = 0, chT0 = 0;
       document.getElementById("cnPill").addEventListener("pointerdown", () => {
         const now = Date.now(); if (!chN || now - chT0 > 3000) { chN = 0; chT0 = now; }
