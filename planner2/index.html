@@ -974,6 +974,8 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .tcol{width:30px;height:30px;border-radius:50%!important;padding:0!important}.tcol.on{outline:3px solid var(--tx);outline-offset:2px}
 .tprog{height:8px;border-radius:6px;background:color-mix(in srgb,var(--c) 15%,transparent);margin:12px 0;overflow:hidden}.tprog i{display:block;height:100%;border-radius:6px;background:var(--c)}
 .trc-ch span{white-space:nowrap;font-size:9.5px}
+.wn-ver{display:inline-block;direction:ltr;font:800 11px/1 'Poppins',sans-serif;padding:4px 7px;border-radius:8px;background:color-mix(in srgb,#7C5CFF 14%,transparent);color:#6A4BF5;letter-spacing:.3px}
+.wn-st{display:flex;align-items:center;gap:7px}.wn-sub{margin-top:4px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -2731,6 +2733,10 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 17, date: '۳۰ آذر ۱۴۰۵', title: 'شماره‌ی نسخه', items: [
+    ['🏷️', 'هر نسخه یه شماره داره', 'از این به بعد هر به‌روزرسانی شماره‌ی نسخه‌ی خودش رو داره، مثل v2.17'],
+    ['🗂️', 'همه‌ی تغییرات از آخرین بازدید', 'اگه چند تا آپدیت رو ندیده باشی، همه‌شون به ترتیب نسخه یه‌جا نشونت داده می‌شه'],
+    ['⚙️', 'نسخه در تنظیمات', 'شماره‌ی نسخه‌ی فعلی همیشه توی تنظیمات پیداست']] },
   { v: 16, date: '۳۰ آذر ۱۴۰۵', title: 'تارگت‌های هفتگی', items: [
     ['🎯', 'تارگت هفتگی', 'برای آب، مطالعه، فیلم، پیاده‌روی یا هر چیزی یه مقدار هفتگی بذار و با دکمه‌ی + ثبتش کن'],
     ['📈', 'جلوتری یا عقبی؟', 'همیشه می‌بینی نسبت به برنامه‌ی هفته کجایی'],
@@ -2781,9 +2787,15 @@ const CHANGELOG = [
     ['📚', 'قفسه‌ی کتاب', 'عطف پهن‌تر و اسم کامل کتاب']] }
 ];
 const WN_LATEST = CHANGELOG[0].v;
+const verOf = c => c.ver || ('2.' + c.v);
+const VER = verOf(CHANGELOG[0]);
+const verTag = c => `<span class="wn-ver" dir="ltr">v${verOf(c)}</span>`;
 function wnHTML(list, all) {
-  return `<div class="wn-in"><div class="wn-hd"><span class="wn-badge">✨ تازه‌ها</span><h2>${all ? 'تاریخچه‌ی به‌روزرسانی‌ها' : esc(list[0].title)}</h2>${all ? '' : `<div class="small muted">${list[0].date}</div>`}</div>
-  <div class="wn-body">${list.map((c, i) => `${all || i ? `<div class="wn-sec"><b>${esc(c.title)}</b><span>${c.date}</span></div>` : ''}${c.items.map(([e, t, d]) => `<div class="wn-it"><span class="wn-e">${e}</span><div><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div></div>`).join('')}`).join('')}</div>
+  const many = all || list.length > 1;
+  const title = all ? 'تاریخچه‌ی به‌روزرسانی‌ها' : many ? fa(list.length) + ' به‌روزرسانی جدید' : esc(list[0].title);
+  const sub = all ? `نسخه‌ی فعلی ${verTag(list[0])}` : many ? `از ${verTag(list[list.length - 1])} تا ${verTag(list[0])}` : `${verTag(list[0])} • ${list[0].date}`;
+  return `<div class="wn-in"><div class="wn-hd"><span class="wn-badge">✨ تازه‌ها</span><h2>${title}</h2><div class="small muted wn-sub">${sub}</div></div>
+  <div class="wn-body">${list.map(c => `${many ? `<div class="wn-sec"><span class="wn-st">${verTag(c)}<b>${esc(c.title)}</b></span><span>${c.date}</span></div>` : ''}${c.items.map(([e, t, d]) => `<div class="wn-it"><span class="wn-e">${e}</span><div><b>${esc(t)}</b><div class="small muted">${esc(d)}</div></div></div>`).join('')}`).join('')}</div>
   <button class="btn pri wn-ok" data-act="wnClose">عالیه، بریم!</button></div>`;
 }
 function showWhatsNew(all) {
@@ -2797,7 +2809,7 @@ A.wnAll = () => { closeSheet(); showWhatsNew(true); };
 if (typeof tourMaybe === 'function') { const _tm = tourMaybe; tourMaybe = function () { if ($('#wn')) return; return _tm.apply(this, arguments); }; }
 const _onbGo = A.onbGo; A.onbGo = (...a) => { S.seenVer = WN_LATEST; return _onbGo(...a); };
 const _vSetW = V.settings;
-V.settings = () => _vSetW().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow" data-act="wnAll"><span>✨ تازه‌های VELORA</span><span class="small muted">نسخه‌ی ${fa(WN_LATEST)} ←</span></div>`);
+V.settings = () => _vSetW().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow" data-act="wnAll"><span>✨ تازه‌های VELORA</span><span class="small muted">نسخه‌ی <span dir="ltr">v${VER}</span> ←</span></div>`);
 setTimeout(() => {
   const qa = /[?&]qa\b/.test(location.search), force = /[?&]wn\b/.test(location.search);
   if (force) return showWhatsNew();
