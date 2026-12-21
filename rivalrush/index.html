@@ -1141,13 +1141,13 @@
       setTimeout(rrPing, 1500); setInterval(rrPing, 120000);
       document.addEventListener("visibilitychange", function () { if (!document.hidden) rrPing(); });
       /* ac: email sign-in with cloud save */
-      var acS = null; try { acS = JSON.parse(localStorage.getItem("rr_acct") || "null"); } catch (e) {}
+      var acLock = false; var acS = null; try { acS = JSON.parse(localStorage.getItem("rr_acct") || "null"); } catch (e) {}
       function acStore() { try { localStorage.setItem("rr_acct", JSON.stringify(acS)); } catch (e) {} }
       async function acAuth(em, pw) { var k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]); var b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode("rivalrush:" + em), iterations: 100000, hash: "SHA-256" }, k, 256); return Array.from(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, "0"); }).join(""); }
       function acCall(act, body) { return fetch(RR_API + "/acct/" + act, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), keepalive: act === "put" }).then(function (r) { return r.json(); }); }
-      function acApply(blob, ver) { try { JSON.parse(blob); localStorage.setItem("dd_save", blob); } catch (e) { return; } acS.ver = ver; acStore(); try { sessionStorage.setItem("acRl", "1"); } catch (e) {} location.reload(); }
-      var acT; function acPush(now) { if (!acS) return; clearTimeout(acT); var go = function () { acCall("put", { email: acS.email, auth: acS.auth, blob: JSON.stringify(SV) }).then(function (r) { if (r.ok) { acS.ver = r.ver; acStore(); } }).catch(function () {}); }; if (now) go(); else acT = setTimeout(go, 6000); }
-      var acSave0 = save; save = function (now) { acSave0(now); acPush(now); };
+      function acApply(blob, ver) { try { JSON.parse(blob); acLock = true; clearTimeout(cnT); clearTimeout(acT); localStorage.setItem("dd_save", blob); } catch (e) { acLock = false; return; } acS.ver = ver; acStore(); try { sessionStorage.setItem("acRl", "1"); } catch (e) {} location.reload(); }
+      var acT; function acPush(now) { if (!acS) return; clearTimeout(acT); var go = function () { if (acLock) return; acCall("put", { email: acS.email, auth: acS.auth, blob: JSON.stringify(SV) }).then(function (r) { if (r.ok) { acS.ver = r.ver; acStore(); } }).catch(function () {}); }; if (now) go(); else acT = setTimeout(go, 6000); }
+      var acSave0 = save; save = function (now) { if (acLock) return; acSave0(now); acPush(now); };
       if (acS) acCall("get", { email: acS.email, auth: acS.auth }).then(function (r) { var rl = false; try { rl = !!sessionStorage.getItem("acRl"); } catch (e) {} if (r.ok && r.blob && r.ver > (acS.ver || 0) && !rl) acApply(r.blob, r.ver); else if (r.ok && !r.blob) acPush(true); }).catch(function () {});
       var acSh = document.getElementById("acSheet"), acMsgEl = document.getElementById("acMsg"), acBIn = document.getElementById("acIn"), acBNew = document.getElementById("acNew");
       function acTap() { try { if (typeof sfx !== "undefined" && sfx.tap) sfx.tap(); } catch (e) {} }
