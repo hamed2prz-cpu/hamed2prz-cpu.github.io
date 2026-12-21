@@ -179,6 +179,21 @@
       #spTop #shBtn svg { width: 26px; height: 26px; display: block; }
       #spTop .dc-btn { position: relative; background: linear-gradient(#ffb347, #f06a00); }
       #spTop .dc-btn[hidden], .dc-btn i[hidden] { display: none; }
+      #spTop #msBtn { position: relative; background: linear-gradient(#7fd3ff, #2f8be0); }
+      #msDot[hidden] { display: none; }
+      #msDot { position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: #ff2d3d; border: 2px solid #fff; box-sizing: border-box; }
+      .x-ms-wk { margin: -6px 0 2px; text-align: center; font: inherit; font-size: 15px; opacity: .85; }
+      .x-ms-list { display: flex; flex-direction: column; gap: 8px; }
+      .x-ms { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 10px 12px; border-radius: 16px; background: #4a1880; color: #fff; border: 2px solid #8b4fd9; }
+      .x-ms.is-all { background: #5a2a10; border-color: #ffc21a; }
+      .x-ms.is-got { opacity: .55; }
+      .x-ms p { margin: 0; font: inherit; font-weight: 700; font-size: 15px; line-height: 1.35; }
+      .x-ms__bar { grid-column: 1; height: 10px; border-radius: 6px; background: rgba(0,0,0,.25); overflow: hidden; }
+      .x-ms__bar i { display: block; height: 100%; background: linear-gradient(90deg, #5be58a, #17a34a); border-radius: 6px; }
+      .x-ms__n { grid-column: 1; font-size: 13px; opacity: .8; }
+      .x-ms__r { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; }
+      .x-ms__r .x-candy { margin: 0; min-height: 44px; font-size: 15px; padding: 6px 14px; }
+      .x-ms__got { font-size: 13px; }
       .dc-btn i { position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: #ff2d3d; border: 2px solid #fff; box-sizing: border-box; }
       #splash .x-logo { margin: 0 0 0 28px; }
       #splash .x-logo img { width: min(66vw, 320px, calc(34dvh * 1.8)); }
@@ -212,6 +227,15 @@
       .tn-cr { position: absolute; left: 50%; top: -24%; width: 46%; transform: translateX(-50%) rotate(-8deg); z-index: 3; }
       .tn-fh { margin: 0; font-size: clamp(26px, 8vw, 44px); font-weight: 800; color: #ffdd33; -webkit-text-stroke: 1.5px #8a4b00; text-align: center; }
       .tn-fs { margin: 0; font-size: 22px; font-weight: 700; }
+      /* gt: group knockout (4–8 players) on top of tn */
+      #gtP, #tnSheet.gt-on #tnM, #tnSheet.gt-on #tnD, #tnSheet.gt-on #tnL, #tnSheet.gt-on [data-t="tnLen"] { display: none; }
+      #tnSheet.gt-on #gtP { display: grid; gap: 6px; max-height: 46vh; overflow-y: auto; }
+      #gtP .ac-in { margin: 0; text-align: center; } #gtN b { display: grid; place-items: center; min-width: 40px; font-size: 20px; }
+      #tnBoard.gt-on .tn-sc, #tnBoard.gt-on #tnSl, #tnBoard:not(.gt-on) #gtL { display: none; }
+      #gtL { display: grid; gap: 6px; width: min(340px, 86vw); } #gtL h3 { margin: 0; text-align: center; font-size: 20px; font-weight: 800; color: #ffdd33; }
+      #gtL ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 22vh; overflow-y: auto; }
+      #gtL li { padding: 6px 12px; border-radius: var(--r-s); background: rgba(255,255,255,.12); font-weight: 700; text-align: center; }
+      #gtL li.on { background: #ffc21a; color: #3d2000; box-shadow: 0 3px 0 #a86c00; } #gtL li.dn { opacity: .75; }
       .x-cnfly { position: fixed; z-index: 99; font-size: 22px; line-height: 1; pointer-events: none; animation: x-cnfly .7s cubic-bezier(.5, 0, .75, 0) both; }
       @keyframes x-cnfly { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 18% { transform: translate(var(--ox), var(--oy)) scale(1.1); opacity: 1; }
         100% { transform: translate(var(--dx), var(--dy)) scale(.7); opacity: .9; } }
@@ -687,6 +711,19 @@
       button, input, select, textarea { font-family: inherit; }
       button, .btn, .chip, .pill, .dot, .x-candy, .dc-go, .dc-rw, .x-cnpill, .sh-it, .x-seg button, .x-tbar button { line-height: 1.25; }
       .tn-h, .tn-fh, .x-champ h2 { -webkit-text-stroke: 0; text-shadow: 0 4px 0 #14204a, 0 10px 22px rgba(0,0,0,.45); }
+      .x-dl-sub { margin: 0; text-align: center; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: normal; opacity: .9; }
+      .x-dl-tip { font-size: 13px; font-weight: 500; opacity: .8; }
+      .x-dl-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      @media (min-width: 400px) { .x-dl-row { grid-template-columns: repeat(6, 1fr) 1.6fr; } }
+      .x-dl-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 2px; border-radius: 12px; background: #4a1880; color: #fff; border: 2px solid #9a5ae0; font: inherit; font-size: 12px; letter-spacing: normal; }
+      .x-dl-day b { font-size: 14px; display: flex; align-items: center; gap: 3px; }
+      .x-dl-day.is-past { background: #3a1466; color: #cdb8e8; border-color: #5a2a90; }
+      .x-dl-day.is-now { border-color: #ffe066; box-shadow: 0 0 12px #ffc21a; animation: x-dl-pulse 1.2s ease-in-out infinite alternate; }
+      .x-dl-day.is-big { background: #ffc21a; color: #4a2600; border-color: #fff; font-size: 13px; }
+      .x-dl-day.is-big b { font-size: 17px; }
+      @media (max-width: 399px) { .x-dl-day.is-big { grid-column: span 2; } }
+      @keyframes x-dl-pulse { to { box-shadow: 0 0 22px #ffc21a; transform: scale(1.05); } }
+      @media (prefers-reduced-motion: reduce) { .x-dl-day.is-now { animation: none; } }
     </style>
   </head>
   <body>
@@ -710,6 +747,7 @@
           <button class="sh-btn" id="shBtn" data-ta="shop" aria-label="فروشگاه"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3h3l2.6 11.5h11.4l2.5-8H6"/><circle cx="9" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/><circle cx="17.5" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/></svg></button>
           <button class="x-gear" data-gear data-ta="settings" aria-label="تنظیمات"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#8b3dff" stroke="#2a0f45" stroke-width="3"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4.5 4.53"/><circle cx="24" cy="24" r="9" fill="#fff"/><circle cx="24" cy="24" r="4" fill="#8b3dff"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".28"/></svg></button>
           <button class="sh-btn dc-btn" id="dcBtn" aria-label="چالش روزانه" hidden><span aria-hidden="true">🎯</span><i id="dcDot" hidden></i></button>
+          <button class="sh-btn" id="msBtn" aria-label="ماموریت‌های هفته"><span aria-hidden="true">📋</span><i id="msDot" hidden></i></button>
         </div>
         <div id="dcBack"></div>
         <h1 class="x-logo"><img src="logo.webp?v=2" alt="RIVAL RUSH" width="1052" height="583" /></h1>
@@ -756,6 +794,7 @@
           <p class="rc-cn" id="rcRC"><i class="cn-ic" aria-hidden="true"></i><b></b></p>
           <button class="x-candy x-candy--gold" id="rcRA" data-t="rcAgain">دوباره</button>
           <button class="x-candy x-candy--gold x-candy--sm" id="rcRL">🏆 رتبه‌بندی</button>
+          <button class="x-candy x-candy--blue x-candy--sm" id="scRc">📤 اشتراک</button>
           <button class="x-candy x-candy--sm" id="rcRH" data-t="rcHome">خانه</button>
         </div></div>
       </section>
@@ -906,6 +945,7 @@
           <div class="x-pl x-pl--r" id="tnPr"><span class="sh-box tn-m"><img src="mascot_red.webp?v=2" alt="" data-sh="red" /></span><b></b><span class="tn-sc">۰</span></div>
         </div>
         <div class="tn-sl" id="tnSl"></div>
+        <div id="gtL"><h3 id="gtR"></h3><ol id="gtO"></ol><p class="tn-pk" id="gtV"></p></div>
         <div class="x-wheelbox"><b class="x-ptr">▼</b><div class="x-wheel" id="tnWh"></div></div>
         <p class="tn-pk" id="tnPk" aria-live="polite"></p>
         <button class="x-candy x-candy--gold" id="tnSpin" data-t="tnSpin">بچرخون!</button>
@@ -1045,6 +1085,8 @@
           <div class="x-srow"><span data-t="music">موسیقی</span><button class="x-tog" role="switch" data-set="music" aria-checked="true" data-ta="music" aria-label="موسیقی"></button></div>
           <div class="x-srow"><span data-t="voice">گوینده</span><button class="x-tog" role="switch" data-set="voice" aria-checked="true" data-ta="voice" aria-label="گوینده"></button></div>
           <div class="x-srow"><span data-t="vib">لرزش</span><button class="x-tog" role="switch" data-set="vib" aria-checked="true" data-ta="vib" aria-label="لرزش"></button></div>
+          <div class="x-srow"><span>🔔 اعلان‌ها</span><button class="x-candy x-candy--sm" id="puBtn" type="button" style="font:inherit;font-size:15px;min-height:44px;padding:8px 14px">روشن کن</button></div>
+          <p id="puNote" style="font:inherit;font-size:13px;margin:-4px 14px 10px;opacity:.85">یادآوری جایزه‌ی روزانه، و وقتی دوستت رکوردت رو بشکنه</p>
           <button class="x-candy x-candy--gold x-candy--sm" id="sClose" data-t="done">باشه</button>
         </div>
       </div>
@@ -1070,6 +1112,8 @@
       <div class="x-sheet" id="tnSheet" role="dialog" aria-modal="true" aria-labelledby="tnST">
         <div class="x-sheet__card">
           <h2 id="tnST" data-t="tn">🏆 تورنمنت</h2>
+          <div class="x-seg" id="gtM"><button data-v="0">دو نفره</button><button data-v="1">گروهی ۴ تا ۸ نفر</button></div>
+          <div id="gtP"><div class="x-seg" id="gtN" style="justify-content:center"><button data-d="-1" aria-label="کمتر">−</button><b aria-live="polite"></b><button data-d="1" aria-label="بیشتر">+</button></div><div id="gtI" style="display:grid;gap:6px"></div></div>
           <div class="x-seg" id="tnM"><button data-v="local" data-t="p2Mode">دو نفره</button><button data-v="solo" data-t="tnBot">با ربات</button></div>
           <div class="x-seg" id="tnD"><button data-v="easy" data-t="easy">آسان</button><button data-v="mid" data-t="mid">متوسط</button><button data-v="hard" data-t="hard">سخت</button><button data-v="insane" data-t="insane">خیلی سخت</button></div>
           <p data-t="tnLen">چند بازی؟</p>
@@ -1119,6 +1163,15 @@
           <button class="x-candy x-candy--gold x-candy--sm" id="pfClose" data-t="done">باشه</button>
         </div>
       </div>
+      <!-- ms: weekly missions sheet -->
+      <div class="x-sheet" id="msSheet" role="dialog" aria-modal="true" aria-labelledby="msT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="msT">📋 ماموریت‌های هفته</h2>
+          <p class="x-ms-wk" id="msWk"></p>
+          <div class="x-ms-list" id="msList"></div>
+          <button class="x-candy x-candy--gold x-candy--sm" id="msClose">بستن</button>
+        </div>
+      </div>
       <div class="x-sheet" id="acSheet" role="dialog" aria-modal="true">
         <div class="x-sheet__card sh-card">
           <h2>حساب کاربری</h2>
@@ -1154,6 +1207,15 @@
           <button class="x-candy x-candy--gold x-candy--sm" id="wnGo">بزن بریم!</button>
         </div>
       </div>
+      <div class="x-sheet" id="dlSheet" role="dialog" aria-modal="true" aria-labelledby="dlT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="dlT">🎁 جایزه‌ی روزانه</h2>
+          <p class="x-dl-sub" id="dlSub"></p>
+          <div class="x-dl-row" id="dlRow"></div>
+          <button class="x-candy x-candy--gold" id="dlGo">بگیر!</button>
+          <p class="x-dl-sub x-dl-tip">فردا هم سر بزن تا زنجیره نشکنه 🔥</p>
+        </div>
+      </div>
       <div class="x-sheet" id="lbSheet" role="dialog" aria-modal="true" aria-labelledby="lbT">
         <div class="x-sheet__card sh-card">
           <h2 id="lbT">🏆 رتبه‌بندی</h2>
@@ -1179,7 +1241,7 @@
       var wnOld = false; try { wnOld = localStorage.getItem("dd_save") != null; } catch (e) {}
       var S = { lang: "fa", sound: true, music: true, vib: true, voice: true };
       /* cn: save data, one localStorage key "dd_save"; SV is the save object, save() writes it (debounced, save(true) now) */
-      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d" };
+      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] } };
       try { var cnRaw = JSON.parse(localStorage.getItem("dd_save") || "null");
         if (cnRaw) { Object.assign(S, cnRaw.S || {}); for (var cnK in SV) if (cnK !== "S" && cnRaw[cnK] != null) SV[cnK] = cnRaw[cnK]; } } catch (e) {}
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
@@ -1203,8 +1265,59 @@
           reg.addEventListener("updatefound", function () { var w = reg.installing; if (!w) return; w.addEventListener("statechange", function () { if (w.state === "activated" && navigator.serviceWorker.controller) wnUpd(); }); });
         }).catch(function () {});
       }
-      const WN_VER = 2;
-      const WN_LIST = ["ورود با ایمیل و ذخیره ابری سکه‌ها، خریدها و رکوردها", "بارگذاری خیلی سریع‌تر (عکس‌ها سبک‌تر شدن)", "اجرا بدون اینترنت بعد از اولین بار"];
+      /* pu: push notifications opt-in */
+      var puB = document.getElementById("puBtn"), puMode = "";
+      function puGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function puPost(p, b) { return fetch(RR_API + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }); }
+      function puState() {
+        var ok = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window, lbl;
+        puB.disabled = false;
+        if (!ok) {
+          if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone) { puMode = "ios"; lbl = "فقط روی صفحه گوشی"; }
+          else { puMode = "no"; lbl = "پشتیبانی نمی‌شه"; puB.disabled = true; }
+        } else if (Notification.permission === "denied") { puMode = "denied"; lbl = "بلاک شده"; }
+        else if (puGet("pu_on") === "1" && Notification.permission === "granted") { puMode = "on"; lbl = "روشنه ✅"; }
+        else { puMode = "off"; lbl = "روشن کن"; }
+        puB.textContent = lbl;
+      }
+      async function puOn() {
+        try {
+          var perm = await Notification.requestPermission(); if (perm !== "granted") { puState(); return; }
+          var reg = await navigator.serviceWorker.ready;
+          var k = (await (await fetch(RR_API + "/vapid")).json()).key;
+          var raw = atob(k.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((k.length + 3) % 4)), key = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) key[i] = raw.charCodeAt(i);
+          var sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+          await puPost("/push/sub", { id: rrDid, sub: sub.toJSON(), email: acS ? acS.email : "" });
+          localStorage.setItem("pu_on", "1");
+          puPost("/push/test", { id: rrDid }).catch(function () {});
+          toast("اعلان‌ها روشن شد 🔔");
+        } catch (e) { toast("نشد؛ اینترنت رو چک کن"); }
+        puState();
+      }
+      async function puOff() {
+        try { var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {}
+        puPost("/push/unsub", { id: rrDid }).catch(function () {});
+        try { localStorage.setItem("pu_on", "0"); } catch (e) {}
+        puState();
+      }
+      var puSynced = "";
+      function puSync() {
+        if (!acS || !acS.email || puSynced === acS.email || puGet("pu_on") !== "1" || !("serviceWorker" in navigator) || !("PushManager" in window)) return;
+        puSynced = acS.email;
+        navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+          if (sub && acS) return puPost("/push/sub", { id: rrDid, sub: sub.toJSON(), email: acS.email });
+        }).catch(function () {});
+      }
+      puB.addEventListener("click", function () {
+        if (puMode === "ios") toast("اول بازی رو به صفحه‌ی گوشی اضافه کن: Share ← Add to Home Screen");
+        else if (puMode === "denied") toast("از تنظیمات گوشی اعلان RIVAL RUSH رو روشن کن");
+        else if (puMode === "on") puOff();
+        else if (puMode === "off") { puB.disabled = true; puOn(); }
+      });
+      document.querySelectorAll("[data-gear]").forEach(function (b) { b.addEventListener("click", puState); });
+      puState();
+      const WN_VER = 3;
+      const WN_LIST = ["ورود با ایمیل؛ سکه‌ها و رکوردها روی هر گوشی برمی‌گردن", "🏆 رتبه‌بندی آنلاین بازی‌های رکوردی + کد دوستی", "🎁 جایزه‌ی روزانه با زنجیره‌ی ۷ روزه", "📋 ماموریت‌های هفتگی", "👥 تورنمنت گروهی ۴ تا ۸ نفره", "📤 کارت نتیجه برای استوری", "🔔 اعلان (وقتی بازی روی صفحه‌ی گوشیه)", "⚡ خیلی سبک‌تر و سریع‌تر، و بدون اینترنت هم باز می‌شه"];
       var wnSh = document.getElementById("wnSheet"), wnQ = [], wnCur = null;
       function wnNum(k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }
       function wnSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
@@ -1238,6 +1351,36 @@
           if (d && d.news && +d.news.id > wnNum("wn_news")) { wnQ.push({ title: "📢 پیام از RIVAL RUSH", text: String(d.news.text || ""), key: "wn_news", val: +d.news.id }); wnNext(); }
         }).catch(function () {});
       }, 1500);
+      /* dl: daily login reward, 7-day streak; waits for the wn queue */
+      var DL_REW = [20, 30, 40, 50, 75, 100, 250], dlSh = document.getElementById("dlSheet"), dlN = 0;
+      function dlDay(o) { return new Date(Date.now() + 12600000 - (o || 0)).toISOString().slice(0, 10); }
+      function dlFa(v) { return String(v).replace(/\d/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[c]; }); }
+      function dlOpen() {
+        var t = dlDay(), dl = SV.dl || {};
+        if (dl.d === t) return;
+        if (wnCur || wnQ.length || !wnFree()) { setTimeout(dlOpen, 2000); return; }
+        dlN = dl.d === dlDay(86400000) ? (dl.n || 0) % 7 + 1 : 1;
+        document.getElementById("dlSub").textContent = "روز " + dlFa(dlN) + " از ۷";
+        var row = document.getElementById("dlRow"); row.textContent = "";
+        DL_REW.forEach(function (c, i) {
+          var d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("b"), ic = document.createElement("i");
+          d.className = "x-dl-day" + (i < dlN - 1 ? " is-past" : i === dlN - 1 ? " is-now" : "") + (i === 6 ? " is-big" : "");
+          s.textContent = (i < dlN - 1 ? "✅ " : "") + "روز " + dlFa(i + 1) + (i === 6 ? " 🎉" : "");
+          ic.className = "cn-ic"; ic.setAttribute("aria-hidden", "true");
+          b.appendChild(ic); b.appendChild(document.createTextNode(dlFa(c)));
+          d.appendChild(s); d.appendChild(b); row.appendChild(d);
+        });
+        dlSh.classList.add("on");
+      }
+      document.getElementById("dlGo").addEventListener("click", function () {
+        if (!dlN) return;
+        addCoins(DL_REW[dlN - 1]); SV.dl = { d: dlDay(), n: dlN }; dlN = 0; save(true);
+        try { confetti(); } catch (e) {}
+        try { sfx.win(); } catch (e) {}
+        dlSh.classList.remove("on");
+      });
+      dlSh.addEventListener("click", function (e) { if (e.target === dlSh) dlSh.classList.remove("on"); });
+      setTimeout(dlOpen, 2500);
       /* ac: email sign-in with cloud save */
       var acLock = false; var acS = null; try { acS = JSON.parse(localStorage.getItem("rr_acct") || "null"); } catch (e) {}
       function acStore() { try { localStorage.setItem("rr_acct", JSON.stringify(acS)); } catch (e) {} }
@@ -1257,7 +1400,7 @@
       function acApply(blob, ver) { try { JSON.parse(blob); acLock = true; clearTimeout(cnT); clearTimeout(acT); localStorage.setItem("dd_save", blob); } catch (e) { acLock = false; return; } acS.ver = ver; acStore(); try { sessionStorage.setItem("acRl", "1"); } catch (e) {} location.reload(); }
       var acT; function acPush(now) { if (!acS) return; clearTimeout(acT); var go = function () { if (acLock) return; acCall("put", { email: acS.email, auth: acS.auth, blob: JSON.stringify(SV) }).then(function (r) { if (r.ok) { acS.ver = r.ver; acStore(); } }).catch(function () {}); }; if (now) go(); else acT = setTimeout(go, 6000); }
       var acSave0 = save; save = function (now) { if (acLock) return; acSave0(now); acPush(now); };
-      function pnTake(r) { if (!acS || !r) return; ["name", "av", "fcode"].forEach(function (k) { if (r[k] != null) acS[k] = r[k]; }); acStore(); }
+      function pnTake(r) { if (!acS || !r) return; ["name", "av", "fcode"].forEach(function (k) { if (r[k] != null) acS[k] = r[k]; }); acStore(); puSync(); }
       if (acS) acCall("get", { email: acS.email, auth: acS.auth }).then(function (r) { if (r.ok) { pnTake(r); try { acRow(); } catch (e) {} } var rl = false; try { rl = !!sessionStorage.getItem("acRl"); } catch (e) {} if (r.ok && r.blob && r.ver > (acS.ver || 0) && !rl) acApply(r.blob, r.ver); else { if (r.ok && r.gifts && r.gifts.length) gfTake(r.gifts); if (r.ok && !r.blob) acPush(true); } }).catch(function () {});
       var acSh = document.getElementById("acSheet"), acMsgEl = document.getElementById("acMsg"), acBIn = document.getElementById("acIn"), acBNew = document.getElementById("acNew");
       function acTap() { try { if (typeof sfx !== "undefined" && sfx.tap) sfx.tap(); } catch (e) {} }
@@ -2138,6 +2281,7 @@
         else if (won) { st.streak = (st.streak || 0) + 1; st.bestStreak = Math.max(st.bestStreak || 0, st.streak); g.s = (g.s || 0) + 1; g.bs = Math.max(g.bs || 0, g.s); if (G.mode === "solo" && G.lvl === "insane") st.veryHardWins = (st.veryHardWins || 0) + 1; }
         else { st.streak = 0; g.s = 0; }
         st.distinct = Object.keys(st).filter((k) => st[k] && typeof st[k] === "object" && st[k].p).length; save();
+        if (typeof msGame === "function") msGame(won, n);
         cnShow(n); if (typeof dcProg === "function") dcProg(won); if (typeof pfCheck === "function") setTimeout(pfCheck, 1800); return n;
       }
       function cnIc() { const i = document.createElement("i"); i.className = "cn-ic"; i.setAttribute("aria-hidden", "true"); return i; }
@@ -2162,7 +2306,7 @@
       cnDraw();
       function endMatch(won) {
         if (G.st !== "done") cnAward(won);
-        G.st = "done";
+        G.st = "done"; G.scWon = won;
         const w = fig(won ? "me" : "op"); fig(won ? "op" : "me").classList.add("gone");
         w.className = "x-fig champ"; setCall(""); $("sub").textContent = "";
         $("chT").textContent = G.mode === "local" ? pn(won ? 0 : 1) + t("nmChamp") : won ? t("champ") : t("notThis");
@@ -2291,10 +2435,11 @@
       }
       function rcOver() {
         if (!RCE.run) return; RCE.run = false; evSend(RCE.id, "e", Math.round(RCE.t)); cancelAnimationFrame(RCE.raf);
-        const id = RCE.id, sc = RCE.score, b = rcBest(id), nw = sc > b;
+        const id = RCE.id, sc = RCE.score, b = rcBest(id), nw = sc > b; RCE.nw = nw;
         if (!SV.best) SV.best = {}; if (nw) SV.best[id] = sc;
-        if (acS && sc > 0) lbPost("/lb/submit", { email: acS.email, auth: acS.auth, g: id, score: sc }).catch(() => {});
+        if (acS && sc > 0) lbPost("/lb/submit", { email: acS.email, auth: acS.auth, g: id, score: sc, gn: I18N.fa[(REC.find((g) => g.id === id) || {}).nameKey] || id }).catch(() => {});
         const c = sc > 0 ? 3 + (nw ? 15 : 0) : 0; if (c) addCoins(c); save(true);
+        if (typeof msRec === "function") msRec(id, sc, nw, c);
         $("rcRT").textContent = t(nw ? "rcNew" : "rcOverT");
         $("rcRS").textContent = t("rcScore").replace("{n}", fa(sc)); $("rcRB").textContent = t("rcBestL").replace("{n}", fa(Math.max(b, sc)));
         const cn = $("rcRC"); cn.hidden = !c; cn.lastChild.textContent = "+" + fa(c);
@@ -9995,6 +10140,63 @@
         save(); dcDraw();
       }
       bind("dcBtn", () => { ac(); sfx.tap(); $("splash").classList.add("dc-open"); });
+      /* ms: weekly missions (Tehran week, Saturday start) */
+      const MS_POOL = { solo: ["{n} بار ربات رو شکست بده", 5, 100], hard: ["{n} بار ربات سخت یا خیلی سخت رو ببر", 2, 150], local: ["{n} بازی دونفره روی یه گوشی", 3, 80],
+        games: ["{n} بازی مختلف رو امتحان کن", 6, 100], rec: ["{n} بار بازی رکوردی بازی کن", 8, 80], newrec: ["{n} رکورد جدید بزن", 3, 120],
+        score: ["تو یه بازی رکوردی {n} امتیاز بگیر", 50, 100], coins: ["{n} سکه از بازی‌ها جمع کن", 300, 100] };
+      const msDay = () => Math.floor((Date.now() + 12600000) / 86400000), msWeek = () => Math.floor((msDay() - 2) / 7);
+      function msSync() { const wk = "w" + msWeek(); if (!SV.ms || SV.ms.wk !== wk) { SV.ms = { wk, p: {}, c: [], g: [] }; save(); } return SV.ms; }
+      function msList() {
+        let s = (msWeek() * 2654435761) >>> 0 || 1; const r = () => ((s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296);
+        const ids = Object.keys(MS_POOL); for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+        return ids.slice(0, 5);
+      }
+      const msDone = (id) => (SV.ms.p[id] || 0) >= MS_POOL[id][1];
+      const msAllDone = () => msList().every((id) => SV.ms.c.includes(id));
+      function msDotUp() {
+        msSync(); const un = msList().some((id) => msDone(id) && !SV.ms.c.includes(id)) || (msAllDone() && !SV.ms.c.includes("all"));
+        $("msDot").hidden = !un;
+      }
+      let msHit = false;
+      function msSet(id, v) { if (!msList().includes(id)) return; const was = msDone(id); SV.ms.p[id] = v; if (!was && msDone(id)) msHit = true; }
+      const msBump = (id, a) => msSet(id, (SV.ms.p[id] || 0) + a), msMax = (id, v) => msSet(id, Math.max(SV.ms.p[id] || 0, v));
+      function msPlayed(g) { if (g && !SV.ms.g.includes(g)) SV.ms.g.push(g); msSet("games", SV.ms.g.length); }
+      function msFlush() { save(); if (msHit) { msHit = false; setTimeout(() => toast("✅ ماموریت انجام شد! جایزه‌ش تو 📋"), 1200); } msDotUp(); }
+      function msGame(won, n) {
+        msSync();
+        if (G.mode === "solo" && won) { msBump("solo", 1); if (G.lvl === "hard" || G.lvl === "insane") msBump("hard", 1); }
+        if (G.mode === "local") msBump("local", 1);
+        msPlayed(G.game); if (n) msBump("coins", n); msFlush();
+      }
+      function msRec(id, sc, nw, c) {
+        msSync(); msBump("rec", 1); if (nw) msBump("newrec", 1); msMax("score", sc); msPlayed(id); if (c) msBump("coins", c); msFlush();
+      }
+      function msCard(txt, cur, n, rw, id, all) {
+        const got = SV.ms.c.includes(id), done = cur >= n, el = document.createElement("div"); el.className = "x-ms" + (all ? " is-all" : "") + (got ? " is-got" : "");
+        const p = document.createElement("p"); p.textContent = txt.replace("{n}", fa(n));
+        const bar = document.createElement("div"); bar.className = "x-ms__bar"; const f = document.createElement("i"); f.style.width = Math.min(100, (cur / n) * 100) + "%"; bar.appendChild(f);
+        const nn = document.createElement("span"); nn.className = "x-ms__n"; nn.textContent = fa(Math.min(cur, n)) + " / " + fa(n);
+        const r = document.createElement("div"); r.className = "x-ms__r"; const rv = document.createElement("span"); cnTxt(rv, fa(rw)); r.appendChild(rv);
+        if (got) { const g = document.createElement("span"); g.className = "x-ms__got"; g.textContent = "✔️ گرفتی"; r.appendChild(g); }
+        else if (done) { const b = document.createElement("button"); b.className = "x-candy x-candy--gold x-candy--sm"; b.textContent = "بگیر"; bind(b, () => msClaim(id, rw)); r.appendChild(b); }
+        el.append(p, r, bar, nn); return el;
+      }
+      function msDraw() {
+        msSync(); const L = $("msList"); L.innerHTML = "";
+        $("msWk").textContent = "تا آخر هفته: " + fa(7 - (((msDay() - 2) % 7) + 7) % 7) + " روز";
+        const ids = msList(); ids.forEach((id) => { const m = MS_POOL[id]; L.appendChild(msCard(m[0], SV.ms.p[id] || 0, m[1], m[2], id)); });
+        L.appendChild(msCard("همه‌ی ماموریت‌ها!", ids.filter((id) => SV.ms.c.includes(id)).length, 5, 300, "all", true));
+        msDotUp();
+      }
+      function msClaim(id, rw) {
+        msSync(); if (SV.ms.c.includes(id)) return; if (id === "all" ? !msAllDone() : !msDone(id)) return;
+        SV.ms.c.push(id); addCoins(rw); save(true); confetti(1500); sfx.coin(); msDraw();
+      }
+      const msOpen = (on) => { $("msSheet").classList.toggle("on", on); if (on) { msDraw(); setTimeout(() => $("msClose").focus(), 50); } };
+      bind("msBtn", () => { sfx.tap(); msOpen(true); });
+      bind("msClose", () => msOpen(false));
+      $("msSheet").addEventListener("click", (e) => { if (e.target === e.currentTarget) msOpen(false); });
+      msDotUp();
       bind("dcBack", () => $("splash").classList.remove("dc-open"));
       bind("dcGo", () => {
         $("splash").classList.remove("dc-open");
@@ -10024,7 +10226,7 @@
         TN.left = gamesFor(TN.mode).filter((g) => !seen[g.id] && (seen[g.id] = 1));
         show("tnBoard"); tnDraw();
       }
-      bind("tnGo", () => { sfx.tap(); tnSheet(false); const n = SV.names || {}; if (TN.mode === "local" && !(n.b || n.r)) nmOpen(tnStart); else tnStart(); });
+      bind("tnGo", () => { sfx.tap(); tnSheet(false); GT.fin = 0; if (GT.grp) return gtStart(); const n = SV.names || {}; if (TN.mode === "local" && !(n.b || n.r)) nmOpen(tnStart); else tnStart(); });
       function tnDraw() {
         [0, 1].forEach((i) => {
           const p = $(tnSide(i) === "blue" ? "tnPb" : "tnPr"), sc = p.querySelector(".tn-sc");
@@ -10072,9 +10274,10 @@
         ["bAgain", "bDiff", "bHome"].forEach((id) => { $(id).hidden = true; }); $("tnCont").hidden = false;
       };
       const tnRestore = () => { $("bAgain").hidden = false; $("bHome").hidden = false; $("tnCont").hidden = true; };
-      const tnStop = () => { TN.on = false; TN.busy = false; tnRestore(); };
+      const tnStop = () => { TN.on = false; TN.busy = false; tnRestore(); gtStop(); };
       bind("tnCont", () => {
         sfx.tap(); tnRestore(); clearT(); G.st = "idle"; $("champ").classList.remove("on");
+        if (GT.on) return gtNext();
         const need = (TN.len + 1) / 2;
         if (TN.sc[0] >= need || TN.sc[1] >= need) tnFinal(); else { show("tnBoard"); tnDraw(); }
       });
@@ -10101,67 +10304,130 @@
       bind("tnX", () => { sfx.tap(); tnAsk(() => { tnStop(); show("splash"); }); });
       bind("tnQY", () => { sfx.tap(); $("tnQ").classList.remove("on"); const go = tnQGo; tnQGo = null; if (go) go(); });
       bind("tnQN", () => { sfx.tap(); $("tnQ").classList.remove("on"); tnQGo = null; });
+      /* gt: group knockout for 4–8 players on one phone; rides on TN (local mode), swaps SV.names per match */
+      const GT = { grp: 0, n: 4, on: 0, fin: 0, nm: [], r: [], m: null, rec: 0, sv: null, md: "local" };
+      function gtSeg() {
+        $("gtM").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.v === GT.grp)));
+        $("tnSheet").classList.toggle("gt-on", !!GT.grp); $("gtN").querySelector("b").textContent = fa(GT.n);
+        const box = $("gtI"), old = [...box.querySelectorAll("input")].map((x) => x.value); box.textContent = "";
+        for (let i = 0; i < GT.n; i++) {
+          const x = document.createElement("input"); x.className = "ac-in"; x.maxLength = 12; x.value = old[i] || "";
+          x.placeholder = "بازیکن " + fa(i + 1); x.setAttribute("aria-label", x.placeholder); box.appendChild(x);
+        }
+      }
+      $("gtM").querySelectorAll("button").forEach((b) => bind(b, () => { sfx.tap(); GT.grp = +b.dataset.v; gtSeg(); }));
+      $("gtN").querySelectorAll("button").forEach((b) => bind(b, () => { sfx.tap(); GT.n = Math.max(4, Math.min(8, GT.n + +b.dataset.d)); gtSeg(); }));
+      gtSeg();
+      const gtPool = () => { const seen = {}; return gamesFor("local").filter((g) => !seen[g.id] && (seen[g.id] = 1)); };
+      function gtStart() {
+        GT.nm = [...$("gtI").querySelectorAll("input")].map((x, i) => x.value.trim().slice(0, 12) || "بازیکن " + fa(i + 1));
+        const n = GT.nm.length, pl = GT.nm.map((_, i) => i), half = 1 << (Math.ceil(Math.log2(n)) - 1), m = n - half;
+        for (let i = n - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pl[i], pl[j]] = [pl[j], pl[i]]; }
+        const pos = [], ent = []; for (let i = 0; i < half; i += 2) pos.push(i); for (let i = 1; i < half; i += 2) pos.push(i);
+        let k = 0; pos.forEach((p, i) => { if (i < m) ent[p] = { a: pl[k++], b: pl[k++], w: -1 }; else { const a = pl[k++]; ent[p] = { a, b: -1, w: a }; } });
+        Object.assign(GT, { on: 1, r: ent, sv: SV.names, md: TN.mode });
+        Object.assign(TN, { on: true, mode: "local", sc: [0, 0], log: [], bump: -1, busy: false, left: gtPool() });
+        show("tnBoard"); gtDraw();
+      }
+      function gtDraw() {
+        if (!TN.left.length) TN.left = gtPool();
+        const m = (GT.m = GT.r.find((e) => e.w < 0)), N = GT.nm, k = GT.r.length * 2; GT.rec = 0;
+        SV.names = { b: N[m.a], r: N[m.b] }; tnDraw(); $("tnBoard").classList.add("gt-on");
+        $("gtR").textContent = k === 2 ? "فینال" : k === 4 ? "نیمه‌نهایی" : "یک‌چهارم نهایی";
+        const ol = $("gtO"); ol.textContent = "";
+        GT.r.forEach((e) => {
+          const li = document.createElement("li");
+          li.textContent = e.b < 0 ? N[e.a] + " — استراحت ✔" : N[e.a] + " × " + N[e.b] + (e.w >= 0 ? " — ✔ " + N[e.w] : "");
+          if (e === m) li.className = "on"; else if (e.w >= 0) li.className = "dn"; ol.appendChild(li);
+        });
+        $("gtV").textContent = N[m.a] + " 🔵 در برابر 🔴 " + N[m.b];
+      }
+      const gtOE = G.onEnd;
+      G.onEnd = (won) => {
+        const g = GT.on && !GT.rec && G.mode === "local"; if (g) G.tnRec = true; // keep the 2P tn scorer out of it
+        if (gtOE) gtOE(won); if (!g) return;
+        GT.rec = 1; TN.left = TN.left.filter((x) => x.id !== G.game);
+        if (won === true || won === false) GT.m.w = won ? GT.m.a : GT.m.b; // anything else = tie: same pair, new game
+        SV.names = GT.sv; save();
+        ["bAgain", "bDiff", "bHome"].forEach((id) => { $(id).hidden = true; }); $("tnCont").hidden = false;
+      };
+      function gtNext() {
+        if (GT.r.some((e) => e.w < 0)) { show("tnBoard"); gtDraw(); return; }
+        const w = GT.r.map((e) => e.w);
+        if (w.length === 1) return gtFinal(w[0], GT.r[0].a === w[0]);
+        GT.r = []; for (let i = 0; i < w.length; i += 2) GT.r.push({ a: w[i], b: w[i + 1], w: -1 });
+        show("tnBoard"); gtDraw();
+      }
+      function gtFinal(w, blue) {
+        GT.fin = GT.nm.length; gtStop(); TN.on = false; TN.busy = false;
+        $("tnFb").hidden = !blue; $("tnFr").hidden = blue;
+        $("tnFT").textContent = GT.nm[w] + t("tnWin"); $("tnFS").textContent = "تورنمنت گروهی " + fa(GT.fin) + " نفره";
+        const c = $("tnFC"); c.hidden = false; cnTxt(c, "+" + fa(50)); addCoins(50);
+        show("tnFin"); confetti(5000); sfx.fanfare(); haptic("success");
+        setTimeout(() => { vo("champ"); smp("sx_cheer", 0.7); }, 350);
+      }
+      function gtStop() {
+        if (!GT.on) return; GT.on = 0; SV.names = GT.sv; save(); TN.mode = GT.md; $("tnBoard").classList.remove("gt-on");
+      }
 
       /* ---------- sc: shareable result card (1080×1350) ---------- */
       Object.assign(I18N.fa, { scBtn: "📤 اشتراک", scSave: "ذخیره", scClose: "بستن", scFoot: "RIVAL RUSH — بازی دونفره", scTn: "تورنمنت" });
       Object.assign(I18N.en, { scBtn: "📤 Share", scSave: "Save", scClose: "Close", scFoot: "RIVAL RUSH — two-player games", scTn: "Tournament" });
       const scOk = (im) => im && im.complete && im.naturalWidth > 0;
-      function scImg(c, im, x, y, w, h, f) {
-        if (!scOk(im)) return; c.save(); if (f && f !== "none" && "filter" in c) c.filter = f;
-        try { c.drawImage(im, x, y, w, h); } catch (e) {} c.restore();
+      const SC_F = (px) => "bold " + px + 'px "Baloo Bhaijaan 2", Vazirmatn, sans-serif';
+      function scRR(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+      function scTx(c, s, y, px, col, max, dir, sh) {
+        let p = px; c.font = SC_F(p); while (max && c.measureText(s).width > max && p > 24) { p -= 4; c.font = SC_F(p); }
+        if ("direction" in c) c.direction = dir || "rtl"; c.fillStyle = col; c.save();
+        if (sh) { c.shadowColor = sh; c.shadowBlur = 0; c.shadowOffsetY = 8; } c.fillText(s, 540, y); c.restore();
       }
-      function scMascot(c, side, cx, top, w) {
-        const m = document.querySelector('#tnBoard img[data-sh="' + side + '"]') || document.querySelector('img[data-sh="' + side + '"]');
-        if (!scOk(m)) return; const h = w * m.naturalHeight / m.naturalWidth, x = cx - w / 2, e = SV.equip[side] || {};
-        scImg(c, m, x, top, w, h, getComputedStyle(m).filter);
-        [["face", .58, .3], ["hat", .62, -.3]].forEach(([s, k, tp]) => {
-          const a = e[s] && shAcc(e[s]); if (!scOk(a)) return; const aw = w * k;
-          scImg(c, a, cx - aw / 2, top + h * tp, aw, aw * a.naturalHeight / a.naturalWidth);
-        });
-      }
-      function scText(c, s, x, y, font, col) {
-        c.font = font; c.fillStyle = col || "#fff"; c.shadowColor = "rgba(20,6,40,.85)"; c.shadowBlur = 18; c.shadowOffsetY = 6; c.fillText(s, x, y);
-      }
-      async function scCard(tn) {
-        try { await document.fonts.load("800 60px 'Baloo Bhaijaan 2'"); await document.fonts.load("700 40px 'Baloo Bhaijaan 2'"); } catch (e) {}
-        const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
-        const bg = document.querySelector("img.x-bg");
-        if (scOk(bg)) { const k = Math.max(W / bg.naturalWidth, H / bg.naturalHeight), bw = bg.naturalWidth * k, bh = bg.naturalHeight * k; scImg(c, bg, (W - bw) / 2, (H - bh) / 2, bw, bh); }
-        else { const g = c.createRadialGradient(W / 2, H * .4, 40, W / 2, H * .4, H * .8); g.addColorStop(0, "#7b3fd0"); g.addColorStop(1, "#1c0a33"); c.fillStyle = g; c.fillRect(0, 0, W, H);
-          c.fillStyle = "#fff"; for (let i = 0; i < 90; i++) { c.globalAlpha = .3 + Math.random() * .6; c.beginPath(); c.arc(Math.random() * W, Math.random() * H, 1 + Math.random() * 3, 0, 7); c.fill(); } c.globalAlpha = 1; }
-        const v = c.createLinearGradient(0, 0, 0, H); v.addColorStop(0, "rgba(20,6,40,.25)"); v.addColorStop(.55, "rgba(20,6,40,.1)"); v.addColorStop(1, "rgba(20,6,40,.75)"); c.fillStyle = v; c.fillRect(0, 0, W, H);
-        const lg = document.querySelector(".x-logo img"); if (scOk(lg)) { const lw = 560; scImg(c, lg, (W - lw) / 2, 50, lw, lw * lg.naturalHeight / lg.naturalWidth); }
-        scMascot(c, "blue", W * .29, 470, 330); scMascot(c, "red", W * .71, 470, 330);
-        c.textAlign = "center"; c.textBaseline = "middle"; if ("direction" in c) c.direction = S.lang === "en" ? "ltr" : "rtl";
-        const g = tn ? null : gameOf(G.game), ic = tn ? shAcc("crown") : g && g.icon && [...document.querySelectorAll("#gIcons img")].find((x) => x.dataset.icon === g.icon);
-        if (scOk(ic)) scImg(c, ic, W / 2 - 60, 380, 120, 120 * ic.naturalHeight / ic.naturalWidth);
-        scText(c, tn ? t("scTn") : t(g.nameKey), W / 2, 920, "700 52px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif", "#ffe57f");
-        const sc = tn ? TN.sc : G.score; scText(c, fa(sc[0]) + " × " + fa(sc[1]), W / 2, 1040, "800 150px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif");
-        scText(c, $(tn ? "tnFT" : "chT").textContent, W / 2, 1165, "800 58px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif");
-        scText(c, t("scFoot"), W / 2, 1285, "700 36px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif", "rgba(255,255,255,.85)");
+      const scIcon = (file) => [...document.querySelectorAll("#gIcons img")].find((x) => x.dataset.icon === file) || null;
+      const scName = () => (acS && acS.name ? (acS.av || "🙂") + " " + acS.name : "");
+      // o = { game, icon, line1, line2, name } → 1080×1920 PNG blob
+      async function scCard(o) {
+        try { await document.fonts.load(SC_F(64)); await document.fonts.ready; } catch (e) {}
+        const W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+        const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#2a0f6b"); bg.addColorStop(1, "#0d1640"); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+        const cols = ["#ffc21a", "#ff5ca8", "#4fd1ff", "#7dff8a", "#ffffff", "#b388ff"];
+        for (let i = 0; i < 110; i++) { c.globalAlpha = .18 + Math.random() * .4; c.fillStyle = cols[i % cols.length]; c.beginPath(); c.arc(Math.random() * W, Math.random() * H, 4 + Math.random() * 12, 0, 7); c.fill(); }
+        c.globalAlpha = 1;
+        const lg = document.querySelector(".x-logo img");
+        if (scOk(lg)) { const lw = 800, lh = lw * lg.naturalHeight / lg.naturalWidth; try { c.drawImage(lg, (W - lw) / 2, 70, lw, lh); } catch (e) {} }
+        c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 40; c.shadowOffsetY = 16; c.fillStyle = "#fff"; scRR(c, 90, 600, 900, 840, 64); c.fill(); c.restore();
+        if (scOk(o.icon)) { c.save(); scRR(c, 420, 650, 240, 240, 52); c.clip(); try { c.drawImage(o.icon, 420, 650, 240, 240); } catch (e) {} c.restore(); }
+        c.textAlign = "center"; c.textBaseline = "middle";
+        scTx(c, o.game || "", 975, 64, "#2a0f6b", 820);
+        scTx(c, o.line1 || "", 1145, 150, "#ffc21a", 840, "rtl", "#5a3a00");
+        scTx(c, o.line2 || "", 1320, 60, "#3b2a7a", 820);
+        if (o.name) scTx(c, o.name, 1540, 60, "#fff", 900);
+        scTx(c, "تو هم بیا رقابت کن!", 1710, 56, "#fff", 960);
+        scTx(c, "hamed2prz-cpu.github.io/rivalrush", 1795, 44, "rgba(255,255,255,.8)", 960, "ltr");
         return new Promise((r) => cv.toBlob(r, "image/png"));
       }
       function scSheet(url) {
         const sh = document.createElement("div"), pv = document.createElement("div"), im = document.createElement("img"), row = document.createElement("div"), a = document.createElement("a"), x = document.createElement("button");
         sh.className = "sc-sh"; pv.className = "sc-pv"; row.className = "x-row"; im.src = url; im.alt = t("scBtn");
-        a.className = "x-candy x-candy--gold x-candy--sm"; a.href = url; a.download = "duoduel.png"; a.textContent = t("scSave");
+        a.className = "x-candy x-candy--gold x-candy--sm"; a.href = url; a.download = "rivalrush.png"; a.textContent = t("scSave");
         x.className = "x-candy x-candy--blue x-candy--sm"; x.type = "button"; x.textContent = t("scClose");
         const close = () => { sh.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
         x.addEventListener("click", close); sh.addEventListener("click", (e) => { if (e.target === sh) close(); });
         row.append(a, x); pv.append(im, row); sh.appendChild(pv); document.body.appendChild(sh);
       }
-      async function scShare(btn, tn) {
-        if (btn.classList.contains("sc-busy")) return; btn.classList.add("sc-busy");
+      async function scShare(o, btn) {
+        if (btn) { if (btn.classList.contains("sc-busy")) return; btn.classList.add("sc-busy"); }
         try {
-          const b = await scCard(tn); if (!b) throw new Error("no blob");
-          const f = new File([b], "duoduel.png", { type: "image/png" });
-          if (navigator.canShare && navigator.canShare({ files: [f] })) {
-            try { await navigator.share({ files: [f], title: "RIVAL RUSH" }); } catch (e) { if (e.name !== "AbortError") scSheet(URL.createObjectURL(b)); }
-          } else scSheet(URL.createObjectURL(b));
-        } catch (e) { console.error(e); } finally { btn.classList.remove("sc-busy"); }
+          const b = await scCard(o); if (!b) throw new Error("no blob");
+          const f = new File([b], "rivalrush.png", { type: "image/png" });
+          if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: "RIVAL RUSH 🔥 hamed2prz-cpu.github.io/rivalrush" });
+          else scSheet(URL.createObjectURL(b));
+        } catch (e) { if (!e || e.name !== "AbortError") toast("نشد، دوباره امتحان کن"); } finally { if (btn) btn.classList.remove("sc-busy"); }
       }
-      bind("scChamp", () => { sfx.tap(); scShare($("scChamp"), false); });
-      bind("scTn", () => { sfx.tap(); scShare($("scTn"), true); });
+      bind("scChamp", () => { sfx.tap(); const g = gameOf(G.game) || {};
+        scShare({ game: I18N.fa[g.nameKey] || "", icon: scIcon(g.icon), line1: G.scWon ? "بردم! 🏆" : "باختم… انتقام! 😤",
+          line2: G.mode === "solo" ? "مقابل ربات — " + (I18N.fa[G.lvl] || "") : "دونفره", name: scName() }, $("scChamp")); });
+      bind("scTn", () => { sfx.tap(); scShare({ game: "تورنمنت", icon: shAcc("crown"), line1: GT.fin ? $("tnFT").textContent : fa(TN.sc[0]) + " × " + fa(TN.sc[1]), line2: GT.fin ? "تورنمنت گروهی " + fa(GT.fin) + " نفره" : $("tnFT").textContent, name: scName() }, $("scTn")); });
+      bind("scRc", () => { sfx.tap(); const g = REC.find((x) => x.id === RCE.id) || {};
+        scShare({ game: I18N.fa[g.nameKey] || "", icon: scIcon(g.icon), line1: fa(RCE.score), line2: RCE.nw ? "🏆 رکورد جدید!" : "بهترین: " + fa(rcBest(RCE.id)), name: scName() }, $("scRc")); });
       /* mrRx: mascot reactions */
       const mrRxRM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
       const mrRxEn = () => S.lang === "en";
