@@ -2751,6 +2751,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 21, date: '۳۰ آذر ۱۴۰۵', title: 'روز پدر', items: [
+    ['💙', 'افکت روز پدر', 'چهارشنبه ۲ دی، روز پدر، اپ با یه افکت و پیام تبریک باز می‌شه'],
+    ['👔', 'دوباره ببین', 'اون روز با زدن نشان بالای خانه می‌تونی افکت رو دوباره ببینی']] },
   { v: 20, date: '۳۰ آذر ۱۴۰۵', title: 'پاک‌سازی نمونه‌ها', items: [
     ['🎂', 'تولدهای نمونه حذف شد', 'اگه با «شروع خالی» وارد شده بودی، تولدها، کتاب‌ها و کارهای چرخونه‌ی نمونه دیگه نمیان'],
     ['🍉', 'نشان مناسبت', 'نشان مناسبت حالا روی کارت خانه می‌مونه و موقع اسکرول روی دکمه‌ها نمی‌افته']] },
@@ -3227,8 +3230,18 @@ const FXT = {
   sizdah: { p: ['🌿', '🌼', '🍃', '☀️', '🌱'], t: 'روز طبیعت مبارک!', s: 'سبزه رو گره بزن و یه روز خوب بیرون بگذرون', c: '🌿', bg: 'linear-gradient(135deg,#15803D,#65A30D)', tint: 'rgba(101,163,13,.13)' },
   sepand: { p: ['💜', '💐', '✨', '🌹', '💌'], t: 'سپندارمذگان مبارک!', s: 'روز عشق ایرانی؛ به عزیزت یه پیام قشنگ بده', c: '💐', bg: 'linear-gradient(135deg,#7B3FF2,#DB2777)', tint: 'rgba(219,39,119,.12)' },
   xmas: { p: ['❄️', '❄️', '✨', '⭐', '🎁'], t: 'کریسمس مبارک!', s: 'آرزوی یه سال پر از لحظه‌های قشنگ', c: '🎄', bg: 'linear-gradient(135deg,#B91C1C,#166534)', tint: 'rgba(40,80,200,.12)', lights: 1 },
+  fatherday: { p: ['💙', '👔', '⭐', '🎁', '✨'], t: 'روز پدر مبارک!', s: 'دستای پدرت رو ببوس و بهش بگو چقدر دوستش داری', c: '👔', bg: 'linear-gradient(135deg,#1E3A8A,#2F7BFF)', tint: 'rgba(47,123,255,.12)' },
   newyear: { p: ['🎉', '✨', '🎊', '⭐', '🥂'], t: 'سال نو میلادی مبارک!', s: 'یه شروع تازه؛ هدف‌های امسالت رو بنویس', c: '🎆', bg: 'linear-gradient(135deg,#1E1B4B,#7B3FF2)', tint: 'rgba(123,63,242,.12)', lights: 1 }
 };
+/* روز پدر = ۱۳ رجب (تقویم رسمی ایران؛ سال‌های بعد با تقویم قمری Intl تخمین زده می‌شه) */
+const FX_FATHER = ['2026-12-23'];
+function fxIsFather(d) {
+  const ds = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  if (FX_FATHER.includes(ds)) return true;
+  if (d.getFullYear() <= 2026) return false;
+  try { const p = new Intl.DateTimeFormat('en-u-ca-islamic-civil', { day: 'numeric', month: 'numeric' }).formatToParts(d);
+    return +p.find(x => x.type === 'month').value === 7 && +p.find(x => x.type === 'day').value === 13; } catch (e) { return false; }
+}
 function fxOccasion(d) {
   const { jy, jm, jd } = J.toJ(d.getFullYear(), d.getMonth() + 1, d.getDate()), gm = d.getMonth() + 1, gd = d.getDate();
   if (jm === 9 && jd === 30) return 'yalda';
@@ -3236,6 +3249,7 @@ function fxOccasion(d) {
   if (jm === 1 && jd <= 4) return 'nowruz';
   if (jm === 1 && jd === 13) return 'sizdah';
   if (jm === 11 && jd === 29) return 'sepand';
+  if (fxIsFather(d)) return 'fatherday';
   if (gm === 12 && (gd === 24 || gd === 25)) return 'xmas';
   if (gm === 1 && gd === 1) return 'newyear';
   return null;
