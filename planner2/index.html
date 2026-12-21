@@ -902,6 +902,11 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .ucswap{align-self:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;box-shadow:0 4px 10px -6px rgba(60,30,160,.4)}
 .ucall{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:14px}.ucall:last-child{border:0}.ucall b{direction:ltr}
 .dcres>span:not(.dclbl){display:block}.dcrel{display:table;margin:10px auto 0}
+
+.aiguide{background:var(--bg2,#f4f1ff);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 14px;font-size:13px;line-height:1.9}
+.aiguide summary{font-weight:800;cursor:pointer;list-style:none}.aiguide summary::-webkit-details-marker{display:none}
+.aiguide ol{margin:6px 0;padding-inline-start:20px}.aiguide p{margin:6px 0}.aiguide a{color:#6A4BF5;font-weight:800}
+.aitip{font-size:12px;color:var(--tx3)}.aiguide .btn{margin:4px 0 4px}
 </style>
 </head>
 <body>
@@ -1995,7 +2000,7 @@ V.ai = () => {
   <div class="card chatcard"><h3>${ic('bot')} گفت‌وگو با دستیار<button class="more" data-act="aiSettings">${ic('gear')}</button></h3>
    ${S.ai.key ? `<div class="chat" id="chat">${ch.map(m => `<div class="msg ${m.role}">${m.role === 'assistant' ? aiFmt(m.content) : esc(m.content)}</div>`).join('') || '<div class="empty"><span class="e">🤖</span>بپرس: «امروز رو چطور برنامه‌ریزی کنم؟» یا «این ماه کجا زیاد خرج کردم؟»</div>'}</div>
    <div class="nlbox"><input class="inp" id="aiq" placeholder="سؤالت رو بپرس…" enterkeyhint="send"><button class="btn pri" data-act="aiSend">${ic('send')}</button></div>${ch.length ? '<button class="more small" data-act="aiClear" style="background:none;border:0;color:var(--tx3);margin-top:6px;cursor:pointer">پاک کردن گفت‌وگو</button>' : ''}`
-      : `<div class="empty"><span class="e">🔑</span>برای گفت‌وگو با هوش مصنوعی، کلید API خودت (OpenAI یا هر سرویس سازگار) رو وارد کن. کلید فقط روی همین دستگاه ذخیره می‌شه.<br><br><button class="btn pri" data-act="aiSettings">تنظیم کلید</button></div>`}</div></div>`;
+      : `<div class="empty"><span class="e">🔑</span>برای گفت‌وگو با هوش مصنوعی یه کلید API لازمه. با کلید رایگان Gemini گوگل در ۲ دقیقه راه می‌افته؛ راهنماش داخل تنظیماته.<br><br><button class="btn pri" data-act="aiSettings">راه‌اندازی دستیار</button></div>`}</div></div>`;
 };
 const aiFmt = s => esc(s).replace(/\[\[افزودن: ?(.+?)\]\]/g, (_, x) => `<button class="choice" data-act="nlEx" data-v="${x}" data-go="1">➕ ${x}</button>`).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 after.ai = () => { bindNL('nl'); const q = $('#aiq'); q && q.addEventListener('keydown', e => { if (e.key === 'Enter') A.aiSend(); }); const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight; };
@@ -2099,10 +2104,18 @@ Object.assign(A, {
   nlEx: el => { if (el.dataset.go) { if (nlCommit(nlParse(el.dataset.v))) { el.disabled = true; el.textContent = '✓ ' + el.dataset.v; } return; } const i = $('#nl'); i.value = el.dataset.v; i.dispatchEvent(new Event('input')); i.focus(); },
   moveTomorrow: () => { const t = today(), tm = addD(t, 1); let n = 0; S.tasks.forEach(x => { if (!x.done && x.due === t) { x.due = tm; x.rem = false; n++; } }); save(); render(); toast(fa(n) + ' کار به فردا منتقل شد'); },
   moveToday: () => { const t = today(); let n = 0; S.tasks.forEach(x => { if (!x.done && x.due && x.due < t) { x.due = t; n++; } }); save(); render(); toast(fa(n) + ' کار به امروز اومد'); },
-  aiSettings: () => { openSheet(sheetHead('تنظیمات دستیار') + `<p class="small muted" style="margin-top:0">از OpenAI یا هر سرویس سازگار با OpenAI استفاده کن. کلید فقط در همین دستگاه ذخیره می‌شه و مستقیم به همون سرویس فرستاده می‌شه.</p>
+  aiSettings: () => { openSheet(sheetHead('تنظیمات دستیار') + `<details class="aiguide" ${S.ai.key ? '' : 'open'}><summary>📘 راهنمای راه‌اندازی رایگان (۲ دقیقه)</summary>
+      <p>دستیار با یه «کلید API» کار می‌کنه. ساده‌ترین راه، کلید رایگان Gemini گوگله:</p>
+      <ol><li><b>VPN</b> رو روشن کن.</li>
+      <li><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">Google AI Studio</a> رو باز کن و با جیمیلت وارد شو.</li>
+      <li>بزن <b>Create API key</b> و کلید رو کپی کن.</li>
+      <li>این‌جا دکمه‌ی <b>پر کردن برای Gemini</b> رو بزن، کلید رو بچسبون و ذخیره کن.</li></ol>
+      <p class="aitip">💡 موقع گفت‌وگو هم VPN باید روشن باشه. کلید فقط روی همین گوشی می‌مونه. برای OpenAI باید از platform.openai.com اعتبار بخری.</p>
+      <button class="btn sm" data-act="aiGemini" style="width:100%">✨ پر کردن برای Gemini</button></details>
     <div class="fld"><label>آدرس سرویس (Base URL)</label><input class="inp ltr" id="ai_base" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(S.ai.base)}" style="text-align:left"></div><div class="fld"><label>مدل</label><input class="inp ltr" id="ai_model" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(S.ai.model)}" style="text-align:left"></div>
-    <div class="fld"><label>کلید API</label><input class="inp ltr" id="ai_key" autocapitalize="off" autocorrect="off" spellcheck="false" type="password" value="${esc(S.ai.key)}" placeholder="sk-..." style="text-align:left"></div>` + actions('aiSave')); },
+    <div class="fld"><label>کلید API</label><input class="inp ltr" id="ai_key" autocapitalize="off" autocorrect="off" spellcheck="false" type="password" value="${esc(S.ai.key)}" placeholder="کلید رو این‌جا بچسبون" style="text-align:left"></div>` + actions('aiSave')); },
   aiSave: () => { const cl = v => v.replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u00A0\s]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-'); S.ai.base = cl($('#ai_base').value).replace(/\/+$/, ''); S.ai.model = cl($('#ai_model').value).replace(/^models\//, '').toLowerCase(); S.ai.key = cl($('#ai_key').value); save(); closeSheet(); render(); toast('ذخیره شد'); },
+  aiGemini: () => { $('#ai_base').value = 'https://generativelanguage.googleapis.com/v1beta/openai'; $('#ai_model').value = 'gemini-3.5-flash-lite'; $('#ai_key').focus(); toast('آدرس و مدل پر شد؛ حالا کلید رو بچسبون'); },
   aiClear: () => { S.ai.chat = []; save(); render(); },
   aiSend: async () => {
     const i = $('#aiq'), q = i.value.trim(); if (!q || UI.aiBusy) return; S.ai.chat.push({ role: 'user', content: q }); i.value = ''; UI.aiBusy = true; render(); $('#chat').insertAdjacentHTML('beforeend', '<div class="msg assistant typing"><i></i><i></i><i></i></div>'); $('#chat').scrollTop = 1e6;
@@ -2651,6 +2664,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 14, date: '۳۰ آذر ۱۴۰۵', title: 'راهنمای دستیار', items: [
+    ['📘', 'آموزش راه‌اندازی', 'داخل تنظیمات دستیار، قدم‌به‌قدم کلید رایگان Gemini رو بگیر'],
+    ['✨', 'پر کردن با یک لمس', 'آدرس و مدل Gemini خودکار پر می‌شه؛ فقط کلید رو بچسبون']] },
   { v: 13, date: '۳۰ آذر ۱۴۰۵', title: 'رفع مشکل تنظیمات دستیار', items: [
     ['🔄', 'انتخاب خودکار مدل', 'اگه سرویس بگه مدل قدیمی شده، دستیار خودش مدل جدید رو امتحان و ذخیره می‌کنه'],
     ['🧹', 'پاک‌سازی خودکار', 'کاراکترهای نامرئی و فاصله‌هایی که موقع کپی وارد می‌شن، از آدرس، مدل و کلید حذف می‌شن']] },
