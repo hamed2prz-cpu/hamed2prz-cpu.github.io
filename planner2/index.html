@@ -981,8 +981,7 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 #fxl{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;background:linear-gradient(180deg,var(--tint),transparent 45%);animation:fxin .5s ease both}
 #fxl.out{animation:fxout .6s ease forwards}
 @keyframes fxin{from{opacity:0}}@keyframes fxout{to{opacity:0}}
-.fxp{position:absolute;top:-40px;animation:fxfall linear both;will-change:transform}
-@keyframes fxfall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sw),52vh) rotate(160deg)}100%{transform:translate(0,108vh) rotate(320deg);opacity:.2}}
+.fxp{position:absolute;top:-44px;line-height:1;will-change:transform}
 .fxlights{position:absolute;top:env(safe-area-inset-top);left:0;right:0;height:20px;display:flex;justify-content:space-around;align-items:flex-end;border-top:2px solid #1f2937}
 .fxlights i{width:9px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:fxblink 1s ease-in-out infinite alternate}
 @keyframes fxblink{to{opacity:.35;box-shadow:0 0 3px 1px var(--c)}}
@@ -994,7 +993,7 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .fxbadge{position:fixed;top:calc(env(safe-area-inset-top) + 92px);left:22px;z-index:40;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 8px 20px -8px rgba(60,30,160,.5);font-size:22px;line-height:40px;padding:0;animation:fxbob 2.4s ease-in-out infinite}
 @keyframes fxbob{50%{transform:translateY(-4px) rotate(-8deg)}}
 .fxrow .tgl{flex:none}
-@media (prefers-reduced-motion:reduce){.fxp{animation-duration:8s!important}.fxbadge,.fxlights i{animation:none}}
+@media (prefers-reduced-motion:reduce){.fxbadge,.fxlights i{animation:none}}
 </style>
 </head>
 <body>
@@ -2752,6 +2751,8 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 19, date: '۳۰ آذر ۱۴۰۵', title: 'رفع مشکل افکت یلدا', items: [
+    ['🍉', 'بارش درست شد', 'روی آیفون افکت مناسبت‌ها فقط صفحه رو رنگی می‌کرد؛ حالا انار و هندوانه واقعاً می‌بارن']] },
   { v: 18, date: '۳۰ آذر ۱۴۰۵', title: 'افکت مناسبت‌ها', items: [
     ['🍉', 'جشن توی اپ', 'شب یلدا، چهارشنبه‌سوری، نوروز، سیزده‌بدر، سپندارمذگان، کریسمس و سال نو میلادی با افکت و پیام مخصوص'],
     ['🎈', 'دوباره ببین', 'تمام روز مناسبت یه نشان کوچیک روی خانه هست؛ لمسش کن تا افکت دوباره پخش بشه'],
@@ -3226,11 +3227,14 @@ function fxPlay(k, banner = true) {
   const t = FXT[k]; if (!t) return; const old = $('#fxl'); old && old.remove();
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, n = rm ? 10 : 30;
   let parts = '';
-  for (let i = 0; i < n; i++) { const sz = 14 + Math.random() * 14, dl = Math.random() * 2.6, du = 3.4 + Math.random() * 2.6, x = Math.random() * 100, sw = (Math.random() * 60 - 30).toFixed(0);
-    parts += `<span class="fxp" style="left:${x.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-delay:${dl.toFixed(2)}s;animation-duration:${du.toFixed(2)}s;--sw:${sw}px">${t.p[i % t.p.length]}</span>`; }
+  for (let i = 0; i < n; i++) { const sz = 14 + Math.random() * 14, x = Math.random() * 96;
+    parts += `<span class="fxp" style="left:${x.toFixed(1)}%;font-size:${sz.toFixed(0)}px">${t.p[i % t.p.length]}</span>`; }
   const lights = t.lights ? `<div class="fxlights">${Array.from({ length: 14 }, (_, i) => `<i style="--c:${['#ef4444', '#facc15', '#22c55e', '#3b82f6'][i % 4]};animation-delay:${(i % 4) * .25}s"></i>`).join('')}</div>` : '';
   const ban = banner ? `<div class="fxban" style="background:${t.bg}" data-act="fxClose"><div class="fxc">${t.c}</div><div><b>${t.t}</b><span>${t.s}</span></div><button aria-label="بستن">✕</button></div>` : '';
   document.body.insertAdjacentHTML('beforeend', `<div id="fxl" style="--tint:${t.tint}">${lights}${parts}${ban}</div>`);
+  const H = innerHeight + 80;
+  $$('#fxl .fxp').forEach(el => { const sw = Math.random() * 70 - 35, r = Math.random() * 360 - 180, du = (rm ? 7000 : 3600) + Math.random() * 2800, dl = Math.random() * 2600;
+    try { el.animate([{ transform: 'translate3d(0,0,0) rotate(0deg)', opacity: 1 }, { transform: `translate3d(${sw}px,${H * .5}px,0) rotate(${r / 2}deg)`, opacity: 1, offset: .5 }, { transform: `translate3d(0,${H}px,0) rotate(${r}deg)`, opacity: .25 }], { duration: du, delay: dl, easing: 'linear', fill: 'both', iterations: 1 }); } catch (e) { el.style.display = 'none'; } });
   try { haptic(); } catch (e) {}
   clearTimeout(fxPlay.t); fxPlay.t = setTimeout(A.fxClose, banner ? 9000 : 6500);
 }
@@ -3241,7 +3245,7 @@ function fxCheck(force) {
   if (S.settings.fx === false && !force) return;
   const k = fxOccasion(new Date()); if (!k) return;
   if ($('#wn') || $('#sheet.show')) return setTimeout(() => fxCheck(force), 4000);
-  const key = k + ':' + today();
+  const key = k + ':' + today() + ':2';
   if (S.settings.fxSeen === key) return;
   S.settings.fxSeen = key; save(); fxPlay(k);
 }
