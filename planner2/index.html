@@ -2109,8 +2109,11 @@ Object.assign(A, {
     try {
       const sys = 'تو دستیار شخصی برنامه‌ریزی در اپ VELORA هستی. کوتاه، گرم و کاربردی و به فارسی جواب بده. اگر کاربر خواست چیزی اضافه شود یا پیشنهاد کار/رویداد/خرج دادی، برای هر مورد یک خط به شکل [[افزودن: متن طبیعی با تاریخ و ساعت]] بنویس تا کاربر با یک لمس اضافه‌اش کند.\n\nوضعیت فعلی کاربر:\n' + aiContext();
       const cl = v => String(v || '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u00A0\s]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-'); S.ai.base = cl(S.ai.base).replace(/\/+$/, ''); S.ai.model = cl(S.ai.model).replace(/^models\//, '').toLowerCase(); S.ai.key = cl(S.ai.key);
-      const r = await fetch(S.ai.base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.ai.key }, body: JSON.stringify({ model: S.ai.model, messages: [{ role: 'system', content: sys }, ...S.ai.chat.slice(-12)], temperature: .6 }) });
-      const j0 = await r.json().catch(() => ({})), j = Array.isArray(j0) ? j0[0] || {} : j0; if (!r.ok) { const m = j.error?.message || String(r.status); throw new Error(/valid API key|API key not valid|Incorrect API key|invalid_api_key/i.test(m) ? 'کلید API درست نیست؛ دوباره کپی‌اش کن (بدون فاصله)' : /location is not supported|unsupported_country|not available in your/i.test(m) ? 'این سرویس از ایران در دسترس نیست؛ VPN رو روشن کن' : /model|not found/i.test(m) && r.status !== 429 ? 'اسم مدل درست نیست (' + m + ')' : r.status === 429 ? 'سقف استفاده پر شده؛ کمی بعد دوباره امتحان کن' : m); }
+      let r = await fetch(S.ai.base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.ai.key }, body: JSON.stringify({ model: S.ai.model, messages: [{ role: 'system', content: sys }, ...S.ai.chat.slice(-12)], temperature: .6 }) });
+      const body = m => JSON.stringify({ model: m, messages: [{ role: 'system', content: sys }, ...S.ai.chat.slice(-12)], temperature: .6 });
+      let j0 = await r.json().catch(() => ({})), j = Array.isArray(j0) ? j0[0] || {} : j0;
+      const sug = !r.ok && (j.error?.message || '').match(/use (?:models\/)?([a-z0-9][a-z0-9.\-]+)/i);
+      if (sug && sug[1] !== S.ai.model) { const r2 = await fetch(S.ai.base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.ai.key }, body: body(sug[1]) }); const k0 = await r2.json().catch(() => ({})); if (r2.ok) { S.ai.model = sug[1]; toast('مدل به ' + sug[1] + ' تغییر کرد'); j0 = k0; j = k0; r = r2; } } if (!r.ok) { const m = j.error?.message || String(r.status); throw new Error(/valid API key|API key not valid|Incorrect API key|invalid_api_key/i.test(m) ? 'کلید API درست نیست؛ دوباره کپی‌اش کن (بدون فاصله)' : /location is not supported|unsupported_country|not available in your/i.test(m) ? 'این سرویس از ایران در دسترس نیست؛ VPN رو روشن کن' : /model|not found/i.test(m) && r.status !== 429 ? 'اسم مدل درست نیست (' + m + ')' : r.status === 429 ? 'سقف استفاده پر شده؛ کمی بعد دوباره امتحان کن' : m); }
       S.ai.chat.push({ role: 'assistant', content: j.choices[0].message.content.trim() });
     } catch (e) { S.ai.chat.push({ role: 'assistant', content: '⚠️ ارتباط برقرار نشد: ' + e.message }); }
     S.ai.chat = S.ai.chat.slice(-30); UI.aiBusy = false; save(); render();
@@ -2649,6 +2652,7 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
   { v: 13, date: '۳۰ آذر ۱۴۰۵', title: 'رفع مشکل تنظیمات دستیار', items: [
+    ['🔄', 'انتخاب خودکار مدل', 'اگه سرویس بگه مدل قدیمی شده، دستیار خودش مدل جدید رو امتحان و ذخیره می‌کنه'],
     ['🧹', 'پاک‌سازی خودکار', 'کاراکترهای نامرئی و فاصله‌هایی که موقع کپی وارد می‌شن، از آدرس، مدل و کلید حذف می‌شن']] },
   { v: 12, date: '۳۰ آذر ۱۴۰۵', title: 'خطاهای واضح‌تر دستیار', items: [
     ['🤖', 'پیام خطای فارسی', 'اگه کلید، مدل یا دسترسی مشکل داشته باشه، دستیار دقیق می‌گه کجاست'],
