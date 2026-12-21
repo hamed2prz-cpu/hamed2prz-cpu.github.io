@@ -2109,7 +2109,7 @@ Object.assign(A, {
     try {
       const sys = 'تو دستیار شخصی برنامه‌ریزی در اپ VELORA هستی. کوتاه، گرم و کاربردی و به فارسی جواب بده. اگر کاربر خواست چیزی اضافه شود یا پیشنهاد کار/رویداد/خرج دادی، برای هر مورد یک خط به شکل [[افزودن: متن طبیعی با تاریخ و ساعت]] بنویس تا کاربر با یک لمس اضافه‌اش کند.\n\nوضعیت فعلی کاربر:\n' + aiContext();
       const r = await fetch(S.ai.base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + S.ai.key }, body: JSON.stringify({ model: S.ai.model, messages: [{ role: 'system', content: sys }, ...S.ai.chat.slice(-12)], temperature: .6 }) });
-      const j = await r.json(); if (!r.ok) throw new Error(j.error?.message || r.status);
+      const j0 = await r.json().catch(() => ({})), j = Array.isArray(j0) ? j0[0] || {} : j0; if (!r.ok) { const m = j.error?.message || String(r.status); throw new Error(/valid API key|API key not valid|Incorrect API key|invalid_api_key/i.test(m) ? 'کلید API درست نیست؛ دوباره کپی‌اش کن (بدون فاصله)' : /location is not supported|unsupported_country|not available in your/i.test(m) ? 'این سرویس از ایران در دسترس نیست؛ VPN رو روشن کن' : /model|not found/i.test(m) && r.status !== 429 ? 'اسم مدل درست نیست (' + m + ')' : r.status === 429 ? 'سقف استفاده پر شده؛ کمی بعد دوباره امتحان کن' : m); }
       S.ai.chat.push({ role: 'assistant', content: j.choices[0].message.content.trim() });
     } catch (e) { S.ai.chat.push({ role: 'assistant', content: '⚠️ ارتباط برقرار نشد: ' + e.message }); }
     S.ai.chat = S.ai.chat.slice(-30); UI.aiBusy = false; save(); render();
@@ -2647,6 +2647,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 12, date: '۳۰ آذر ۱۴۰۵', title: 'خطاهای واضح‌تر دستیار', items: [
+    ['🤖', 'پیام خطای فارسی', 'اگه کلید، مدل یا دسترسی مشکل داشته باشه، دستیار دقیق می‌گه کجاست'],
+    ['✨', 'سازگار با Gemini', 'پیام‌های خطای گوگل هم درست خونده می‌شن']] },
   { v: 11, date: '۳۰ آذر ۱۴۰۵', title: 'ابزارهای تبدیل', items: [
     ['📅', 'تبدیل تاریخ', 'میلادی به شمسی و برعکس، با روز هفته و فاصله تا امروز؛ از منوی بیشتر'],
     ['📏', 'تبدیل واحد', 'طول، وزن (حتی مثقال و سیر)، دما، مساحت، حجم، سرعت، زمان و داده']] },
