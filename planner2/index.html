@@ -990,7 +990,7 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .fxban b{display:block;font-size:17px;font-weight:900}.fxban span{font-size:13px;opacity:.92}
 .fxban button{background:rgba(255,255,255,.2);border:0;color:#fff;width:28px;height:28px;border-radius:50%;font-size:13px;flex:none}
 @keyframes fxpop{from{transform:translateY(40px) scale(.9);opacity:0}}
-.fxbadge{position:fixed;top:calc(env(safe-area-inset-top) + 92px);left:22px;z-index:40;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 8px 20px -8px rgba(60,30,160,.5);font-size:22px;line-height:40px;padding:0;animation:fxbob 2.4s ease-in-out infinite}
+.fxhost{position:relative}.fxbadge{position:absolute;top:10px;left:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 8px 20px -8px rgba(60,30,160,.5);font-size:22px;line-height:40px;padding:0;animation:fxbob 2.4s ease-in-out infinite}
 @keyframes fxbob{50%{transform:translateY(-4px) rotate(-8deg)}}
 .fxrow .tgl{flex:none}
 @media (prefers-reduced-motion:reduce){.fxbadge,.fxlights i{animation:none}}
@@ -2751,6 +2751,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 20, date: '۳۰ آذر ۱۴۰۵', title: 'پاک‌سازی نمونه‌ها', items: [
+    ['🎂', 'تولدهای نمونه حذف شد', 'اگه با «شروع خالی» وارد شده بودی، تولدها، کتاب‌ها و کارهای چرخونه‌ی نمونه دیگه نمیان'],
+    ['🍉', 'نشان مناسبت', 'نشان مناسبت حالا روی کارت خانه می‌مونه و موقع اسکرول روی دکمه‌ها نمی‌افته']] },
   { v: 19, date: '۳۰ آذر ۱۴۰۵', title: 'رفع مشکل افکت یلدا', items: [
     ['🍉', 'بارش درست شد', 'روی آیفون افکت مناسبت‌ها فقط صفحه رو رنگی می‌کرد؛ حالا انار و هندوانه واقعاً می‌بارن']] },
   { v: 18, date: '۳۰ آذر ۱۴۰۵', title: 'افکت مناسبت‌ها', items: [
@@ -2843,7 +2846,7 @@ setTimeout(() => {
 const clearExtras = () => { S.birthdays = []; S.books = []; S.chores = Object.assign(S.chores || {}, { items: [] }); (S.countdowns || []).forEach(c => c.items = []); };
 const _clrS = A.clearSample;
 A.clearSample = () => { const n0 = JSON.stringify(S.tasks); _clrS(); if (!S.tasks.length && !S.fin.tx.length) { clearExtras(); saveNow(); render(); } };
-const _onbGo2 = A.onbGo; A.onbGo = (...a) => { const empty = UI.onbSample === 0; const r = _onbGo2(...a); if (empty && S.onboarded) { clearExtras(); saveNow(); render(); } return r; };
+const _onbGo2 = A.onbGo; A.onbGo = (...a) => { const empty = UI.onbSample === 0; const r = _onbGo2(...a); if (S.onboarded) S.settings.sample = empty ? 0 : 1; if (empty && S.onboarded) { clearExtras(); saveNow(); render(); } return r; };
 /* anonymous usage ping (users / installs) */
 (function () {
   if (/[?&]qa\b/.test(location.search) || location.protocol === 'file:') return;
@@ -2854,6 +2857,20 @@ const _onbGo2 = A.onbGo; A.onbGo = (...a) => { const empty = UI.onbSample === 0;
     fetch(PUSH_URL + '/ping', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, inst, ver: WN_LATEST, os }) }).catch(() => localStorage.removeItem('velora2-ping')); };
   setTimeout(ping, 3000); document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(); });
 })();
+
+/* one-time cleanup: sample birthdays/books/chores for users who started empty (before clearExtras existed) */
+const _upsW = upgradeState; upgradeState = function () { _upsW(); sampleFixRun(); };
+function sampleFixRun() { if (S.settings.sampleFix) return; S.settings.sampleFix = 1;
+  const emptyMode = S.settings.sample === 0 || (S.onboarded && !(S.countdowns || []).length && !(S.goals || []).length);
+  if (emptyMode) {
+    const SB = { 'مامان': '11-3', 'سارا': '10-28', 'علی': '2-17' };
+    S.birthdays = (S.birthdays || []).filter(b => SB[b.name] !== b.jm + '-' + b.jd);
+    const SBK = ['فانوس‌بان', 'عادت‌های اتمی', 'صد سال تنهایی', 'انسان در جستجوی معنا'];
+    S.books = (S.books || []).filter(b => !SBK.includes(b.title) && !b.sample);
+    if (S.chores && JSON.stringify(S.chores.items) === JSON.stringify(['ظرف‌ها', 'جارو', 'خرید هفتگی', 'زباله', 'گردگیری', 'لباس‌ها'])) S.chores.items = [];
+  }
+  saveNow();
+}
 
 /* ================= VELORA 2: optional account (email + password) with encrypted cloud sync ================= */
 const ACK = 'velora2-acct';
@@ -3251,7 +3268,7 @@ function fxCheck(force) {
 }
 /* small badge on the dashboard hero for the whole day; tap replays */
 const _vDashFx = V.dash;
-V.dash = (...a) => { let h = _vDashFx(...a); const k = S.settings.fx !== false && fxOccasion(new Date()); if (!k) return h; return h + `<button class="fxbadge" data-act="fxReplay" aria-label="${FXT[k].t}">${FXT[k].c}</button>`; };
+V.dash = (...a) => { let h = _vDashFx(...a); const k = S.settings.fx !== false && fxOccasion(new Date()); if (!k) return h; const bd = `<button class="fxbadge" data-act="fxReplay" aria-label="${FXT[k].t}">${FXT[k].c}</button>`; return h.includes('<div class="dash2 stagger">') ? h.replace('<div class="dash2 stagger">', '<div class="dash2 stagger fxhost">' + bd) : bd + h; };
 A.fxReplay = () => { const k = fxOccasion(new Date()); k && fxPlay(k); };
 const _vSetFx = V.settings;
 V.settings = () => _vSetFx().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow fxrow"><span>🎉 افکت مناسبت‌ها <span class="small muted">یلدا، نوروز، کریسمس و…</span></span><button class="tgl ${S.settings.fx !== false ? 'on' : ''}" data-act="fxTgl"></button></div>`);
