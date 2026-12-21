@@ -1356,6 +1356,7 @@
       function dlDay(o) { return new Date(Date.now() + 12600000 - (o || 0)).toISOString().slice(0, 10); }
       function dlFa(v) { return String(v).replace(/\d/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[c]; }); }
       function dlOpen() {
+        if (typeof window.addCoins !== "function") { setTimeout(dlOpen, 1000); return; }
         var t = dlDay(), dl = SV.dl || {};
         if (dl.d === t) return;
         if (wnCur || wnQ.length || !wnFree()) { setTimeout(dlOpen, 2000); return; }
@@ -1374,7 +1375,8 @@
       }
       document.getElementById("dlGo").addEventListener("click", function () {
         if (!dlN) return;
-        addCoins(DL_REW[dlN - 1]); SV.dl = { d: dlDay(), n: dlN }; dlN = 0; save(true);
+        var dlC = DL_REW[dlN - 1]; if (typeof window.addCoins === "function") window.addCoins(dlC); else { SV.coins = (SV.coins || 0) + dlC; document.querySelectorAll("[data-cn]").forEach(function (e) { e.textContent = dlFa(SV.coins); }); }
+        SV.dl = { d: dlDay(), n: dlN }; dlN = 0; save(true);
         try { confetti(); } catch (e) {}
         try { sfx.win(); } catch (e) {}
         dlSh.classList.remove("on");
@@ -1389,6 +1391,7 @@
       function evSend(g, k, secs) { try { fetch(RR_API + "/ev", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ g: String(g || ""), k: k, secs: secs || 0 }), keepalive: true }).catch(function () {}); } catch (e) {} }
       var evT0 = 0;
       function gfTake(list) {
+        if (typeof window.addCoins !== "function") { setTimeout(function () { gfTake(list); }, 1000); return; }
         var tot = 0, ids = [];
         list.forEach(function (g) { tot += +g.coins || 0; ids.push(g.id); });
         if (!tot) return;
