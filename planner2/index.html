@@ -976,6 +976,25 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .trc-ch span{white-space:nowrap;font-size:9.5px}
 .wn-ver{display:inline-block;direction:ltr;font:800 11px/1 'Poppins',sans-serif;padding:4px 7px;border-radius:8px;background:color-mix(in srgb,#7C5CFF 14%,transparent);color:#6A4BF5;letter-spacing:.3px}
 .wn-st{display:flex;align-items:center;gap:7px}.wn-sub{margin-top:4px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+
+/* ===== festive effects (fx.js) ===== */
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;background:linear-gradient(180deg,var(--tint),transparent 45%);animation:fxin .5s ease both}
+#fxl.out{animation:fxout .6s ease forwards}
+@keyframes fxin{from{opacity:0}}@keyframes fxout{to{opacity:0}}
+.fxp{position:absolute;top:-40px;animation:fxfall linear both;will-change:transform}
+@keyframes fxfall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sw),52vh) rotate(160deg)}100%{transform:translate(0,108vh) rotate(320deg);opacity:.2}}
+.fxlights{position:absolute;top:env(safe-area-inset-top);left:0;right:0;height:20px;display:flex;justify-content:space-around;align-items:flex-end;border-top:2px solid #1f2937}
+.fxlights i{width:9px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:fxblink 1s ease-in-out infinite alternate}
+@keyframes fxblink{to{opacity:.35;box-shadow:0 0 3px 1px var(--c)}}
+.fxban{pointer-events:auto;position:absolute;bottom:calc(env(safe-area-inset-bottom) + 100px);left:14px;right:14px;direction:rtl;display:flex;gap:12px;align-items:center;color:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55);animation:fxpop .6s cubic-bezier(.2,1.4,.4,1) .4s both;cursor:pointer}
+.fxban .fxc{font-size:38px;line-height:1}.fxban div:not(.fxc){flex:1;min-width:0}
+.fxban b{display:block;font-size:17px;font-weight:900}.fxban span{font-size:13px;opacity:.92}
+.fxban button{background:rgba(255,255,255,.2);border:0;color:#fff;width:28px;height:28px;border-radius:50%;font-size:13px;flex:none}
+@keyframes fxpop{from{transform:translateY(40px) scale(.9);opacity:0}}
+.fxbadge{position:fixed;top:calc(env(safe-area-inset-top) + 92px);left:22px;z-index:40;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 8px 20px -8px rgba(60,30,160,.5);font-size:22px;line-height:40px;padding:0;animation:fxbob 2.4s ease-in-out infinite}
+@keyframes fxbob{50%{transform:translateY(-4px) rotate(-8deg)}}
+.fxrow .tgl{flex:none}
+@media (prefers-reduced-motion:reduce){.fxp{animation-duration:8s!important}.fxbadge,.fxlights i{animation:none}}
 </style>
 </head>
 <body>
@@ -2733,6 +2752,10 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 18, date: '۳۰ آذر ۱۴۰۵', title: 'افکت مناسبت‌ها', items: [
+    ['🍉', 'جشن توی اپ', 'شب یلدا، چهارشنبه‌سوری، نوروز، سیزده‌بدر، سپندارمذگان، کریسمس و سال نو میلادی با افکت و پیام مخصوص'],
+    ['🎈', 'دوباره ببین', 'تمام روز مناسبت یه نشان کوچیک روی خانه هست؛ لمسش کن تا افکت دوباره پخش بشه'],
+    ['⚙️', 'خاموش کردن', 'اگه نخواستی، از تنظیمات خاموشش کن']] },
   { v: 17, date: '۳۰ آذر ۱۴۰۵', title: 'شماره‌ی نسخه', items: [
     ['🏷️', 'هر نسخه یه شماره داره', 'از این به بعد هر به‌روزرسانی شماره‌ی نسخه‌ی خودش رو داره، مثل v2.17'],
     ['🗂️', 'همه‌ی تغییرات از آخرین بازدید', 'اگه چند تا آپدیت رو ندیده باشی، همه‌شون به ترتیب نسخه یه‌جا نشونت داده می‌شه'],
@@ -3177,6 +3200,59 @@ if (typeof pushItems === 'function') { const _piT = pushItems; pushItems = funct
   return out.filter(x => x.at > now).sort((a, b) => a.at - b.at).slice(0, 250); }; }
 if (typeof NROUTE !== 'undefined') Object.assign(NROUTE, { r: 'treport', q: 'targets' });
 const _renderTg = render; render = function () { _renderTg(); if (route === 'treport') $('#title').innerHTML = 'گزارش هفتگی<small>' + (UI.tw === 0 ? 'این هفته' : fa(-UI.tw) + ' هفته پیش') + '</small>'; };
+
+/* ================= VELORA 2: festive effects on special days ================= */
+const FXT = {
+  yalda: { p: ['🍉', '🍎', '✨', '🔴', '🕯️'], t: 'شب یلدا مبارک!', s: 'بلندترین شب سال، کنار عزیزانت گرم باشه', c: '🍉', bg: 'linear-gradient(135deg,#7A0F2E,#C2185B)', tint: 'rgba(150,15,50,.16)' },
+  suri: { p: ['🔥', '✨', '🎇', '🧡', '⭐'], t: 'چهارشنبه‌سوری مبارک!', s: 'زردی من از تو، سرخی تو از من؛ مراقب خودت باش', c: '🔥', bg: 'linear-gradient(135deg,#B45309,#EA580C)', tint: 'rgba(234,88,12,.14)' },
+  nowruz: { p: ['🌸', '🌷', '🐟', '🌱', '🥚'], t: 'نوروز مبارک!', s: 'سال نو، برنامه‌های نو؛ امسال مال توئه', c: '🐟', bg: 'linear-gradient(135deg,#0E9F6E,#34D399)', tint: 'rgba(52,180,120,.14)' },
+  sizdah: { p: ['🌿', '🌼', '🍃', '☀️', '🌱'], t: 'روز طبیعت مبارک!', s: 'سبزه رو گره بزن و یه روز خوب بیرون بگذرون', c: '🌿', bg: 'linear-gradient(135deg,#15803D,#65A30D)', tint: 'rgba(101,163,13,.13)' },
+  sepand: { p: ['💜', '💐', '✨', '🌹', '💌'], t: 'سپندارمذگان مبارک!', s: 'روز عشق ایرانی؛ به عزیزت یه پیام قشنگ بده', c: '💐', bg: 'linear-gradient(135deg,#7B3FF2,#DB2777)', tint: 'rgba(219,39,119,.12)' },
+  xmas: { p: ['❄️', '❄️', '✨', '⭐', '🎁'], t: 'کریسمس مبارک!', s: 'آرزوی یه سال پر از لحظه‌های قشنگ', c: '🎄', bg: 'linear-gradient(135deg,#B91C1C,#166534)', tint: 'rgba(40,80,200,.12)', lights: 1 },
+  newyear: { p: ['🎉', '✨', '🎊', '⭐', '🥂'], t: 'سال نو میلادی مبارک!', s: 'یه شروع تازه؛ هدف‌های امسالت رو بنویس', c: '🎆', bg: 'linear-gradient(135deg,#1E1B4B,#7B3FF2)', tint: 'rgba(123,63,242,.12)', lights: 1 }
+};
+function fxOccasion(d) {
+  const { jy, jm, jd } = J.toJ(d.getFullYear(), d.getMonth() + 1, d.getDate()), gm = d.getMonth() + 1, gd = d.getDate();
+  if (jm === 9 && jd === 30) return 'yalda';
+  if (jm === 12 && d.getDay() === 2 && jd + 7 > J.mlen(jy, 12)) return 'suri';
+  if (jm === 1 && jd <= 4) return 'nowruz';
+  if (jm === 1 && jd === 13) return 'sizdah';
+  if (jm === 11 && jd === 29) return 'sepand';
+  if (gm === 12 && (gd === 24 || gd === 25)) return 'xmas';
+  if (gm === 1 && gd === 1) return 'newyear';
+  return null;
+}
+function fxPlay(k, banner = true) {
+  const t = FXT[k]; if (!t) return; const old = $('#fxl'); old && old.remove();
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches, n = rm ? 10 : 30;
+  let parts = '';
+  for (let i = 0; i < n; i++) { const sz = 14 + Math.random() * 14, dl = Math.random() * 2.6, du = 3.4 + Math.random() * 2.6, x = Math.random() * 100, sw = (Math.random() * 60 - 30).toFixed(0);
+    parts += `<span class="fxp" style="left:${x.toFixed(1)}%;font-size:${sz.toFixed(0)}px;animation-delay:${dl.toFixed(2)}s;animation-duration:${du.toFixed(2)}s;--sw:${sw}px">${t.p[i % t.p.length]}</span>`; }
+  const lights = t.lights ? `<div class="fxlights">${Array.from({ length: 14 }, (_, i) => `<i style="--c:${['#ef4444', '#facc15', '#22c55e', '#3b82f6'][i % 4]};animation-delay:${(i % 4) * .25}s"></i>`).join('')}</div>` : '';
+  const ban = banner ? `<div class="fxban" style="background:${t.bg}" data-act="fxClose"><div class="fxc">${t.c}</div><div><b>${t.t}</b><span>${t.s}</span></div><button aria-label="بستن">✕</button></div>` : '';
+  document.body.insertAdjacentHTML('beforeend', `<div id="fxl" style="--tint:${t.tint}">${lights}${parts}${ban}</div>`);
+  try { haptic(); } catch (e) {}
+  clearTimeout(fxPlay.t); fxPlay.t = setTimeout(A.fxClose, banner ? 9000 : 6500);
+}
+A.fxClose = () => { const l = $('#fxl'); if (!l) return; l.classList.add('out'); setTimeout(() => l.remove(), 600); };
+A.fxTgl = () => { S.settings.fx = S.settings.fx === false; save(); render(); toast(S.settings.fx === false ? 'افکت مناسبت‌ها خاموش شد' : 'افکت مناسبت‌ها روشن شد'); };
+function fxCheck(force) {
+  const q = location.search.match(/[?&]fx=(\w+)/); if (q) return fxPlay(q[1]);
+  if (S.settings.fx === false && !force) return;
+  const k = fxOccasion(new Date()); if (!k) return;
+  if ($('#wn') || $('#sheet.show')) return setTimeout(() => fxCheck(force), 4000);
+  const key = k + ':' + today();
+  if (S.settings.fxSeen === key) return;
+  S.settings.fxSeen = key; save(); fxPlay(k);
+}
+/* small badge on the dashboard hero for the whole day; tap replays */
+const _vDashFx = V.dash;
+V.dash = (...a) => { let h = _vDashFx(...a); const k = S.settings.fx !== false && fxOccasion(new Date()); if (!k) return h; return h + `<button class="fxbadge" data-act="fxReplay" aria-label="${FXT[k].t}">${FXT[k].c}</button>`; };
+A.fxReplay = () => { const k = fxOccasion(new Date()); k && fxPlay(k); };
+const _vSetFx = V.settings;
+V.settings = () => _vSetFx().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow fxrow"><span>🎉 افکت مناسبت‌ها <span class="small muted">یلدا، نوروز، کریسمس و…</span></span><button class="tgl ${S.settings.fx !== false ? 'on' : ''}" data-act="fxTgl"></button></div>`);
+setTimeout(() => { if (S.onboarded && !/[?&]qa\b/.test(location.search) || /[?&]fx=/.test(location.search)) fxCheck(); }, 2600);
+setInterval(() => { if (S.onboarded && !$('#fxl')) fxCheck(); }, 60000);
 
 load(); upgradeState(); applyTheme();
 if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
