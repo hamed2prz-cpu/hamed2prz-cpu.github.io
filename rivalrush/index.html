@@ -7660,7 +7660,7 @@
         AQ.fx.forEach((f) => { const k = (tm - f.at) / 1100, rot = f.o && loc; c.save(); c.translate(f.x, f.y - k * 40 * (rot ? -1 : 1)); if (rot) c.rotate(Math.PI); c.globalAlpha = 1 - k * k;
           c.font = "700 26px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineWidth = 5; c.strokeStyle = "rgba(0,0,0,.6)"; c.strokeText(f.s, 0, 0); c.fillStyle = "#ffd23f"; c.fillText(f.s, 0, 0); c.restore(); });
         [0, 1].forEach((i) => { c.save(); if (i && loc) { c.translate(W, H); c.rotate(Math.PI); } const y = i && !loc ? 10 : H - 46, x = 10;
-          if (soloHud()) { if (!i) { soloPill(c, x, y + 3, "rgba(15,30,20,.82)"); soloPill(c, W - x, y + 3, "rgba(15,30,20,.82)", "🎯 " + fa(aqTot(0)) + " – " + fa(aqTot(1)) + " · " + fa(AQ.sc[0].length) + "/" + fa(5), true); } return c.restore(); }
+          if (soloHud()) { if (!i) { soloPill(c, x, y + 3, "rgba(15,30,20,.82)"); soloPill(c, W - x, y + 3, "rgba(15,30,20,.82)", "🎯 " + fa(aqTot(0)) + " – " + fa(aqTot(1)) + " | " + fa(AQ.sc[0].length) + "/" + fa(5), true); } return c.restore(); }
           c.fillStyle = "rgba(15,30,20,.82)"; c.beginPath(); c.roundRect(x, y, 214, 36, 18); c.fill(); if (AQ.turn === i && AQ.mode === "aim") { c.strokeStyle = "#ffd23f"; c.lineWidth = 2; c.stroke(); }
           c.font = "600 12px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
           for (let k = 0; k < 5; k++) { const bx = x + 20 + k * 25, v = AQ.sc[i][k]; c.fillStyle = v === undefined ? "rgba(255,255,255,.12)" : aqCol[i]; c.beginPath(); c.arc(bx, y + 18, 10, 0, 7); c.fill(); if (v !== undefined) { c.fillStyle = "#fff"; c.fillText(fa(v), bx, y + 18); } }
@@ -8045,7 +8045,7 @@
         [0, 1].forEach((i) => { const hum = i === 0 || loc; if (soloHud() && i) return; c.save(); if (i && loc) { c.translate(W, H); c.rotate(Math.PI); }
           const px = hum ? 10 : W - 172, py = hum ? H - 46 : 10; c.fillStyle = "rgba(255,255,255,.92)"; c.strokeStyle = "#2b2b2b"; c.lineWidth = 1.5; c.beginPath(); c.roundRect(px, py, 162, 36, 18); c.fill(); c.stroke();
           c.fillStyle = hsCol[i]; c.beginPath(); c.arc(px + 18, py + 18, 9, 0, 7); c.fill(); c.fillStyle = "#2b2b2b"; c.font = "600 12px system-ui, sans-serif"; c.textAlign = "left"; c.textBaseline = "middle";
-          c.fillText((HS.seek === i ? "🔦 " + t("hsSeek") : "🙈 " + t("hsHide")) + " · " + fa(Math.max(0, Math.ceil(HS.left))), px + 32, py + 18);
+          c.fillText((HS.seek === i ? "🔦 " + t("hsSeek") : "🙈 " + t("hsHide")) + " | " + fa(Math.max(0, Math.ceil(HS.left))), px + 32, py + 18);
           if (soloHud()) soloPill(c, W - 10, py + 3, "rgba(43,43,43,.85)", soloTxt(), true); else
           for (let p = 0; p < 3; p++) { c.fillStyle = p < G.score[i] ? "#ffb300" : "rgba(0,0,0,.18)"; c.beginPath(); c.arc(px + 126 + p * 13, py + 18, 4.5, 0, 7); c.fill(); } c.restore(); }); }
       function hsLoop(id) { (function f() { if (id !== HS.id || G.game !== "hide" || !$("duel").classList.contains("on")) return; hsDraw(); requestAnimationFrame(f); })(); }
@@ -10127,7 +10127,7 @@
         if (dcShown !== d.day + d.game + S.lang) { dcShown = d.day + d.game + S.lang; const ic = $("dcIc"), el = gameEl(g, "x-tile", "x-tile__ic"); ic.textContent = ""; ic.appendChild(el.firstChild); }
         c.classList.toggle("dc-done", !!d.done);
         const db = $("dcBtn"); if (db) { db.hidden = c.hidden; $("dcDot").hidden = !!d.done; }
-        $("dcTg").textContent = dcIso(t(g.nameKey)) + " · " + dcGoal(d);
+        $("dcTg").textContent = dcIso(t(g.nameKey)) + ": " + dcGoal(d);
         cnTxt($("dcRw"), "+" + dcDig(d.r));
         const go = $("dcGo"); go.textContent = d.done ? t("dcDone") : t("dcGo"); go.disabled = !!d.done;
         const m = new Date(); m.setHours(24, 0, 0, 0); const s = Math.max(0, Math.floor((m - new Date()) / 1000)), p = (n) => String(n).padStart(2, "0");
