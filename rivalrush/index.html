@@ -185,6 +185,37 @@
       #spTop .dc-btn[hidden], .dc-btn i[hidden] { display: none; }
       #spTop #msBtn { position: relative; background: linear-gradient(#7fd3ff, #2f8be0); }
       #msDot[hidden] { display: none; }
+      /* hm: home screen redesign (part 1) */
+      #splash > .hm-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+      #splash > .x-logo, #splash > .x-tag, #splash > .x-duo, #splash > .x-btns { position: relative; z-index: 1; }
+      #splash.x-scr { padding-top: calc(max(8px, env(safe-area-inset-top)) + 62px); }
+      #splash > #hmTop { position: absolute; z-index: 30; top: calc(env(safe-area-inset-top) + 6px); left: 0; right: 0; height: 52px; direction: ltr; display: flex; align-items: center; gap: 8px;
+        padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); box-sizing: border-box; }
+      .hm-card { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; height: 52px; padding: 0 12px 0 4px; margin-right: auto; border-radius: 14px; cursor: pointer;
+        background: rgba(20,10,45,.72); border: 2px solid #e0a82e; color: #fff; font: inherit; text-align: left; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+      .hm-av { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #5a1fa8; box-shadow: 0 0 0 2px #ffc21a; box-sizing: border-box; }
+      .hm-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.5); transform-origin: 50% 0; display: block; }
+      .hm-av img[hidden] { display: none; }
+      .hm-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .hm-id b { font-size: 15px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px; }
+      .hm-id small { font-size: 12px; font-weight: 800; line-height: 1; color: #ffc21a; }
+      .hm-xp { display: block; width: 72px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+      .hm-xp i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffe45c, #ffb800); border-radius: 3px; }
+      #hmTop .hm-pill { position: static; flex: none; display: flex; align-items: center; gap: 5px; height: 34px; min-width: 0; padding: 0 3px 0 6px; box-sizing: border-box; border-radius: 17px;
+        background: rgba(20,10,45,.78); border: 2px solid rgba(255,255,255,.18); color: #fff; font: 800 14px/1 'Baloo Bhaijaan 2', Vazirmatn, var(--sans); box-shadow: none; }
+      #hmTop .hm-pill .cn-ic { font-size: 20px; }
+      .hm-gem { width: 22px; height: 22px; object-fit: contain; }
+      .hm-plus { position: relative; width: 24px; height: 24px; padding: 0; border: 2px solid #0b5d27; border-radius: 50%; background: linear-gradient(#7af0a0, #22b455); color: #fff;
+        font: 900 17px/1 var(--sans); display: grid; place-items: center; cursor: pointer; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+      .hm-plus::after { content: ""; position: absolute; inset: -10px -6px; }
+      #hmTop .x-gear { position: static; flex: none; width: 40px; height: 40px; }
+      #spTop { top: calc(max(8px, env(safe-area-inset-top)) + 66px); width: 66px; padding: 10px 0; gap: 8px; border-radius: 20px; background: rgba(20,10,45,.62); border: 2px solid rgba(255,255,255,.12); }
+      .hm-it { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+      .hm-it > span { color: #fff; font-size: 12px; font-weight: 800; line-height: 1.15; text-align: center; max-width: 62px; text-shadow: 0 1px 0 #000, 0 1px 4px rgba(0,0,0,.7); }
+      .hm-dc:has(#dcBtn[hidden]) { display: none; }
+      #spTop #hmAcB { background: linear-gradient(#c58bff, #7b2ff0); }
+      #splash .x-tag { padding: 5px 22px; color: #fff; border-radius: 10px; transform: skewX(-10deg); background: linear-gradient(#5a1fa8, #2e0d63); border: 2px solid #8b4fd9;
+        box-shadow: 0 3px 0 rgba(0,0,0,.35); text-shadow: 0 0 6px rgba(255,194,26,.75), 0 2px 0 #7a4a00; }
       #msDot { position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: #ff2d3d; border: 2px solid #fff; box-sizing: border-box; }
       .x-ms-wk { margin: -6px 0 2px; text-align: center; font: inherit; font-size: 15px; opacity: .85; }
       .x-ms-list { display: flex; flex-direction: column; gap: 8px; }
@@ -198,6 +229,13 @@
       .x-ms__r { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; }
       .x-ms__r .x-candy { margin: 0; min-height: 44px; font-size: 15px; padding: 6px 14px; }
       .x-ms__got { font-size: 13px; }
+      .x-ev2-gift { display: block; width: 96px; height: auto; margin: -6px auto -4px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+      .x-ev2-t { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 24px !important; }
+      .x-ev2-t .dc-ic { flex: 0 0 40px; width: 40px; height: 40px; font-size: 28px; } .x-ev2-t .dc-ic img { width: 40px; height: 40px; }
+      .x-ev2-cd { margin: 0; text-align: center; font-weight: 800; font-size: 17px; }
+      .x-ms.x-ev2-glow { border-color: #ffc21a; animation: x-ev2-g 1.2s ease-in-out infinite alternate; }
+      @keyframes x-ev2-g { from { box-shadow: 0 0 0 rgba(255,194,26,0); } to { box-shadow: 0 0 18px rgba(255,194,26,.85); } }
+      @media (prefers-reduced-motion: reduce) { .x-ms.x-ev2-glow { animation: none; box-shadow: 0 0 14px rgba(255,194,26,.8); } }
       .dc-btn i { position: absolute; top: -3px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: #ff2d3d; border: 2px solid #fff; box-sizing: border-box; }
       #splash .x-logo { margin: 0 0 0 28px; }
       #splash .x-logo img { width: min(66vw, 320px, calc(34dvh * 1.8)); }
@@ -210,6 +248,44 @@
       #splash.dc-open .dc-card:not([hidden]) { display: flex; }
       #dcBack { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 59; display: none; }
       #splash.dc-open #dcBack { display: block; }
+      /* hm: home screen redesign (part 2) */
+      #splash.x-scr { justify-content: flex-start; padding-bottom: calc(max(6px, env(safe-area-inset-bottom)) + 98px); }
+      #splash:not(.dc-open) #dcCard { display: none !important; }
+      #splash .x-btns { width: min(100%, 420px); gap: 10px; margin-top: auto; }
+      #splash .x-btns .x-candy { direction: ltr; display: flex; align-items: center; justify-content: center; height: 60px; min-height: 60px; padding: 0 64px; border-radius: 22px; font-size: 24px; font-weight: 800; }
+      .hm-bi { position: absolute; left: 8px; top: -10px; width: 52px; height: 52px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
+      .hm-chev { position: absolute; right: 16px; top: 50%; transform: translateY(-56%); font: 900 34px/1 var(--sans); font-style: normal; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+      #splash > .x-duo { position: absolute; left: 0; right: 0; bottom: 30%; height: auto; max-width: none; padding: 0; direction: ltr; justify-content: center; z-index: 1; }
+      #splash .x-duo .sh-box { width: min(38%, calc(var(--hmH, 26vh) * 1.12)); margin: 0; }
+      #splash .x-duo .x-r { order: -1; margin-right: -3%; }
+      #splash .x-duo .sh-box img[data-sh] { width: 100%; height: auto; max-height: none; }
+      #hmEv { position: absolute; z-index: 5; top: 300px; right: max(10px, env(safe-area-inset-right)); width: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+        padding: 10px 44px 10px 12px; box-sizing: border-box; border-radius: 18px; border: 2px solid #ffc21a; background: linear-gradient(160deg, #7b35d6, #3a1280); color: #fff; font: inherit; text-align: start; cursor: pointer;
+        box-shadow: inset 0 2px 0 rgba(255,255,255,.3), 0 4px 0 #24094f, 0 8px 14px rgba(0,0,0,.35); }
+      #hmEv[hidden] { display: none; }
+      #hmEv b { font-size: 16px; font-weight: 800; line-height: 1.2; color: #ffc21a; text-shadow: 0 1px 0 #5a3000; }
+      #splash .x-candy--gold .hm-chev { color: #5a3000; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+      #hmEv small { font-size: 12px; font-weight: 700; line-height: 1.2; opacity: .9; }
+      #hmEvCd { align-self: stretch; margin: 4px -34px 0 0; padding: 4px 8px; border-radius: 999px; background: rgba(10,5,30,.75); font-size: 12px; font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap; }
+      .hm-ev__g { position: absolute; top: -26px; right: -14px; width: 64px; height: auto; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+      .hm-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #ff2d3d; border: 2px solid #fff; box-sizing: border-box; }
+      .hm-dot[hidden] { display: none; }
+      #hmEvDot { top: -20px; right: -8px; }
+      #hmNav { position: absolute; z-index: 20; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); bottom: max(6px, env(safe-area-inset-bottom)); height: 78px;
+        display: flex; align-items: stretch; border-radius: 24px; background: linear-gradient(#1d2456, #0f1433); border: 2px solid rgba(255,255,255,.12); box-shadow: 0 6px 16px rgba(0,0,0,.45); }
+      .hm-nv { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+      .hm-nv img { width: 40px; height: 40px; object-fit: contain; }
+      .hm-nv span { font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 0 #000; }
+      .hm-nv.is-on { justify-content: flex-end; padding-bottom: 6px; }
+      .hm-nv.is-on .hm-hex { margin-top: -30px; width: 62px; height: 62px; display: grid; place-items: center; border-radius: 20px; background: linear-gradient(#5fc0ff, #1f63d8); border: 2px solid #bfe6ff;
+        box-shadow: 0 0 18px rgba(80,170,255,.85), inset 0 3px 0 rgba(255,255,255,.35); }
+      .hm-nv.is-on span { color: #8fd3ff; }
+      #hmNvDot { top: 8px; right: calc(50% - 24px); }
+      @media (max-height: 760px) {
+        #splash .x-logo img { width: min(66vw, 320px, calc(18dvh * 1.8)); }
+        #splash .x-btns .x-candy { height: 52px; min-height: 52px; font-size: 21px; }
+        .hm-bi { width: 44px; height: 44px; top: -6px; }
+      }
       @keyframes x-cnbump { 50% { transform: scale(1.15); } }
       .x-cnwin { margin: 0; font-size: 28px; font-weight: 800; color: #ffd43b; text-shadow: 0 2px 0 #7a4a00; }
       .x-cnwin[hidden] { display: none; }
@@ -758,6 +834,10 @@
       @media (prefers-reduced-motion: reduce) { .fv-st.fv-pop { animation: none; } }
       .gl-q { margin: 0; text-align: center; font: 700 17px/1.5 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; }
       .sh-it .gl-em { font-size: 36px; line-height: 44px; }
+      .gm-pop { display: inline-block; animation: gm-pop .35s var(--ease-out); } @keyframes gm-pop { 50% { transform: scale(1.35); } }
+      .gm-bal { text-align: center; font-size: 22px; font-weight: 800; margin: 0; } .gm-packs { display: flex; flex-direction: column; gap: 6px; }
+      .gm-note { text-align: center; font-size: 13px; opacity: .85; margin: 0; }
+      @media (prefers-reduced-motion: reduce) { .gm-pop { animation: none; } }
       .sh-no { animation: sh-shk .4s; } @keyframes sh-shk { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
       /* sc: shareable result card */
       .sc-busy { pointer-events: none; opacity: .8; } .sc-busy::after { content: ""; display: inline-block; width: 16px; height: 16px; margin-inline-start: 8px; vertical-align: -3px;
@@ -809,14 +889,20 @@
       </div>
 
       <section class="x-scr on" id="splash" aria-label="شروع">
-        <div id="spTop">
-          <div class="x-cnpill" id="cnPill" data-ta="coins" aria-label="سکه"><i class="cn-ic" aria-hidden="true"></i><b data-cn>۰</b></div>
-          <button class="x-xpb" id="xpBadge" type="button" aria-label="سطح"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="x-xpbg" cx="22" cy="22" r="20" /><circle id="xpBR" cx="22" cy="22" r="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 22 22)" /></svg><b id="xpBN">۱</b></button>
-          <button class="sh-btn pf-btn" id="pfBtn" data-ta="pf" aria-label="پروفایل"><span aria-hidden="true">🏅</span></button>
-          <button class="sh-btn" id="shBtn" data-ta="shop" aria-label="فروشگاه"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3h3l2.6 11.5h11.4l2.5-8H6"/><circle cx="9" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/><circle cx="17.5" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/></svg></button>
+        <img class="hm-bg" src="bg_home.webp" alt="" aria-hidden="true" />
+        <div id="hmTop">
+          <button class="hm-card" id="hmCard" type="button" aria-label="پروفایل"><span class="hm-av"><img id="hmAv" src="mascot_red.webp?v=2" alt="" /><img id="hmAvB" src="mascot_blue.webp?v=2" alt="" hidden /></span><span class="hm-id"><b id="hmNm" dir="auto">بازیکن</b><small id="hmLv">Lv. ۱</small><span class="hm-xp"><i id="hmXp"></i></span></span></button>
+          <div class="x-cnpill hm-pill" id="cnPill" data-ta="coins" aria-label="سکه"><i class="cn-ic" aria-hidden="true"></i><b data-cn>۰</b><button class="hm-plus" id="hmCnP" type="button" aria-label="فروشگاه">+</button></div>
+          <div class="hm-pill" aria-label="الماس"><img src="ui_gem.webp" alt="" class="hm-gem" /><b data-gm id="hmGm">۰</b><button class="hm-plus" id="hmGmP" type="button" aria-label="الماس">+</button></div>
           <button class="x-gear" data-gear data-ta="settings" aria-label="تنظیمات"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#8b3dff" stroke="#2a0f45" stroke-width="3"/><circle cx="24" cy="24" r="11.5" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4.5 4.53"/><circle cx="24" cy="24" r="9" fill="#fff"/><circle cx="24" cy="24" r="4" fill="#8b3dff"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".28"/></svg></button>
-          <button class="sh-btn dc-btn" id="dcBtn" aria-label="چالش روزانه" hidden><span aria-hidden="true">🎯</span><i id="dcDot" hidden></i></button>
-          <button class="sh-btn" id="msBtn" aria-label="ماموریت‌های هفته"><span aria-hidden="true">📋</span><i id="msDot" hidden></i></button>
+        </div>
+        <div id="spTop">
+          <button class="x-xpb" id="xpBadge" type="button" aria-label="سطح" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="x-xpbg" cx="22" cy="22" r="20" /><circle id="xpBR" cx="22" cy="22" r="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 22 22)" /></svg><b id="xpBN">۱</b></button>
+          <button class="sh-btn pf-btn" id="pfBtn" data-ta="pf" aria-label="پروفایل" hidden><span aria-hidden="true">🏅</span></button>
+          <div class="hm-it"><button class="sh-btn" id="msBtn" aria-label="ماموریت‌های هفته"><span aria-hidden="true">📋</span><i id="msDot" hidden></i></button><span>ماموریت‌ها</span></div>
+          <div class="hm-it"><button class="sh-btn" id="shBtn" data-ta="shop" aria-label="فروشگاه"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3h3l2.6 11.5h11.4l2.5-8H6"/><circle cx="9" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/><circle cx="17.5" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/></svg></button><span>فروشگاه</span></div>
+          <div class="hm-it hm-dc"><button class="sh-btn dc-btn" id="dcBtn" aria-label="چالش روزانه" hidden><span aria-hidden="true">🎯</span><i id="dcDot" hidden></i></button><span>چالش روزانه</span></div>
+          <div class="hm-it"><button class="sh-btn" id="hmAcB" type="button" aria-label="ثبت‌نام"><span aria-hidden="true">👤</span></button><span>ثبت‌نام</span></div>
         </div>
         <div id="dcBack"></div>
         <h1 class="x-logo"><img src="logo.webp?v=2" alt="RIVAL RUSH" width="1052" height="583" /></h1>
@@ -826,11 +912,19 @@
           <span class="sh-box x-r"><img src="mascot_blue.webp?v=2" alt="قهرمان آبی" data-sh="blue" /></span>
         </div>
         <div class="x-btns">
-          <button class="x-candy" id="bHost" data-t="host">ساخت بازی</button>
-          <button class="x-candy x-candy--blue" id="bJoin" data-t="join">پیوستن با کد</button>
-          <button class="x-candy x-candy--gold" id="bPlay" data-t="play">بازی</button>
-          <button class="x-candy x-candy--orange" id="tnBtn" data-t="tn">🏆 تورنمنت</button>
+          <button class="x-candy" id="bHost"><img class="hm-bi" src="ui_swords.webp" alt="" /><span data-t="host">ساخت بازی</span><i class="hm-chev" aria-hidden="true">›</i></button>
+          <button class="x-candy x-candy--blue" id="bJoin"><img class="hm-bi" src="ui_people.webp" alt="" /><span data-t="join">پیوستن با کد</span><i class="hm-chev" aria-hidden="true">›</i></button>
+          <button class="x-candy x-candy--gold" id="bPlay"><img class="hm-bi" src="ui_pad.webp" alt="" /><span data-t="play">بازی</span><i class="hm-chev" aria-hidden="true">›</i></button>
+          <button class="x-candy x-candy--orange" id="tnBtn"><img class="hm-bi" src="ui_trophy.webp" alt="" /><span data-t="tn">تورنمنت</span><i class="hm-chev" aria-hidden="true">›</i></button>
         </div>
+        <button id="hmEv" type="button" hidden><img class="hm-ev__g" src="ui_gift.webp" alt="" /><i class="hm-dot" id="hmEvDot" hidden></i><b data-t="hmEvT">رویداد ویژه</b><small data-t="hmEvS">جایزه‌های محدود</small><span id="hmEvCd"></span></button>
+        <nav id="hmNav" aria-label="منو">
+          <button class="hm-nv" id="hmNvLb" type="button"><img src="ui_lb.webp" alt="" /><span data-t="nvLb">رتبه‌بندی</span></button>
+          <button class="hm-nv" id="hmNvCol" type="button"><img src="ui_cards.webp" alt="" /><span data-t="nvCol">مجموعه</span></button>
+          <button class="hm-nv is-on" id="hmNvHome" type="button" aria-current="page"><span class="hm-hex"><img src="ui_house.webp" alt="" /></span><span data-t="nvHome">خانه</span></button>
+          <button class="hm-nv" id="hmNvFr" type="button"><img src="ui_friends.webp" alt="" /><span data-t="nvFr">دوستان</span></button>
+          <button class="hm-nv" id="hmNvRw" type="button"><img src="ui_chest.webp" alt="" /><i class="hm-dot" id="hmNvDot" hidden></i><span data-t="nvRw">جوایز</span></button>
+        </nav>
         <div class="dc-card" id="dcCard" hidden>
           <span class="dc-rib" data-t="dcT">چالش روزانه</span>
           <div class="dc-ic" id="dcIc" aria-hidden="true"></div>
@@ -1181,7 +1275,7 @@
       <!-- tn: tournament setup and quit confirm -->
       <div class="x-sheet" id="tnSheet" role="dialog" aria-modal="true" aria-labelledby="tnST">
         <div class="x-sheet__card">
-          <h2 id="tnST" data-t="tn">🏆 تورنمنت</h2>
+          <h2 id="tnST" data-t="tn">تورنمنت</h2>
           <div class="x-seg" id="gtM"><button data-v="0">دو نفره</button><button data-v="1">گروهی ۴ تا ۸ نفر</button></div>
           <div id="gtP"><div class="x-seg" id="gtN" style="justify-content:center"><button data-d="-1" aria-label="کمتر">−</button><b aria-live="polite"></b><button data-d="1" aria-label="بیشتر">+</button></div><div id="gtI" style="display:grid;gap:6px"></div></div>
           <div class="x-seg" id="tnM"><button data-v="local" data-t="p2Mode">دو نفره</button><button data-v="solo" data-t="tnBot">با ربات</button></div>
@@ -1312,9 +1406,30 @@
           <button class="x-candy x-candy--sm" id="lbX">بستن</button>
         </div>
       </div>
+      <div class="x-sheet" id="gmSheet" role="dialog" aria-modal="true" aria-labelledby="gmT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="gmT" data-t="gmT">💎 الماس</h2>
+          <p class="gm-bal"><span data-t="gmBal">موجودی</span> <b data-gm>۰</b> 💎</p>
+          <div class="gm-packs" id="gmPacks"></div>
+          <p class="gm-note" data-t="gmNote">الماس رو از بالا رفتن سطح، مدال‌ها، جایزهٔ روز هفتم و رویداد ویژه می‌گیری</p>
+          <button class="x-candy x-candy--sm" id="gmX" data-t="gmX">بستن</button>
+        </div>
+      </div>
+      <div class="x-sheet" id="ev2Sheet" role="dialog" aria-modal="true" aria-labelledby="ev2T">
+        <div class="x-sheet__card sh-card">
+          <img class="x-ev2-gift" src="ui_gift.webp" alt="" width="96" height="100" />
+          <h2 id="ev2T" class="x-ev2-t"><span class="dc-ic" id="ev2Ic" aria-hidden="true"></span><span id="ev2Tt"></span></h2>
+          <p class="x-ms-wk" data-t="ev2Sub">جایزه‌های محدود</p>
+          <p class="x-ev2-cd" id="ev2Cd"></p>
+          <div class="x-ms-list" id="ev2List"></div>
+          <button class="x-candy x-candy--gold" id="ev2Go" data-t="ev2Go">بزن بریم!</button>
+          <button class="x-candy x-candy--sm" id="ev2X" data-t="gmX">بستن</button>
+        </div>
+      </div>
+      <img src="ui_gem.webp" alt="" hidden aria-hidden="true" />
       <div id="wnBar" role="status" aria-live="polite"><p>نسخه جدید آماده‌ست ✨</p><button class="x-candy x-candy--gold x-candy--sm" id="wnUp">به‌روزرسانی</button></div>
       <div class="pf-ban" id="pfBan" role="status" aria-live="polite"></div>
-      <div class="x-xppop" id="xpPop" role="status" aria-live="polite"><b id="xpPopL"></b><span id="xpPopC"></span></div>
+      <div class="x-xppop" id="xpPop" role="status" aria-live="polite"><b id="xpPopL"></b><span id="xpPopC"></span><span id="xpPopG"></span></div>
       <div id="shLib" hidden><img data-acc="crown" src="acc_crown.webp" alt="" /><img data-acc="cowboy" src="acc_cowboy.webp" alt="" /><img data-acc="party" src="acc_party.webp" alt="" /><img data-acc="chef" src="acc_chef.webp" alt="" /><img data-acc="wizard" src="acc_wizard.webp" alt="" /><img data-acc="shades" src="acc_shades.webp" alt="" /><img data-acc="beanie" src="acc_beanie.webp" alt="" /><img data-acc="headset" src="acc_headset.webp" alt="" /><img data-acc="mask" src="acc_mask.webp" alt="" /><img data-acc="flowers" src="acc_flowers.webp" alt="" /></div>
       <div class="x-hx" aria-hidden="true"><input type="checkbox" switch id="hx" tabindex="-1" /><label for="hx" id="hxl">.</label></div>
 
@@ -1328,7 +1443,7 @@
       var wnOld = false; try { wnOld = localStorage.getItem("dd_save") != null; } catch (e) {}
       var S = { lang: "fa", sound: true, music: true, vib: true, voice: true };
       /* cn: save data, one localStorage key "dd_save"; SV is the save object, save() writes it (debounced, save(true) now) */
-      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] }, wh: null, fav: [], xp: 0, recent: [] };
+      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] }, wh: null, fav: [], xp: 0, recent: [], gems: 0, gmStart: 0, ev2: { wk: "", play: 0, win: 0, got: [] } };
       try { var cnRaw = JSON.parse(localStorage.getItem("dd_save") || "null");
         if (cnRaw) { Object.assign(S, cnRaw.S || {}); for (var cnK in SV) if (cnK !== "S" && cnRaw[cnK] != null) SV[cnK] = cnRaw[cnK]; } } catch (e) {}
       /* wh: startup popups wait while the first-run sheet is pending; whCbs run after confirm */
@@ -1337,7 +1452,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221319"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221350"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
@@ -1490,6 +1605,7 @@
       }
       document.getElementById("dlGo").addEventListener("click", function () {
         if (!dlN) return;
+        if (dlN === 7 && typeof window.addGems === "function") window.addGems(10);
         var dlC = DL_REW[dlN - 1]; if (typeof window.addCoins === "function") window.addCoins(dlC); else { SV.coins = (SV.coins || 0) + dlC; document.querySelectorAll("[data-cn]").forEach(function (e) { e.textContent = dlFa(SV.coins); }); }
         SV.dl = { d: dlDay(), n: dlN }; SV.stats = SV.stats || {}; SV.stats.dlBest = Math.max(SV.stats.dlBest || 0, dlN); dlN = 0; save(true);
         try { confetti(); } catch (e) {}
@@ -2388,9 +2504,44 @@
 
       /* cn: coins. cnAward(won) is the award point endMatch calls; next steps hook stats/medals/daily here */
       const CN_SOLO = { easy: 10, mid: 20, hard: 35, insane: 50 };
-      const cnDraw = (n) => { document.querySelectorAll("[data-cn]").forEach((e) => { e.textContent = fa(n == null ? SV.coins : n); }); xpDraw(); };
+      const cnDraw = (n) => { document.querySelectorAll("[data-cn]").forEach((e) => { e.textContent = fa(n == null ? SV.coins : n); }); xpDraw(); gmDraw(); };
       function addCoins(n) { SV.coins = Math.max(0, (SV.coins || 0) + n); save(); cnDraw(); return n; }
-      window.addCoins = addCoins; window.toast = toast; window.fa = fa; window.confetti = confetti; window.sfx = sfx;
+      /* gm: gems 💎. SV.gems; addGems(n) adds (or spends with n<0); gmOpen() opens the exchange sheet #gmSheet */
+      Object.assign(I18N.fa, { gmT: "💎 الماس", gmBal: "موجودی", gmNo: "الماس کافی نداری", gmX: "بستن", gmCn: "سکه",
+        gmNote: "الماس رو از بالا رفتن سطح، مدال‌ها، جایزهٔ روز هفتم و رویداد ویژه می‌گیری" });
+      Object.assign(I18N.en, { gmT: "💎 Gems", gmBal: "Balance", gmNo: "Not enough gems", gmX: "Close", gmCn: "coins",
+        gmNote: "Earn gems by leveling up, unlocking medals, the day-7 daily reward and special events" });
+      const GM_PACKS = [[10, 500], [30, 1800], [80, 5500]];
+      function gmDraw(pop) {
+        document.querySelectorAll("[data-gm]").forEach((e) => {
+          e.textContent = fa(SV.gems || 0);
+          if (pop) { e.classList.remove("gm-pop"); void e.offsetWidth; e.classList.add("gm-pop"); }
+        });
+      }
+      function addGems(n) {
+        n = Math.round(n) || 0; SV.gems = Math.max(0, (SV.gems || 0) + n); save(); gmDraw(true);
+        try { sfx.coin(); } catch (e) {}
+        return n;
+      }
+      if (!SV.gmStart) { SV.gmStart = 1; SV.gems = (SV.gems || 0) + 20; save(); }
+      function gmPacks() {
+        const box = $("gmPacks"); box.textContent = ""; const en = S.lang === "en";
+        GM_PACKS.forEach(([g, c]) => {
+          const b = document.createElement("button");
+          b.className = "x-candy x-candy--sm" + (g === 80 ? " x-candy--gold" : g === 30 ? " x-candy--blue" : "");
+          b.textContent = fa(g) + " 💎 " + (en ? "→" : "←") + " " + fa(c) + " " + t("gmCn");
+          b.addEventListener("click", () => {
+            if ((SV.gems || 0) < g) { b.classList.remove("sh-no"); void b.offsetWidth; b.classList.add("sh-no"); toast(t("gmNo")); haptic("fail"); return; }
+            addGems(-g); addCoins(c); confetti(); haptic("success");
+          });
+          box.appendChild(b);
+        });
+      }
+      function gmOpen() { gmPacks(); gmDraw(); $("gmSheet").classList.add("on"); }
+      const gmClose = () => $("gmSheet").classList.remove("on");
+      $("gmX").addEventListener("click", () => { try { sfx.tap(); } catch (e) {} gmClose(); });
+      $("gmSheet").addEventListener("click", (e) => { if (e.target === $("gmSheet")) gmClose(); });
+      window.addCoins = addCoins; window.addGems = addGems; window.gmOpen = gmOpen; window.toast = toast; window.fa = fa; window.confetti = confetti; window.sfx = sfx;
       /* xp: player XP & levels. SV.xp = total XP; xpNeed(L) = XP from level L to L+1 */
       Object.assign(I18N.fa, { xpUp: "⭐ سطح {L}!", xpCn: "+{n} سکه", xpL: "سطح {L}" });
       Object.assign(I18N.en, { xpUp: "⭐ Level {L}!", xpCn: "+{n} coins", xpL: "Level {L}" });
@@ -2400,7 +2551,24 @@
         const x = xpLvl(), lv = t("xpL").replace("{L}", fa(x.lvl)), pr = fa(x.cur) + "/" + fa(x.need) + " XP", br = $("xpBR");
         if (br) { $("xpBN").textContent = fa(x.lvl); br.setAttribute("stroke-dashoffset", String(100 - (100 * x.cur) / x.need)); $("xpBadge").setAttribute("aria-label", lv + " " + pr); }
         if ($("xpRL")) { $("xpRL").textContent = lv; $("xpRB").style.width = (100 * x.cur) / x.need + "%"; $("xpRT").textContent = pr; }
+        hmDraw(x, lv + " " + pr);
       }
+      /* hm: home top bar — profile card (avatar, name, level, XP), pills, left column extras */
+      function hmDraw(x, lab) {
+        x = x || xpLvl(); const av = $("hmAv"); if (!av) return;
+        const boy = !!(window.whGd && window.whGd() === "b"); av.hidden = boy; $("hmAvB").hidden = !boy;
+        $("hmNm").textContent = (SV.wh && SV.wh.nm) || "بازیکن";
+        $("hmLv").textContent = "Lv. " + fa(x.lvl); $("hmXp").style.width = (100 * x.cur) / x.need + "%";
+        if (lab) $("hmCard").setAttribute("aria-label", $("hmNm").textContent + " · " + lab);
+      }
+      $("hmGm").textContent = fa(SV.gems || 0);
+      bind("hmCard", () => $("pfBtn").click());
+      bind("hmCnP", (e) => { e.stopPropagation(); $("shBtn").click(); });
+      bind("hmGmP", () => { try { sfx.tap(); } catch (e) {} window.gmOpen(); });
+      bind("hmAcB", () => {
+        $("pfBtn").click();
+        setTimeout(() => { const r = $("acRow"); if (r) r.scrollIntoView({ block: "center", behavior: "smooth" }); }, 120);
+      });
       let xpT;
       function xpAdd(n) {
         if (!(n > 0)) return; const a = xpLvl().lvl; SV.xp = (SV.xp || 0) + n; save(); const L = xpLvl().lvl; xpDraw();
@@ -2408,6 +2576,7 @@
         if (L <= a) return;
         const c = 50 + L * 10; addCoins(c); confetti(); try { sfx.win(); } catch (e) {} haptic("success");
         $("xpPopL").textContent = t("xpUp").replace("{L}", fa(L)); $("xpPopC").textContent = t("xpCn").replace("{n}", fa(c));
+        addGems(5); $("xpPopG").textContent = "+" + fa(5) + " 💎";
         const p = $("xpPop"); p.classList.add("on"); clearTimeout(xpT); xpT = setTimeout(() => p.classList.remove("on"), 2500);
         if (acS) acCall("profile", { email: acS.email, auth: acS.auth, lvl: L }).catch(() => {});
       }
@@ -2433,6 +2602,7 @@
         if (G.mode === "online" && won) st.onlineWins = (st.onlineWins || 0) + 1;
         st.distinct = Object.keys(st).filter((k) => st[k] && typeof st[k] === "object" && st[k].p).length; save();
         if (typeof msGame === "function") msGame(won, n);
+        if (typeof ev2Hit === "function") ev2Hit(won);
         xpAdd(G.mode === "solo" ? (won ? 20 : 6) : G.mode === "local" ? 10 : G.mode === "online" ? (won ? 25 : 8) : 0);
         cnShow(n); if (typeof dcProg === "function") dcProg(won); if (typeof pfCheck === "function") setTimeout(pfCheck, 1800); return n;
       }
@@ -6368,7 +6538,9 @@
       const pfCur = (m) => Math.min(m.n, (SV.stats || {})[m.k] || 0);
       const pfNm = (m) => (S.lang === "en" ? m.en : m.fa);
       function pfCheck() {
-        PF.forEach((m) => { if (SV.medals.includes(m.id) || pfCur(m) < m.n) return; SV.medals.push(m.id); addCoins(m.r); pfQ.push(m); });
+        let gmK = 0;
+        PF.forEach((m) => { if (SV.medals.includes(m.id) || pfCur(m) < m.n) return; SV.medals.push(m.id); addCoins(m.r); pfQ.push(m); gmK++; });
+        if (gmK) addGems(3 * gmK);
         save(); pfNext();
       }
       function pfNext() {
@@ -6427,7 +6599,7 @@
         const k = whSel === "b" ? "b" : "r"; if (!SV.names[k]) SV.names[k] = nm;
         save(true);
         try { if (acS && !acS.name) acCall("profile", { email: acS.email, auth: acS.auth, name: nm, av: acS.av || "" }).then((r) => { if (r && r.ok) { pnTake(r); acRow(); } }).catch(() => {}); } catch (e) {}
-        whS.classList.remove("on"); toast(t("whHi").replace("{n}", nm));
+        whS.classList.remove("on"); toast(t("whHi").replace("{n}", nm)); try { hmDraw(); } catch (e) {}
         if (window.whPending) { window.whPending = false; const cb = whCbs.splice(0); setTimeout(() => cb.forEach((f) => { try { f(); } catch (e) {} }), 600); }
       });
       bind("whX", () => { sfx.tap(); whShut(); });
@@ -10462,6 +10634,60 @@
       bind("msClose", () => msOpen(false));
       $("msSheet").addEventListener("click", (e) => { if (e.target === e.currentTarget) msOpen(false); });
       msDotUp();
+      /* ev2: weekly special event; weeks end Friday 23:59 Tehran (UTC+3:30); SV.ev2 = {wk, play, win, got} */
+      [["ev2Sub", "جایزه‌های محدود", "Limited rewards"], ["ev2Go", "بزن بریم!", "Let's go!"], ["ev2T", "🎁 رویداد ویژه: {g}", "🎁 Special event: {g}"],
+       ["ev2Cd", "⏱ {d} روز {h} ساعت", "⏱ {d}d {h}h left"], ["ev2P", "{n} بار بازی کن", "Play {n} times"], ["ev2W", "{n} برد", "Win {n} times"],
+       ["ev2Get", "بگیر", "Claim"], ["ev2Got", "✔️ گرفتی", "✔️ Claimed"]].forEach((r) => { I18N.fa[r[0]] = r[1]; I18N.en[r[0]] = r[2]; });
+      const EV2_TZ = 12600000, EV2_DAY = 86400000, EV2_G = [["p", "play", 5, 150, 0], ["w3", "win", 3, 0, 5], ["w8", "win", 8, 400, 15]];
+      const ev2WkN = () => Math.floor((Math.floor((Date.now() + EV2_TZ) / EV2_DAY) - 2) / 7);
+      function ev2Week() { return "e" + ev2WkN(); }
+      function ev2Left() { return Math.max(0, ((ev2WkN() + 1) * 7 + 2) * EV2_DAY - EV2_TZ - Date.now()); }
+      function ev2Game() {
+        const seen = {}, pool = GAMES.filter((g) => !seen[g.id] && (seen[g.id] = 1) && !g.price && (!g.modes || g.modes.includes("solo")));
+        return pool.length ? pool[dcHash(ev2Week() + ":ev2") % pool.length] : null;
+      }
+      function ev2Sync() { const wk = ev2Week(); if (!SV.ev2 || SV.ev2.wk !== wk) { SV.ev2 = { wk, play: 0, win: 0, got: [] }; save(); } return SV.ev2; }
+      const ev2Can = (s) => EV2_G.some((q) => (s[q[1]] || 0) >= q[2] && !s.got.includes(q[0]));
+      function ev2Hit(won) {
+        const g = ev2Game(); if (!g || G.game !== g.id) return; const s = ev2Sync();
+        s.play++; if (won && G.mode !== "local") s.win++; save(); if ($("ev2Sheet").classList.contains("on")) ev2Draw();
+      }
+      function ev2Cd() { const l = ev2Left(); $("ev2Cd").textContent = t("ev2Cd").replace("{d}", fa(Math.floor(l / EV2_DAY))).replace("{h}", fa(Math.floor((l % EV2_DAY) / 3600000))); }
+      function ev2Draw() {
+        const s = ev2Sync(), g = ev2Game(); if (!g) return;
+        const ic = $("ev2Ic"), el = gameEl(g, "x-tile", "x-tile__ic"); ic.textContent = ""; ic.appendChild(el.firstChild);
+        $("ev2Tt").textContent = t("ev2T").replace("{g}", t(g.nameKey)); ev2Cd();
+        const L = $("ev2List"); L.textContent = "";
+        EV2_G.forEach(([id, k, n, c, gm]) => {
+          const cur = s[k] || 0, got = s.got.includes(id), done = cur >= n, e = document.createElement("div");
+          e.className = "x-ms" + (got ? " is-got" : done ? " x-ev2-glow" : "");
+          const p = document.createElement("p"); p.textContent = t(k === "play" ? "ev2P" : "ev2W").replace("{n}", fa(n));
+          const bar = document.createElement("div"); bar.className = "x-ms__bar"; const f = document.createElement("i"); f.style.width = Math.min(100, (cur / n) * 100) + "%"; bar.appendChild(f);
+          const nn = document.createElement("span"); nn.className = "x-ms__n"; nn.textContent = fa(Math.min(cur, n)) + "/" + fa(n);
+          const r = document.createElement("div"); r.className = "x-ms__r"; const rv = document.createElement("span");
+          if (c) { cnTxt(rv, fa(c)); if (gm) rv.append(" + " + fa(gm) + " 💎"); } else rv.textContent = fa(gm) + " 💎"; r.appendChild(rv);
+          if (got) { const x = document.createElement("span"); x.className = "x-ms__got"; x.textContent = t("ev2Got"); r.appendChild(x); }
+          else if (done) { const b = document.createElement("button"); b.className = "x-candy x-candy--gold x-candy--sm"; b.textContent = t("ev2Get"); bind(b, () => ev2Claim(id)); r.appendChild(b); }
+          e.append(p, r, bar, nn); L.appendChild(e);
+        });
+      }
+      function ev2Claim(id) {
+        const s = ev2Sync(), q = EV2_G.find((x) => x[0] === id); if (!q || s.got.includes(id) || (s[q[1]] || 0) < q[2]) return;
+        s.got.push(id); if (q[3]) addCoins(q[3]); if (q[4] && typeof window.addGems === "function") window.addGems(q[4]);
+        save(true); confetti(1500); try { sfx.coin(); } catch (e) {} haptic("success"); ev2Draw();
+      }
+      let ev2Iv = 0;
+      function ev2Close() { $("ev2Sheet").classList.remove("on"); clearInterval(ev2Iv); ev2Iv = 0; }
+      function ev2Open() {
+        if (!ev2Game()) return; ev2Draw(); $("ev2Sheet").classList.add("on");
+        clearInterval(ev2Iv); ev2Iv = setInterval(() => { if (!SV.ev2 || SV.ev2.wk !== ev2Week()) ev2Draw(); else ev2Cd(); }, 30000);
+        setTimeout(() => $("ev2Go").focus(), 50);
+      }
+      bind("ev2Go", () => { const g = ev2Game(); ev2Close(); if (!g) return; ac(); sfx.tap(); pickMode(g); });
+      bind("ev2X", () => { try { sfx.tap(); } catch (e) {} ev2Close(); });
+      $("ev2Sheet").addEventListener("click", (e) => { if (e.target === e.currentTarget) ev2Close(); });
+      window.ev2Open = ev2Open;
+      window.ev2Info = () => { const g = ev2Game(); return g ? { name: t(g.nameKey), icon: g, left: ev2Left(), claimable: ev2Can(ev2Sync()) } : null; };
       bind("dcBack", () => $("splash").classList.remove("dc-open"));
       bind("dcGo", () => {
         $("splash").classList.remove("dc-open");
@@ -10470,7 +10696,7 @@
       });
       dcDraw(); setInterval(() => { if ($("splash").classList.contains("on")) dcDraw(); }, 1000);
       /* tn: tournament — best of 3/5/7 random games (no repeats), local 2P or vs bot; wraps G.onEnd */
-      [["tn", "🏆 تورنمنت", "🏆 Tournament"], ["tnT", "تورنمنت", "Tournament"], ["tnBot", "با ربات", "Vs bot"], ["tnLen", "چند بازی؟", "How many games?"],
+      [["tn", "تورنمنت", "Tournament"], ["tnT", "تورنمنت", "Tournament"], ["tnBot", "با ربات", "Vs bot"], ["tnLen", "چند بازی؟", "How many games?"],
        ["tnGo", "شروع تورنمنت", "Start tournament"], ["tnSpin", "بچرخون!", "Spin!"], ["tnCont", "ادامه تورنمنت", "Continue tournament"],
        ["tnQuit", "تورنمنت رها بشه؟", "Abandon the tournament?"], ["tnYes", "آره، رها کن", "Yes, abandon"], ["tnNo", "نه، ادامه", "No, keep going"],
        ["tnWin", " قهرمان تورنمنت شد!", " is the tournament champion!"], ["tnEnd", "تمام", "Done"]].forEach((r) => { I18N.fa[r[0]] = r[1]; I18N.en[r[0]] = r[2]; });
@@ -10777,6 +11003,41 @@
             setTimeout(() => { if (cur() === "tnBoard") mrRxBubble(box(1 - lead), en ? "Just you wait!" : "صبر کن ببین!", 2000); }, 900); }, 500);
         } catch (e) { console.error(e); }
       };
+      /* hm: home screen part 2 — event card, bottom nav, mascots on the podium */
+      [["hmEvT", "رویداد ویژه", "Special event"], ["hmEvS", "جایزه‌های محدود", "Limited rewards"], ["nvLb", "رتبه‌بندی", "Ranks"], ["nvCol", "مجموعه", "Collection"],
+       ["nvHome", "خانه", "Home"], ["nvFr", "دوستان", "Friends"], ["nvRw", "جوایز", "Rewards"], ["nvRwDone", "جایزه امروز رو گرفتی، فردا برگرد!", "Today's reward is claimed, come back tomorrow!"]]
+        .forEach((r) => { I18N.fa[r[0]] = r[1]; I18N.en[r[0]] = r[2]; });
+      if (S.lang !== "fa") applyLang();
+      const hmSp = $("splash"), hmDlDone = () => { try { return !!(SV.dl && SV.dl.d === dlDay()); } catch (e) { return true; } };
+      function hmLay() {
+        if (!hmSp.classList.contains("on")) return;
+        const r = hmSp.getBoundingClientRect(), H = r.height, W = r.width; if (!H) return;
+        const ev = $("hmEv"), duo = $("duo"), tagB = hmSp.querySelector(".x-tag").getBoundingClientRect().bottom - r.top;
+        const pod = H / 2 + 0.1 * 1520 * Math.max(W / 704, H / 1520); // podium top in bg_home (object-fit: cover)
+        const bot = Math.min(pod, hmSp.querySelector(".x-btns").getBoundingClientRect().top - r.top - 4);
+        ev.style.top = Math.round(tagB + 30) + "px";
+        const mh = Math.min(H * 0.26, bot - (ev.hidden ? tagB : tagB + 30 + ev.offsetHeight) - 4);
+        duo.style.bottom = Math.round(H - bot) + "px"; duo.style.setProperty("--hmH", Math.max(0, mh) + "px"); duo.style.visibility = mh < 60 ? "hidden" : "";
+      }
+      function hmTick() {
+        let i = null; try { i = window.ev2Info ? window.ev2Info() : null; } catch (e) {}
+        const ev = $("hmEv"), was = ev.hidden; ev.hidden = !i;
+        if (i) { $("hmEvDot").hidden = !i.claimable; $("hmEvCd").textContent = t("ev2Cd").replace("{d}", fa(Math.floor(i.left / 86400000))).replace("{h}", fa(Math.floor((i.left % 86400000) / 3600000))); }
+        $("hmNvDot").hidden = hmDlDone();
+        if (was !== ev.hidden) hmLay();
+      }
+      bind("hmEv", () => { sfx.tap(); if (window.ev2Open) window.ev2Open(); });
+      bind("hmNvLb", () => { sfx.tap(); LB.p = "w"; lbOpen(); });
+      bind("hmNvCol", () => $("shBtn").click());
+      bind("hmNvHome", () => sfx.tap());
+      bind("hmNvFr", () => { sfx.tap(); LB.p = "f"; lbOpen(); });
+      bind("hmNvRw", () => { sfx.tap(); if (hmDlDone()) toast(t("nvRwDone")); else if (typeof window.dlOpen === "function") window.dlOpen(); });
+      $("dlGo").addEventListener("click", () => setTimeout(hmTick, 50));
+      $("ev2Sheet").addEventListener("click", () => setTimeout(hmTick, 50));
+      new MutationObserver(() => { hmTick(); hmLay(); }).observe(hmSp, { attributes: true, attributeFilter: ["class"] });
+      if (window.ResizeObserver) { const ro = new ResizeObserver(() => hmLay()); ro.observe(hmSp); ro.observe(hmSp.querySelector(".x-tag")); }
+      window.addEventListener("resize", hmLay);
+      hmTick(); hmLay(); setInterval(hmTick, 60000);
       try {
         const hj = location.hash.match(/join=(\d{5})/);
         if (hj) { $("jCode").value = hj[1]; show("join"); joinGame(hj[1]); }
