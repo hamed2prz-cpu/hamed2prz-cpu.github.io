@@ -450,6 +450,21 @@
       #splash .x-duo .sh-box { width: var(--hmW, 40%); }
       #splash .x-duo .x-r { margin-right: calc(var(--hmW, 40%) * -0.48); }
       @media (min-width: 600px) { #spTop { width: 66px; } #spTop .hm-it > span, #hmEv small, #hmEvCd { font-size: 12px; } #hmEv { width: 140px; } }
+      /* hm: splash tweak (part 7): logo up, no tagline, equal mascots with a real gap */
+      #splash { --x-lw: min(66vw, 320px, 61.2dvh); --x-mh: max(90px, min(17.4dvh, calc((100vw - 184px) / 1.232), 200px)); }
+      @media (max-height: 760px) { #splash { --x-lw: min(66vw, 320px, 32.4dvh); } }
+      #splash .x-logo { margin-top: -20px; animation-name: x-logoS; }
+      #splash .x-logo img { width: var(--x-lw); }
+      @keyframes x-logoS { 50% { transform: translateY(-4px); } }
+      #splash .x-tag, #splash:has(#hmEv:not([hidden])) .x-tag { display: none !important; }
+      /* event card: just under the logo (the JS anchored it to the tagline) */
+      #hmEv { top: calc(max(8px, env(safe-area-inset-top)) + 44px + var(--x-lw) * 0.5542) !important; }
+      /* mascots: art is 560x500, figure 460 tall on the same baseline; side padding 117 + 135 = 0.504 of the height */
+      #splash > .x-duo { left: 0 !important; right: 0; gap: 0; align-items: flex-end; justify-content: center; }
+      #splash .x-duo .sh-box { width: auto; height: var(--x-mh); margin: 0; }
+      #splash .x-duo .sh-box img[data-sh] { width: auto; height: 100%; max-height: none; object-fit: contain; object-position: bottom; }
+      #splash .x-duo .x-r { margin: 0; }
+      #splash .x-duo .x-l { margin: 0 0 0 calc(28px - var(--x-mh) * 0.504); }
       .hm-nv + .hm-nv { background: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)) left center / 1px 60% no-repeat; }
       .hm-nv span { font-size: 12px; font-weight: 800; }
       .hm-nv.is-on { flex: 1.2; margin: -18px 2px 4px; padding-bottom: 8px; background: none; isolation: isolate; filter: drop-shadow(0 0 8px rgba(80,170,255,.8)); }
@@ -1699,7 +1714,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221748"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221846"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
