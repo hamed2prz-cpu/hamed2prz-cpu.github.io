@@ -286,6 +286,24 @@
         #splash .x-btns .x-candy { height: 52px; min-height: 52px; font-size: 21px; }
         .hm-bi { width: 44px; height: 44px; top: -6px; }
       }
+      /* hm: home screen fixes (part 3) */
+      #spTop #xpBadge, #spTop #pfBtn { display: none !important; }
+      #spTop { gap: 6px; padding: 8px 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; box-sizing: border-box; }
+      #spTop::-webkit-scrollbar { display: none; }
+      #spTop .hm-it { gap: 2px; flex: none; }
+      #spTop .sh-btn, #spTop .sh-btn.pf-btn { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
+      #spTop .hm-it > span { font-size: 11px; line-height: 1.15; white-space: nowrap; max-width: none; }
+      @media (min-width: 600px) { #spTop .hm-it > span { font-size: 12px; } }
+      #splash .x-btns { gap: 8px; }
+      #splash .x-btns .x-candy { height: 54px; min-height: 54px; }
+      #splash .hm-bi { width: 46px; height: 46px; top: -4px; }
+      #splash .x-duo .sh-box { width: var(--hmW, 34%); }
+      #splash .x-duo .x-r { order: -1; margin-right: calc(var(--hmW, 34%) * -0.45 + 14px); }
+      #hmEv { width: 140px; padding: 8px 34px 8px 10px; }
+      #hmEv small { font-size: 12px; white-space: nowrap; }
+      #hmEvCd { margin-right: -26px; }
+      #hmNav { direction: ltr; }
+      #hmNvLb { order: 1; } #hmNvCol { order: 2; } #hmNvHome { order: 3; } #hmNvFr { order: 4; } #hmNvRw { order: 5; }
       @keyframes x-cnbump { 50% { transform: scale(1.15); } }
       .x-cnwin { margin: 0; font-size: 28px; font-weight: 800; color: #ffd43b; text-shadow: 0 2px 0 #7a4a00; }
       .x-cnwin[hidden] { display: none; }
@@ -901,7 +919,7 @@
           <button class="sh-btn pf-btn" id="pfBtn" data-ta="pf" aria-label="پروفایل" hidden><span aria-hidden="true">🏅</span></button>
           <div class="hm-it"><button class="sh-btn" id="msBtn" aria-label="ماموریت‌های هفته"><span aria-hidden="true">📋</span><i id="msDot" hidden></i></button><span>ماموریت‌ها</span></div>
           <div class="hm-it"><button class="sh-btn" id="shBtn" data-ta="shop" aria-label="فروشگاه"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 3h3l2.6 11.5h11.4l2.5-8H6"/><circle cx="9" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/><circle cx="17.5" cy="20" r="1.8" fill="#fff" stroke-width="1.5"/></svg></button><span>فروشگاه</span></div>
-          <div class="hm-it hm-dc"><button class="sh-btn dc-btn" id="dcBtn" aria-label="چالش روزانه" hidden><span aria-hidden="true">🎯</span><i id="dcDot" hidden></i></button><span>چالش روزانه</span></div>
+          <div class="hm-it hm-dc"><button class="sh-btn dc-btn" id="dcBtn" aria-label="چالش روزانه" hidden><span aria-hidden="true">🎯</span><i id="dcDot" hidden></i></button><span>چالش</span></div>
           <div class="hm-it"><button class="sh-btn" id="hmAcB" type="button" aria-label="ثبت‌نام"><span aria-hidden="true">👤</span></button><span>ثبت‌نام</span></div>
         </div>
         <div id="dcBack"></div>
@@ -1452,7 +1470,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221350"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221352"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
@@ -11014,10 +11032,14 @@
         const r = hmSp.getBoundingClientRect(), H = r.height, W = r.width; if (!H) return;
         const ev = $("hmEv"), duo = $("duo"), tagB = hmSp.querySelector(".x-tag").getBoundingClientRect().bottom - r.top;
         const pod = H / 2 + 0.1 * 1520 * Math.max(W / 704, H / 1520); // podium top in bg_home (object-fit: cover)
-        const bot = Math.min(pod, hmSp.querySelector(".x-btns").getBoundingClientRect().top - r.top - 4);
-        ev.style.top = Math.round(tagB + 30) + "px";
-        const mh = Math.min(H * 0.26, bot - (ev.hidden ? tagB : tagB + 30 + ev.offsetHeight) - 4);
-        duo.style.bottom = Math.round(H - bot) + "px"; duo.style.setProperty("--hmH", Math.max(0, mh) + "px"); duo.style.visibility = mh < 60 ? "hidden" : "";
+        const bTop = hmSp.querySelector(".x-btns").getBoundingClientRect().top - r.top, bot = Math.min(pod, bTop - 4);
+        const sp = $("spTop"); if (sp) { sp.style.maxHeight = ""; sp.style.maxHeight = Math.max(60, Math.round(bTop - (sp.getBoundingClientRect().top - r.top) - 8)) + "px"; }
+        ev.style.top = Math.round(tagB + 6) + "px";
+        const mh = Math.min(H * 0.3, bot - (ev.hidden ? tagB : tagB + 6 + ev.offsetHeight) - 4);
+        // mascot art is 560x500 with the figure ~58% of its width: cap the figure at 34% of the screen
+        const bw = Math.max(0, Math.min(mh * 1.12, (0.34 * W) / 0.58));
+        duo.style.bottom = Math.round(H - bot) + "px"; duo.style.setProperty("--hmH", Math.max(0, mh) + "px"); duo.style.setProperty("--hmW", Math.round(bw) + "px");
+        duo.style.visibility = bw / 1.12 < 60 ? "hidden" : "";
       }
       function hmTick() {
         let i = null; try { i = window.ev2Info ? window.ev2Info() : null; } catch (e) {}
