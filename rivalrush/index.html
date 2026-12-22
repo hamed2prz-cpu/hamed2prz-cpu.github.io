@@ -346,6 +346,11 @@
       /* duel */
       #duel { padding: 0; justify-content: flex-start; background: #2a1a10; }
       #duel.shake { animation: x-shake .4s; }
+      #diff .x-candy { position: relative; }
+      #diff .x-candy.lk-off { filter: grayscale(.85) brightness(.75); }
+      #diff .x-candy.lk-off::after { content: "🔒"; position: absolute; top: -6px; inset-inline-end: -4px; font-size: 22px; line-height: 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+      #diff .x-candy.lk-shk { animation: lk-shake .4s; }
+      @keyframes lk-shake { 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
       @keyframes x-shake { 20% { transform: translate(-10px, 6px); } 40% { transform: translate(9px, -7px); } 60% { transform: translate(-6px, -4px); } 80% { transform: translate(4px, 5px); } }
       #duel.slow .x-bg { filter: saturate(.3) brightness(.7) sepia(.4); transition: filter .2s; }
       #duel .x-bg { transition: filter .6s; }
@@ -1463,7 +1468,7 @@
       var wnOld = false; try { wnOld = localStorage.getItem("dd_save") != null; } catch (e) {}
       var S = { lang: "fa", sound: true, music: true, vib: true, voice: true };
       /* cn: save data, one localStorage key "dd_save"; SV is the save object, save() writes it (debounced, save(true) now) */
-      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] }, wh: null, fav: [], xp: 0, recent: [], gems: 0, gmStart: 0, ev2: { wk: "", play: 0, win: 0, got: [] } };
+      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] }, wh: null, fav: [], xp: 0, recent: [], gems: 0, gmStart: 0, ev2: { wk: "", play: 0, win: 0, got: [] }, lvU: {} };
       try { var cnRaw = JSON.parse(localStorage.getItem("dd_save") || "null");
         if (cnRaw) { Object.assign(S, cnRaw.S || {}); for (var cnK in SV) if (cnK !== "S" && cnRaw[cnK] != null) SV[cnK] = cnRaw[cnK]; } } catch (e) {}
       /* wh: startup popups wait while the first-run sheet is pending; whCbs run after confirm */
@@ -1472,7 +1477,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221450"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221453"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
@@ -2175,6 +2180,7 @@
         if (id !== cur() && AC) sfx.whoosh();
         document.querySelectorAll(".x-scr").forEach((s) => s.classList.toggle("on", s.id === id));
         musicSync(); try { dressAll(); } catch (e) {}
+        if (id === "diff" && typeof lkDraw === "function") lkDraw();
       }
       function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2600); }
       // click plus a pointerup fallback, fired once per tap
@@ -2621,6 +2627,7 @@
         else { st.streak = 0; g.s = 0; }
         if (G.mode === "online" && won) st.onlineWins = (st.onlineWins || 0) + 1;
         st.distinct = Object.keys(st).filter((k) => st[k] && typeof st[k] === "object" && st[k].p).length; save();
+        if (won && G.mode === "solo") lkWin();
         if (typeof msGame === "function") msGame(won, n);
         if (typeof ev2Hit === "function") ev2Hit(won);
         xpAdd(G.mode === "solo" ? (won ? 20 : 6) : G.mode === "local" ? 10 : G.mode === "online" ? (won ? 25 : 8) : 0);
@@ -5743,7 +5750,29 @@
       // Player 2 reads the call and the result upside down in the top half
       const lMir = new MutationObserver(() => { $("call2").textContent = $("call").textContent; $("call2").className = $("call").className; $("sub2").textContent = $("sub").textContent; });
       ["call", "sub"].forEach((id) => lMir.observe($(id), { subtree: true, childList: true, characterData: true, attributeFilter: ["class"] }));
-      document.querySelectorAll("[data-lvl]").forEach((b) => bind(b, () => { ac(); sfx.tap(); G.lvl = b.dataset.lvl; G.me = "r"; startDuel("solo"); }));
+      /* lk: per-game difficulty locks (solo vs bot only) */
+      const LK = ["easy", "mid", "hard", "insane"];
+      Object.assign(I18N.fa, { lkUp: "🔓 سطح «{n}» باز شد!", lkNeed: "اول «{n}» رو ببر تا باز بشه", lkN1: "اول «آسان» رو ببر", lkN2: "اول «متوسط» رو ببر", lkN3: "اول «سخت» رو ببر" });
+      Object.assign(I18N.en, { lkUp: "🔓 Level “{n}” unlocked!", lkNeed: "Beat “{n}” first to unlock it", lkN1: "Beat “Easy” first", lkN2: "Beat “Medium” first", lkN3: "Beat “Hard” first" });
+      function lkU() { SV.lvU = SV.lvU || {}; return SV.lvU[G.game] || 0; }
+      function lkWin() {
+        try { if (typeof TN !== "undefined" && TN.on) return; } catch (e) {}
+        const i = LK.indexOf(G.lvl), u = lkU(); if (i < 0 || i !== u || u >= 3) return;
+        SV.lvU[G.game] = u + 1; save(true);
+        setTimeout(() => { toast(t("lkUp").replace("{n}", t(LK[u + 1]))); try { sfx.coin(); } catch (e) {} }, 1400);
+      }
+      function lkDraw() {
+        const u = lkU();
+        document.querySelectorAll("#diff [data-lvl]").forEach((b) => {
+          const i = LK.indexOf(b.dataset.lvl), off = i > u, s = b.querySelector("small");
+          b.classList.toggle("lk-off", off);
+          if (s) { s.dataset.lkd = s.dataset.lkd || s.dataset.t; s.dataset.t = off ? "lkN" + i : s.dataset.lkd; s.textContent = t(s.dataset.t); }
+        });
+      }
+      document.querySelectorAll("[data-lvl]").forEach((b) => bind(b, () => {
+        const i = LK.indexOf(b.dataset.lvl);
+        if (i > lkU()) { b.classList.remove("lk-shk"); void b.offsetWidth; b.classList.add("lk-shk"); haptic("fail"); toast(t("lkNeed").replace("{n}", t(LK[i - 1]))); return; }
+        ac(); sfx.tap(); G.lvl = b.dataset.lvl; G.me = "r"; startDuel("solo"); }));
 
       /* ---------- pairing (PeerJS) ---------- */
       let peer = null, conn = null;
