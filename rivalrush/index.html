@@ -20,9 +20,86 @@
     <title>RIVAL RUSH · بازی دونفره</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="rr-baloobhaijaan2-arabic.woff2" />
+    <style>
+/* arabic */
+@font-face {
+  font-family: 'Baloo Bhaijaan 2';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url(rr-baloobhaijaan2-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Baloo Bhaijaan 2';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url(rr-baloobhaijaan2-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Baloo Bhaijaan 2';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url(rr-baloobhaijaan2-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(rr-fredoka-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 400 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(rr-fredoka-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* arabic */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(rr-vazirmatn-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(rr-vazirmatn-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(rr-vazirmatn-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+    </style>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Vazirmatn:wght@400;700;900&family=Fredoka:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
     />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
@@ -303,7 +380,7 @@
       #hmEv small { font-size: 12px; white-space: nowrap; }
       #hmEvCd { margin-right: -26px; }
       #hmEv .hm-ev__g { top: -22px; right: -26px; width: 50px; }
-      #hmEv b { padding-right: 10px; }
+      #hmEv b { padding-right: 4px; font-size: 15px; white-space: nowrap; }
       #hmNav { direction: ltr; }
       #hmNvLb { order: 1; } #hmNvCol { order: 2; } #hmNvHome { order: 3; } #hmNvFr { order: 4; } #hmNvRw { order: 5; }
       @keyframes x-cnbump { 50% { transform: scale(1.15); } }
@@ -830,6 +907,9 @@
         opacity: 0; transform: scale(.6); transition: opacity .25s, transform .35s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
       .x-xppop span { font-size: 17px; }
       .x-xppop.on { opacity: 1; transform: none; pointer-events: auto; }
+      .x-xppop .xp-burst { position: absolute; z-index: -1; top: 50%; left: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; opacity: .55; pointer-events: none; animation: xpBurst 6s linear infinite; }
+      @keyframes xpBurst { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .x-xppop .xp-burst { animation: none; } }
       .x-lb-l .x-lv { margin-inline-start: 6px; font-size: 12px; opacity: .85; }
       .gl-lock { position: relative; } .gl-lock .x-tile__ic { filter: grayscale(.85) brightness(.8); }
       .gl-lock > [data-t] { display: block; margin-top: 10px; }
@@ -1454,7 +1534,7 @@
       <img src="ui_gem.webp" alt="" hidden aria-hidden="true" />
       <div id="wnBar" role="status" aria-live="polite"><p>نسخه جدید آماده‌ست ✨</p><button class="x-candy x-candy--gold x-candy--sm" id="wnUp">به‌روزرسانی</button></div>
       <div class="pf-ban" id="pfBan" role="status" aria-live="polite"></div>
-      <div class="x-xppop" id="xpPop" role="status" aria-live="polite"><b id="xpPopL"></b><span id="xpPopC"></span><span id="xpPopG"></span></div>
+      <div class="x-xppop" id="xpPop" role="status" aria-live="polite"><img class="xp-burst" src="ui_starburst.svg" alt="" aria-hidden="true" /><b id="xpPopL"></b><span id="xpPopC"></span><span id="xpPopG"></span></div>
       <div id="shLib" hidden><img data-acc="crown" src="acc_crown.webp" alt="" /><img data-acc="cowboy" src="acc_cowboy.webp" alt="" /><img data-acc="party" src="acc_party.webp" alt="" /><img data-acc="chef" src="acc_chef.webp" alt="" /><img data-acc="wizard" src="acc_wizard.webp" alt="" /><img data-acc="shades" src="acc_shades.webp" alt="" /><img data-acc="beanie" src="acc_beanie.webp" alt="" /><img data-acc="headset" src="acc_headset.webp" alt="" /><img data-acc="mask" src="acc_mask.webp" alt="" /><img data-acc="flowers" src="acc_flowers.webp" alt="" /></div>
       <div class="x-hx" aria-hidden="true"><input type="checkbox" switch id="hx" tabindex="-1" /><label for="hx" id="hxl">.</label></div>
 
@@ -1477,7 +1557,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221453"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221516"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
