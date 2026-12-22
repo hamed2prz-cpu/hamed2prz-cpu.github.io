@@ -678,6 +678,13 @@
       .pf-tile b { font: 800 24px/1 'Baloo Bhaijaan 2', Vazirmatn, var(--sans); color: #ffe57f; }
       .pf-tile span { font: 700 12px/1.2 'Baloo Bhaijaan 2', Vazirmatn, var(--sans); }
       .pf-h { margin: 4px 0 0; font: 800 16px/1.2 'Baloo Bhaijaan 2', Vazirmatn, var(--sans); }
+      .wh-q { margin: 0; font: 800 18px/1.2 'Baloo Bhaijaan 2', Vazirmatn, var(--sans); text-align: center; }
+      .wh-g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .wh-c { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; min-height: var(--tap); border: 4px solid transparent; border-radius: var(--r-l);
+        background: #5a1fa6; color: #fff; font: 800 20px/1.2 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; cursor: pointer; transition: transform .2s var(--ease-out), border-color .2s; }
+      .wh-c img { width: 100%; max-width: 130px; height: 120px; object-fit: contain; pointer-events: none; }
+      .wh-c[aria-pressed="true"] { border-color: #ffc21a; transform: scale(1.05); box-shadow: 0 0 0 3px rgba(255,194,26,.35), 0 6px 0 #a86c00; }
+      .wh-ed { min-height: var(--tap); border: 0; border-radius: var(--r-m); background: #5a1fa6; color: #fff; font: 700 16px 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; cursor: pointer; }
       .pf-fav { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 3px solid #2a0f45; border-radius: var(--r-m); background: #5a1fa8; font-weight: 800; font-size: 17px; }
       .pf-fav img { width: 52px; height: 52px; object-fit: contain; }
       .pf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -1165,12 +1172,27 @@
         <div class="x-sheet__card sh-card">
           <h2 id="pfT" data-t="pf">پروفایل</h2>
           <div class="ac-row" id="acRow"></div>
+          <button class="wh-ed" id="whEd" type="button">✏️ اسم و جنسیت</button>
           <div class="pf-stats" id="pfStats"></div>
           <p class="pf-h" data-t="pfFav">بازی محبوب</p>
           <div class="pf-fav" id="pfFav"></div>
           <p class="pf-h" data-t="pfMd">مدال‌ها</p>
           <div class="pf-grid" id="pfGrid"></div>
           <button class="x-candy x-candy--gold x-candy--sm" id="pfClose" data-t="done">باشه</button>
+        </div>
+      </div>
+      <!-- wh: who are you (first run) -->
+      <div class="x-sheet" id="whSheet" role="dialog" aria-modal="true" aria-labelledby="whT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="whT">خوش اومدی! 👋</h2>
+          <label class="wh-q" id="whQ" for="whNm">اسمت چیه؟</label>
+          <input class="ac-in" id="whNm" type="text" maxlength="12" dir="auto" autocomplete="nickname" placeholder="اسمت چیه؟" />
+          <div class="wh-g">
+            <button class="wh-c" id="whB" type="button" data-gd="b" aria-pressed="false"><img src="mascot_blue.webp?v=2" alt="" /><span id="whBL">پسر</span></button>
+            <button class="wh-c" id="whG" type="button" data-gd="g" aria-pressed="false"><img src="mascot_red.webp?v=2" alt="" /><span id="whGL">دختر</span></button>
+          </div>
+          <button class="x-candy x-candy--gold" id="whGo" type="button" disabled>بزن بریم!</button>
+          <button class="ac-x" id="whX" type="button" hidden>بستن</button>
         </div>
       </div>
       <!-- ms: weekly missions sheet -->
@@ -1251,9 +1273,13 @@
       var wnOld = false; try { wnOld = localStorage.getItem("dd_save") != null; } catch (e) {}
       var S = { lang: "fa", sound: true, music: true, vib: true, voice: true };
       /* cn: save data, one localStorage key "dd_save"; SV is the save object, save() writes it (debounced, save(true) now) */
-      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] } };
+      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] }, wh: null };
       try { var cnRaw = JSON.parse(localStorage.getItem("dd_save") || "null");
         if (cnRaw) { Object.assign(S, cnRaw.S || {}); for (var cnK in SV) if (cnK !== "S" && cnRaw[cnK] != null) SV[cnK] = cnRaw[cnK]; } } catch (e) {}
+      /* wh: startup popups wait while the first-run sheet is pending; whCbs run after confirm */
+      var whPending = !SV.wh, whCbs = [];
+      function whWait(fn) { if (!window.whPending) return false; if (whCbs.indexOf(fn) < 0) whCbs.push(fn); return true; }
+      window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
       var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
@@ -1333,7 +1359,7 @@
       function wnSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
       function wnFree() { var sp = document.getElementById("splash"); return !!(sp && sp.classList.contains("on")) && !document.querySelector(".x-sheet.on"); }
       function wnNext() {
-        if (wnCur || !wnQ.length) return;
+        if (wnCur || !wnQ.length || whWait(wnNext)) return;
         if (!wnFree()) { setTimeout(wnNext, 3000); return; }
         wnCur = wnQ.shift();
         var ul = document.getElementById("wnList"), tx = document.getElementById("wnTxt");
@@ -1368,7 +1394,7 @@
       function dlOpen() {
         if (typeof window.addCoins !== "function") { setTimeout(dlOpen, 1000); return; }
         var t = dlDay(), dl = SV.dl || {};
-        if (dl.d === t) return;
+        if (dl.d === t || whWait(dlOpen)) return;
         if (wnCur || wnQ.length || !wnFree()) { setTimeout(dlOpen, 2000); return; }
         dlN = dl.d === dlDay(86400000) ? (dl.n || 0) % 7 + 1 : 1;
         document.getElementById("dlSub").textContent = "روز " + dlFa(dlN) + " از ۷";
@@ -2210,10 +2236,18 @@
         Bm.id++; Bm.vis = false; Bm.start = 0; Bm.ps = [];
         GAMES.forEach((g) => { if (g.cls) $("duel").classList.toggle(g.cls, G.game === g.id); }); duelLabel();
         const cur = gameOf(G.game); if (cur && cur.start) cur.start(mode);
+        whFigs(mode);
         if (loc) return locGate();
         [3, 2, 1].forEach((n, i) => later(() => { if (G.st === "idle") { setCall(fa(n), "ready"); sfx.beep(n === 1); } }, i * 260));
         if (mode === "solo") later(() => gameFirst("solo"), 800);
       }
+      function whFigs(mode) {
+        const R = "mascot_red.webp?v=2", B = "mascot_blue.webp?v=2", set = (f, src, sh) => { const im = f && f.querySelector("img"); if (im) { im.src = src; im.dataset.sh = sh; } };
+        if (mode === "local") { set($("figR"), R, "red"); set($("figB"), B, "blue"); }
+        else { const boy = window.whGd && window.whGd() === "b"; set(fig("me"), boy ? B : R, boy ? "blue" : "red"); set(fig("op"), boy ? R : B, boy ? "red" : "blue"); }
+        try { dressAll(); } catch (e) {}
+      }
+      function whHeroImg() { return document.querySelector(window.whGd && window.whGd() === "b" ? "#whSheet #whB img" : "#whSheet #whG img"); }
       // fireAt is in this phone's performance.now() clock
       function beginRound(fireAt) {
         clearT(); G.round++; G.st = "wait"; G.fireAt = fireAt; resetFigs();
@@ -2821,7 +2855,7 @@
         for (let i = 0; i <= 6; i++) c.lineTo(X + (i % 2 ? w / 2 : -w / 2), Y - (ht * i) / 6); c.stroke(); c.fillStyle = "#ffd23f"; tf_rr(c, X - w * 0.75, Y - ht - h * 0.3, w * 1.5, h * 0.38, h * 0.16); c.fill();
       }
       function sj_boy(c, X, Y, w, fl, sx, sy, rot) {
-        const im = (SKJ.im = SKJ.im || document.querySelector('img[src^="mascot_blue.webp"]')), ok = im && im.complete && im.naturalWidth, h = ok ? (w * im.naturalHeight) / im.naturalWidth : w * 1.2;
+        const im = whHeroImg(), ok = im && im.complete && im.naturalWidth, h = ok ? (w * im.naturalHeight) / im.naturalWidth : w * 1.2;
         c.save(); c.translate(X, Y); c.scale((fl < 0 ? -1 : 1) * sx, sy); c.translate(0, -h / 2); c.rotate(rot);
         if (ok) c.drawImage(im, -w / 2, -h / 2, w, h); else { c.fillStyle = "#3d7bff"; c.beginPath(); c.arc(0, 0, w / 2, 0, 7); c.fill(); } c.restore();
       }
@@ -2877,7 +2911,7 @@
       function rn_coin(c, X, Y, r, t) { const k = Math.abs(Math.cos(t * 4 + X * 0.02)); c.fillStyle = "#e0a800"; c.beginPath(); c.ellipse(X, Y, r * Math.max(0.15, k), r, 0, 0, 7); c.fill();
         c.fillStyle = "#ffd84a"; c.beginPath(); c.ellipse(X, Y, r * 0.7 * Math.max(0.1, k), r * 0.7, 0, 0, 7); c.fill(); }
       function rn_boy(c, X, Y, h, rot) {
-        const im = (RNR.im = RNR.im || document.querySelector('img[src^="mascot_blue.webp"]')), ok = im && im.complete && im.naturalWidth, w = ok ? (h * im.naturalWidth) / im.naturalHeight : h * 0.8;
+        const im = whHeroImg(), ok = im && im.complete && im.naturalWidth, w = ok ? (h * im.naturalWidth) / im.naturalHeight : h * 0.8;
         c.save(); c.translate(X, Y - h / 2); c.rotate(rot); if (ok) c.drawImage(im, -w / 2, -h / 2, w, h); else { c.fillStyle = "#3d7bff"; c.beginPath(); c.arc(0, 0, h * 0.38, 0, 7); c.fill(); } c.restore();
       }
       function rn_init(W, H) { Object.assign(RNR, { W, H, d: 0, v: 0.55, t: 0, y: RNR.G, vy: 0, on: 1, dj: 0, ob: [], co: [], ps: [], nx: 1.6, m: 0, dead: 0, ov: 0, sh: 0, rot: 0, done: 0, ph: 0 }); }
@@ -3306,7 +3340,7 @@
         s.sg.forEach((b, i) => { const y = G - (i + s.off) * sh; if (y > 0) tm_seg(c, cx, y, tw, sh, b, W); });
         s.fly.forEach((f) => { c.save(); c.translate(cx + f.x, G - sh / 2 + f.y); c.rotate(f.r); tm_seg(c, 0, sh / 2, tw, sh, f.b, W); c.fillStyle = "#e0b77a"; c.beginPath(); c.ellipse(0, -sh / 2, tw / 2, sh * 0.12, 0, 0, 7); c.fill();
           c.strokeStyle = "#b8874a"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, -sh / 2, tw / 4, sh * 0.06, 0, 0, 7); c.stroke(); c.restore(); });
-        const px = cx + s.side * (tw / 2 + W * 0.1), ph = H * 0.15, img = document.querySelector('img[src^="mascot_blue.webp"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.5;
+        const px = cx + s.side * (tw / 2 + W * 0.1), ph = H * 0.15, img = whHeroImg(), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.5;
         c.save(); c.translate(px, G); if (s.kind === "b") c.scale(1.3, 0.3); if (s.kind === "z") c.rotate(-s.side * Math.min(1, s.dt0 * 2) * 0.25); if (s.side > 0) c.scale(-1, 1);
         if (ok) c.drawImage(img, -pw / 2, -ph, pw, ph);
         else { c.fillStyle = "#33415c"; c.fillRect(-pw * 0.3, -ph * 0.35, pw * 0.25, ph * 0.35); c.fillRect(pw * 0.05, -ph * 0.35, pw * 0.25, ph * 0.35); c.fillStyle = "#d33a2c"; c.fillRect(-pw * 0.35, -ph * 0.72, pw * 0.7, ph * 0.4);
@@ -3346,7 +3380,7 @@
           for (let x = 0; x <= W + 1; x += W / 40) { const u = (x + cam * k) / W; c.lineTo(x, b - a * (0.55 + 0.3 * Math.sin(u * (4 + L) + L * 2) + 0.15 * Math.sin(u * (11 + 2 * L) + L))); } c.lineTo(W, H); c.fill(); }); }
       function sb_pil(c, x, w, top, W, H) { const r = Math.min(8, w * 0.2); c.fillStyle = "#1f1636"; c.beginPath(); c.moveTo(x, H); c.lineTo(x, top + r); c.quadraticCurveTo(x, top, x + r, top); c.lineTo(x + w - r, top); c.quadraticCurveTo(x + w, top, x + w, top + r); c.lineTo(x + w, H); c.fill();
         const tw = W * 0.03; c.fillStyle = "#ff3b4d"; c.fillRect(x + w / 2 - tw / 2, top, tw, tw * 0.5); }
-      function sb_hero(c, x, y, H, r, bob) { const ph = H * 0.09, img = document.querySelector('img[src^="mascot_blue.webp"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.55;
+      function sb_hero(c, x, y, H, r, bob) { const ph = H * 0.09, img = whHeroImg(), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.55;
         c.save(); c.translate(x, y - ph / 2 - bob); c.rotate(r); c.translate(0, ph / 2);
         if (ok) c.drawImage(img, -pw / 2, -ph, pw, ph);
         else { c.fillStyle = "#15121f"; c.fillRect(-pw * 0.35, -ph * 0.7, pw * 0.7, ph * 0.7); c.beginPath(); c.arc(0, -ph * 0.78, pw * 0.38, 0, 7); c.fill(); c.fillStyle = "#e23b4a"; c.fillRect(-pw * 0.4, -ph * 0.86, pw * 0.8, ph * 0.08); c.fillStyle = "#fff"; c.fillRect(pw * 0.05, -ph * 0.8, pw * 0.2, ph * 0.04); }
@@ -3393,7 +3427,7 @@
         const ly = H * 0.92, lg = c.createLinearGradient(0, ly - H * 0.1, 0, ly); lg.addColorStop(0, "rgba(255,120,0,0)"); lg.addColorStop(1, "rgba(255,120,0,.6)"); c.fillStyle = lg; c.fillRect(0, ly - H * 0.1, W, H * 0.1);
         c.fillStyle = "#5a2a1a"; c.beginPath(); c.moveTo(0, H); const sw = W * 0.04; for (let x = -((cm % sw) + sw) % sw; x < W + sw; x += sw) { c.lineTo(x, ly); c.lineTo(x + sw / 2, ly - H * 0.025); c.lineTo(x + sw, ly); } c.lineTo(W, H); c.fill();
         const lv = c.createLinearGradient(0, ly, 0, H); lv.addColorStop(0, "#ffb020"); lv.addColorStop(1, "#d8260e"); c.fillStyle = lv; c.fillRect(0, ly + H * 0.008, W, H); }
-      function rp_hero(c, x, y, H, r) { const ph = H * 0.09, img = document.querySelector('img[src^="mascot_red.webp"]'), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.6;
+      function rp_hero(c, x, y, H, r) { const ph = H * 0.09, img = whHeroImg(), ok = img && img.complete && img.naturalWidth, pw = ok ? (ph * img.naturalWidth) / img.naturalHeight : ph * 0.6;
         c.save(); c.translate(x, y); c.rotate(r);
         if (ok) c.drawImage(img, -pw / 2, -ph / 2, pw, ph); else { c.fillStyle = "#ff3b4d"; c.beginPath(); c.arc(0, 0, ph * 0.4, 0, 7); c.fill(); }
         c.restore(); }
@@ -3529,7 +3563,7 @@
       const HCL = {}, HC_O = [-0.085, 0.085];
       function hc_r(s, i) { const d = i * 0.05, A = s.H * (0.05 + Math.min(0.17, d * 0.004)) * Math.min(1, Math.max(0, d - 1) / 3); return s.H * 0.66 - A * (Math.sin(d * 1.1) + 0.55 * Math.sin(d * 2.7 + 1) + 0.25 * Math.sin(d * 5.3 + 2)); }
       function hc_g(s, x) { const st = s.W * 0.05, i = Math.floor(x / st), f = x / st - i; return hc_r(s, i) * (1 - f) + hc_r(s, i + 1) * f; }
-      function hc_mk(W, H) { const s = { W, H, x0: W * 0.5, x: W * 0.5, vx: 0, vy: 0, a: 0, w: 0, n: [0, 0], fuel: 30, coins: new Set(), cans: new Set(), best: 0, air: 0, gnd: 0, wc: [0, 0], stop: 0, spin: 0, t: 0, ov: 0, done: 0, pop: 0, dead: 0, img: document.querySelector('img[src^="mascot_blue.webp"]') };
+      function hc_mk(W, H) { const s = { W, H, x0: W * 0.5, x: W * 0.5, vx: 0, vy: 0, a: 0, w: 0, n: [0, 0], fuel: 30, coins: new Set(), cans: new Set(), best: 0, air: 0, gnd: 0, wc: [0, 0], stop: 0, spin: 0, t: 0, ov: 0, done: 0, pop: 0, dead: 0, img: whHeroImg() };
         s.y = hc_g(s, s.x) - W * 0.1; s.cy = s.y - H * 0.55; return s; }
       function hc_init(W, H) { for (const k in HCL) delete HCL[k]; Object.assign(HCL, hc_mk(W, H)); }
       function hc_coin(s, gi, i) { const x = s.x0 + gi * s.W * 6 + s.W * 3 + i * s.W * 0.07; return [x, hc_g(s, x) - s.W * 0.09 - Math.sin((i / 4) * Math.PI) * s.W * 0.06]; }
@@ -3573,7 +3607,7 @@
         c.fillStyle = "#e0342b"; c.fillRect(-W * 0.12, -W * 0.025, W * 0.24, W * 0.05); c.fillRect(W * 0.03, -W * 0.045, W * 0.09, W * 0.025); c.fillStyle = "#a81f18"; c.fillRect(-W * 0.12, W * 0.015, W * 0.24, W * 0.01);
         c.fillStyle = "#ffe066"; c.fillRect(W * 0.11, -W * 0.04, W * 0.012, W * 0.015);
         const hr = W * 0.028, hx = -W * 0.01, hy = -W * 0.075; c.save(); c.beginPath(); c.arc(hx, hy, hr, 0, 6.283); c.fillStyle = "#ffd2a8"; c.fill(); c.clip();
-        const im = s.img; if (im && im.complete && im.naturalWidth) { const nw = im.naturalWidth, sh = im.naturalHeight * 0.45, sw = Math.min(nw, sh); c.drawImage(im, (nw - sw) / 2, 0, sw, sh, hx - hr, hy - hr, hr * 2, hr * 2); } c.restore();
+        const im = whHeroImg(); if (im && im.complete && im.naturalWidth) { const nw = im.naturalWidth, sh = im.naturalHeight * 0.45, sw = Math.min(nw, sh); c.drawImage(im, (nw - sw) / 2, 0, sw, sh, hx - hr, hy - hr, hr * 2, hr * 2); } c.restore();
         c.strokeStyle = "#1d4fa8"; c.lineWidth = 2; c.beginPath(); c.arc(hx, hy, hr, 0, 6.283); c.stroke(); c.restore();
         c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(W * 0.04, H * 0.15, W * 0.36, H * 0.028); const fr = s.fuel / 30; c.fillStyle = fr > 0.5 ? "#4cd964" : fr > 0.2 ? "#ffcc00" : "#ff3b30"; c.fillRect(W * 0.045, H * 0.153, W * 0.35 * fr, H * 0.022);
         c.font = `${H * 0.022}px sans-serif`; c.textAlign = "left"; c.fillText("⛽", W * 0.41, H * 0.17);
@@ -3582,7 +3616,7 @@
       REC.push({ id: "r_hill", icon: "icon_r_hill.webp", emoji: "🚙", nameKey: "rHC1", price: 500, init: hc_init, step: hc_step, draw: hc_draw,
         down(x) { if (!HCL.dead) HCL.n[x < HCL.W / 2 ? 0 : 1]++; }, move() {}, up(x) { const n = HCL.n, i = x < HCL.W / 2 ? 0 : 1; if (n[i] > 0) n[i]--; else if (n[1 - i] > 0) n[1 - i]--; } });
       const ZMB = {}, ZMB_T = { w: [2, 0.12, 0.045, 1, "#8f86a6"], r: [1, 0.25, 0.04, 2, "#a08fb5"], t: [8, 0.08, 0.075, 5, "#6c6288"] };
-      function zb_mk(W, H) { const s = { W, H, AW: W * 2, AH: H * 2, x: W, y: H, a: 0, hp: 5, inv: 0, t: 0, fire: 0.3, z: [], b: [], fx: [], g: [], pu: [], wave: 1, ban: 1.6, sp: 1, put: 12, tri: 0, spd: 0, j: null, dead: 0, ov: 0, done: 0, kx: 0, ky: 0, cx: 0, cy: 0, obs: [], img: document.querySelector('img[src^="mascot_blue.webp"]') };
+      function zb_mk(W, H) { const s = { W, H, AW: W * 2, AH: H * 2, x: W, y: H, a: 0, hp: 5, inv: 0, t: 0, fire: 0.3, z: [], b: [], fx: [], g: [], pu: [], wave: 1, ban: 1.6, sp: 1, put: 12, tri: 0, spd: 0, j: null, dead: 0, ov: 0, done: 0, kx: 0, ky: 0, cx: 0, cy: 0, obs: [], img: whHeroImg() };
         for (let i = 0; i < 14; i++) { const k = i % 3, x = W * (0.15 + Math.random() * 1.7), y = H * (0.1 + Math.random() * 1.8); if (Math.hypot(x - s.x, y - s.y) > W * 0.25) s.obs.push({ k, x, y, r: W * (k === 0 ? 0.06 + Math.random() * 0.03 : k === 1 ? 0.06 : 0.018) }); }
         zb_cam(s); return s; }
       function zb_cam(s) { s.cx = Math.max(0, Math.min(s.AW - s.W, s.x - s.W / 2)); s.cy = Math.max(0, Math.min(s.AH - s.H, s.y - s.H / 2)); }
@@ -3626,7 +3660,7 @@
         c.fillStyle = "#5ff0ff"; for (const g of s.g) { const r = W * 0.018; c.beginPath(); c.moveTo(g.x, g.y - r); c.lineTo(g.x + r * 0.7, g.y); c.lineTo(g.x, g.y + r); c.lineTo(g.x - r * 0.7, g.y); c.fill(); }
         s.z.forEach((z) => zb_zom(c, z, s)); for (const f of s.fx) { c.fillStyle = `rgba(160,110,210,${0.6 - f.t})`; for (let k = 0; k < 5; k++) { c.beginPath(); c.arc(f.x + Math.cos(k * 1.26) * f.r * f.t * 2, f.y + Math.sin(k * 1.26) * f.r * f.t * 2, f.r * (0.5 + f.t), 0, 6.283); c.fill(); } }
         c.fillStyle = "#ffe14d"; c.shadowColor = "#ffe14d"; c.shadowBlur = 8; for (const b of s.b) { c.beginPath(); c.arc(b.x, b.y, W * 0.011, 0, 6.283); c.fill(); } c.shadowBlur = 0;
-        if (!s.inv || (s.inv * 10) % 2 < 1) { const h = H * 0.1, im = s.img; c.save(); c.translate(s.x, s.y); c.save(); c.rotate(s.a); c.fillStyle = "#555"; c.fillRect(W * 0.02, -W * 0.008, W * 0.05, W * 0.016); c.fillStyle = "#ffe14d"; c.fillRect(W * 0.065, -W * 0.006, W * 0.008, W * 0.012); c.restore();
+        if (!s.inv || (s.inv * 10) % 2 < 1) { const h = H * 0.1, im = whHeroImg(); c.save(); c.translate(s.x, s.y); c.save(); c.rotate(s.a); c.fillStyle = "#555"; c.fillRect(W * 0.02, -W * 0.008, W * 0.05, W * 0.016); c.fillStyle = "#ffe14d"; c.fillRect(W * 0.065, -W * 0.006, W * 0.008, W * 0.012); c.restore();
           if (s.dead) c.rotate(0.3); if (im && im.complete && im.naturalWidth) { const w = (h * im.naturalWidth) / im.naturalHeight; c.drawImage(im, -w / 2, -h * 0.6, w, h); } else { c.fillStyle = "#2f7cf6"; c.beginPath(); c.arc(0, 0, W * 0.04, 0, 6.283); c.fill(); c.fillStyle = "#1747a6"; c.fillRect(-W * 0.04, -W * 0.012, W * 0.08, W * 0.014); }
           if (s.dead) { c.font = `${W * 0.04}px sans-serif`; for (let k = 0; k < 3; k++) { const q = s.t * 4 + k * 2.09; c.fillText("⭐", Math.cos(q) * W * 0.05, -h * 0.6 + Math.sin(q) * W * 0.02); } } c.restore(); }
         c.restore(); c.font = `${W * 0.05}px sans-serif`; c.textAlign = "left"; for (let i = 0; i < 5; i++) c.fillText(i < s.hp ? "❤️" : "🤍", W * (0.04 + i * 0.06), H * 0.09);
@@ -6186,6 +6220,41 @@
       bind("pfClose", () => pfOpen(false));
       pfS.addEventListener("click", (e) => { if (e.target === pfS) pfOpen(false); });
       addEventListener("keydown", (e) => { if (e.key === "Escape" && pfS.classList.contains("on")) pfOpen(false); });
+      /* wh: first-run "who are you" sheet; closable only when reopened from the profile */
+      Object.assign(I18N.fa, { whT: "خوش اومدی! 👋", whQ: "اسمت چیه؟", whB: "پسر", whG: "دختر", whGo: "بزن بریم!", whEd: "✏️ اسم و جنسیت", whHi: "سلام {n}!" });
+      Object.assign(I18N.en, { whT: "Welcome!", whQ: "What's your name?", whB: "Boy", whG: "Girl", whGo: "Let's go!", whEd: "✏️ Name & gender", whHi: "Hi {n}!" });
+      const whS = $("whSheet"), whIn = $("whNm"); let whSel = "", whCan = false;
+      const whOk = () => { $("whGo").disabled = !(whIn.value.trim() && whSel); };
+      const whPick = (g) => { whSel = g; ["whB", "whG"].forEach((id) => $(id).setAttribute("aria-pressed", String($(id).dataset.gd === g))); whOk(); };
+      function whOpen(can) {
+        whCan = !!can && !!SV.wh;
+        $("whT").textContent = t("whT"); $("whQ").textContent = whIn.placeholder = t("whQ");
+        $("whBL").textContent = t("whB"); $("whGL").textContent = t("whG"); $("whGo").textContent = t("whGo"); $("whX").textContent = t("scClose");
+        whIn.value = (SV.wh && SV.wh.nm) || ""; whPick((SV.wh && SV.wh.gd) || ""); $("whX").hidden = !whCan;
+        whS.classList.add("on"); setTimeout(() => whIn.focus(), 400);
+      }
+      window.whOpen = whOpen;
+      const whShut = () => { if (whCan) whS.classList.remove("on"); };
+      whIn.addEventListener("input", whOk);
+      whIn.addEventListener("keydown", (e) => { if (e.key === "Enter" && !$("whGo").disabled) $("whGo").click(); });
+      ["whB", "whG"].forEach((id) => bind(id, () => { sfx.tap(); whPick($(id).dataset.gd); }));
+      bind("whGo", () => {
+        const nm = whIn.value.trim().slice(0, 12); if (!nm || !whSel) return; sfx.tap();
+        SV.wh = { nm, gd: whSel };
+        if (!SV.names) SV.names = { b: "", r: "" };
+        const k = whSel === "b" ? "b" : "r"; if (!SV.names[k]) SV.names[k] = nm;
+        save(true);
+        try { if (acS && !acS.name) acCall("profile", { email: acS.email, auth: acS.auth, name: nm, av: acS.av || "" }).then((r) => { if (r && r.ok) { pnTake(r); acRow(); } }).catch(() => {}); } catch (e) {}
+        whS.classList.remove("on"); toast(t("whHi").replace("{n}", nm));
+        if (window.whPending) { window.whPending = false; const cb = whCbs.splice(0); setTimeout(() => cb.forEach((f) => { try { f(); } catch (e) {} }), 600); }
+      });
+      bind("whX", () => { sfx.tap(); whShut(); });
+      whS.addEventListener("click", (e) => { if (e.target === whS) whShut(); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && whS.classList.contains("on")) whShut(); });
+      bind("whEd", () => { sfx.tap(); pfOpen(false); setTimeout(() => whOpen(true), 250); });
+      const whEdT = () => { $("whEd").textContent = t("whEd"); }; whEdT();
+      document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setTimeout(whEdT, 0)));
+      (function whStart() { if (!SV.wh) { if ($("splash").classList.contains("on")) whOpen(false); else setTimeout(whStart, 800); } })();
       document.querySelectorAll("[data-lang]").forEach((b) => bind(b, () => { S.lang = b.dataset.lang; applyLang(); cnDraw(); save(); }));
       /* cn: apply saved settings to the UI at startup */
       document.querySelectorAll("[data-set]").forEach((b) => b.setAttribute("aria-checked", String(!!S[b.dataset.set])));
