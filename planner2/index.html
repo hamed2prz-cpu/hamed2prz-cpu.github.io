@@ -994,6 +994,12 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 @keyframes fxbob{50%{transform:translateY(-4px) rotate(-8deg)}}
 .fxrow .tgl{flex:none}
 @media (prefers-reduced-motion:reduce){.fxbadge,.fxlights i{animation:none}}
+
+.clkcard .wxb{cursor:pointer}
+.wxask{position:relative;z-index:2;display:block;margin:6px auto 0;border:0;border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-size:12.5px;font-weight:700;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wxres{display:flex;flex-direction:column;gap:8px}
+.wxr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;border:1px solid rgba(0,0,0,.06);background:#fff;border-radius:16px;padding:10px 14px;font:inherit;color:inherit}
+.wxr span{font-size:12px;opacity:.6}
 </style>
 </head>
 <body>
@@ -2612,9 +2618,10 @@ let WX = (() => { try { return JSON.parse(localStorage.getItem(WXK)) || null; } 
 const wxKind = c => c == null ? 'clear' : c <= 1 ? 'clear' : c <= 3 ? 'cloudy' : c === 45 || c === 48 ? 'fog' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 'rain' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : c >= 95 ? 'storm' : 'cloudy';
 const WXI = { clear: ['☀️', 'صاف'], cloudy: ['☁️', 'ابری'], fog: ['🌫️', 'مه'], rain: ['🌧️', 'بارونی'], snow: ['❄️', 'برفی'], storm: ['⛈️', 'رعد و برق'] };
 async function wxLoad(force) {
-  if (!force && WX && Date.now() - WX.at < 30 * 60000) return;
-  const urls = [PUSH_URL + '/wx', 'https://api.open-meteo.com/v1/forecast?latitude=35.6892&longitude=51.389&current=temperature_2m,weather_code,is_day&timezone=auto'];
-  for (const u of urls) { try { const d = await (await fetch(u)).json(); if (d && d.current) { WX = { at: Date.now(), code: d.current.weather_code, temp: d.current.temperature_2m }; localStorage.setItem(WXK, JSON.stringify(WX)); if (route === 'dash') render(); return; } } catch (e) { } }
+  const L = wxLoc(), lk = L.lat.toFixed(2) + ',' + L.lon.toFixed(2);
+  if (!force && WX && WX.lk === lk && Date.now() - WX.at < 30 * 60000) return;
+  const urls = [PUSH_URL + '/wx?lat=' + L.lat + '&lon=' + L.lon, 'https://api.open-meteo.com/v1/forecast?latitude=' + L.lat + '&longitude=' + L.lon + '&current=temperature_2m,weather_code,is_day&timezone=auto'];
+  for (const u of urls) { try { const d = await (await fetch(u)).json(); if (d && d.current) { WX = { at: Date.now(), lk, code: d.current.weather_code, temp: d.current.temperature_2m }; localStorage.setItem(WXK, JSON.stringify(WX)); if (route === 'dash') render(); return; } } catch (e) { } }
 }
 function wxFx(k) {
   const R = (n, f) => [...Array(n)].map((_, i) => f(i)).join('');
@@ -2628,7 +2635,8 @@ DC.clock = () => { const st = S.settings.clockStyle || 'digital', pr = clkPeriod
   const qk = (location.search.match(/[?&]wxtest=(\w+)/) || [])[1], wk = qk || (WX ? wxKind(WX.code) : 'clear'), wt = WX && WX.temp != null ? fa(Math.round(WX.temp)) + '°' : '';
 
   return `<div class="card clkcard p-${pr} wx-${wk}"><div class="clkbg">${wxFx(wk)}<i class="orb"></i><i class="cl1"></i><i class="cl2"></i><svg class="hills" viewBox="0 0 360 60" preserveAspectRatio="none"><path d="M0 60V38Q60 18 120 32T240 26T360 30V60Z"/><path d="M0 60V48Q90 34 180 46T360 42V60Z"/></svg></div>
-  <div class="clktop"><span>${CLKP[pr]}</span><span>${wt || wk !== 'clear' ? `<b class="wxb">${WXI[wk][0]} ${wt} <small>تهران</small></b> ` : ''}${fmtJ(t, 'dm')}</span></div>
+  <div class="clktop"><span>${CLKP[pr]}</span><span>${wt || wk !== 'clear' ? `<b class="wxb" data-act="wxCity">${WXI[wk][0]} ${wt} <small>${esc(wxLoc().name)}</small></b> ` : ''}${fmtJ(t, 'dm')}</span></div>
+  ${!S.settings.wxLoc && !S.settings.wxNo ? `<button class="wxask" data-act="wxCity">📍 هوای شهر خودت رو نشون بدم؟</button>` : ''}
   <div class="clkw" id="clkw" data-act="clkNext" data-st="${st}">${clockInner(st)}</div>
   <div class="clks">${CLK.map(([k, l]) => `<button class="${k === st ? 'on' : ''}" data-act="clkSet" data-v="${k}">${l}</button>`).join('')}</div></div>`; };
 A.clkSet = el => { S.settings.clockStyle = el.dataset.v; save(); const w = $('#clkw'); if (w) { w.dataset.st = el.dataset.v; w.innerHTML = clockInner(el.dataset.v); } $$('.clks button').forEach(b => b.classList.toggle('on', b === el)); haptic(); };
@@ -2637,6 +2645,42 @@ setInterval(() => { const w = $('#clkw'); if (w && !document.hidden) w.innerHTML
 
 setTimeout(() => wxLoad(), 2500); setInterval(() => wxLoad(), 10 * 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wxLoad(); });
+
+/* ---------- weather city: location permission or city search ---------- */
+const WX_DEF = { lat: 35.6892, lon: 51.389, name: 'تهران' };
+function wxLoc() { const l = S.settings.wxLoc; return l && isFinite(l.lat) && isFinite(l.lon) ? l : WX_DEF; }
+function wxSetLoc(l) { S.settings.wxLoc = l; save(); wxLoad(true); closeSheet(); render(); toast('هوای ' + (l ? l.name : 'تهران') + ' نشون داده می‌شه'); }
+A.wxCity = () => {
+  const cur = wxLoc();
+  openSheet(sheetHead('شهر وضعیت هوا') + `<p class="small muted" style="margin:-4px 0 12px">تم کارت ساعت با هوای همین شهر عوض می‌شه. الان: <b>${esc(cur.name)}</b></p>
+  <button class="btn pri" style="width:100%;margin-bottom:12px" data-act="wxGeo">📍 استفاده از موقعیت من</button>
+  <div class="fld"><label>یا اسم شهر رو بنویس</label><input class="inp" id="f_wxq" placeholder="مثلاً شیراز" autocomplete="off"></div>
+  <div id="wxres" class="wxres"></div>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1" data-act="wxDef">تهران (پیش‌فرض)</button>${!S.settings.wxLoc && !S.settings.wxNo ? '<button class="btn" style="flex:1" data-act="wxNo">بعداً</button>' : ''}</div>`);
+  const q = $('#f_wxq'); let tm; q && q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => wxSearch(q.value.trim()), 350); });
+};
+A.wxDef = () => { S.settings.wxNo = 1; wxSetLoc(null); };
+A.wxNo = () => { S.settings.wxNo = 1; save(); closeSheet(); render(); };
+let WXR = [];
+async function wxSearch(t) {
+  const box = $('#wxres'); if (!box) return; if (t.length < 2) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="small muted">در حال جستجو…</div>';
+  try {
+    const d = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=fa&name=' + encodeURIComponent(t))).json();
+    WXR = (d.results || []).map(r => ({ lat: r.latitude, lon: r.longitude, name: r.name, sub: [r.admin1, r.country].filter(Boolean).join('، ') }));
+    box.innerHTML = WXR.length ? WXR.map((r, i) => `<button class="wxr" data-act="wxPick" data-i="${i}"><b>${esc(r.name)}</b><span>${esc(r.sub)}</span></button>`).join('') : '<div class="small muted">شهری پیدا نشد</div>';
+  } catch (e) { box.innerHTML = '<div class="small muted">جستجو انجام نشد؛ اینترنت رو چک کن</div>'; }
+}
+A.wxPick = el => { const r = WXR[+el.dataset.i]; r && wxSetLoc({ lat: +r.lat.toFixed(3), lon: +r.lon.toFixed(3), name: r.name }); };
+A.wxGeo = () => {
+  if (!navigator.geolocation) return toast('مرورگرت موقعیت مکانی رو پشتیبانی نمی‌کنه');
+  toast('در حال گرفتن موقعیت…');
+  navigator.geolocation.getCurrentPosition(async p => {
+    const lat = +p.coords.latitude.toFixed(3), lon = +p.coords.longitude.toFixed(3); let name = 'موقعیت من';
+    try { const d = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=fa`)).json(); name = d.city || d.locality || d.principalSubdivision || name; } catch (e) { }
+    wxSetLoc({ lat, lon, name, geo: 1 });
+  }, e => toast(e.code === 1 ? 'اجازه‌ی موقعیت داده نشد؛ می‌تونی اسم شهر رو بنویسی' : 'موقعیت پیدا نشد؛ اسم شهر رو بنویس'), { enableHighAccuracy: false, timeout: 12000, maximumAge: 30 * 60000 });
+};
 
 /* ================= Guided tour (coach marks) ================= */
 const isDesk = () => innerWidth >= 900;
@@ -2751,6 +2795,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 22, date: '۱ دی ۱۴۰۵', title: 'هوای شهر خودت', items: [
+    ['📍', 'موقعیت مکانی', 'کارت ساعت حالا می‌تونه با اجازه‌ی تو هوای شهر خودت رو نشون بده و تمش با همون عوض بشه'],
+    ['🔎', 'انتخاب دستی شهر', 'اگه نخوای موقعیت بدی، اسم شهرت رو جستجو کن؛ از تنظیمات یا با زدن روی هوای کارت ساعت']] },
   { v: 21, date: '۳۰ آذر ۱۴۰۵', title: 'روز پدر', items: [
     ['💙', 'افکت روز پدر', 'چهارشنبه ۲ دی، روز پدر، اپ با یه افکت و پیام تبریک باز می‌شه'],
     ['👔', 'دوباره ببین', 'اون روز با زدن نشان بالای خانه می‌تونی افکت رو دوباره ببینی']] },
@@ -3285,7 +3332,7 @@ const _vDashFx = V.dash;
 V.dash = (...a) => { let h = _vDashFx(...a); const k = S.settings.fx !== false && fxOccasion(new Date()); if (!k) return h; const bd = `<button class="fxbadge" data-act="fxReplay" aria-label="${FXT[k].t}">${FXT[k].c}</button>`; return h.includes('<div class="dash2 stagger">') ? h.replace('<div class="dash2 stagger">', '<div class="dash2 stagger fxhost">' + bd) : bd + h; };
 A.fxReplay = () => { const k = fxOccasion(new Date()); k && fxPlay(k); };
 const _vSetFx = V.settings;
-V.settings = () => _vSetFx().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow fxrow"><span>🎉 افکت مناسبت‌ها <span class="small muted">یلدا، نوروز، کریسمس و…</span></span><button class="tgl ${S.settings.fx !== false ? 'on' : ''}" data-act="fxTgl"></button></div>`);
+V.settings = () => _vSetFx().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow fxrow" data-act="wxCity" style="cursor:pointer"><span>🌤️ شهر وضعیت هوا <span class="small muted">${esc(wxLoc().name)}</span></span><b style="opacity:.5">‹</b></div><div class="card wnrow fxrow"><span>🎉 افکت مناسبت‌ها <span class="small muted">یلدا، نوروز، کریسمس و…</span></span><button class="tgl ${S.settings.fx !== false ? 'on' : ''}" data-act="fxTgl"></button></div>`);
 setTimeout(() => { if (S.onboarded && !/[?&]qa\b/.test(location.search) || /[?&]fx=/.test(location.search)) fxCheck(); }, 2600);
 setInterval(() => { if (S.onboarded && !$('#fxl')) fxCheck(); }, 60000);
 
