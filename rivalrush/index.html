@@ -131,6 +131,30 @@
       .x-tog[aria-checked="true"] { background: #2fb34a; }
       .x-tog[aria-checked="true"]::after { transform: translateX(28px); }
       .x-sheet .x-candy { margin-top: 6px; }
+      .x-sheet--top { align-items: flex-start; }
+      .x-sheet--top .x-sheet__card { border-radius: 0 0 var(--r-xl) var(--r-xl); border-top: 0; border-bottom: 4px solid #fff; padding-top: calc(22px + env(safe-area-inset-top)); padding-bottom: 22px; transform: translateY(-110%); max-height: 92vh; overflow: auto; }
+      .x-sheet--top.on .x-sheet__card { transform: none; }
+      #lrSheet .x-sheet__card { max-height: 92vh; gap: 10px; }
+      .lr-hd { text-align: center; }
+      .lr-hd h2 { font-size: 40px; margin: 0; }
+      .lr-bar { height: 14px; border-radius: var(--r-pill); background: #2a0f45; overflow: hidden; margin: 6px 0 4px; }
+      .lr-bar b { display: block; height: 100%; background: linear-gradient(90deg, #ffe066, #ffc21a); border-radius: var(--r-pill); }
+      .lr-xp { font-size: 15px; font-weight: 700; }
+      .lr-hd small { display: block; font-size: 13px; opacity: .9; }
+      .lr-road { list-style: none; margin: 0; padding: 4px 4px 4px 0; overflow-y: auto; flex: 1 1 auto; min-height: 120px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+      .lr-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px; background: #5a1fa6; border: 3px solid transparent; border-radius: var(--r-m); font-weight: 700; }
+      .lr-n { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #2a0f45; font-size: 18px; font-weight: 800; }
+      .lr-tx { flex: 1; display: flex; flex-direction: column; font-size: 15px; }
+      .lr-tx small { font-size: 12px; color: #ffe066; }
+      .lr-st { flex: none; font-size: 20px; }
+      .lr-row.is-done { opacity: .6; }
+      .lr-row.is-done .lr-n { background: #2fb34a; }
+      .lr-row.is-done .lr-st { color: #7dff95; }
+      .lr-row.is-cur { background: #7b2ff0; border-color: #fff; box-shadow: 0 0 0 3px #ffc21a, 0 0 18px #ffc21a; }
+      .lr-row.is-cur .lr-n { background: #ffc21a; color: #3d2000; }
+      .lr-row.is-lock { background: #4a3a5e; color: #d8cfe4; }
+      .lr-row.is-gold { border-color: #ffc21a; box-shadow: inset 0 0 0 2px #a86c00; }
+      .lr-row.is-cur.is-gold { box-shadow: 0 0 0 3px #ffc21a, 0 0 18px #ffc21a; }
       .x-hx { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
       body { background: #241238; color: #fff; font-family: 'Baloo Bhaijaan 2', Vazirmatn, var(--sans), sans-serif;
         -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -942,6 +966,11 @@
       .x-lb-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-height:80px} .x-lb-l li{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:4px 12px;background:#5a1fa6;border-radius:var(--r-m);font-size:16px;font-weight:700}
       .x-lb-l li.x-me{background:#ffc21a;color:#3d2000} .x-lb-l .x-r{min-width:28px;text-align:center} .x-lb-l .x-av{font-size:22px} .x-lb-l .x-n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .x-lb-l li.x-msg{justify-content:center;background:none;font-weight:600;opacity:.9}
       .x-lb-me{margin:0;text-align:center;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px} .x-lb-add{display:flex;gap:8px;align-items:center} .x-lb-add .ac-in{margin:0;flex:1;text-transform:uppercase}
+      #frSheet{z-index:57} .fr-card{margin:6px 0 10px;padding:10px 12px;background:#5a1fa6;border-radius:var(--r-m);text-align:center;font-weight:700}
+      .fr-card b{display:block;margin:4px 0 8px;font-size:30px;letter-spacing:3px;color:#ffe57f} .fr-bts{display:flex;gap:8px;justify-content:center}
+      .x-lb-l .fr-lv{font-size:13px;opacity:.85} .fr-st{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;opacity:.9}
+      .fr-st::before{content:"";width:9px;height:9px;border-radius:50%;background:#9a8fb0} .fr-st.fr-on::before{background:#3fd26b;box-shadow:0 0 6px #3fd26b}
+      .fr-ft{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
       .rc-tabs .x-lb-tb{border-radius:50%;padding:0;font-size:20px}
       .ac-note{font-size:13px;opacity:.85;margin:4px 0 6px} .ac-msg{min-height:20px;font-size:14px;color:#ffd84d;margin:4px 0} .ac-bts{display:flex;gap:8px;justify-content:center}
       .x-wn-list{margin:6px 0 12px;padding:0 18px 0 0;text-align:start;font-size:15px;line-height:1.7} .x-wn-txt{white-space:pre-line;text-align:start;font-size:15px;line-height:1.7;margin:6px 0 12px}
@@ -1591,6 +1620,15 @@
           <button class="x-candy x-candy--gold x-candy--sm" id="pfClose" data-t="done">باشه</button>
         </div>
       </div>
+      <!-- lr: level road sheet -->
+      <div class="x-sheet" id="lrSheet" role="dialog" aria-modal="true" aria-labelledby="lrT">
+        <div class="x-sheet__card">
+          <div class="lr-hd"><h2 id="lrT">سطح ۱</h2><div class="lr-bar"><b id="lrB"></b></div><span class="lr-xp" id="lrX"></span><small>با هر بازی XP می‌گیری؛ هر سطح جایزه داره</small></div>
+          <ol class="lr-road" id="lrRoad"></ol>
+          <button class="x-candy x-candy--sm" id="lrSk" type="button">🎨 مجموعه اسکین‌ها</button>
+          <button class="x-candy x-candy--gold x-candy--sm" id="lrClose" type="button">باشه</button>
+        </div>
+      </div>
       <!-- wh: who are you (first run) -->
       <div class="x-sheet" id="whSheet" role="dialog" aria-modal="true" aria-labelledby="whT">
         <div class="x-sheet__card sh-card">
@@ -1668,6 +1706,16 @@
           <button class="x-candy x-candy--sm" id="lbX">بستن</button>
         </div>
       </div>
+      <div class="x-sheet" id="frSheet" role="dialog" aria-modal="true" aria-labelledby="frT">
+        <div class="x-sheet__card sh-card">
+          <h2 id="frT" data-t="frT">دوستان</h2>
+          <div id="frBody"></div>
+          <div class="fr-ft">
+            <button class="x-candy x-candy--blue x-candy--sm" id="frLb" type="button">🏆 رتبه‌ی دوستان</button>
+            <button class="x-candy x-candy--sm" id="frX" type="button">بستن</button>
+          </div>
+        </div>
+      </div>
       <div class="x-sheet" id="gmSheet" role="dialog" aria-modal="true" aria-labelledby="gmT">
         <div class="x-sheet__card sh-card">
           <h2 id="gmT" data-t="gmT">💎 الماس</h2>
@@ -1714,7 +1762,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221846"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221853"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
@@ -2827,12 +2875,36 @@
         if (lab) $("hmCard").setAttribute("aria-label", $("hmNm").textContent + " · " + lab);
       }
       $("hmGm").textContent = fa(SV.gems || 0);
-      bind("hmCard", () => $("pfBtn").click());
+      bind("hmCard", () => { $("pfBtn").click(); $("pfSheet").classList.add("x-sheet--top"); });
       bind("hmCnP", (e) => { e.stopPropagation(); $("shBtn").click(); });
-      bind("hmUpB", () => {
-        try { sfx.tap(); } catch (e) {}
-        if (typeof window.shSkins === "function") window.shSkins(); else $("shBtn").click();
-      });
+      /* lr: level road sheet */
+      const lrS = $("lrSheet");
+      function lrOpen(on) {
+        if (!on) { lrS.classList.remove("on"); return; }
+        const x = xpLvl(), L = x.lvl, road = $("lrRoad");
+        $("lrT").textContent = "سطح " + fa(L); $("lrB").style.width = (100 * x.cur) / x.need + "%";
+        $("lrX").textContent = fa(x.cur) + "/" + fa(x.need) + " XP";
+        road.innerHTML = "";
+        for (let v = Math.max(1, L - 2); v <= L + 10; v++) {
+          const st = v < L ? "done" : v === L ? "cur" : "lock", li = document.createElement("li");
+          li.className = "lr-row is-" + st + (v % 5 === 0 ? " is-gold" : "");
+          const n = document.createElement("span"); n.className = "lr-n"; n.textContent = fa(v);
+          const tx = document.createElement("span"); tx.className = "lr-tx";
+          const rw = document.createElement("span"); rw.textContent = "+" + fa(50 + v * 10) + " سکه + " + fa(5) + " 💎"; tx.appendChild(rw);
+          const sub = [v % 5 === 0 ? "سطح ویژه" : "", st === "cur" ? "الان اینجایی" : ""].filter(Boolean).join(" · ");
+          if (sub) { const sm = document.createElement("small"); sm.textContent = sub; tx.appendChild(sm); }
+          const ic = document.createElement("span"); ic.className = "lr-st"; ic.textContent = st === "done" ? "✓" : st === "lock" ? "🔒" : "⭐";
+          li.append(n, tx, ic); road.appendChild(li);
+        }
+        lrS.classList.add("on");
+        requestAnimationFrame(() => { const c = road.querySelector(".is-cur"); if (c) road.scrollTop = c.offsetTop - road.offsetTop - 60; });
+        setTimeout(() => $("lrClose").focus(), 50);
+      }
+      bind("hmUpB", () => { try { sfx.tap(); } catch (e) {} lrOpen(true); });
+      bind("lrClose", () => lrOpen(false));
+      bind("lrSk", () => { lrOpen(false); if (typeof window.shSkins === "function") window.shSkins(); else $("shBtn").click(); });
+      lrS.addEventListener("click", (e) => { if (e.target === lrS) lrOpen(false); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && lrS.classList.contains("on")) lrOpen(false); });
       bind("hmGmP", () => { try { sfx.tap(); } catch (e) {} window.gmOpen(); });
       bind("hmAcB", () => {
         $("pfBtn").click();
@@ -6896,7 +6968,7 @@
           g.appendChild(d);
         });
       }
-      const pfOpen = (on) => { pfS.classList.toggle("on", on); if (on) { pfRender(); acRow(); setTimeout(() => $("pfClose").focus(), 50); } };
+      const pfOpen = (on) => { pfS.classList.toggle("on", on); if (on) { pfS.classList.remove("x-sheet--top"); pfRender(); acRow(); setTimeout(() => $("pfClose").focus(), 50); } };
       bind("pfBtn", () => { sfx.tap(); pfOpen(true); });
       bind("pfClose", () => pfOpen(false));
       pfS.addEventListener("click", (e) => { if (e.target === pfS) pfOpen(false); });
@@ -11333,7 +11405,7 @@
       };
       /* hm: home screen part 2 — event card, bottom nav, mascots on the podium */
       [["hmEvT", "رویداد ویژه", "Special event"], ["hmEvS", "جایزه‌های محدود", "Limited rewards"], ["nvLb", "رتبه‌بندی", "Ranks"], ["nvCol", "مجموعه", "Collection"],
-       ["nvHome", "خانه", "Home"], ["nvFr", "دوستان", "Friends"], ["nvRw", "جوایز", "Rewards"], ["nvRwDone", "جایزه امروز رو گرفتی، فردا برگرد!", "Today's reward is claimed, come back tomorrow!"]]
+       ["nvHome", "خانه", "Home"], ["nvFr", "دوستان", "Friends"], ["frT", "دوستان", "Friends"], ["nvRw", "جوایز", "Rewards"], ["nvRwDone", "جایزه امروز رو گرفتی، فردا برگرد!", "Today's reward is claimed, come back tomorrow!"]]
         .forEach((r) => { I18N.fa[r[0]] = r[1]; I18N.en[r[0]] = r[2]; });
       if (S.lang !== "fa") applyLang();
       const hmSp = $("splash"), hmDlDone = () => { try { return !!(SV.dl && SV.dl.d === dlDay()); } catch (e) { return true; } };
@@ -11373,7 +11445,49 @@
       bind("pkNvPad", () => sfx.tap());
       bind("pkNvLb", () => { sfx.tap(); LB.p = "w"; lbOpen(); });
       bind("pkNvHome", () => { sfx.tap(); cleanup(); show("splash"); });
-      bind("hmNvFr", () => { sfx.tap(); LB.p = "f"; lbOpen(); });
+      /* fr: friends sheet (#frSheet) — my code, add a friend, friends list with online status */
+      const frS = $("frSheet"), FR = { n: 0 };
+      const frClose = () => { frS.classList.remove("on"); FR.n++; };
+      function frMsg(l, txt) { l.textContent = ""; l.append(lbEl("li", "x-msg", txt)); }
+      function frList(l) {
+        const n = ++FR.n, ok = () => n === FR.n && frS.classList.contains("on"), err = () => { if (ok()) frMsg(l, "اینترنت رو چک کن"); };
+        frMsg(l, "…");
+        lbPost("/friend/list", { email: acS.email, auth: acS.auth }).then((d) => { if (!ok()) return; if (!d || !d.ok) return err();
+          const rows = d.friends || d.list || []; l.textContent = "";
+          if (!rows.length) return frMsg(l, "هنوز دوستی نداری — کدت رو بفرست!");
+          rows.forEach((r) => { let last = +r.last || 0; if (last && last < 1e12) last *= 1000;
+            const on = !!last && Date.now() - last < 5 * 60 * 1000, li = lbEl("li"), nm = lbEl("span", "x-n", r.name || "بازیکن");
+            nm.dir = "auto"; if (r.lvl) nm.append(" ", lbEl("small", "fr-lv", "Lv " + fa(r.lvl)));
+            li.append(lbEl("span", "x-av", r.av || "🙂"), nm, lbEl("span", "fr-st" + (on ? " fr-on" : ""), on ? "آنلاین" : "آفلاین")); l.append(li); });
+        }).catch(err);
+      }
+      const frCopy = (txt, msg) => { try { navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => {}); } catch (e) {} };
+      function frRender() {
+        const box = $("frBody"); box.textContent = "";
+        if (!acS) { const m = lbEl("div", "x-lb-me"), b = lbEl("button", "x-candy x-candy--blue x-candy--sm", "🔐 ورود با ایمیل"); b.type = "button";
+          b.addEventListener("click", () => { acTap(); frClose(); acShow(true); }); m.append(lbEl("span", "", "برای دوستان، با ایمیل وارد شو"), b); box.append(m); return; }
+        const code = acS.fcode || "", card = lbEl("div", "fr-card"), cd = lbEl("b", "", code || "…"), bts = lbEl("div", "fr-bts");
+        cd.dir = "ltr"; const cp = lbEl("button", "x-candy x-candy--gold x-candy--sm", "کپی"), sh = lbEl("button", "x-candy x-candy--sm", "اشتراک"); cp.type = sh.type = "button";
+        cp.addEventListener("click", () => { acTap(); if (code) frCopy(code, "کپی شد"); });
+        sh.addEventListener("click", () => { acTap(); if (!code) return; const text = "با کد " + code + " توی RIVAL RUSH دوستم شو!", url = location.origin + location.pathname;
+          if (navigator.share) navigator.share({ text, url }).catch(() => {}); else frCopy(text + " " + url, "کپی شد"); });
+        bts.append(cp, sh); card.append(lbEl("span", "", "کد دوستی من"), cd, bts);
+        const row = lbEl("div", "x-lb-add"), inp = lbEl("input", "ac-in"), add = lbEl("button", "x-candy x-candy--gold x-candy--sm", "افزودن"), l = lbEl("ol", "x-lb-l");
+        inp.placeholder = "کد دوستی رفیقت"; inp.dir = "ltr"; inp.autocapitalize = "characters"; inp.setAttribute("aria-label", "کد دوستی رفیقت"); add.type = "button"; row.style.marginBottom = "10px";
+        const go = () => { const c = inp.value.trim().toUpperCase(); if (!c || add.disabled) return; add.disabled = true;
+          lbPost("/friend/add", { email: acS.email, auth: acS.auth, code: c }).then((d) => { add.disabled = false;
+            if (d && d.ok) { toast((d.name || c) + " اضافه شد ✅"); inp.value = ""; frList(l); }
+            else toast(d && d.err === "self" ? "این کد خودته 😄" : d && d.err === "nocode" ? "این کد پیدا نشد" : "اینترنت رو چک کن"); })
+            .catch(() => { add.disabled = false; toast("اینترنت رو چک کن"); }); };
+        add.addEventListener("click", () => { acTap(); go(); }); inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+        row.append(inp, add); box.append(card, row, l); frList(l);
+      }
+      const frOpen = () => { frS.classList.add("on"); frRender(); };
+      bind("hmNvFr", () => { sfx.tap(); frOpen(); });
+      bind("frX", () => { sfx.tap(); frClose(); });
+      bind("frLb", () => { sfx.tap(); frClose(); LB.p = "f"; lbOpen(); });
+      frS.addEventListener("click", (e) => { if (e.target === frS) frClose(); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && frS.classList.contains("on")) frClose(); });
       bind("hmNvRw", () => { sfx.tap(); if (hmDlDone()) toast(t("nvRwDone")); else if (typeof window.dlOpen === "function") window.dlOpen(); });
       $("dlGo").addEventListener("click", () => setTimeout(hmTick, 50));
       $("ev2Sheet").addEventListener("click", () => setTimeout(hmTick, 50));
