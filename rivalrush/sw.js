@@ -1,5 +1,5 @@
 // RIVAL RUSH service worker: offline play. Version is stamped on each publish.
-const V = 'rr-202612221523';
+const V = 'rr-202612221525';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(['./', './index.html']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

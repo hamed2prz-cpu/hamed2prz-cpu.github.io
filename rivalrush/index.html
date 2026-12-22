@@ -441,6 +441,14 @@
       #hmEvDot { top: -37px; right: 10px; }
       #splash .x-duo .sh-box { width: min(var(--hmW, 40%), 40%); }
       #splash .x-duo .x-r { margin-right: calc(min(var(--hmW, 40%), 40%) * -0.52); }
+      /* hm: final tweak (part 6): tagline left after the rail, event card on its row, bigger mascots */
+      #splash .x-tag, #splash:has(#hmEv:not([hidden])) .x-tag { align-self: auto; margin: 4px auto 2px 50px; /* 20px splash padding + 50px = 70px from screen left */
+        max-width: calc(100% + 40px - 70px - 118px - 16px); box-sizing: border-box; font-size: 15px; white-space: normal; text-align: center; }
+      #hmEv { margin-top: 0; }
+      #hmEv .hm-ev__g { top: -30px; right: -6px; width: 50px; }
+      #hmEvDot { top: -30px; right: -8px; }
+      #splash .x-duo .sh-box { width: var(--hmW, 40%); }
+      #splash .x-duo .x-r { margin-right: calc(var(--hmW, 40%) * -0.48); }
       @media (min-width: 600px) { #spTop { width: 66px; } #spTop .hm-it > span, #hmEv small, #hmEvCd { font-size: 12px; } #hmEv { width: 140px; } }
       .hm-nv + .hm-nv { background: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)) left center / 1px 60% no-repeat; }
       .hm-nv span { font-size: 12px; font-weight: 800; }
@@ -1627,7 +1635,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221523"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221525"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
@@ -11221,11 +11229,14 @@
         const bTop = hmSp.querySelector(".x-btns").getBoundingClientRect().top - r.top, bot = Math.min(pod, bTop - 4);
         const sp = $("spTop"); if (sp) { sp.style.maxHeight = ""; sp.style.maxHeight = Math.max(60, Math.round(bTop - (sp.getBoundingClientRect().top - r.top) - 8)) + "px"; }
         const tagT = hmSp.querySelector(".x-tag").getBoundingClientRect().top - r.top;
-        ev.style.top = Math.round(Math.max(tagT - 22, 0.19 * H)) + "px";
+        ev.style.top = Math.round(tagT) + "px"; // card top level with the tagline's top
         const evB = ev.hidden ? tagB : Math.max(tagB, ev.offsetTop + ev.offsetHeight);
-        const mh = Math.min(H * 0.3, bot - evB - 4);
-        // mascot art is 560x500, figure ~92% of its height: each box up to half the screen width
-        const bw = Math.max(0, Math.min(mh * 1.12, 0.5 * W));
+        // mascot art is 560x500, figure ~92% of its box: aim for a ~20%-of-screen-tall figure (box ~0.22H)
+        const mh = Math.min(H * 0.22, bot - evB - 4);
+        // keep clear of the left rail; below 700px tall, let the pair use the full width (slight rail overlap)
+        const railR = sp && H >= 700 ? Math.round(sp.getBoundingClientRect().right - r.left) : 0;
+        duo.style.left = railR + "px";
+        const bw = Math.max(0, Math.min(mh * 1.12, 0.54 * W, (W - railR) / 1.52));
         duo.style.bottom = Math.round(H - bot) + "px"; duo.style.setProperty("--hmH", Math.max(0, mh) + "px"); duo.style.setProperty("--hmW", Math.round(bw) + "px");
         duo.style.visibility = bw / 1.12 < 60 ? "hidden" : "";
       }
