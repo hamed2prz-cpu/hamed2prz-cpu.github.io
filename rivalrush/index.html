@@ -1024,20 +1024,21 @@
       #pickG .pk-pill { position: static; height: 36px; gap: 6px; padding: 0 4px 0 8px; border-radius: 18px; background: rgba(14,20,56,.88); border: 1px solid rgba(255,255,255,.22);
         box-shadow: 0 2px 6px rgba(0,0,0,.3); color: #fff; font: 800 15px/1 'Baloo Bhaijaan 2', Vazirmatn, var(--sans); }
       #pickG .pk-pill .cn-ic { font-size: 22px; }
-      .pk-ttl { position: relative; flex: none; width: min(92%, 420px); margin: 4px auto 6px; line-height: 0; }
+      .pk-ttl { position: relative; flex: none; width: 100%; max-width: 440px; margin: 4px auto 6px; line-height: 0; }
       .pk-ttl img { display: block; width: 100%; height: auto; }
       .pk-ttl b { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); white-space: nowrap; color: #fff; letter-spacing: normal;
-        font: 800 34px/1.1 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; text-shadow: 0 2px 0 #5b25b0, 0 0 12px rgba(190,130,255,.7); }
-      #rcTabs { width: min(92vw, 400px); box-sizing: border-box; margin: 0 auto 12px; padding: 5px; gap: 4px; border-radius: 30px; background: linear-gradient(#1a1d4e, #0e1033);
+        font: 800 38px/1.1 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; text-shadow: 0 2px 0 #5b25b0, 0 0 12px rgba(190,130,255,.7); }
+      #rcTabs { width: min(92vw, 400px); box-sizing: border-box; height: 56px; align-items: center; margin: 0 auto 12px; padding: 4px; gap: 4px; border-radius: 30px; background: linear-gradient(#1a1d4e, #0e1033);
         border: 2px solid #9a5cff; box-shadow: 0 0 12px rgba(154,92,255,.6), inset 0 0 10px rgba(154,92,255,.25); }
-      #rcTabs button { flex: 1; min-width: 0; height: 48px; background: none; color: #fff; font: 800 17px/1.2 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; box-shadow: none; }
+      #rcTabs button { flex: 1; min-width: 0; height: 44px; min-height: 44px; background: none; color: #fff; font: 800 17px/1.2 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; box-shadow: none; }
       #rcTabs button[aria-pressed="true"] { background: linear-gradient(#ffe066, #ffbf1a 55%, #f2a200); color: #3d2000; box-shadow: inset 0 3px 0 rgba(255,255,255,.55), 0 2px 0 #a86c00; }
-      #rcTabs .x-lb-tb { flex: none; width: 48px; font-size: 24px; }
+      #rcTabs .x-lb-tb { flex: none; width: 44px; font-size: 22px; }
+      #rcTabs button[aria-pressed="true"] > span[aria-hidden] { font-size: 22px; }
       #gTiles { width: 100%; max-width: 480px; gap: 14px; padding: 12px 16px calc(max(6px, env(safe-area-inset-bottom)) + 104px); }
-      #gTiles > .x-tile { --nc: #a64dff; position: relative; max-width: none; padding: 9px 8px 10px; border-radius: 26px; background: linear-gradient(#1c1e58, #0d0f35);
-        border: 3px solid var(--nc); box-shadow: 0 0 14px var(--nc), inset 0 0 16px color-mix(in srgb, var(--nc) 45%, transparent); font-size: 19px; font-weight: 800; }
+      #gTiles > .x-tile { --nc: #a64dff; position: relative; max-width: none; padding: 6px; border-radius: 28px; background: linear-gradient(#1c1e58, #0d0f35);
+        border: 3px solid var(--nc); box-shadow: 0 0 18px var(--nc), inset 0 0 16px color-mix(in srgb, var(--nc) 45%, transparent); font-size: 20px; font-weight: 800; }
       #gTiles > .x-tile:nth-of-type(4n+2), #gTiles > .x-tile:nth-of-type(4n+3) { --nc: #2aa8ff; }
-      #gTiles .x-tile__ic { width: 86%; margin: 0 auto; border-radius: 20px; background: #0a0c2c; border: 3px solid color-mix(in srgb, var(--nc) 40%, #05061c);
+      #gTiles .x-tile__ic { width: 92%; margin: 0 auto; border-radius: 20px; background: #0a0c2c; border: 3px solid color-mix(in srgb, var(--nc) 40%, #05061c);
         box-shadow: inset 0 0 10px rgba(0,0,0,.6); }
       #gTiles .x-tile > [data-t] { margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       #gTiles .rc-bs { margin-top: 2px; font-size: 16px; color: #ffcf3a; }
@@ -1698,7 +1699,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221532"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221534"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
