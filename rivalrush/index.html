@@ -758,7 +758,7 @@
       <img class="x-bg" src="bg_lobby.webp" alt="" />
 
       <div class="x-load" id="load" role="progressbar" aria-label="در حال بارگذاری" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <img class="x-bg" src="bg_lobby.webp" alt="" />
+        <img class="x-bg" src="bg_lobby.webp" alt="" loading="lazy" decoding="async" />
         <h1 class="x-logo"><img src="logo.webp?v=2" alt="RIVAL RUSH" width="1052" height="583" /></h1>
         <div class="x-mini"><span class="sh-box"><img src="mascot_blue.webp?v=2" alt="" data-sh="blue" /></span><span class="sh-box"><img src="mascot_red.webp?v=2" alt="" data-sh="red" /></span></div>
         <div class="x-bar"><i id="ldBar"></i></div>
@@ -861,7 +861,7 @@
 
       <section class="x-scr" id="duel" aria-label="دوئل کلانتر">
         <img class="x-bg x-sh" src="bg_sheriff.webp" alt="" />
-        <img class="x-bg x-bo" src="bg_lobby.webp" alt="" />
+        <img class="x-bg x-bo" src="bg_lobby.webp" alt="" loading="lazy" decoding="async" />
         <div class="x-hud">
           <div class="x-side"><b id="nmOp">ربات</b><span class="x-badge" id="bdg" hidden></span><span class="x-pips" id="pipOp"></span></div>
           <div class="x-round" id="rnd">دور ۱<br /><small data-t="bestOf">بهترین از ۵</small></div>
@@ -1291,7 +1291,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221308"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221310"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
@@ -1965,7 +1965,8 @@
         }
         try {
           const seen = {}, imgs = [];
-          Array.from(document.images).forEach((im) => { const k = im.getAttribute("src"); if (!seen[k]) { seen[k] = 1; imgs.push(im); } });
+          const sp = document.getElementById("splash"), bg0 = document.querySelector("img.x-bg");
+          Array.from(document.querySelectorAll("#splash img, img.x-bg")).filter((im) => im === bg0 || (sp && sp.contains(im))).forEach((im) => { const k = im.getAttribute("src"); if (!seen[k]) { seen[k] = 1; imgs.push(im); } });
           const total = imgs.length + 1; let done = 0;
           const tick = () => { done++; const p = Math.min(100, Math.round((done / total) * 100));
             bar.style.width = Math.max(4, p) + "%"; pct.textContent = p.toLocaleString("fa-IR") + "٪"; L.setAttribute("aria-valuenow", p); if (done >= total) finish(); };
