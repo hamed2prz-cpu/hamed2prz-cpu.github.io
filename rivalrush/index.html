@@ -1291,7 +1291,31 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221308"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      /* er: automatic error reporting, silent to the player */
+      var erSeen = {}, erN = 0;
+      function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
+      function erSend(m, s) {
+        try {
+          m = String(m || "").slice(0, 500); s = String(s || "").slice(0, 200);
+          if (!m || m === "Script error." || m === "Script error") return;
+          if (/(chrome|moz|safari(-web)?|ms-browser)-extension:\/\//i.test(m + " " + s)) return;
+          var k = m + "|" + s; if (erSeen[k] || erN >= 10) return;
+          erSeen[k] = 1; erN++;
+          var v = window.RR_VER ? String(window.RR_VER) : (location.search || "");
+          fetch(RR_API + "/err", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ m: m, s: s, g: erGame(), ua: navigator.userAgent, v: v }), keepalive: true }).catch(function () {});
+        } catch (e) {}
+      }
+      window.addEventListener("error", function (e) {
+        if (!e || !e.message) return;
+        erSend(e.message, (e.filename || "").split("/").pop() + ":" + e.lineno + ":" + e.colno);
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        var r = e && e.reason, m = "";
+        try { m = r && r.message ? r.message : String(r); } catch (x) {}
+        var s = ""; try { s = r && r.stack ? String(r.stack).split("\n")[1] || "" : ""; s = s.trim().split("/").pop(); } catch (x) {}
+        erSend(m, s || "promise");
+      });
       var rrDid = (function(){ try { var d = localStorage.getItem("rr_did"); if (!d) { d = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem("rr_did", d); } return d; } catch (e) { return ""; } })();
       function rrPing() {
         if (!rrDid || document.hidden) return;
