@@ -705,6 +705,15 @@
       .gl-pad { position: absolute; top: 4px; inset-inline-end: 4px; z-index: 1; font-size: 22px; font-style: normal; line-height: 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); pointer-events: none; }
       .gl-pr { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 2px; font: 800 14px/1.25 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; color: #ffe57f; }
       .gl-ic { width: 120px; margin: 0 auto; } .gl-ic .x-tile { max-width: none; cursor: default; }
+      .fv-t { position: relative; }
+      .fv-st { position: absolute; top: 4px; inset-inline-start: 4px; z-index: 2; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%;
+        display: grid; place-items: center; background: rgba(0,0,0,.45); color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
+        -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      .fv-st[aria-pressed="true"] { color: #ffc93c; text-shadow: 0 0 6px rgba(255,201,60,.6), 0 1px 2px rgba(0,0,0,.5); }
+      .fv-st::after { content: ""; position: absolute; inset: -5px; }
+      .fv-st.fv-pop { animation: fvPop .3s cubic-bezier(.34,1.56,.64,1); }
+      @keyframes fvPop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+      @media (prefers-reduced-motion: reduce) { .fv-st.fv-pop { animation: none; } }
       .gl-q { margin: 0; text-align: center; font: 700 17px/1.5 'Baloo Bhaijaan 2', Vazirmatn, sans-serif; }
       .sh-it .gl-em { font-size: 36px; line-height: 44px; }
       .sh-no { animation: sh-shk .4s; } @keyframes sh-shk { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
@@ -1273,7 +1282,7 @@
       var wnOld = false; try { wnOld = localStorage.getItem("dd_save") != null; } catch (e) {}
       var S = { lang: "fa", sound: true, music: true, vib: true, voice: true };
       /* cn: save data, one localStorage key "dd_save"; SV is the save object, save() writes it (debounced, save(true) now) */
-      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] }, wh: null };
+      var SV = { S: S, coins: 0, owned: [], equip: { blue: null, red: null }, stats: {}, medals: [], daily: {}, names: { b: "", r: "" }, best: {}, rcTab: "d", dl: { d: "", n: 0 }, ms: { wk: "", p: {}, c: [], g: [] }, wh: null, fav: [] };
       try { var cnRaw = JSON.parse(localStorage.getItem("dd_save") || "null");
         if (cnRaw) { Object.assign(S, cnRaw.S || {}); for (var cnK in SV) if (cnK !== "S" && cnRaw[cnK] != null) SV[cnK] = cnRaw[cnK]; } } catch (e) {}
       /* wh: startup popups wait while the first-run sheet is pending; whCbs run after confirm */
@@ -2418,11 +2427,32 @@
       Object.assign(I18N.fa, { rcTabD: "دونفره", rcTabR: "🏆 رکوردی", rcPaused: "توقف", rcResume: "ادامه", rcRestart: "از اول", rcHome: "خانه", rcAgain: "دوباره", rcNew: "رکورد جدید! 🎉", rcOverT: "تموم شد!", rcScore: "امتیاز: {n}", rcBestL: "بهترین: {n}" });
       Object.assign(I18N.en, { rcTabD: "Duels", rcTabR: "🏆 Records", rcPaused: "Paused", rcResume: "Resume", rcRestart: "Restart", rcHome: "Home", rcAgain: "Again", rcNew: "New record! 🎉", rcOverT: "Game over!", rcScore: "Score: {n}", rcBestL: "Best: {n}" });
       const rcBest = (id) => (SV.best || {})[id] || 0;
+      /* fv: favorite games; SV.fav holds ids; favorites first among unlocked, original order kept */
+      const fvHas = (id) => Array.isArray(SV.fav) && SV.fav.includes(id);
+      const fvOrd = (list) => list.filter((g) => fvHas(g.id)).concat(list.filter((g) => !fvHas(g.id)));
+      function fvStar(b, g) {
+        b.classList.add("fv-t");
+        const s = document.createElement("button"); s.type = "button"; s.className = "fv-st";
+        s.setAttribute("aria-label", "علاقه‌مندی"); s.setAttribute("aria-pressed", String(fvHas(g.id))); s.textContent = fvHas(g.id) ? "★" : "☆";
+        ["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend"].forEach((ev) => s.addEventListener(ev, (e) => e.stopPropagation()));
+        s.addEventListener("click", (e) => {
+          e.stopPropagation(); e.preventDefault(); sfx.tap();
+          if (!Array.isArray(SV.fav)) SV.fav = [];
+          SV.fav = fvHas(g.id) ? SV.fav.filter((x) => x !== g.id) : SV.fav.concat(g.id); save();
+          const box = $("gTiles"), sc = []; for (let n = box; n; n = n.parentElement) sc.push([n, n.scrollTop]);
+          const se = document.scrollingElement, wy = se ? se.scrollTop : 0;
+          const back = () => { sc.forEach(([n, y]) => { n.scrollTop = y; }); if (se) se.scrollTop = wy; };
+          pickAll(); back(); requestAnimationFrame(back);
+          const ns = box.querySelector('[data-game="' + g.id + '"] .fv-st');
+          if (ns) { ns.classList.add("fv-pop"); try { ns.focus({ preventScroll: true }); } catch (er) {} }
+        });
+        b.prepend(s);
+      }
       function rcTiles(box) {
-        REC.filter((g) => !glLocked(g)).concat(REC.filter(glLocked).sort((a, b) => a.price - b.price)).forEach((g) => {
+        fvOrd(REC.filter((g) => !glLocked(g))).concat(REC.filter(glLocked).sort((a, b) => a.price - b.price)).forEach((g) => {
           const b = gameEl(g, "x-tile", "x-tile__ic"); box.appendChild(b);
           if (!glLocked(g)) {
-            const s = document.createElement("small"); s.className = "rc-bs"; s.textContent = "🏆 " + (rcBest(g.id) ? fa(rcBest(g.id)) : "—"); b.append(s);
+            const s = document.createElement("small"); s.className = "rc-bs"; s.textContent = "🏆 " + (rcBest(g.id) ? fa(rcBest(g.id)) : "—"); b.append(s); fvStar(b, g);
             bind(b, () => { sfx.tap(); G.game = g.id; tutGate(() => rcPlay(g.id)); }); return;
           }
           b.classList.add("gl-lock"); const pad = document.createElement("i"); pad.className = "gl-pad"; pad.textContent = "🔒"; pad.setAttribute("aria-hidden", "true"); b.prepend(pad);
@@ -2438,9 +2468,9 @@
         if (SV.rcTab === "r") { rcTiles(box); show("pickG"); box.scrollTop = 0; return; }
         const seen = {};
         const all = GAMES.filter((g) => !seen[g.id] && (seen[g.id] = 1) && (!g.modes || g.modes.includes("solo") || g.modes.includes("local")));
-        all.filter((g) => !glLocked(g)).concat(all.filter(glLocked).sort((a, b) => a.price - b.price)).forEach((g) => {
+        fvOrd(all.filter((g) => !glLocked(g))).concat(all.filter(glLocked).sort((a, b) => a.price - b.price)).forEach((g) => {
           const b = gameEl(g, "x-tile", "x-tile__ic"); box.appendChild(b);
-          if (!glLocked(g)) { bind(b, () => { sfx.tap(); pickMode(g); }); return; }
+          if (!glLocked(g)) { fvStar(b, g); bind(b, () => { sfx.tap(); pickMode(g); }); return; }
           b.classList.add("gl-lock"); const pad = document.createElement("i"); pad.className = "gl-pad"; pad.textContent = "🔒"; pad.setAttribute("aria-hidden", "true"); b.prepend(pad);
           const pr = document.createElement("small"); pr.className = "gl-pr"; pr.innerHTML = '<i class="cn-ic" aria-hidden="true"></i> ' + fa(g.price); b.append(pr);
           bind(b, () => glBuy(g));
