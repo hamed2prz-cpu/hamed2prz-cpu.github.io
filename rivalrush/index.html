@@ -1059,12 +1059,18 @@
       @keyframes fvPop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
       @media (prefers-reduced-motion: reduce) { .fv-st.fv-pop { animation: none; } }
       /* pk: game picker redesign (header, banner title, tabs, neon cards, bottom nav) */
-      #pickG { padding-top: max(8px, env(safe-area-inset-top)); overflow: hidden; }
-      .pk-top { direction: ltr; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; box-sizing: border-box; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+      #pickG { padding-top: max(8px, env(safe-area-inset-top)); overflow: hidden; isolation: isolate; }
+      /* own crisp backdrop (same art + cover/center as the splash) instead of the shared soft-sky lobby image */
+      #pickG > .pk-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+      /* fade-only entrance: the shared scale() entrance left iOS holding a low-res raster of the header */
+      #pickG.x-scr.on { animation: pk-in .3s var(--ease-out); }
+      @keyframes pk-in { from { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { #pickG.x-scr.on { animation: none; } }
+      .pk-top { position: relative; direction: ltr; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 60px; box-sizing: border-box; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
       #pickG .pk-bk { position: static; width: 44px; height: 44px; min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 12px;
         background: linear-gradient(#8a4dff, #5a22c8); border: 2px solid #ffd76a; box-shadow: 0 3px 0 #2a0f6e, 0 0 10px rgba(160,90,255,.55); }
       .pk-bk svg { width: 24px; height: 24px; }
-      .pk-logo { height: 44px; width: auto; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+      .pk-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 60px; width: auto; max-width: calc(100% - 252px); object-fit: contain; opacity: 1; filter: none; pointer-events: none; }
       #pickG .pk-pill { position: static; height: 36px; gap: 6px; padding: 0 4px 0 8px; border-radius: 18px; background: rgba(14,20,56,.88); border: 1px solid rgba(255,255,255,.22);
         box-shadow: 0 2px 6px rgba(0,0,0,.3); color: #fff; font: 800 15px/1 'Baloo Bhaijaan 2', Vazirmatn, var(--sans); }
       #pickG .pk-pill .cn-ic { font-size: 22px; }
@@ -1214,9 +1220,10 @@
       </section>
 
       <section class="x-scr" id="pickG" aria-label="انتخاب بازی">
+        <img class="pk-bg" src="bg_home.webp" alt="" aria-hidden="true" decoding="async" />
         <div class="pk-top">
           <button class="x-x pk-bk" data-back data-ta="back" aria-label="بازگشت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <img class="pk-logo" src="logo.webp?v=2" alt="RIVAL RUSH" width="1052" height="583" />
+          <img class="pk-logo" src="pk_logo.webp" alt="RIVAL RUSH" width="339" height="180" />
           <div class="x-cnpill pk-pill" id="cnPillG" data-ta="coins" aria-label="سکه"><i class="cn-ic" aria-hidden="true"></i><b data-cn>۰</b><button class="hm-plus" id="pkCnP" type="button" aria-label="فروشگاه">+</button></div>
         </div>
         <h2 class="x-ttl-img" data-ta="pickG" aria-label="انتخاب بازی" hidden><img data-ttl="fa" data-alt="pickG" src="title_pick_fa.webp" alt="انتخاب بازی" width="1000" height="398" /><img data-ttl="en" data-alt="pickG" src="title_pick_en.webp" alt="انتخاب بازی" width="1000" height="398" hidden /></h2>
@@ -1762,7 +1769,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221853"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221857"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
