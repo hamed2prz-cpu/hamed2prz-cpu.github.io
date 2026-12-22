@@ -1699,7 +1699,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221534"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221748"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
@@ -2411,8 +2411,10 @@
         let last = 0;
         const h = (e) => { const tm = Date.now(); if (tm - last < 450) return; last = tm; try { fn(e); } catch (err) { console.error(err); toast(t("err")); } };
         el.addEventListener("click", h);
-        el.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse" && !el.disabled) h(e); });
+        el.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse" && !el.disabled) { window.__gc = { t: Date.now(), x: e.clientX, y: e.clientY, el }; h(e); } });
       }
+      // swallow the synthesized click that lands on whatever sits under the finger after a pointerup tap
+      document.addEventListener("click", (e) => { const g = window.__gc; if (!g || Date.now() - g.t > 700) return; if (g.el && g.el.contains(e.target)) return; if (Math.abs(e.clientX - g.x) > 30 || Math.abs(e.clientY - g.y) > 30) return; e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }, true);
       // lazy CDN loader with timeout
       const libs = {};
       function loadJS(src, test, ms = 10000) {
@@ -11098,6 +11100,7 @@
       ["click", "pointerup"].forEach((ev) => window.addEventListener(ev, (e) => {
         const b = TN.on && e.target.closest && e.target.closest("#quit, #pzQuit"); if (!b) return;
         e.stopPropagation(); e.preventDefault(); if (ev !== "click" && e.pointerType === "mouse") return;
+        if (ev === "pointerup") window.__gc = { t: Date.now(), x: e.clientX, y: e.clientY, el: b };
         if ($("tnQ").classList.contains("on")) return;
         if (cur() === "duel" && G.st !== "done") pauseGame();
         tnAsk(() => { tnStop(); resumeGame(); leaveDuel(); });
