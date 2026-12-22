@@ -1520,7 +1520,7 @@
        ["picked", "🤠 دوئل کلانتر!", "🤠 Sheriff Duel!"], ["paired", "جفت شدید!", "Paired up!"], ["busy", "در حال آماده‌سازی بازی آنلاین…", "Getting online play ready…"],
        ["err", "خطایی پیش آمد، دوباره امتحان کن", "Something went wrong, try again"], ["net", "بازی آنلاین بارگذاری نشد؛ اینترنت را بررسی کن", "Online play didn't load; check your internet"],
        ["diffL", "سختی: ", "Difficulty: "], ["round", "دور ", "Round "], ["getReady", "آماده...", "Ready..."], ["fire", "آتش!", "FIRE!"],
-       ["foulMe", "خطا! قبل از «آتش!» شلیک کردی", "Foul! You shot before FIRE!"], ["foulOp", "حریف زودتر شلیک کرد. خطا!", "Opponent shot early. Foul!"],
+       ["foulMe", "قبل از «آتش!» شلیک کردی و خطا شد", "Foul! You shot before FIRE!"], ["foulOp", "حریف قبل از «آتش!» شلیک کرد و خطا شد", "Opponent shot before FIRE! Foul — you win"],
        ["ms", " میلی‌ثانیه", " ms"], ["meC", "تو: ", "You: "], ["opC", "حریف: ", "Opponent: "], ["won", "بردی!", "You win!"], ["lost", "باختی!", "You lose!"],
        ["champ", "قهرمان شدی! 🏆", "Champion! 🏆"], ["notThis", "این دفعه نشد!", "Not this time!"], ["score", "نتیجه ", "Score "],
        ["connErr", "خطا در اتصال، دوباره بساز", "Connection error, create again"], ["badCode", "کد ۵ رقمی را درست وارد کن", "Enter a valid 5-digit code"],
@@ -1539,7 +1539,7 @@
        ["pkSaved", "مهار شد!", "Saved!"], ["pkMiss", "بیرون!", "Miss!"],
        ["local", "یک گوشی، دو نفر", "1 Phone, 2 Players"], ["play", "بازی", "Play"], ["p1Mode", "یک نفره", "1 Player"], ["p2Mode", "دو نفره", "2 Players"], ["p1", "بازیکن ۱", "Player 1"], ["p2", "بازیکن ۲", "Player 2"],
        ["p1W", "بازیکن ۱ برد!", "Player 1 wins!"], ["p2W", "بازیکن ۲ برد!", "Player 2 wins!"],
-       ["foulP1", "خطا! بازیکن ۱ زودتر زد", "Foul! Player 1 tapped early"], ["foulP2", "خطا! بازیکن ۲ زودتر زد", "Foul! Player 2 tapped early"],
+       ["foulP1", "بازیکن ۱ قبل از علامت زد و خطا شد", "Foul! Player 1 tapped early"], ["foulP2", "بازیکن ۲ قبل از علامت زد و خطا شد", "Foul! Player 2 tapped early"],
        ["hold", "انگشتت رو نگه دار", "Hold here"], ["hintL", "با «آتش!» نیمهٔ خودت را لمس کن", "On FIRE!, tap your own half"],
        ["locSoon", "به‌زودی در حالت یک گوشی", "Coming soon in 1-phone mode"], ["c4T1", "نوبت بازیکن ۱", "Player 1's turn"], ["c4T2", "نوبت بازیکن ۲", "Player 2's turn"],
        ["champL1", "بازیکن ۱ قهرمان شد! 🏆", "Player 1 is champion! 🏆"], ["champL2", "بازیکن ۲ قهرمان شد! 🏆", "Player 2 is champion! 🏆"],
@@ -2240,7 +2240,7 @@
         clearT(); G.st = "result"; G.score[r.win ? 0 : 1]++; G.lastWin = !!r.win;
         let sub;
         if (r.foul === "me") { sub = t("foulMe"); sfx.foul(); haptic("fail"); }
-        else if (r.foul === "op") { sub = t("foulOp"); sfx.foul(); haptic("fail"); }
+        else if (r.foul === "op") { sub = t("foulOp"); sfx.foul(); haptic("medium"); }
         else { sub = (r.win ? t("meC") + fa(r.myMs) : t("opC") + fa(r.opMs)) + t("ms"); if (r.win && r.opMs) sub += " · " + t("opC") + fa(r.opMs); if (!r.win && r.myMs) sub += " · " + t("meC") + fa(r.myMs); }
         if (G.mode === "local") sub = r.foul ? t(r.foul === "me" ? "foulP1" : "foulP2") : fa(Math.round(r.myMs || r.opMs)) + t("ms");
         setCall(G.mode === "local" ? t(r.win ? "p1W" : "p2W") : r.win ? t("won") : t("lost")); $("sub").textContent = sub;
