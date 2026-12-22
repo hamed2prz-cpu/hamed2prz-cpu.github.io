@@ -255,7 +255,9 @@
       #duel .x-bg { transition: filter .6s; }
       .x-hud { position: absolute; top: max(12px, env(safe-area-inset-top)); inset-inline: 64px 12px; display: flex; justify-content: space-between;
         align-items: center; gap: 8px; z-index: 5; }
-      .x-side { display: flex; flex-direction: column; align-items: center; gap: 4px; background: rgba(0,0,0,.4); padding: 6px 12px; border-radius: var(--r-s); font-size: 14px; }
+      .x-side { position: relative; width: 92px; height: 62px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: rgba(0,0,0,.4); padding: 6px 12px; border-radius: var(--r-s); font-size: 14px; }
+      .x-side > b { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .x-side .x-badge { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; padding: 1px 8px; z-index: 1; }
       .x-pips { display: flex; gap: 5px; }
       .x-pips i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
       .x-pips i.on { background: #ffd23f; border-color: #ffd23f; box-shadow: 0 0 8px #ffd23f; }
