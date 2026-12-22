@@ -427,6 +427,21 @@
       #splash .x-btns .hm-chev { z-index: 1; right: 18px; font-size: 32px; color: #fff; text-shadow: 0 2px 2px rgba(0,0,0,.3); }
       #splash .x-btns .x-candy--gold .hm-chev { color: #5a3000; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
       @media (min-width: 600px) { #spTop .hm-it > span, #hmEv small { font-size: 12px; } }
+      /* hm: fine-tune to the reference (part 5) */
+      #spTop { top: calc(env(safe-area-inset-top) + 64px); left: 8px; width: 58px; gap: 4px; padding: 8px 0; border-radius: 18px; }
+      #spTop .hm-it { gap: 1px; }
+      #spTop .sh-btn, #spTop .sh-btn.pf-btn { width: 40px; height: 40px; min-width: 40px; min-height: 40px; font-size: 20px; }
+      #spTop .sh-btn svg { max-width: 24px; max-height: 24px; } #spTop #hmUpB svg { max-width: 26px; max-height: 26px; }
+      #spTop .hm-it > span { font-size: 10px; line-height: 1.15; white-space: nowrap; letter-spacing: -.2px; }
+      #splash .x-tag, #splash:has(#hmEv:not([hidden])) .x-tag { align-self: center; width: auto; width: fit-content; max-width: 230px; margin: 4px auto 2px; padding: 5px 18px 7px; font-size: 16px; transform: rotate(-2deg); }
+      #hmEv { right: max(8px, env(safe-area-inset-right)); width: 118px; margin-top: -74px; padding: 18px 8px 7px; gap: 2px; border-radius: 14px; align-items: stretch; text-align: center; }
+      #hmEv b { padding: 0; font-size: 14px; } #hmEv small { font-size: 10px; }
+      #hmEvCd { margin: 3px 0 0; padding: 3px 6px; font-size: 10px; }
+      #hmEv .hm-ev__g { top: -39px; right: 12px; width: 56px; }
+      #hmEvDot { top: -37px; right: 10px; }
+      #splash .x-duo .sh-box { width: min(var(--hmW, 40%), 40%); }
+      #splash .x-duo .x-r { margin-right: calc(min(var(--hmW, 40%), 40%) * -0.52); }
+      @media (min-width: 600px) { #spTop { width: 66px; } #spTop .hm-it > span, #hmEv small, #hmEvCd { font-size: 12px; } #hmEv { width: 140px; } }
       .hm-nv + .hm-nv { background: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)) left center / 1px 60% no-repeat; }
       .hm-nv span { font-size: 12px; font-weight: 800; }
       .hm-nv.is-on { flex: 1.2; margin: -18px 2px 4px; padding-bottom: 8px; background: none; isolation: isolate; filter: drop-shadow(0 0 8px rgba(80,170,255,.8)); }
@@ -1612,7 +1627,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221521"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221523"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
