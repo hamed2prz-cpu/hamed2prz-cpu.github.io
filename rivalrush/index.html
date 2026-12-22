@@ -302,6 +302,8 @@
       #hmEv { width: 140px; padding: 8px 34px 8px 10px; }
       #hmEv small { font-size: 12px; white-space: nowrap; }
       #hmEvCd { margin-right: -26px; }
+      #hmEv .hm-ev__g { top: -22px; right: -26px; width: 50px; }
+      #hmEv b { padding-right: 10px; }
       #hmNav { direction: ltr; }
       #hmNvLb { order: 1; } #hmNvCol { order: 2; } #hmNvHome { order: 3; } #hmNvFr { order: 4; } #hmNvRw { order: 5; }
       @keyframes x-cnbump { 50% { transform: scale(1.15); } }
@@ -940,8 +942,8 @@
           <button class="hm-nv" id="hmNvLb" type="button"><img src="ui_lb.webp" alt="" /><span data-t="nvLb">رتبه‌بندی</span></button>
           <button class="hm-nv" id="hmNvCol" type="button"><img src="ui_cards.webp" alt="" /><span data-t="nvCol">مجموعه</span></button>
           <button class="hm-nv is-on" id="hmNvHome" type="button" aria-current="page"><span class="hm-hex"><img src="ui_house.webp" alt="" /></span><span data-t="nvHome">خانه</span></button>
-          <button class="hm-nv" id="hmNvFr" type="button"><img src="ui_friends.webp" alt="" /><span data-t="nvFr">دوستان</span></button>
-          <button class="hm-nv" id="hmNvRw" type="button"><img src="ui_chest.webp" alt="" /><i class="hm-dot" id="hmNvDot" hidden></i><span data-t="nvRw">جوایز</span></button>
+          <button class="hm-nv" id="hmNvFr" type="button"><img src="ui_chest.webp" alt="" /><span data-t="nvFr">دوستان</span></button>
+          <button class="hm-nv" id="hmNvRw" type="button"><img src="ui_friends.webp" alt="" /><i class="hm-dot" id="hmNvDot" hidden></i><span data-t="nvRw">جوایز</span></button>
         </nav>
         <div class="dc-card" id="dcCard" hidden>
           <span class="dc-rib" data-t="dcT">چالش روزانه</span>
@@ -1470,7 +1472,7 @@
       window.whGd = function () { return (SV.wh && SV.wh.gd) || "g"; };
       var cnT; function save(now) { clearTimeout(cnT); var w = function () { try { localStorage.setItem("dd_save", JSON.stringify(SV)); } catch (e) {} }; if (now) w(); else cnT = setTimeout(w, 400); }
       addEventListener("pagehide", function () { save(true); });
-      var RR_VER = "12221352"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
+      var RR_VER = "12221353"; var RR_API = "https://rivalrush-api.hamed2prz.workers.dev";
       /* er: automatic error reporting, silent to the player */
       var erSeen = {}, erN = 0;
       function erGame() { try { if (window.G && window.G.game) return String(window.G.game); return (typeof G !== "undefined" && G && G.game) ? String(G.game) : ""; } catch (e) { return ""; } }
