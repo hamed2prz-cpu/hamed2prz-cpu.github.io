@@ -1000,6 +1000,13 @@ svg.smsvg,svg.wh,svg.hero-art,.wb svg,.trsky svg{stroke:none;fill:#000;stroke-wi
 .wxres{display:flex;flex-direction:column;gap:8px}
 .wxr{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;border:1px solid rgba(0,0,0,.06);background:#fff;border-radius:16px;padding:10px 14px;font:inherit;color:inherit}
 .wxr span{font-size:12px;opacity:.6}
+.stcard .strow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.stbig{cursor:pointer}.stbig b{display:block;font-size:30px;font-weight:900;line-height:1.1;color:#0E9F8E}.stbig span{font-size:12px;opacity:.6}
+.stwk{display:flex;align-items:flex-end;gap:5px;height:48px}.stwk .sb{display:block;flex:none;width:9px;border-radius:6px;background:rgba(0,213,196,.28)}.stwk .sb.ok{background:#00D5C4}.stwk .sb.td{outline:2px solid rgba(123,63,242,.45);outline-offset:1px}
+.atcard h3 .atn{margin-inline-start:auto;background:#ef4444;color:#fff;border-radius:999px;font-size:12px;padding:2px 9px}
+.atr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(0,0,0,.05)}.atr:first-of-type{border-top:0}
+.atr .ati{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(123,63,242,.1);font-size:18px;flex:none}
+.atr>div{flex:1;min-width:0}.atr b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.atr>div span{font-size:12px;opacity:.6}
 </style>
 </head>
 <body>
@@ -2795,6 +2802,9 @@ addEventListener('keydown', e => { if (!TR) return; if (e.key === 'Escape') tour
 /* ================= VELORA 2: what's new after each update ================= */
 // Add a new entry at the TOP for every published update. v must increase.
 const CHANGELOG = [
+  { v: 23, date: '۱ دی ۱۴۰۵', title: 'امروزِ کامل‌تر', items: [
+    ['👣', 'قدم‌های امروز', 'کارت تازه برای ثبت قدم‌ها با هدف روزانه، دکمه‌های +۵۰۰ و +۱۰۰۰ و نمودار ۷ روز'],
+    ['🔔', 'نیاز به توجه', 'کارهای عقب‌افتاده، قبض‌های نزدیک و تولدهای این هفته یه‌جا، با دکمه‌ی انجام شد و پرداخت شد']] },
   { v: 22, date: '۱ دی ۱۴۰۵', title: 'هوای شهر خودت', items: [
     ['📍', 'موقعیت مکانی', 'کارت ساعت حالا می‌تونه با اجازه‌ی تو هوای شهر خودت رو نشون بده و تمش با همون عوض بشه'],
     ['🔎', 'انتخاب دستی شهر', 'اگه نخوای موقعیت بدی، اسم شهرت رو جستجو کن؛ از تنظیمات یا با زدن روی هوای کارت ساعت']] },
@@ -3335,6 +3345,37 @@ const _vSetFx = V.settings;
 V.settings = () => _vSetFx().replace('<div class="grid g2 stagger">', `<div class="grid g2 stagger"><div class="card wnrow fxrow" data-act="wxCity" style="cursor:pointer"><span>🌤️ شهر وضعیت هوا <span class="small muted">${esc(wxLoc().name)}</span></span><b style="opacity:.5">‹</b></div><div class="card wnrow fxrow"><span>🎉 افکت مناسبت‌ها <span class="small muted">یلدا، نوروز، کریسمس و…</span></span><button class="tgl ${S.settings.fx !== false ? 'on' : ''}" data-act="fxTgl"></button></div>`);
 setTimeout(() => { if (S.onboarded && !/[?&]qa\b/.test(location.search) || /[?&]fx=/.test(location.search)) fxCheck(); }, 2600);
 setInterval(() => { if (S.onboarded && !$('#fxl')) fxCheck(); }, 60000);
+
+/* ================= VELORA 2: today extras — steps tile + needs-attention card ================= */
+DCARDS_DEFAULT.splice(DCARDS_DEFAULT.indexOf('ai') + 1, 0, 'attn');
+DCARDS_DEFAULT.splice(DCARDS_DEFAULT.indexOf('health') + 1, 0, 'steps');
+Object.assign(DNAME, { attn: 'نیاز به توجه', steps: 'قدم‌های امروز' });
+const _upsT2 = upgradeState;
+upgradeState = function () { _upsT2(); const L = S.settings.dash; if (!L) return;
+  [['attn', 'hero'], ['steps', 'health']].forEach(([k, nb]) => { if (L.some(x => x.k === k && x.placed)) return; const cur = L.findIndex(x => x.k === k); const it = cur >= 0 ? L.splice(cur, 1)[0] : { k, on: true }; it.placed = 1; const i = L.findIndex(x => x.k === nb); L.splice(i >= 0 ? i + 1 : L.length, 0, it); });
+};
+/* ---- steps (manual; a web app can't read Apple Health) ---- */
+const stepGoal = () => S.settings.stepGoal || 8000;
+DC.steps = () => { const n = hday().steps || 0, g = stepGoal(), p = Math.min(1, n / g), left = Math.max(0, g - n);
+  const wk = [...Array(7)].map((_, i) => { const d = addD(today(), i - 6), v = (S.health.days[d] || {}).steps || 0; return `<span class="sb${v >= g ? ' ok' : ''}${i === 6 ? ' td' : ''}" style="height:${Math.round(Math.max(5, Math.min(1, v / g) * 46))}px"></span>`; }).join('');
+  return `<div class="card stcard"><h3>👣 قدم‌های امروز<button class="more" data-act="stEdit">ثبت ←</button></h3>
+  <div class="strow"><div class="stbig" data-act="stEdit"><b>${fmtT(n)}</b><span>از ${fmtT(g)} قدم</span></div><div class="stwk">${wk}</div></div>
+  <div class="bar" style="height:9px;margin:10px 0 6px"><i style="width:${p * 100}%;--c:#00D5C4"></i></div>
+  <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><span class="small muted">${left ? fmtT(left) + ' قدم تا هدف' : 'هدف امروز رسید 🎉'}</span><span class="row" style="gap:6px"><button class="btn sm" data-act="stAdd" data-v="500">+۵۰۰</button><button class="btn sm pri" data-act="stAdd" data-v="1000">+۱٬۰۰۰</button></span></div></div>`; };
+A.stAdd = el => { const h = hday(), was = (h.steps || 0) >= stepGoal(); h.steps = (h.steps || 0) + +el.dataset.v; save(); haptic(); if (!was && h.steps >= stepGoal()) { const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top); toast('آفرین! هدف قدم امروز رسید 👣'); } render(); };
+A.stEdit = () => openSheet(sheetHead('قدم‌های امروز') + `<p class="small muted" style="margin:-4px 0 12px">عدد قدم رو از برنامه‌ی Health یا ساعتت ببین و اینجا بنویس.</p>
+  <div class="fld"><label>قدم‌های امروز</label><input class="inp" id="f_st" inputmode="numeric" style="font-size:20px;font-weight:800" value="${fa(hday().steps || 0)}"></div>
+  <div class="fld"><label>هدف روزانه</label><input class="inp" id="f_sg" inputmode="numeric" value="${fa(stepGoal())}"></div>` + actions('stSave'));
+A.stSave = () => { const n = +unfa($('#f_st').value).replace(/\D/g, '') || 0, g = +unfa($('#f_sg').value).replace(/\D/g, '') || 8000; hday().steps = n; S.settings.stepGoal = Math.max(500, g); save(); closeSheet(); render(); };
+/* ---- needs attention: overdue tasks, bills due soon, birthdays this week ---- */
+function attnItems() { const t = today(), out = [];
+  S.tasks.filter(x => !x.done && x.date && x.date < t).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4).forEach(x => out.push({ i: '⏰', t: x.title, s: fa(diffD(t, x.date)) + ' روز عقب افتاده', b: `<button class="btn sm" data-act="atDone" data-id="${x.id}">انجام شد</button>` }));
+  (S.fin.bills || []).map(b => ({ b, s: billDue(b) })).filter(x => !x.s.paid && x.s.left <= 3).forEach(({ b, s }) => out.push({ i: '🧾', t: b.title + ' • ' + fmtT(b.amt), s: s.left <= 0 ? 'سررسید امروزه' : fa(s.left) + ' روز تا سررسید', b: `<button class="btn sm" data-act="payBill" data-id="${b.id}">پرداخت شد</button>` }));
+  (S.birthdays || []).map(b => ({ b, d: diffD(bdNext(b), t) })).filter(x => x.d <= 7).sort((a, b) => a.d - b.d).forEach(({ b, d }) => out.push({ i: '🎂', t: 'تولد ' + b.name, s: d === 0 ? 'امروزه!' : fa(d) + ' روز دیگه', b: '' }));
+  return out; }
+DC.attn = () => { const L = attnItems(); if (!L.length) return `<div class="card atcard ok"><h3>🔔 نیاز به توجه</h3><div class="small muted">همه‌چی مرتبه؛ کار عقب‌افتاده یا قبض نزدیکی نداری ✨</div></div>`;
+  return `<div class="card atcard"><h3>🔔 نیاز به توجه<span class="atn">${fa(L.length)}</span></h3>${L.map(x => `<div class="atr"><span class="ati">${x.i}</span><div><b>${esc(x.t)}</b><span>${x.s}</span></div>${x.b}</div>`).join('')}</div>`; };
+A.atDone = el => { const x = S.tasks.find(t => t.id === el.dataset.id); if (!x) return; x.done = true; x.doneAt = Date.now(); save(); haptic(); const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top); render(); };
 
 load(); upgradeState(); applyTheme();
 if (/[?&]qa\b/.test(location.search)) { S.onboarded = 1; S.tour = Object.fromEntries(Object.keys(TOURS).map(k => [k, 1])); }
