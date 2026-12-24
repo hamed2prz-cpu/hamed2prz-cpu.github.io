@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>پانتومیم 🎭 بازی گروهی</title>
+    <link rel="icon" href="icon-512.png" />
+    <link rel="apple-touch-icon" href="icon-512.png" />
+    <meta name="theme-color" content="#7b2ff7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Vazirmatn:wght@400;600;800&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-app {
+        --x-c1: #ff5a7a; --x-c2: #4f7cff; --x-c3: #20c08a; --x-c4: #ffb020; --x-c5: #a35cff;
+        --x-team: var(--x-c1);
+        font-family: "Vazirmatn", var(--sans);
+        position: relative; overflow: hidden; isolation: isolate;
+        border-radius: var(--r-xl); min-height: min(92vh, 860px);
+        padding: clamp(16px, 4vw, 36px); margin-block: 16px;
+        background: var(--fill-tertiary); color: var(--text-primary);
+      }
+      .x-app *, .x-app button, .x-app input { font-family: inherit; }
+      .x-blob { position: absolute; z-index: -1; width: 48vmax; height: 48vmax; border-radius: 50%; filter: blur(70px); opacity: .38; animation: x-float 18s ease-in-out infinite alternate; }
+      .x-blob:nth-child(1) { background: var(--x-c1); top: -20vmax; right: -14vmax; }
+      .x-blob:nth-child(2) { background: var(--x-c2); bottom: -22vmax; left: -16vmax; animation-delay: -6s; }
+      .x-blob:nth-child(3) { background: var(--x-c4); top: 30%; left: 30%; width: 30vmax; height: 30vmax; animation-delay: -11s; opacity: .25; }
+      @keyframes x-float { to { transform: translate(6vmax, 5vmax) scale(1.15); } }
+
+      .x-screen { display: none; max-width: 640px; margin-inline: auto; animation: x-in .45s var(--ease-out); }
+      .x-screen.is-on { display: block; }
+      @keyframes x-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+
+      .x-title { text-align: center; margin-bottom: 18px; }
+      .x-title .x-big { font-size: 64px; line-height: 1; display: inline-block; animation: x-bob 2.4s ease-in-out infinite; }
+      .x-title h1, .x-title h2 { font-size: clamp(30px, 7vw, 44px); font-weight: 800; margin: 8px 0 4px; line-height: 1.25;
+        color: light-dark(#6d28d9, #c9a8ff); }
+      .x-title p { color: var(--text-secondary); font-size: var(--size-prose); margin: 0; }
+      @keyframes x-bob { 50% { transform: translateY(-8px) rotate(-6deg); } }
+
+      .x-panel { background: var(--mat-regular); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur);
+        border: 1px solid var(--stroke-primary); border-radius: var(--r-l); padding: 16px; margin-bottom: 12px; box-shadow: var(--hark-shadow); }
+      .x-panel h3 { font-size: 16px; font-weight: 800; margin: 0 0 12px; display: flex; gap: 8px; align-items: center; }
+      .x-panel h3 span { font-size: 22px; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .x-seg { flex: 1 1 0; min-width: 52px; min-height: var(--tap); border-radius: var(--r-pill); border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on); color: var(--text-primary); font-size: 16px; font-weight: 600; cursor: pointer; transition: transform var(--dur-quick) var(--ease-out), background var(--dur-quick); }
+      .x-seg:active { transform: scale(.94); }
+      .x-seg.is-on { background: #7c3aed; border-color: transparent; color: #fff; box-shadow: 0 6px 18px #a35cff55; }
+      .x-names { display: grid; gap: 8px; margin-top: 12px; }
+      .x-name { display: flex; align-items: center; gap: 8px; border-radius: var(--r-m); padding: 4px 4px 4px 12px; background: var(--fill-primary-on); border: 2px solid var(--x-team); }
+      .x-name b { font-size: 26px; width: 40px; text-align: center; }
+      .x-name input { flex: 1; min-height: var(--tap); border: 0; background: none; color: var(--text-primary); font-size: 16px; font-weight: 600; outline: none; }
+      .x-step { display: flex; align-items: center; justify-content: center; gap: 18px; }
+      .x-step output { font-size: 34px; font-weight: 800; min-width: 60px; text-align: center; }
+      .x-round { width: 52px; height: 52px; border-radius: 50%; border: 0; font-size: 26px; font-weight: 800; cursor: pointer; color: #fff; background: var(--x-c2); box-shadow: 0 6px 16px #4f7cff55; }
+      .x-round:active { transform: scale(.9); }
+      .x-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+      .x-cat { min-height: 76px; border-radius: var(--r-m); border: 2px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary);
+        cursor: pointer; display: grid; place-items: center; gap: 2px; padding: 8px; font-size: 14px; font-weight: 600; transition: transform var(--dur-quick) var(--ease-out); opacity: .55; }
+      .x-cat i { font-style: normal; font-size: 30px; line-height: 1; }
+      .x-cat.is-on { opacity: 1; border-color: var(--x-h); background: color-mix(in srgb, var(--x-h) 18%, var(--fill-primary-on)); transform: translateY(-2px); }
+      .x-cat:active { transform: scale(.94); }
+      .x-toggles { display: grid; gap: 4px; }
+      .x-tog { display: flex; align-items: center; gap: 12px; min-height: 52px; cursor: pointer; font-size: 15px; font-weight: 600; }
+      .x-tog i { font-style: normal; font-size: 26px; width: 34px; text-align: center; }
+      .x-tog small { display: block; font-weight: 400; font-size: 12px; color: var(--text-secondary); }
+      .x-tog span { flex: 1; }
+      .x-tog input { appearance: none; width: 52px; height: 30px; border-radius: 30px; background: var(--stroke-primary); position: relative; cursor: pointer; transition: background var(--dur-quick); flex: none; }
+      .x-tog input::after { content: ""; position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px #0003; transition: transform .25s var(--ease-out); }
+      .x-tog input:checked { background: var(--x-c3); }
+      .x-tog input:checked::after { transform: translateX(-22px); }
+
+      .x-go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 64px; border: 0; border-radius: var(--r-pill); cursor: pointer;
+        font-size: 22px; font-weight: 800; color: #fff; background-color: #b5174f; background-image: linear-gradient(90deg, #c2185b, #6d28d9, #c2185b); box-shadow: 0 10px 30px #ff5a7a55; margin-top: 8px;
+        background-size: 200% 100%; animation: x-shine 4s linear infinite; transition: transform var(--dur-quick) var(--ease-out); }
+      .x-go:active { transform: scale(.96); }
+      .x-go.x-alt { background: var(--fill-primary-on); color: var(--text-primary); border: 1px solid var(--stroke-primary); box-shadow: none; animation: none; font-size: 18px; min-height: 56px; }
+      @keyframes x-shine { 50% { background-position: 100% 0; } }
+      .x-warn { color: var(--fill-system-red); text-align: center; min-height: 20px; font-size: 14px; margin: 8px 0 0; }
+
+      .x-pass { text-align: center; padding-top: 20px; }
+      .x-phone { font-size: 110px; line-height: 1; display: inline-block; animation: x-swing 1.6s ease-in-out infinite; }
+      @keyframes x-swing { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg) translateX(-10px); } }
+      .x-teamtag { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 6px; padding: 10px 22px; border-radius: var(--r-pill); background: var(--x-team); color: #fff; font-size: clamp(24px, 6vw, 34px); font-weight: 800; box-shadow: 0 10px 30px color-mix(in srgb, var(--x-team) 45%, transparent); }
+      .x-sub { color: var(--text-secondary); font-size: 16px; margin: 6px 0 18px; }
+      .x-mini { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0; }
+      .x-mini span { padding: 6px 12px; border-radius: var(--r-pill); background: var(--fill-primary-on); border: 2px solid var(--x-team); font-size: 14px; font-weight: 600; }
+
+      .x-card { perspective: 900px; margin: 24px auto; width: min(320px, 90%); aspect-ratio: 3/4; cursor: pointer; }
+      .x-card__in { position: relative; width: 100%; height: 100%; transition: transform .8s var(--ease-out); transform-style: preserve-3d; }
+      .x-card.is-flip .x-card__in { transform: rotateY(180deg); }
+      .x-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--r-l); display: grid; place-content: center; text-align: center; padding: 20px; gap: 10px; color: #fff; box-shadow: 0 20px 50px #0003; }
+      .x-face--back { background: repeating-linear-gradient(45deg, var(--x-c5) 0 18px, var(--x-c2) 18px 36px); font-size: 90px; }
+      .x-face--back small { font-size: 18px; font-weight: 800; }
+      .x-face--front { background: linear-gradient(160deg, var(--x-c4), var(--x-c1)); transform: rotateY(180deg); }
+      .x-face--front b { font-size: 90px; line-height: 1; }
+      .x-face--front strong { font-size: 26px; font-weight: 800; }
+      .x-face--front p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+      .x-count { display: grid; place-items: center; min-height: 60vh; font-size: 160px; font-weight: 800; color: var(--x-team); }
+      .x-count span { animation: x-pop .9s var(--ease-out); display: block; }
+      @keyframes x-pop { from { transform: scale(2.2); opacity: 0; } 40% { opacity: 1; } to { transform: scale(.9); } }
+
+      .x-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+      .x-chip { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--r-pill); background: var(--fill-primary-on); font-weight: 800; font-size: 15px; border: 2px solid var(--x-team); }
+      .x-icon { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); font-size: 20px; cursor: pointer; }
+      .x-ring { position: relative; width: 170px; height: 170px; margin: 6px auto; }
+      .x-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+      .x-ring circle { fill: none; stroke-width: 12; }
+      .x-ring .x-track { stroke: var(--stroke-primary); }
+      .x-ring .x-bar { stroke: var(--x-team); stroke-linecap: round; stroke-dasharray: 339.3; transition: stroke-dashoffset .1s linear, stroke .3s; }
+      .x-ring output { position: absolute; inset: 0; display: grid; place-items: center; font-size: 52px; font-weight: 800; }
+      .x-ring.is-low .x-bar { stroke: var(--fill-system-red); }
+      .x-ring.is-low output { color: var(--fill-system-red); animation: x-beat 1s infinite; }
+      @keyframes x-beat { 15% { transform: scale(1.15); } }
+      .x-word { position: relative; margin: 12px 0 16px; border-radius: var(--r-l); padding: 26px 18px; min-height: 180px; display: grid; place-content: center; text-align: center; gap: 8px;
+        background: var(--fill-primary-on); border: 3px solid var(--x-team); box-shadow: 0 14px 40px color-mix(in srgb, var(--x-team) 30%, transparent); }
+      .x-word.is-new { animation: x-slide .4s var(--ease-out); }
+      @keyframes x-slide { from { transform: translateX(-40px) rotate(-3deg); opacity: 0; } }
+      .x-word small { color: var(--text-secondary); font-size: 15px; font-weight: 600; }
+      .x-word strong { font-size: clamp(34px, 9vw, 52px); font-weight: 800; line-height: 1.3; }
+      .x-dbl { position: absolute; top: -14px; left: 16px; padding: 4px 12px; border-radius: var(--r-pill); background: var(--x-c4); color: #1d1d1f; font-weight: 800; font-size: 15px; animation: x-beat 1.2s infinite; }
+      .x-rule { text-align: center; font-size: 14px; font-weight: 600; color: var(--text-secondary); margin: 0 0 10px; }
+      .x-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .x-act { min-height: 96px; border: 0; border-radius: var(--r-l); cursor: pointer; color: #fff; font-size: 20px; font-weight: 800; display: grid; place-items: center; gap: 2px; transition: transform var(--dur-quick) var(--ease-out), opacity .2s; }
+      .x-act i { font-style: normal; font-size: 40px; line-height: 1; }
+      .x-act:active { transform: scale(.93); }
+      .x-act:disabled { opacity: .35; cursor: not-allowed; }
+      .x-act--ok { background: var(--x-c3); box-shadow: 0 10px 26px #20c08a55; }
+      .x-act--skip { background: var(--x-c4); color: #1d1d1f; box-shadow: 0 10px 26px #ffb02055; }
+      .x-flash { position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0; }
+      .x-flash.is-ok { animation: x-fl .5s; background: radial-gradient(circle, #20c08a66, transparent 70%); }
+      .x-flash.is-skip { animation: x-fl .5s; background: radial-gradient(circle, #ffb02055, transparent 70%); }
+      @keyframes x-fl { 30% { opacity: 1; } }
+      .x-pause { position: absolute; inset: 0; z-index: 20; display: none; place-content: center; text-align: center; gap: 14px; background: var(--mat-agent); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); padding: 24px; }
+      .x-pause.is-on { display: grid; }
+      .x-pause b { font-size: 80px; }
+
+      .x-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .x-list li button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; border-radius: var(--r-m); cursor: pointer; text-align: right;
+        border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); font-size: 17px; font-weight: 600; }
+      .x-list li button span { flex: 1; }
+      .x-list li button em { font-style: normal; font-weight: 800; }
+      .x-list li.is-skip button { opacity: .6; }
+      .x-list li.is-skip button span { text-decoration: line-through; }
+      .x-total { text-align: center; font-size: 22px; font-weight: 800; margin: 14px 0 4px; }
+      .x-total b { font-size: 56px; display: block; color: var(--x-team); line-height: 1.1; }
+      .x-hint { text-align: center; font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; }
+
+      .x-board { display: grid; gap: 10px; }
+      .x-bar-row { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-m); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); }
+      .x-bar-row b { font-size: 28px; text-align: center; }
+      .x-bar-row div { display: grid; gap: 6px; font-weight: 800; }
+      .x-bar-row div i { display: block; height: 12px; border-radius: 12px; background: var(--x-team); width: 0; transition: width 1.2s var(--ease-out); }
+      .x-bar-row strong { font-size: 30px; font-weight: 800; color: var(--x-team); }
+      .x-win { text-align: center; padding-top: 12px; }
+      .x-win .x-trophy { font-size: 120px; line-height: 1; display: inline-block; animation: x-bob 1.6s ease-in-out infinite; }
+      #x-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+      .x-stack { display: grid; gap: 10px; margin-top: 16px; }
+      .x-sound { position: absolute; top: 14px; left: 14px; z-index: 5; display: flex; gap: 6px; }
+      .x-sound .x-icon.is-off { opacity: .4; }
+      .x-app [hidden] { display: none !important; }
+      .x-cat span { text-align: center; line-height: 1.35; }
+      .x-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .x-mode { min-height: 128px; border-radius: var(--r-m); border: 2px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary); cursor: pointer;
+        display: grid; place-items: center; align-content: center; gap: 4px; padding: 12px; text-align: center; opacity: .6; transition: transform var(--dur-quick) var(--ease-out); }
+      .x-mode i { font-style: normal; font-size: 38px; line-height: 1; }
+      .x-mode strong { font-size: 16px; font-weight: 800; }
+      .x-mode small { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+      .x-mode.is-on { opacity: 1; border-color: #7c3aed; background: color-mix(in srgb, #a35cff 16%, var(--fill-primary-on)); transform: translateY(-2px); box-shadow: 0 6px 18px #a35cff33; }
+      .x-mode:active { transform: scale(.95); }
+      .x-quick { display: flex; gap: 8px; margin-bottom: 10px; }
+      .x-quick .x-seg { flex: 0 1 auto; padding-inline: 18px; font-size: 14px; }
+      .x-modetag { display: inline-block; padding: 4px 14px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); font-size: 14px; font-weight: 800; margin: 0 0 8px; }
+      .x-center { text-align: center; }
+      .x-act--no { background: var(--x-c1); box-shadow: 0 10px 26px #ff5a7a55; }
+      .x-list li button small { font-size: 13px; color: var(--text-secondary); font-weight: 400; display: block; }
+      .x-list li button em.x-pts { flex: none; padding: 6px 12px; border-radius: var(--r-pill); border: 2px solid var(--x-team); background: var(--fill-primary); color: var(--text-primary-on); font-size: 17px; white-space: nowrap; }
+      .x-diffs .x-seg { min-width: 30%; padding-inline: 8px; font-size: 14px; }
+      .x-steal-q { font-size: clamp(22px, 5vw, 28px); font-weight: 800; margin: 10px 0 4px; }
+      .x-range { width: 100%; min-height: var(--tap); margin-top: 8px; accent-color: #7c3aed; cursor: pointer; }
+      .x-wpick .x-seg { flex: 1 1 30%; min-width: 0; font-size: 14px; padding: 6px 8px; line-height: 1.4; min-height: 52px; }
+      .x-wp-note { margin: 10px 0 4px; }
+      .x-cat small { font-size: 12px; font-weight: 400; color: var(--text-secondary); }
+      .x-cat:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+      .x-tiers { display: grid; gap: 12px; margin-top: 8px; }
+      .x-tier { min-height: 92px; border: 0; border-radius: var(--r-l); cursor: pointer; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px;
+        font-size: 24px; font-weight: 800; text-align: right; transition: transform var(--dur-quick) var(--ease-out), opacity .2s; }
+      .x-tier span { display: grid; gap: 2px; }
+      .x-tier small { font-size: 13px; font-weight: 400; opacity: .95; }
+      .x-tier b { font-size: 26px; white-space: nowrap; }
+      .x-tier:active { transform: scale(.95); }
+      .x-tier:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+      .x-tier--0 { background: #0f7f58; box-shadow: 0 10px 26px #20c08a44; }
+      .x-tier--1 { background: #b45309; box-shadow: 0 10px 26px #ffb02044; }
+      .x-tier--2 { background: #c2185b; box-shadow: 0 10px 26px #ff5a7a44; }
+      .x-tpcat { text-align: center; font-size: 20px; font-weight: 800; margin: 4px 0 0; }
+      /* gold tier */
+      .x-tier--3, .x-word.is-gold, .x-list li.is-gold button {
+        color: #3b2a00; border: 2px solid #e2a915;
+        background: linear-gradient(115deg, #b7791f 0%, #f6d365 22%, #fff6d0 38%, #f6c544 52%, #c58a12 72%, #f9dc7a 88%, #b7791f 100%);
+        background-size: 300% 100%; animation: x-goldsh 2.6s ease-in-out infinite alternate; box-shadow: 0 10px 30px #e2a91566; }
+      @keyframes x-goldsh { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+      .x-tier--3 small { color: #5c4300; opacity: 1; }
+      .x-word.is-gold.is-new { animation: x-slide .4s var(--ease-out), x-goldsh 2.6s ease-in-out infinite alternate; }
+      .x-word.is-gold small, .x-list li.is-gold button small { color: #5c4300; }
+      .x-word.is-gold strong { font-size: clamp(24px, 6.5vw, 38px); }
+      .x-crown { position: absolute; top: -14px; right: 16px; padding: 4px 12px; border-radius: var(--r-pill); background: #3b2a00; color: #ffd966; font-weight: 800; font-size: 15px; }
+      .x-flash.is-gold { animation: x-fl .9s; background: radial-gradient(circle, #f6c54488, transparent 70%); }
+      .x-pen { text-align: center; margin: 0 0 10px; }
+      .x-pen span { display: inline-block; padding: 6px 14px; border-radius: var(--r-pill); border: 2px solid var(--fill-system-red); color: var(--fill-system-red);
+        background: color-mix(in srgb, var(--fill-system-red) 10%, var(--fill-primary-on)); font-weight: 800; font-size: 16px; }
+      .x-swap { margin-top: 12px; }
+      .x-list li button:disabled { cursor: default; color: var(--text-primary); }
+      /* home */
+      .x-home { text-align: center; padding-top: clamp(12px, 5vh, 48px); }
+      .x-logo { display: block; width: clamp(170px, 48vw, 250px); aspect-ratio: 1; margin: 0 auto 10px; border-radius: 28%;
+        box-shadow: 0 0 0 1px #ffffff22, 0 18px 50px #7b2ff766, 0 0 90px #ff5a7a44; animation: x-logo 3.2s ease-in-out infinite; }
+      @keyframes x-logo { 50% { transform: translateY(-12px) rotate(-2deg); } }
+      .x-home .x-go { max-width: 420px; margin: 22px auto 0; min-height: 72px; font-size: 24px; }
+      .x-homeicons { display: flex; justify-content: center; gap: 18px; margin-top: 22px; }
+      .x-homeicons button { display: grid; justify-items: center; gap: 4px; background: none; border: 0; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; }
+      .x-homeicons .x-icon { width: 54px; height: 54px; font-size: 24px; display: grid; place-items: center; }
+      .x-homeicons button.is-off .x-icon { opacity: .45; }
+      .x-app:has(#sc-home.is-on) .x-sound { display: none; }
+      .x-rules { position: absolute; inset: 0; z-index: 20; display: none; place-content: center; padding: 24px; background: var(--mat-agent); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); }
+      .x-rules.is-on { display: grid; }
+      .x-rules .x-panel { max-width: 480px; }
+      .x-rules ul { margin: 0 0 8px; padding-inline-start: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.7; }
+      /* wizard */
+      .x-prog { position: relative; display: flex; justify-content: space-between; margin: 8px 4px 22px; }
+      .x-prog::before { content: ""; position: absolute; inset-inline: 22px; top: 21px; height: 4px; border-radius: 4px; background: var(--stroke-primary); }
+      .x-prog i { position: absolute; inset-inline-start: 22px; top: 21px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, #c2185b, #7c3aed); transition: width .4s var(--ease-out); font-style: normal; }
+      .x-prog button { position: relative; width: var(--tap); height: var(--tap); border-radius: 50%; border: 2px solid var(--stroke-primary); background: var(--fill-primary-on); font-size: 20px; cursor: pointer; opacity: .6; transition: transform var(--dur-quick) var(--ease-out); }
+      .x-prog button.is-done { opacity: 1; border-color: #7c3aed; }
+      .x-prog button.is-on { opacity: 1; border-color: transparent; background: #7c3aed; transform: scale(1.15); box-shadow: 0 6px 18px #a35cff66; }
+      .x-wstep { display: none; }
+      .x-wstep.is-on { display: block; animation: x-sfwd .4s var(--ease-out); }
+      .x-wstep.is-on.x-rev { animation-name: x-sback; }
+      @keyframes x-sfwd { from { opacity: 0; transform: translateX(-48px); } }
+      @keyframes x-sback { from { opacity: 0; transform: translateX(48px); } }
+      .x-wstep > h2 { text-align: center; font-size: clamp(24px, 6vw, 32px); font-weight: 800; margin: 0 0 14px; color: light-dark(#6d28d9, #c9a8ff); }
+      .x-modes--big .x-mode { min-height: 220px; gap: 10px; }
+      .x-modes--big .x-mode i { font-size: 64px; }
+      .x-modes--big .x-mode strong { font-size: 20px; }
+      .x-modes--big .x-mode small { font-size: 13px; }
+      .x-wnav { display: flex; gap: 10px; margin-top: 14px; }
+      .x-wnav .x-go { margin-top: 0; flex: 1; }
+      .x-wnav .x-go.x-alt { flex: 0 0 34%; }
+      .x-summary { display: grid; gap: 0; margin: 0; }
+      .x-summary div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--stroke-secondary); font-size: 15px; }
+      .x-summary div:last-child { border-bottom: 0; }
+      .x-summary dt { color: var(--text-secondary); font-weight: 600; }
+      .x-summary dd { margin: 0; font-weight: 800; text-align: left; }
+      @media (prefers-reduced-motion: reduce) { .x-app *, .x-blob { animation: none !important; transition: none !important; } }
+    </style>
+    <style id="polish">
+      /* 1) aurora background */
+      body {
+        --text-primary: #fff; --text-secondary: #e4d8ff; --stroke-primary: rgba(255,255,255,.3); --stroke-secondary: rgba(255,255,255,.16);
+        --fill-tertiary: rgba(255,255,255,.1); --fill-primary-on: rgba(255,255,255,.1);
+        min-height: 100vh; color: #fff;
+        background-color: #1a0533;
+        background-image:
+          radial-gradient(40% 50% at 15% 20%, #7b2ff7aa, transparent 70%),
+          radial-gradient(35% 45% at 85% 15%, #f107a399, transparent 70%),
+          radial-gradient(40% 50% at 80% 85%, #ff8a0080, transparent 70%),
+          radial-gradient(45% 50% at 20% 85%, #00c2b880, transparent 70%);
+        background-size: 200% 200%; background-attachment: fixed;
+        animation: x-aurora 20s ease-in-out infinite alternate;
+      }
+      @keyframes x-aurora { 0% { background-position: 0% 0%; } 50% { background-position: 100% 50%; } 100% { background-position: 30% 100%; } }
+      body::before {
+        content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none; filter: blur(18px); opacity: .55;
+        background:
+          radial-gradient(circle at 10% 30%, #ffffff40 0 40px, transparent 42px),
+          radial-gradient(circle at 70% 20%, #f107a355 0 60px, transparent 62px),
+          radial-gradient(circle at 40% 75%, #00c2b855 0 50px, transparent 52px),
+          radial-gradient(circle at 88% 65%, #ff8a0055 0 70px, transparent 72px),
+          radial-gradient(circle at 25% 55%, #7b2ff766 0 34px, transparent 36px),
+          radial-gradient(circle at 60% 90%, #ffffff30 0 28px, transparent 30px);
+        animation: x-bokeh 28s ease-in-out infinite alternate;
+      }
+      @keyframes x-bokeh { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(3%,-4%,0) scale(1.08); } }
+      .x-app { background: rgba(255,255,255,.06); color: #fff; }
+      .x-name input, .x-app input { color: #fff; }
+
+      /* 4) glass panels */
+      .x-panel, .x-board > *, .x-rule, .x-summary {
+        background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        border: 1px solid rgba(255,255,255,.25); box-shadow: 0 20px 50px rgba(10,0,30,.45);
+      }
+
+      /* 2) candy buttons */
+      .x-go, .x-seg, .x-act {
+        position: relative; overflow: hidden; border-radius: 18px; border: 0; color: #fff; font-weight: 800;
+        background: linear-gradient(180deg, #b25cff, #7b2ff7);
+        box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 10px 26px #7b2ff777;
+        transition: transform .12s var(--ease-out), box-shadow .12s var(--ease-out);
+      }
+      .x-go.x-alt { background: linear-gradient(180deg, #ff5cc4, #f107a3); box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 10px 26px #f107a377; }
+      .x-act--ok { background: linear-gradient(180deg, #3fe0c6, #00a99f); box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 10px 26px #00c2b877; }
+      .x-seg { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.1)); box-shadow: 0 5px 0 rgba(0,0,0,.3); }
+      .x-seg.is-on { background: linear-gradient(180deg, #ffb347, #ff8a00); box-shadow: 0 5px 0 rgba(0,0,0,.35), 0 0 0 3px #fff, 0 0 22px #ff8a00aa; }
+      .x-go::after, .x-seg::after, .x-act::after {
+        content: ""; position: absolute; inset: 2px 6px auto; height: 45%; border-radius: 14px 14px 40% 40%; pointer-events: none;
+        background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+      }
+      .x-go:active, .x-seg:active, .x-act:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.35), 0 4px 12px rgba(0,0,0,.25); }
+
+      /* 3) app-icon tiles */
+      .x-cat, .x-mode {
+        border: 1px solid rgba(255,255,255,.22); border-radius: 20px; color: #fff;
+        background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+        box-shadow: 0 10px 28px rgba(10,0,30,.35);
+      }
+      .x-cat i, .x-mode i {
+        --g: linear-gradient(135deg, #7b2ff7, #f107a3);
+        position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px;
+        font-size: 30px; background: var(--g); box-shadow: 0 8px 16px rgba(0,0,0,.35), inset 0 -3px 0 rgba(0,0,0,.18); overflow: hidden;
+      }
+      .x-modes--big .x-mode i { width: 92px; height: 92px; border-radius: 26px; font-size: 54px; }
+      .x-cat i::after, .x-mode i::after {
+        content: ""; position: absolute; inset: 0 0 50%; pointer-events: none;
+        background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0));
+      }
+      .x-cat:nth-child(10n+1) i, .x-mode:nth-child(10n+1) i { --g: linear-gradient(135deg, #7b2ff7, #f107a3); }
+      .x-cat:nth-child(10n+2) i, .x-mode:nth-child(10n+2) i { --g: linear-gradient(135deg, #ff8a00, #ff2e63); }
+      .x-cat:nth-child(10n+3) i, .x-mode:nth-child(10n+3) i { --g: linear-gradient(135deg, #00c2b8, #0072ff); }
+      .x-cat:nth-child(10n+4) i, .x-mode:nth-child(10n+4) i { --g: linear-gradient(135deg, #f7d000, #ff6a00); }
+      .x-cat:nth-child(10n+5) i, .x-mode:nth-child(10n+5) i { --g: linear-gradient(135deg, #00e676, #00a2ff); }
+      .x-cat:nth-child(10n+6) i, .x-mode:nth-child(10n+6) i { --g: linear-gradient(135deg, #ff4ecd, #7b2ff7); }
+      .x-cat:nth-child(10n+7) i, .x-mode:nth-child(10n+7) i { --g: linear-gradient(135deg, #ff5f6d, #ffc371); }
+      .x-cat:nth-child(10n+8) i, .x-mode:nth-child(10n+8) i { --g: linear-gradient(135deg, #43e97b, #38f9d7); }
+      .x-cat:nth-child(10n+9) i, .x-mode:nth-child(10n+9) i { --g: linear-gradient(135deg, #4facfe, #a35cff); }
+      .x-cat:nth-child(10n+10) i, .x-mode:nth-child(10n+10) i { --g: linear-gradient(135deg, #f093fb, #f5576c); }
+      .x-cat.is-on, .x-mode.is-on {
+        background: rgba(255,255,255,.2); border-color: transparent; transform: translateY(-3px);
+        box-shadow: 0 0 0 3px #fff, 0 0 26px #f107a3aa, 0 14px 30px rgba(10,0,30,.4);
+      }
+      .x-cat small, .x-mode small { color: #e4d8ff; }
+
+      /* gold shimmer */
+      .x-tier--3, .x-word.is-gold, .x-list li.is-gold button, .x-tog:has(#o-gold) i {
+        background-image: linear-gradient(110deg, #b8860b 0%, #ffd34e 25%, #fff6c8 40%, #ffd34e 55%, #c99400 80%, #ffe27a 100%);
+        background-size: 300% 100%; animation: x-goldsh 2.6s ease-in-out infinite alternate;
+      }
+      .x-tog:has(#o-gold) i { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; font-style: normal; box-shadow: 0 0 18px #ffd34e88; }
+
+      /* 5) team avatars */
+      .x-name b, .x-board > * > b:first-child {
+        display: inline-grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%;
+        background: radial-gradient(circle at 30% 25%, #ffffffaa, transparent 45%), linear-gradient(135deg, var(--x-team, #7b2ff7), #1a0533);
+        box-shadow: 0 0 0 3px #fff, 0 0 18px color-mix(in srgb, var(--x-team, #7b2ff7) 70%, transparent); font-size: 24px;
+      }
+      .x-name { background: rgba(255,255,255,.1); }
+      .x-teamtag { box-shadow: 0 0 0 3px #fff, 0 10px 30px color-mix(in srgb, var(--x-team) 60%, transparent); }
+
+      /* solid fallbacks under gradients, for contrast */
+      .x-app { background-color: rgba(26,5,51,.82); }
+      .x-panel, .x-summary { background-color: rgba(40,12,78,.85); }
+      .x-go { background-color: #6a1fd6; }
+      .x-go.x-alt { background-color: #b80680; }
+      .x-act--ok { background-color: #00857d; }
+      .x-seg { background-color: #3a1670; }
+      .x-seg.is-on { background-color: #b35c00; }
+      .x-cat, .x-mode { background-color: rgba(40,12,78,.72); }
+      .x-title h1, .x-title h2 { color: #d9c2ff; }
+      .x-icon { background-color: #3a1670; color: #fff; }
+
+      @media (prefers-reduced-motion: reduce) {
+        body, body::before, .x-tier--3, .x-word.is-gold, .x-list li.is-gold button, .x-tog:has(#o-gold) i { animation: none !important; }
+        .x-go, .x-seg, .x-act { transition: none; }
+      }
+    </style>
+  <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="پانتومیم">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</head>
+  <body>
+    <div class="page" id="top">
+      <main class="main">
+        <div class="x-app" id="app">
+          <div class="x-blob"></div><div class="x-blob"></div><div class="x-blob"></div>
+          <div class="x-sound">
+            <button class="x-icon" id="tg-music" type="button" aria-label="موسیقی">🎵</button>
+            <button class="x-icon" id="tg-sfx" type="button" aria-label="صداها">🔊</button>
+          </div>
+
+          <!-- home -->
+          <section class="x-screen x-home is-on" id="sc-home" aria-label="خانه">
+            <img class="x-logo" src="icon-512.png" alt="لوگوی بازی پانتومیم" width="250" height="250" />
+            <div class="x-title">
+              <h1>پانتومیم</h1>
+              <p>بدون حرف، فقط با اشاره!</p>
+            </div>
+            <button class="x-go" type="button" id="btn-home">شروع بازی 🎬</button>
+            <div class="x-homeicons">
+              <button type="button" id="home-rules"><span class="x-icon">📜</span>قوانین</button>
+              <button type="button" id="home-sound" aria-pressed="true"><span class="x-icon" id="home-sound-ico">🔊</span>صدا</button>
+            </div>
+          </section>
+
+          <!-- setup wizard -->
+          <section class="x-screen" id="sc-setup" aria-label="تنظیمات بازی">
+            <nav class="x-prog" id="w-prog" aria-label="مراحل تنظیم">
+              <i id="w-bar"></i>
+              <button type="button" data-go="0" aria-label="حالت بازی">🎮</button>
+              <button type="button" data-go="1" aria-label="تنظیمات حالت">⚙️</button>
+              <button type="button" data-go="2" aria-label="تیم‌ها">👥</button>
+              <button type="button" data-go="3" aria-label="دسته‌بندی‌ها">🗂️</button>
+              <button type="button" data-go="4" aria-label="خلاصه">🚀</button>
+            </nav>
+            <div class="x-wstep is-on">
+            <h2>انتخاب حالت بازی</h2>
+            <div class="x-modes x-modes--big" id="opt-mode"></div>
+            </div>
+            <div class="x-wstep">
+            <h2>تنظیمات حالت</h2>
+            <div class="x-panel" id="classic-opts">
+              <h3><span>🃏</span> کلمه چطور انتخاب شود؟</h3>
+              <div class="x-row x-wpick" id="opt-wpick"></div>
+              <p class="x-hint x-wp-note" id="wpick-note"></p>
+              <div class="x-toggles">
+                <label class="x-tog" id="tog-once"><i>🔒</i><span>هر دسته فقط یک بار برای هر تیم<small>یک تیم نمی‌تواند یک دسته را دو نوبت پشت سر هم انتخاب کند</small></span><input type="checkbox" id="o-once" /></label>
+                <label class="x-tog"><i>🦹</i><span>امتیاز دزدی<small>اگر تیم نتواند، تیم بعدی ۱۰ ثانیه فرصت دزدی دارد</small></span><input type="checkbox" id="o-steal" checked /></label>
+              </div>
+            </div>
+            <div class="x-panel">
+              <h3><span>🔁</span> تعداد دورها</h3>
+              <div class="x-step">
+                <button class="x-round" type="button" id="r-plus" aria-label="بیشتر">+</button>
+                <output id="r-val">۵</output>
+                <button class="x-round" type="button" id="r-minus" aria-label="کمتر">−</button>
+              </div>
+              <input class="x-range" type="range" id="r-range" min="1" max="20" step="1" value="5" aria-label="تعداد دورها" />
+            </div>
+            <div class="x-panel">
+              <h3><span>⏱️</span> زمان هر نوبت (ثانیه)</h3>
+              <div class="x-row" id="opt-time"></div>
+            </div>
+            <div class="x-panel" id="panel-skips">
+              <h3><span>⏭️</span> رد کردن در هر نوبت</h3>
+              <div class="x-row" id="opt-skips"></div>
+              <p class="x-hint x-wp-note">هر رد ۱ امتیاز از همان نوبت کم می‌کند. در حالت نوبتی کلمه با یکی از همان دسته و همان سختی عوض می‌شود.</p>
+            </div>
+            <div class="x-panel x-toggles">
+              <label class="x-tog"><i>🎴</i><span>کارت شانس<small>گاهی قبل از نوبت یک کارت غافلگیری می‌آید</small></span><input type="checkbox" id="o-chance" checked /></label>
+              <label class="x-tog"><i>⭐</i><span>کلمه‌های دو امتیازی<small>بعضی کلمه‌ها ×۲ امتیاز دارند</small></span><input type="checkbox" id="o-dbl" checked /></label>
+              <label class="x-tog"><i>🎵</i><span>موسیقی پس‌زمینه</span><input type="checkbox" id="o-music" checked /></label>
+              <label class="x-tog"><i>🔊</i><span>جلوه‌های صوتی</span><input type="checkbox" id="o-sfx" checked /></label>
+            </div>
+            </div>
+            <div class="x-wstep">
+            <h2>تیم‌ها</h2>
+            <div class="x-panel">
+              <h3><span>👥</span> تعداد تیم‌ها</h3>
+              <div class="x-row" id="opt-teams"></div>
+              <div class="x-names" id="team-names"></div>
+            </div>
+            </div>
+            <div class="x-wstep">
+            <h2>دسته‌بندی‌ها</h2>
+            <div class="x-panel">
+              <h3><span>🗂️</span> دسته‌بندی‌ها</h3>
+              <div class="x-quick">
+                <button class="x-seg" type="button" id="cats-all">✔️ همه</button>
+                <button class="x-seg" type="button" id="cats-none">✖️ هیچ‌کدام</button>
+              </div>
+              <div class="x-cats" id="opt-cats"></div>
+            </div>
+            <div class="x-panel" id="panel-diff">
+              <h3><span>🎯</span> سختی کلمه‌ها</h3>
+              <div class="x-row x-diffs" id="opt-diff"></div>
+              <div class="x-toggles">
+                <label class="x-tog"><i>👑</i><span>شامل موضوع طلایی<small>ضرب‌المثل‌های بلند و مفهوم‌های خیلی سخت، ۲۰ امتیاز (فقط حالت نوبتی)</small></span><input type="checkbox" id="o-gold" checked /></label>
+              </div>
+            </div>
+            </div>
+            <div class="x-wstep">
+            <h2>آماده‌اید؟</h2>
+            <div class="x-panel"><dl class="x-summary" id="w-sum"></dl></div>
+            <button class="x-go" type="button" id="btn-start">بزن بریم! 🚀</button>
+            </div>
+            <p class="x-warn" id="setup-warn" role="alert"></p>
+            <div class="x-wnav">
+              <button class="x-go x-alt" type="button" id="w-back">→ قبلی</button>
+              <button class="x-go" type="button" id="w-next">بعدی ←</button>
+            </div>
+          </section>
+
+          <div class="x-rules" id="rules" role="dialog" aria-label="قوانین بازی">
+            <div class="x-panel">
+              <h3><span>📜</span> قوانین بازی</h3>
+              <ul>
+                <li>بازیکن کلمه را بدون حرف زدن، فقط با اشاره و حرکت بدن نشان می‌دهد.</li>
+                <li>هم‌تیمی‌ها باید قبل از تمام شدن وقت کلمه را حدس بزنند.</li>
+                <li>⚡ حالت سرعتی: هرچه بیشتر کلمه در زمان نوبت. 🔄 حالت نوبتی: هر نوبت یک کلمه.</li>
+                <li>هر رد کردن ۱ امتیاز کم می‌کند. کارت شانس و کلمه‌های ×۲ و 👑 طلایی هیجان را بیشتر می‌کنند.</li>
+                <li>بعد از آخرین دور، تیمی که امتیاز بیشتری دارد برنده است.</li>
+              </ul>
+              <button class="x-go" type="button" id="rules-close">👍 فهمیدم</button>
+            </div>
+          </div>
+
+          <!-- pass the phone -->
+          <section class="x-screen x-pass" id="sc-pass" aria-label="دست به دست">
+            <p class="x-modetag" id="pass-mode"></p>
+            <p class="x-sub" id="pass-round"></p>
+            <span class="x-phone">📱</span>
+            <p class="x-sub">گوشی را بده به</p>
+            <div class="x-teamtag" id="pass-team"></div>
+            <p class="x-sub">یک نفر بازی می‌کند، بقیه‌ی تیم حدس می‌زنند. 🤫</p>
+            <div class="x-mini" id="pass-scores"></div>
+            <button class="x-go" type="button" id="btn-ready">▶️ آماده‌ایم!</button>
+          </section>
+
+          <!-- chance card -->
+          <section class="x-screen" id="sc-card" aria-label="کارت شانس">
+            <div class="x-title"><h2>کارت شانس!</h2><p>روی کارت بزن تا برگردد</p></div>
+            <div class="x-card" id="card" role="button" tabindex="0" aria-label="برگرداندن کارت">
+              <div class="x-card__in">
+                <div class="x-face x-face--back">🎴<small>؟</small></div>
+                <div class="x-face x-face--front"><b id="card-e"></b><strong id="card-t"></strong><p id="card-d"></p></div>
+              </div>
+            </div>
+            <button class="x-go" type="button" id="btn-card" hidden>👍 فهمیدم، بزن بریم</button>
+          </section>
+
+          <!-- pick a word (classic) -->
+          <section class="x-screen" id="sc-pick" aria-label="انتخاب کلمه">
+            <div class="x-title"><span class="x-big">🤔</span><h2>یک کلمه انتخاب کن</h2><p>فقط بازیکن نگاه کند! 🙈 امتیازها در این دور برای همه‌ی تیم‌ها یکسان است.</p></div>
+            <ul class="x-list" id="pick-list"></ul>
+          </section>
+
+          <!-- team picks category + difficulty (classic, team sub-mode) -->
+          <section class="x-screen" id="sc-tpick" aria-label="انتخاب با تیم">
+            <p class="x-center"><span class="x-modetag">انتخاب با تیم 🎯</span></p>
+            <div class="x-center"><div class="x-teamtag" id="tp-team"></div></div>
+            <div id="tp-step-cat">
+              <div class="x-title"><h2>یک دسته انتخاب کنید</h2><p>تیم با هم تصمیم بگیرد 🤝</p></div>
+              <div class="x-cats" id="tp-cats"></div>
+            </div>
+            <div id="tp-step-diff" hidden>
+              <div class="x-title"><h2>چقدر سخت؟</h2></div>
+              <p class="x-tpcat" id="tp-cat"></p>
+              <div class="x-tiers" id="tp-tiers"></div>
+              <button class="x-go x-alt" type="button" id="tp-back">↩️ دسته‌ی دیگر</button>
+              <p class="x-hint">بعد از انتخاب، فقط بازیکن به صفحه نگاه کند! 🙈</p>
+            </div>
+            <div id="tp-empty" hidden>
+              <div class="x-title"><span class="x-big">📭</span><h2>کلمه‌ها تمام شد!</h2><p>همه‌ی کلمه‌های دسته‌های انتخاب‌شده بازی شده‌اند.</p></div>
+              <button class="x-go" type="button" id="tp-end">🏁 پایان بازی</button>
+            </div>
+          </section>
+
+          <!-- 3-2-1 -->
+          <section class="x-screen" id="sc-count" aria-label="شمارش معکوس"><div class="x-count" id="count"></div></section>
+
+          <!-- turn -->
+          <section class="x-screen" id="sc-turn" aria-label="نوبت بازی">
+            <div class="x-top">
+              <span class="x-chip" id="turn-team"></span>
+              <span class="x-chip" id="turn-score"></span>
+              <button class="x-icon" type="button" id="btn-pause" aria-label="توقف">⏸️</button>
+            </div>
+            <p class="x-center"><span class="x-modetag" id="turn-mode"></span></p>
+            <div class="x-ring" id="ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="x-track" cx="60" cy="60" r="54" /><circle class="x-bar" id="ring-bar" cx="60" cy="60" r="54" /></svg>
+              <output id="ring-num" aria-live="off"></output>
+            </div>
+            <div class="x-word" id="word">
+              <span class="x-crown" id="word-gold" hidden>👑 موضوع طلایی</span>
+              <span class="x-dbl" id="word-dbl" hidden>⭐ ×۲</span>
+              <small id="word-cat"></small>
+              <strong id="word-text"></strong>
+            </div>
+            <p class="x-pen" id="turn-pen" aria-live="polite" hidden><span></span></p>
+            <p class="x-rule" id="turn-rule"></p>
+            <div class="x-acts">
+              <button class="x-act x-act--ok" type="button" id="btn-ok"><i>✅</i><span id="ok-lbl">درست</span></button>
+              <button class="x-act x-act--skip" type="button" id="btn-skip"><i id="skip-ico">⏭️</i><span id="skip-lbl">رد</span></button>
+            </div>
+            <button class="x-go x-alt x-swap" type="button" id="btn-swap" hidden>⏭️ رد کن (−۱)</button>
+          </section>
+
+          <!-- steal chance (classic) -->
+          <section class="x-screen x-pass" id="sc-steal" aria-label="فرصت دزدی">
+            <p class="x-modetag" id="steal-mode"></p>
+            <div class="x-title"><span class="x-big">🦹</span><h2>فرصت دزدی!</h2><p id="steal-pts"></p></div>
+            <div class="x-teamtag" id="steal-team"></div>
+            <p class="x-steal-q" id="steal-q"></p>
+            <div class="x-ring" id="ring2">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="x-track" cx="60" cy="60" r="54" /><circle class="x-bar" id="ring2-bar" cx="60" cy="60" r="54" /></svg>
+              <output id="ring2-num" aria-live="off"></output>
+            </div>
+            <div class="x-acts">
+              <button class="x-act x-act--ok" type="button" id="steal-yes"><i>✅</i>بله، حدس زدند</button>
+              <button class="x-act x-act--no" type="button" id="steal-no"><i>❌</i>نه</button>
+            </div>
+          </section>
+
+          <!-- summary -->
+          <section class="x-screen" id="sc-sum" aria-label="خلاصه‌ی نوبت">
+            <div class="x-title"><span class="x-big" id="sum-ico">⏰</span><h2 id="sum-title">وقت تمام شد!</h2><p id="sum-team"></p></div>
+            <div class="x-total"><b id="sum-pts"></b>امتیاز این نوبت</div>
+            <p class="x-pen" id="sum-pen" hidden><span></span></p>
+            <p class="x-hint">اشتباه شد؟ روی هر ردیف بزن تا درست ↔ نادرست عوض شود.</p>
+            <ul class="x-list" id="sum-list"></ul>
+            <button class="x-go" type="button" id="btn-sum">✔️ ثبت و ادامه</button>
+          </section>
+
+          <!-- scoreboard -->
+          <section class="x-screen" id="sc-board" aria-label="جدول امتیاز">
+            <div class="x-title"><span class="x-big">📊</span><h2 id="board-title"></h2><p>جدول امتیازها</p></div>
+            <div class="x-board" id="board"></div>
+            <button class="x-go" type="button" id="btn-board">⏩ دور بعد</button>
+          </section>
+
+          <!-- winner -->
+          <section class="x-screen x-win" id="sc-win" aria-label="برنده">
+            <span class="x-trophy">🏆</span>
+            <div class="x-title"><h2 id="win-title"></h2><p id="win-sub"></p></div>
+            <div class="x-board" id="win-board"></div>
+            <div class="x-stack">
+              <button class="x-go" type="button" id="btn-again">🔄 دوباره با همین تیم‌ها</button>
+              <button class="x-go x-alt" type="button" id="btn-new">⚙️ تنظیمات جدید</button>
+            </div>
+          </section>
+
+          <div class="x-pause" id="pause">
+            <b>⏸️</b><strong>بازی متوقف شد</strong>
+            <button class="x-go" type="button" id="btn-resume">▶️ ادامه</button>
+            <button class="x-go x-alt" type="button" id="btn-quit">🏠 خروج از بازی</button>
+          </div>
+        </div>
+      </main>
+      <footer class="foot">
+        <p>بازی پانتومیم گروهی، روی یک گوشی. صدا و موسیقی با خود مرورگر ساخته می‌شود.</p>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <div class="x-flash" id="flash"></div>
+    <canvas id="x-confetti" hidden></canvas>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var FA = "۰۱۲۳۴۵۶۷۸۹";
+        var fa = function (s) { return String(s).replace(/\d/g, function (d) { return FA[d]; }).replace(/-/g, "−"); };
+        var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+        var mk = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+        /* words: easy (2) | medium (4) | hard (6) | gold (20) */
+        var CATS = [
+          { id: "animal", n: "جانوران", e: "🐾", h: "#ff8a3d", w: "فیل،میمون،خرگوش،مرغ،اسب،گربه،سگ،مار،ماهی|کانگورو،زرافه،پنگوئن،تمساح،جغد،طاووس،لاک‌پشت،عقاب،خفاش،شترمرغ|آفتاب‌پرست،اختاپوس،اسب آبی،کرم ابریشم،دارکوب،عروس دریایی،پلاتیپوس،مورچه‌خوار،اسب دریایی،ماهی بادکنکی،سمور آبی،کرم شب‌تاب،طوطی‌ای که حرف زدن یاد گرفته|فیلی که از موش می‌ترسد،ماهی آزاد که خلاف جریان رودخانه بالا می‌رود،مهاجرت پرستوها،نظریه‌ی تکامل داروین،پنگوئنی که می‌خواهد پرواز کند" },
+          { id: "food", n: "غذا و خوراکی", e: "🍕", h: "#ff5a7a", w: "پیتزا،بستنی،هندوانه،چای داغ،پاپ‌کورن،آدامس،ماکارونی،سوپ داغ،موز|قورمه‌سبزی،آش رشته،فلافل،پشمک،دانه کردن انار،ته‌دیگ،سوشی،لواشک،حلیم،کباب|فسنجان،کله‌پاچه،شله‌زرد،باقلوا،کشک بادمجان،دیزی و گوشت‌کوبیده،فالوده‌ی شیرازی،ترشی لیته،آب‌دوغ‌خیار،نان سنگک داغ|آشپزی که وسط مسابقه تلویزیونی دستور غذا را فراموش کرده،آش کشک خاله‌ات است بخوری پاته نخوری پاته،نذری پختن در دیگ بزرگ،رژیم گرفتن جلوی سفره‌ی عید،سوفله‌ای که در فر پف کرد و خوابید" },
+          { id: "object", n: "اشیا و وسایل", e: "🔧", h: "#ffb020", w: "موبایل،چتر،قیچی،عینک،آینه،بادکنک،مسواک،کلید|جاروبرقی،اتو،سشوار،دوربین،یخچال،چکش،منگنه،قلک،دمپایی ابری،سماور|میکروسکوپ،قطب‌نما،چرخ خیاطی،تلسکوپ،ساعت شنی،آباژور،چوب‌پنبه‌باز،کیسه‌ی آب گرم،فرفره،ساعت کوکی،آچار فرانسه|ماشین زمان،چاپگر سه‌بعدی،ساعت آفتابی،دستگاه دروغ‌سنج،اسطرلاب" },
+          { id: "city", n: "شهرها", e: "🏙️", h: "#00b3c7", w: "تهران،اصفهان،پاریس،نیویورک،مشهد،ونیز،شیراز،لندن|تبریز،یزد،رم،دبی،توکیو،استانبول،هالیوود،مکه،لاس‌وگاس|کاشان،رشت،سیدنی،ریو دو ژانیرو،آمستردام،قزوین،همدان،ماسوله،کیش،پراگ،کیوتو،ونکوور|بارسلونا،بوئنوس آیرس،سن‌پترزبورگ،تیمبوکتو،اولان‌باتور" },
+          { id: "country", n: "کشورها", e: "🌍", h: "#4f7cff", w: "ژاپن،مصر،برزیل،هند،ایتالیا،چین،آمریکا،ایران|فرانسه،روسیه،مکزیک،اسپانیا،ترکیه،یونان،هلند،استرالیا،کانادا|سوئیس،آرژانتین،کره جنوبی،نروژ،اسکاتلند،جامائیکا،ایسلند،نپال،مغولستان،ماداگاسکار،پرو،فنلاند،نیوزیلند|قرقیزستان،لیختن‌اشتاین،پاپوآ گینه‌ی نو،بورکینافاسو،ترینیداد و توباگو" },
+          { id: "proverb", n: "ضرب‌المثل‌ها", e: "📜", h: "#b0825a", w: "شتر دیدی ندیدی،یک دست صدا ندارد،آب از سرش گذشته،دیوار موش دارد موش هم گوش دارد،با یک گل بهار نمی‌شود،از این گوش می‌گیرد از آن گوش در می‌کند،آب در هاون کوبیدن|کار از محکم‌کاری عیب نمی‌کند،ماهی را هر وقت از آب بگیری تازه است،کوه به کوه نمی‌رسد آدم به آدم می‌رسد،جوجه را آخر پاییز می‌شمارند،آش نخورده و دهان سوخته،کاسه‌ی داغ‌تر از آش،زیره به کرمان بردن،مار گزیده از ریسمان سیاه و سفید می‌ترسد|سنگ بزرگ علامت نزدن است،یک سوزن به خودت بزن یک جوالدوز به مردم،دست بالای دست بسیار است،هر که بامش بیش برفش بیشتر،تا تنور داغه نون رو بچسبون،سیلی نقد به از حلوای نسیه،خر بیار و باقالی بار کن،دود از کنده بلند می‌شود،شاه می‌بخشد شیخعلی‌خان نمی‌بخشد،هر کسی را بهر کاری ساختند|کاسه‌ای زیر نیم‌کاسه است،خواستم ابروشو درست کنم زدم چشمشم کور کردم،نه سیخ بسوزد نه کباب،خربزه می‌خوری پای لرزش هم بنشین،به مرگ بگیری تا به تب راضی شود" },
+          { id: "abstract", n: "مفاهیم انتزاعی", e: "💭", h: "#a35cff", w: "عشق،ترس،امید،رویا،تنهایی،خجالت،دوستی،شجاعت|حسادت،آزادی،زمان،صلح،غرور،صبر،شانس،اعتماد،بی‌حوصلگی|عدالت،سرنوشت،وجدان،فداکاری،پشیمانی،نوستالژی،بی‌عدالتی،اعتماد به نفس،تعارف،اهمال‌کاری،رودربایستی|اثر پروانه‌ای،دیپلماسی،تورم اقتصادی،هوش مصنوعی،جاذبه‌ی زمین،کاغذبازی اداری" },
+          { id: "job", n: "شغل‌ها", e: "💼", h: "#3d8bff", w: "دکتر،معلم،آشپز،پلیس،خلبان،آتش‌نشان،نانوا،راننده تاکسی|آرایشگر،دندانپزشک،عکاس،خیاط،فضانورد،داور فوتبال،گارسون،شعبده‌باز،برنامه‌نویس،زنبوردار|جراح،باستان‌شناس،رهبر ارکستر،بندباز سیرک،قاضی،مترجم همزمان،مجری هواشناسی،کارگردان سینما،مجسمه‌ساز،نگهبان شبی که خوابش برده،بدلکار سینما|دیپلمات،کارگزار بورس،طراح بازی‌های رایانه‌ای،خوشنویس،کارشناس خنثی‌سازی بمب" },
+          { id: "movie", n: "فیلم و سریال", e: "🎬", h: "#c04cff", w: "تایتانیک،شیرشاه،هری پاتر،علاءالدین،سفید برفی،کلاه قرمزی،شرک،پینوکیو|پایتخت،جومونگ،دزدان دریایی کارائیب،ارباب حلقه‌ها،ماتریکس،عصر یخبندان،جنگ ستارگان،پارک ژوراسیک،مارمولک|جدایی نادر از سیمین،پدرخوانده،قهوه تلخ،مختارنامه،بازی مرکب،اوشین،اینسپشن،اجاره‌نشین‌ها،بچه‌های آسمان،شهرزاد،بازگشت به آینده،فارست گامپ|سکوت بره‌ها،میان ستاره‌ای،طعم گیلاس،شوالیه‌ی تاریکی،ارباب حلقه‌ها: بازگشت پادشاه" },
+          { id: "hero", n: "شخصیت‌های کارتونی و قهرمانان", e: "🦸", h: "#e0457b", w: "سوپرمن،مرد عنکبوتی،بتمن،باب اسفنجی،تام و جری،میکی ماوس،السا،هالک|مرد آهنی،زورو،رابین هود،شرلوک هلمز،پلنگ صورتی،پت و مت،رستم،ملانصرالدین،دورا،کاپیتان سوباسا|زبل‌خان،گوریل انگوری،هاچ زنبور عسل،سیمرغ،دیو سفید،کاوه‌ی آهنگر،آرش کمانگیر،دن کیشوت،گالیور در سرزمین لی‌لی‌پوت‌ها|سیندرلا وقتی ساعت دوازده زنگ می‌زند،فرهاد کوه‌کن،لیلی و مجنون،رستم و سهراب،حسنی که حمام نمی‌رفت" },
+          { id: "sport", n: "ورزش", e: "⚽", h: "#20c08a", w: "فوتبال،شنا،بسکتبال،والیبال،بوکس،دوچرخه‌سواری،دویدن،کشتی|اسکی،ژیمناستیک،وزنه‌برداری،تکواندو،پینگ‌پنگ،بولینگ،کوهنوردی،گلف،موج‌سواری،تیراندازی با کمان|شمشیربازی،پرش با نیزه،چوگان،زورخانه،قایقرانی،کرلینگ،شنای موزون،چتربازی،سنگ‌نوردی،پرتاب چکش،اسکیت نمایشی،پنالتی از دست رفته در دقیقه‌ی آخر|پنج‌گانه‌ی مدرن،گل با ضربه‌ی قیچی برگردان در وقت اضافه،کبدی،پرش اسکی،ماراتن زیر باران" },
+          { id: "music", n: "موسیقی و سازها", e: "🎵", h: "#ff6fb5", w: "گیتار،پیانو،طبل،ویولن،میکروفون،سوت زدن،فلوت،دف|تار،سنتور،ترومپت،ساکسیفون،کنسرت،آکاردئون،بیت‌باکس،تنبک،سنج،چنگ|کمانچه،سه‌تار،زیلوفون،نی‌انبان،قره‌نی،اپرا،گروه کر،کنترباس،ترومبون،آهنگی که در سرت گیر کرده|سمفونی پنجم بتهوون،رهبر ارکستری که چوبش را گم کرده،ردیف موسیقی ایرانی،دستگاه شور،خواننده‌ی اپرایی که با صدایش لیوان را می‌شکند" },
+          { id: "home", n: "زندگی روزمره و خانواده", e: "🏠", h: "#f59e0b", w: "نوزاد،دوش گرفتن،تلویزیون دیدن،خواب ماندن،زنگ در،ظرف شستن،مادربزرگ،پختن کیک|خانه‌تکانی،دعوا سر کنترل تلویزیون،خرید از سوپرمارکت،تکالیف مدرسه،قهر کردن،مهمان سرزده،عوض کردن پوشک،قطع شدن وای‌فای،پهن کردن رخت،بازی با نوه|جابه‌جایی اثاثیه،قبض برق،تعارف کردن دم در،پارک دوبله جلوی خانه،قایم کردن کادوی تولد،رفتن برق وسط فیلم،جلسه‌ی اولیا و مربیان،شستن فرش در حیاط|قسط وام مسکن،اسباب‌کشی در روز بارانی،مادری که هم آشپزی می‌کند هم تلفن حرف می‌زند هم بچه می‌خواباند،تقسیم ارث بین فامیل،جلسه‌ی خانوادگی برای انتخاب مقصد سفر" },
+          { id: "funny", n: "موقعیت‌های خنده‌دار", e: "😂", h: "#eab308", w: "سر خوردن روی پوست موز،پا گذاشتن روی لگو،فرار از دست زنبور،خوردن به در شیشه‌ای،چرت زدن سر کلاس،عطسه‌ی خیلی بلند،سوختن زبان با چای،خوردن فلفل تند|گیر کردن در آسانسور،گم کردن ماشین در پارکینگ،یادت رفتن اسم کسی،جا ماندن از اتوبوس،پاره شدن شلوار،گیر کردن سر لای نرده،زنگ گوشی سر جلسه،پیدا کردن مو در غذا،رقصیدن وقتی کسی نگاه می‌کند،سلفی با میمون|رفتن اشتباهی سر کلاس دیگر،دست تکان دادن برای غریبه،فضانوردی که کلید خانه را در ماه جا گذاشته،جراحی که وسط عمل عطسه‌اش می‌گیرد،عروسی که تور لباسش به در گیر کرده،ماهیگیری که چکمه صید کرده،دزدی که وسط دزدی خوابش برده،راننده‌ای که در باک را پیدا نمی‌کند|پیشخدمتی که کیک عروسی از دستش می‌افتد،گربه‌ای که روی کیبورد خوابیده و ایمیل را برای مدیر فرستاده،شعبده‌بازی که خرگوشش از کلاه فرار کرده،مسافری که در فرودگاه چمدان یک نفر دیگر را برداشته،عروسی که بار اول بله را گفته" },
+          { id: "emotion", n: "احساسات و حالت‌ها", e: "😃", h: "#fb7185", w: "خوشحال،ناراحت،عصبانی،ترسیده،خواب‌آلود،هیجان‌زده،گرسنه،خجالتی|متعجب،نگران،حوصله‌سررفته،مغرور،دلتنگ،گیج،مشکوک،حسود،چندشم شد،ناامید|پشیمان،بی‌قرار،دودل،آرامش بعد از طوفان،ذوق‌زده ولی خجالتی،عذاب وجدان،دلشوره‌ی قبل از امتحان،غرور زخمی،حس دژاوو|همدلی،حس ششم،حسرت فرصت از دست رفته،افسردگی پاییزی،خودشیفتگی" },
+          { id: "action", n: "کارها و فعالیت‌ها", e: "🏃", h: "#06b6d4", w: "خوابیدن،گریه کردن،خندیدن،رقصیدن،دست دادن،سلفی گرفتن،عطسه کردن،جارو کردن|رانندگی،ماهیگیری،چمدان بستن،باد کردن بادکنک،طناب‌بازی،خمیازه کشیدن،سکسکه کردن،بستن بند کفش،باز کردن کادو،گشتن دنبال کلید|چانه زدن،نخ کردن سوزن،پنهان کردن خمیازه سر جلسه،تعمیر لوله‌ای که فواره می‌زند،بستن چمدانی که جا ندارد،بیدار کردن کسی که بیدار نمی‌شود،گرفتن مگس با چاپستیک،پوشیدن شلوار جین تنگ|مذاکره برای آزادی گروگان،باز کردن بسته‌بندی پلاستیکی محکم با دندان،سوار کردن کمد از روی دفترچه‌ی راهنما،آموزش رانندگی به مادربزرگ،مدیتیشن وسط ترافیک" },
+          { id: "vehicle", n: "وسایل نقلیه", e: "🚗", h: "#64748b", w: "دوچرخه،اتوبوس،هواپیما،قطار،قایق،موتور،ماشین،تاکسی|هلیکوپتر،آمبولانس،کشتی،اسکیت‌برد،تراکتور،مترو،موشک،زیردریایی،بالن،ترن هوایی|کالسکه،چتر نجات،تله‌کابین،جت‌اسکی،درشکه،کشتی بادبانی،سورتمه‌ی سگ‌کش،کاروان شتر،جرثقیل،اسکوتر برقی|شاتل فضایی،هاورکرافت،قطار مغناطیسی،کشتی یخ‌شکن،زپلین" },
+          { id: "nature", n: "طبیعت و آب‌وهوا", e: "🌳", h: "#22c55e", w: "باران،برف،خورشید،رنگین‌کمان،رعد و برق،آبشار،باد،ماه|طوفان،مه،برگ‌ریزان پاییز،کویر،غار،جنگل،زلزله،آتش‌فشان،گردباد،تگرگ|سونامی،خورشیدگرفتگی،بهمن،سراب،شفق قطبی،جزر و مد،فتوسنتز،ریزگرد،شهاب‌سنگ،چرخه‌ی آب|گرمایش جهانی،سوراخ لایه‌ی ازن،انفجار بزرگ،سیاه‌چاله،زنجیره‌ی غذایی" },
+          { id: "holiday", n: "جشن‌ها و مناسبت‌ها", e: "🎉", h: "#ef4444", w: "نوروز،یلدا،چهارشنبه‌سوری،تولد،عروسی،هالووین،عیدی گرفتن،کریسمس|سیزده‌به‌در،هفت‌سین،سال تحویل،فارغ‌التحصیلی،روز مادر،روز پدر،روز معلم،خواستگاری،دید و بازدید عید|حنابندان،سفره‌ی عقد،جشن سده،مهرگان،گره زدن سبزه،قاشق‌زنی،فال حافظ شب یلدا،جشن تیرگان،پاتختی،حاجی فیروز|مراسم افتتاحیه‌ی المپیک،جشن شکرگزاری،کارناوال ریو،جشنواره‌ی گوجه‌پرانی در اسپانیا،سال نوی چینی" },
+          { id: "place", n: "مکان‌ها و بناهای معروف", e: "🏛️", h: "#7a8cff", w: "برج میلاد،تخت جمشید،برج ایفل،اهرام مصر،مجسمه‌ی آزادی،دیوار چین،برج کج پیزا،میدان آزادی|میدان نقش جهان،سی‌وسه‌پل،کولوسئوم،تاج محل،حافظیه،کاخ گلستان،پل طبیعت،اپرای سیدنی،ابوالهول|بیستون،استون‌هنج،ارگ بم،ماچوپیچو،قلعه‌ی الموت،چغازنبیل،کاخ ورسای،مجسمه‌ی مسیح در ریو،جزیره‌ی ایستر،شهر سوخته|ساگرادا فامیلیا،انگکور وات،پترا،کاخ کرملین،آکروپولیس،تخت سلیمان" }
+        ];
+        var MODES = { speed: { e: "⚡", n: "حالت سرعتی", d: "هرچه بیشتر کلمه در زمان نوبت" }, classic: { e: "🔄", n: "حالت نوبتی", d: "هر نوبت فقط یک کلمه؛ قبل از تمام شدن وقت حدس بزنید" } };
+        var modeLabel = function (m) { return MODES[m].n + " " + MODES[m].e; };
+        var DLAB = ["😊 آسان", "😎 متوسط", "🔥 سخت", "👑 طلایی"];
+        var PTS = [2, 4, 6, 20];
+        var GOLD = 3;
+        var TIERS = [0, 1, 2];
+        var DIFFS = [["easy", "😊 آسان"], ["mid", "😎 متوسط"], ["hard", "🔥 سخت"], ["mix", "🎲 ترکیبی"]];
+        /* tier weights per difficulty setting */
+        var TW = { easy: [1, 0, 0], mid: [0, 1, 0], hard: [0, 0, 1], mix: [1, 1, 1] };
+        var WPICK = [["random", "🎲 تصادفی"], ["pick3", "🃏 انتخاب از بین ۳ کلمه"], ["team", "🎯 انتخاب با تیم"]];
+        var WNOTE = { random: "هر نوبت یک کلمه‌ی تصادفی؛ امتیازها در هر دور برای همه یکسان است. گاهی کلمه‌ی طلایی 👑 می‌آید.", pick3: "بازیکن از بین سه کلمه یکی را انتخاب می‌کند؛ امتیازها در هر دور برای همه یکسان است. حدود یک دور از چهار دور، یکی از سه کلمه طلایی 👑 است.", team: "هر تیم در نوبتش اول دسته و بعد سختی را انتخاب می‌کند: آسان ۲، متوسط ۴، سخت ۶ و طلایی 👑 ۲۰ امتیاز. هیچ کلمه‌ای تکرار نمی‌شود." };
+        var TEAMS = [["تیم شیرها", "🦁", "#ff5a7a"], ["تیم عقاب‌ها", "🦅", "#4f7cff"], ["تیم پلنگ‌ها", "🐆", "#20c08a"], ["تیم دلفین‌ها", "🐬", "#ffb020"]];
+        var CARDS = [
+          { e: "💎", t: "امتیاز دو برابر", d: "همه‌ی امتیازهای این نوبت دو برابر حساب می‌شود!", mult: 2 },
+          { e: "⏰", t: "وقت اضافه", d: "۱۵ ثانیه به زمان این نوبت اضافه شد.", time: 15 },
+          { e: "🐢", t: "وقت کم", d: "۱۰ ثانیه از زمان این نوبت کم شد. سریع باش!", time: -10 },
+          { e: "🚫", t: "بدون رد", d: "در این نوبت هیچ کلمه‌ای را نمی‌توانی رد کنی.", noskip: true },
+          { e: "🔄", t: "رد اضافه", d: "دو بار رد کردن اضافه داری.", skips: 2 },
+          { e: "🎁", t: "هدیه", d: "یک امتیاز رایگان برای تیم شما!", gift: 1 },
+          { e: "🦹", t: "دزد امتیاز", d: "یک امتیاز از تیم اول جدول برای شما!", steal: true },
+          { e: "🙈", t: "یک دستی", d: "این نوبت فقط با یک دست بازی کن! دست دیگر پشت کمر.", rule: "✋ فقط با یک دست!" },
+          { e: "🗿", t: "بدون صورت", d: "این نوبت حالت صورتت نباید عوض شود. فقط بدن!", rule: "🗿 صورت بی‌حالت!" }
+        ];
+
+        /* settings */
+        var S = { n: 2, names: TEAMS.map(function (t) { return t[0]; }), rounds: 5, time: 60, cats: CATS.map(function (c) { return c.id; }), diff: "mix", skips: 3, chance: true, dbl: true, music: true, sfx: true, mode: "speed", pick: true, wordpick: "pick3", once: false, steal: true, gold: true, v: 5 };
+        try { var saved = JSON.parse(localStorage.getItem("x-panto") || "null"); if (saved) for (var k in saved) if (k in S) S[k] = saved[k]; } catch (e) {}
+        var sv = (saved && saved.v) || 0;
+        if (sv < 2) S.cats = CATS.map(function (c) { return c.id; });
+        if (sv < 3 || !TW[S.diff]) S.diff = "mix";
+        if (sv < 4) S.wordpick = S.pick === false ? "random" : "pick3";
+        if (!WNOTE[S.wordpick]) S.wordpick = "pick3";
+        S.rounds = Math.min(20, Math.max(1, parseInt(S.rounds, 10) || 5));
+        S.v = 5;
+        S.cats = S.cats.filter(function (id) { return CATS.some(function (c) { return c.id === id; }); });
+        if (!MODES[S.mode]) S.mode = "speed";
+        var save = function () { try { localStorage.setItem("x-panto", JSON.stringify(S)); } catch (e) {} };
+
+        /* ---------- audio ---------- */
+        var A = { ctx: null, master: null, mus: null, fx: null, timer: null, next: 0, step: 0, fast: false };
+        function audio() {
+          if (A.ctx) { if (A.ctx.state === "suspended") A.ctx.resume(); return A.ctx; }
+          var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+          A.ctx = new C(); A.master = A.ctx.createGain(); A.master.gain.value = 0.8; A.master.connect(A.ctx.destination);
+          A.mus = A.ctx.createGain(); A.mus.gain.value = 0.16; A.mus.connect(A.master);
+          A.fx = A.ctx.createGain(); A.fx.gain.value = 0.5; A.fx.connect(A.master);
+          return A.ctx;
+        }
+        function tone(f, t, dur, type, vol, dest, f2) {
+          var c = A.ctx, o = c.createOscillator(), g = c.createGain();
+          o.type = type || "sine"; o.frequency.setValueAtTime(f, t);
+          if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.3, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g); g.connect(dest || A.fx); o.start(t); o.stop(t + dur + 0.05);
+        }
+        var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
+        var PROG = [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]];
+        var MEL = [0, 2, 1, 3, 2, 1, 3, 2];
+        function musicTick() {
+          var c = A.ctx; if (!c) return;
+          var spb = 60 / (A.fast ? 150 : 108) / 2;
+          while (A.next < c.currentTime + 0.12) {
+            var bar = Math.floor(A.step / 8) % 4, s = A.step % 8, ch = PROG[bar], t = A.next;
+            tone(hz(ch[MEL[s]] + 12), t, spb * 0.9, "triangle", 0.22, A.mus);
+            if (s % 2 === 0) tone(hz(ch[0] - 24), t, spb * 1.8, "sine", 0.5, A.mus);
+            if (s === 0 || s === 4) tone(hz(ch[2]), t, spb * 3.5, "sine", 0.12, A.mus);
+            if (s % 2 === 1) tone(5000, t, 0.03, "square", 0.025, A.mus);
+            A.next += spb; A.step++;
+          }
+        }
+        function musicOn() {
+          if (!S.music || !audio() || A.timer) return;
+          A.next = A.ctx.currentTime + 0.05; A.timer = setInterval(musicTick, 25);
+        }
+        function musicOff() { if (A.timer) { clearInterval(A.timer); A.timer = null; } }
+        function sfx(name) {
+          if (!S.sfx || !audio()) return;
+          var t = A.ctx.currentTime;
+          if (name === "click") tone(700, t, 0.06, "square", 0.08);
+          else if (name === "ok") { [72, 76, 79, 84].forEach(function (m, i) { tone(hz(m), t + i * 0.07, 0.22, "triangle", 0.35); }); }
+          else if (name === "skip") tone(500, t, 0.3, "sawtooth", 0.15, null, 160);
+          else if (name === "tick") tone(1200, t, 0.06, "sine", 0.3);
+          else if (name === "beep") tone(hz(72), t, 0.18, "square", 0.15);
+          else if (name === "go") tone(hz(84), t, 0.4, "square", 0.18);
+          else if (name === "buzz") { tone(160, t, 0.7, "sawtooth", 0.3, null, 90); tone(163, t, 0.7, "square", 0.12, null, 92); }
+          else if (name === "card") { for (var i = 0; i < 8; i++) tone(hz(76 + i * 2), t + i * 0.045, 0.25, "sine", 0.18); }
+          else if (name === "gold") {
+            [67, 72, 76, 79, 84, 88].forEach(function (m, k) { tone(hz(m), t + k * 0.09, k === 5 ? 1.1 : 0.2, "square", 0.1); tone(hz(m + 12), t + k * 0.09, k === 5 ? 1.1 : 0.25, "triangle", 0.2); });
+            tone(hz(48), t + 0.45, 1.0, "sawtooth", 0.08);
+            for (var j = 0; j < 10; j++) tone(hz(96 + (j % 3) * 3), t + 0.6 + j * 0.05, 0.3, "sine", 0.07);
+          }
+          else if (name === "win") { [60, 64, 67, 72, 67, 72, 76, 79, 84].forEach(function (m, i) { tone(hz(m), t + i * 0.12, i === 8 ? 0.9 : 0.2, "triangle", 0.35); tone(hz(m - 12), t + i * 0.12, 0.2, "square", 0.06); }); }
+        }
+        function soundIcons() {
+          $("tg-music").classList.toggle("is-off", !S.music); $("tg-sfx").classList.toggle("is-off", !S.sfx);
+          $("tg-music").setAttribute("aria-pressed", S.music); $("tg-sfx").setAttribute("aria-pressed", S.sfx);
+          $("o-music").checked = S.music; $("o-sfx").checked = S.sfx;
+          if ($("home-sound") && typeof homeSound === "function") homeSound();
+        }
+        function setMusic(v) { S.music = v; save(); soundIcons(); if (v) musicOn(); else musicOff(); }
+        function setSfx(v) { S.sfx = v; save(); soundIcons(); }
+        $("tg-music").onclick = function () { audio(); setMusic(!S.music); };
+        $("tg-sfx").onclick = function () { audio(); setSfx(!S.sfx); sfx("click"); };
+        $("o-music").onchange = function () { audio(); setMusic(this.checked); };
+        $("o-sfx").onchange = function () { audio(); setSfx(this.checked); };
+        document.addEventListener("pointerdown", function () { audio(); musicOn(); }, { once: true });
+
+        /* ---------- screens ---------- */
+        var cur = "sc-home";
+        function show(id) {
+          $(cur).classList.remove("is-on"); cur = id; $(id).classList.add("is-on");
+          var app = $("app"); if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ behavior: "smooth" });
+        }
+
+        /* ---------- setup UI ---------- */
+        function seg(box, opts, getv, setv, after) {
+          var host = $(box); host.textContent = "";
+          opts.forEach(function (o) {
+            var b = mk("button", "x-seg", o[1]); b.type = "button";
+            if (o[0] === getv()) b.classList.add("is-on");
+            b.onclick = function () { sfx("click"); setv(o[0]); save(); seg(box, opts, getv, setv, after); if (after) after(); };
+            host.appendChild(b);
+          });
+        }
+        function drawNames() {
+          var host = $("team-names"); host.textContent = "";
+          for (var i = 0; i < S.n; i++) (function (i) {
+            var row = mk("label", "x-name"); row.style.setProperty("--x-team", TEAMS[i][2]);
+            row.appendChild(mk("b", "", TEAMS[i][1]));
+            var inp = mk("input"); inp.value = S.names[i] || TEAMS[i][0]; inp.maxLength = 20; inp.setAttribute("aria-label", "نام تیم " + fa(i + 1));
+            inp.oninput = function () { S.names[i] = inp.value; save(); };
+            row.appendChild(inp); host.appendChild(row);
+          })(i);
+        }
+        function drawCats() {
+          var host = $("opt-cats"); host.textContent = "";
+          CATS.forEach(function (c) {
+            var b = mk("button", "x-cat"); b.type = "button"; b.style.setProperty("--x-h", c.h);
+            var on = S.cats.indexOf(c.id) >= 0; if (on) b.classList.add("is-on"); b.setAttribute("aria-pressed", on);
+            b.appendChild(mk("i", "", c.e)); b.appendChild(mk("span", "", c.n));
+            b.onclick = function () { sfx("click"); var k = S.cats.indexOf(c.id); if (k >= 0) S.cats.splice(k, 1); else S.cats.push(c.id); save(); drawCats(); };
+            host.appendChild(b);
+          });
+        }
+        function drawMode() {
+          var host = $("opt-mode"); host.textContent = "";
+          Object.keys(MODES).forEach(function (m) {
+            var b = mk("button", "x-mode"); b.type = "button";
+            var on = S.mode === m; if (on) b.classList.add("is-on"); b.setAttribute("aria-pressed", on);
+            b.appendChild(mk("i", "", MODES[m].e)); b.appendChild(mk("strong", "", MODES[m].n)); b.appendChild(mk("small", "", MODES[m].d));
+            b.onclick = function () { sfx("click"); S.mode = m; save(); drawMode(); };
+            host.appendChild(b);
+          });
+          var classic = S.mode === "classic";
+          $("classic-opts").hidden = !classic;
+          classicUi();
+        }
+        function classicUi() {
+          var teamPick = S.mode === "classic" && S.wordpick === "team";
+          $("wpick-note").textContent = WNOTE[S.wordpick];
+          $("tog-once").hidden = !teamPick; $("opt-diff").hidden = teamPick;
+        }
+        $("o-gold").onchange = function () { S.gold = this.checked; save(); };
+        $("o-once").onchange = function () { S.once = this.checked; save(); };
+        $("o-steal").onchange = function () { S.steal = this.checked; save(); };
+        $("cats-all").onclick = function () { sfx("click"); S.cats = CATS.map(function (c) { return c.id; }); save(); drawCats(); };
+        $("cats-none").onclick = function () { sfx("click"); S.cats = []; save(); drawCats(); };
+        function drawSetup() {
+          seg("opt-wpick", WPICK, function () { return S.wordpick; }, function (v) { S.wordpick = v; }, classicUi);
+          drawMode(); $("o-once").checked = S.once; $("o-steal").checked = S.steal;
+          seg("opt-teams", [[2, "۲ تیم"], [3, "۳ تیم"], [4, "۴ تیم"]], function () { return S.n; }, function (v) { S.n = v; }, drawNames);
+          drawNames();
+          setRounds(S.rounds);
+          seg("opt-time", [30, 45, 60, 90, 120].map(function (v) { return [v, fa(v)]; }), function () { return S.time; }, function (v) { S.time = v; });
+          drawCats();
+          seg("opt-diff", DIFFS, function () { return S.diff; }, function (v) { S.diff = v; });
+          seg("opt-skips", [[0, "۰"], [1, "۱"], [2, "۲"], [3, "۳"], [99, "∞"]], function () { return S.skips; }, function (v) { S.skips = v; });
+          $("o-chance").checked = S.chance; $("o-dbl").checked = S.dbl; $("o-gold").checked = S.gold; soundIcons();
+        }
+        function setRounds(v) {
+          S.rounds = Math.min(20, Math.max(1, v)); save();
+          $("r-val").textContent = fa(S.rounds); $("r-range").value = S.rounds;
+          $("r-range").setAttribute("aria-valuetext", fa(S.rounds) + " دور");
+        }
+        $("r-plus").onclick = function () { sfx("click"); setRounds(S.rounds + 1); };
+        $("r-minus").onclick = function () { sfx("click"); setRounds(S.rounds - 1); };
+        $("r-range").oninput = function () { setRounds(parseInt(this.value, 10) || 5); };
+        $("r-range").onchange = function () { sfx("click"); };
+        $("o-chance").onchange = function () { S.chance = this.checked; save(); };
+        $("o-dbl").onchange = function () { S.dbl = this.checked; save(); };
+
+        /* ---------- home + setup wizard ---------- */
+        var W = 0, WSTEPS = document.querySelectorAll("#sc-setup .x-wstep"), WDOTS = document.querySelectorAll("#w-prog button");
+        var lbl = function (list, v) { var o = list.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ""; };
+        function drawSummary() {
+          var host = $("w-sum"); host.textContent = "";
+          var rows = [["حالت", MODES[S.mode].e + " " + MODES[S.mode].n]];
+          if (S.mode === "classic") rows.push(["انتخاب کلمه", lbl(WPICK, S.wordpick)]);
+          rows.push(["زمان هر نوبت", fa(S.time) + " ثانیه"], ["تعداد دورها", fa(S.rounds) + " دور"], ["رد در هر نوبت", S.skips === 99 ? "نامحدود" : fa(S.skips)]);
+          rows.push(["تیم‌ها", G_names().join("، ")]);
+          rows.push(["دسته‌بندی‌ها", S.cats.length === CATS.length ? "همه (" + fa(S.cats.length) + ")" : fa(S.cats.length) + " دسته"]);
+          if (!(S.mode === "classic" && S.wordpick === "team")) rows.push(["سختی", lbl(DIFFS, S.diff)]);
+          rows.forEach(function (r) { var d = mk("div"); d.appendChild(mk("dt", "", r[0])); d.appendChild(mk("dd", "", r[1])); host.appendChild(d); });
+        }
+        function G_names() { var a = []; for (var i = 0; i < S.n; i++) a.push(TEAMS[i][1] + " " + ((S.names[i] || "").trim() || TEAMS[i][0])); return a; }
+        function wGo(k) {
+          var rev = k < W; W = Math.max(0, Math.min(WSTEPS.length - 1, k));
+          WSTEPS.forEach(function (s, i) { s.classList.remove("is-on", "x-rev"); if (i === W) { void s.offsetWidth; s.classList.add("is-on"); if (rev) s.classList.add("x-rev"); } });
+          WDOTS.forEach(function (d, i) { d.classList.toggle("is-on", i === W); d.classList.toggle("is-done", i < W); if (i === W) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+          $("w-bar").style.width = "calc((100% - 44px) * " + W / (WSTEPS.length - 1) + ")";
+          $("w-next").hidden = W === WSTEPS.length - 1;
+          $("w-back").textContent = W === 0 ? "→ خانه" : "→ قبلی";
+          if (W !== 3) $("setup-warn").textContent = "";
+          if (W === WSTEPS.length - 1) drawSummary();
+          var app = $("app"); if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ behavior: "smooth" });
+        }
+        function catsOk() { if (S.cats.length) return true; $("setup-warn").textContent = "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; sfx("skip"); return false; }
+        $("w-next").onclick = function () { sfx("click"); if (W === 3 && !catsOk()) return; wGo(W + 1); };
+        $("w-back").onclick = function () { sfx("click"); if (W === 0) show("sc-home"); else wGo(W - 1); };
+        WDOTS.forEach(function (d, i) { d.onclick = function () { sfx("click"); if (i > 3 && !catsOk()) { wGo(3); return; } wGo(i); }; });
+        $("btn-home").onclick = function () { audio(); sfx("click"); drawSetup(); show("sc-setup"); wGo(W); };
+        $("home-rules").onclick = function () { sfx("click"); $("rules").classList.add("is-on"); $("rules-close").focus(); };
+        $("rules-close").onclick = function () { sfx("click"); $("rules").classList.remove("is-on"); $("home-rules").focus(); };
+        function homeSound() { var on = S.music || S.sfx; $("home-sound").classList.toggle("is-off", !on); $("home-sound").setAttribute("aria-pressed", on); $("home-sound-ico").textContent = on ? "🔊" : "🔇"; }
+        $("home-sound").onclick = function () { audio(); var on = !(S.music || S.sfx); setSfx(on); setMusic(on); if (on) sfx("click"); };
+
+        /* ---------- game ---------- */
+        var G, T;
+        function buildPools() {
+          var pools = [[], [], [], []];
+          CATS.forEach(function (c) {
+            if (S.cats.indexOf(c.id) < 0) return;
+            c.w.split("|").forEach(function (grp, d) { grp.split("،").forEach(function (w) { pools[d].push({ w: w, c: c, d: d }); }); });
+          });
+          return pools.map(shuffle);
+        }
+        /* weighted tier pick; avoids tiers in `not` while others remain */
+        function pickTier(not) {
+          var w = TW[S.diff] || TW.mix, ok = TIERS.filter(function (d) { return w[d] > 0 && G.pools[d].length && not.indexOf(d) < 0; });
+          if (!ok.length) ok = TIERS.filter(function (d) { return w[d] > 0 && G.pools[d].length; });
+          var sum = ok.reduce(function (s, d) { return s + w[d]; }, 0), r = Math.random() * sum;
+          for (var i = 0; i < ok.length; i++) { r -= w[ok[i]]; if (r < 0) return ok[i]; }
+          return ok[ok.length - 1];
+        }
+        var specPts = function (s) { return PTS[s.d] * (s.dbl ? 2 : 1); };
+        /* one point set per round, shared by every team (classic mode) */
+        function teamPick() { return classic() && S.wordpick === "team"; }
+        /* team sub-mode: per category, per tier, words left (never repeated) */
+        function buildCT() {
+          var m = {};
+          CATS.forEach(function (c) { if (S.cats.indexOf(c.id) >= 0) m[c.id] = c.w.split("|").map(function (g) { return shuffle(g.split("،")); }); });
+          return m;
+        }
+        function catLeft(id) { return G.ct[id].reduce(function (s, a, d) { return s + (d === GOLD && !S.gold ? 0 : a.length); }, 0); }
+        function makeSet() {
+          if (teamPick()) { G.set = []; return; }
+          var n = S.wordpick === "pick3" ? 3 : 1, set, sig;
+          for (var k = 0; k < 15; k++) {
+            var tiers = [];
+            for (var i = 0; i < n; i++) tiers.push(pickTier(tiers));
+            set = tiers.map(function (d) { return { d: d, dbl: S.dbl && Math.random() < 0.15 }; });
+            /* gold: ~1 in 4 rounds one of the 3 options; small chance in random; same for every team this round */
+            if (S.gold && G.pools[GOLD].length && Math.random() < (n === 3 ? 0.25 : 0.1)) set[Math.floor(Math.random() * n)] = { d: GOLD, dbl: S.dbl && Math.random() < 0.15 };
+            set.sort(function (a, b) { return specPts(a) - specPts(b); });
+            sig = set.map(function (s) { return s.d + (s.dbl ? "*" : ""); }).join();
+            if (sig !== G.lastSig) break;
+          }
+          G.set = set; G.lastSig = sig;
+        }
+        function startGame() {
+          if (!S.cats.length) { $("setup-warn").textContent = "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; sfx("skip"); return; }
+          $("setup-warn").textContent = "";
+          G = { round: 1, ti: 0, teams: [], pools: buildPools(), pi: [0, 0, 0, 0], mode: S.mode, lastSig: "" };
+          G.ct = teamPick() ? buildCT() : null;
+          makeSet();
+          for (var i = 0; i < S.n; i++) G.teams.push({ name: (S.names[i] || "").trim() || TEAMS[i][0], e: TEAMS[i][1], col: TEAMS[i][2], score: 0, lastCat: null });
+          sfx("go"); musicOn(); toPass();
+        }
+        function team() { return G.teams[G.ti]; }
+        function paint(t) { $("app").style.setProperty("--x-team", t.col); }
+        function miniScores(host) {
+          host.textContent = "";
+          G.teams.forEach(function (t) { var s = mk("span", "", t.e + " " + t.name + ": " + fa(t.score)); s.style.setProperty("--x-team", t.col); host.appendChild(s); });
+        }
+        function toPass() {
+          var t = team(); paint(t);
+          $("pass-round").textContent = "🔁 دور " + fa(G.round) + " از " + fa(S.rounds) + (teamPick() ? " · 🎯 تیم خودش دسته و سختی را انتخاب می‌کند" : classic() ? " · 🎯 امتیازهای این دور برای همه: " + G.set.map(function (s) { return fa(specPts(s)) + (s.dbl ? "⭐" : "") + (s.d === GOLD ? "👑" : ""); }).join("، ") : "");
+          $("pass-team").textContent = t.e + " " + t.name;
+          $("pass-mode").textContent = modeLabel(G.mode);
+          miniScores($("pass-scores")); A.fast = false; show("sc-pass");
+        }
+        function classic() { return G && G.mode === "classic"; }
+        $("btn-ready").onclick = function () {
+          sfx("click");
+          T = { total: S.time, skips: S.skips, mult: 1, noskip: false, rule: "", words: [], card: null, chosen: null, steal: null };
+          var deck = CARDS;
+          if (S.chance && Math.random() < 0.35) {
+            var c = deck[Math.floor(Math.random() * deck.length)]; T.card = c;
+            $("card-e").textContent = c.e; $("card-t").textContent = c.t; $("card-d").textContent = c.d;
+            $("card").classList.remove("is-flip"); $("btn-card").hidden = true; show("sc-card");
+          } else afterCard();
+        };
+        function afterCard() {
+          if (teamPick()) toTeamPick();
+          else if (classic() && S.wordpick === "pick3") toPick();
+          else { if (classic()) T.chosen = draw(G.set[0]); countdown(); }
+        }
+        /* team sub-mode: the team picks a category, then a tier */
+        function toTeamPick() {
+          var t = team(); paint(t);
+          $("tp-team").textContent = t.e + " " + t.name;
+          drawTCats(); show("sc-tpick");
+        }
+        function drawTCats() {
+          $("tp-step-diff").hidden = true;
+          var host = $("tp-cats"); host.textContent = "";
+          var avail = CATS.filter(function (c) { return G.ct[c.id] && catLeft(c.id) > 0; });
+          $("tp-empty").hidden = avail.length > 0; $("tp-step-cat").hidden = !avail.length;
+          if (!avail.length) return;
+          var me = team(), block = S.once && me.lastCat && avail.length > 1 ? me.lastCat : null;
+          CATS.forEach(function (c) {
+            if (!G.ct[c.id]) return;
+            var left = catLeft(c.id), off = !left || c.id === block;
+            var b = mk("button", "x-cat"); b.type = "button"; b.style.setProperty("--x-h", c.h); b.disabled = off;
+            if (!off) b.classList.add("is-on");
+            b.appendChild(mk("i", "", c.e)); b.appendChild(mk("span", "", c.n));
+            b.appendChild(mk("small", "", !left ? "تمام شد" : c.id === block ? "🔒 نوبت قبل" : fa(left) + " کلمه"));
+            b.onclick = function () { sfx("click"); drawTDiff(c); };
+            host.appendChild(b);
+          });
+        }
+        function drawTDiff(c) {
+          $("tp-step-cat").hidden = true; $("tp-step-diff").hidden = false;
+          $("tp-cat").textContent = c.e + " " + c.n;
+          var host = $("tp-tiers"); host.textContent = "";
+          TIERS.concat(S.gold ? [GOLD] : []).forEach(function (d) {
+            var left = G.ct[c.id][d].length, gold = d === GOLD;
+            var b = mk("button", "x-tier x-tier--" + d); b.type = "button"; b.disabled = !left;
+            var s = mk("span", "", gold ? "طلایی" : DLAB[d]); s.appendChild(mk("small", "", left ? (gold ? "خیلی سخت · " : "") + fa(left) + " کلمه مانده" : "تمام شد"));
+            b.appendChild(s); b.appendChild(mk("b", "", fa(PTS[d]) + " امتیاز" + (gold ? " 👑" : "")));
+            b.onclick = function () {
+              if (!G.ct[c.id][d].length) return;
+              sfx(gold ? "gold" : "click");
+              var dbl = S.dbl && Math.random() < 0.15;
+              T.chosen = { w: G.ct[c.id][d].pop(), c: c, d: d, dbl: dbl, ok: false, bonus: 0, p: PTS[d] * (dbl ? 2 : 1) };
+              team().lastCat = c.id; countdown();
+            };
+            host.appendChild(b);
+          });
+          $("tp-tiers").querySelector("button:not(:disabled)").focus({ preventScroll: true });
+        }
+        $("tp-back").onclick = function () { sfx("click"); drawTCats(); };
+        $("tp-end").onclick = function () { sfx("click"); T = null; toWin(); };
+        /* spec = {d, dbl} from the round's set (classic); none = random tier (speed) */
+        function draw(spec) {
+          var d = spec ? spec.d : pickTier([]), pool = G.pools[d];
+          if (G.pi[d] >= pool.length) { shuffle(pool); G.pi[d] = 0; }
+          var p = pool[G.pi[d]++], dbl = spec ? spec.dbl : S.dbl && Math.random() < 0.15;
+          var x = { w: p.w, c: p.c, d: d, dbl: dbl, ok: false, bonus: 0 };
+          x.p = (classic() ? PTS[d] : 1) * (dbl ? 2 : 1);
+          return x;
+        }
+        function toPick() {
+          var offer = [], host = $("pick-list"); host.textContent = "";
+          G.set.forEach(function (spec) {
+            var x = draw(spec);
+            for (var i = 0; i < 6 && offer.some(function (o) { return o.w === x.w; }); i++) x = draw(spec);
+            offer.push(x);
+          });
+          offer.forEach(function (x) {
+            var gold = x.d === GOLD, li = mk("li", gold ? "is-gold" : ""), b = mk("button"); b.type = "button";
+            b.appendChild(mk("i", "", gold ? "👑" : x.c.e));
+            var s = mk("span", "", x.w); s.appendChild(mk("small", "", x.c.e + " " + x.c.n + " · " + DLAB[x.d])); b.appendChild(s);
+            if (x.dbl) b.appendChild(mk("em", "", "⭐ ×۲"));
+            b.appendChild(mk("em", "x-pts", fa(x.p) + " امتیاز"));
+            b.onclick = function () { sfx(gold ? "gold" : "click"); T.chosen = x; countdown(); };
+            li.appendChild(b); host.appendChild(li);
+          });
+          show("sc-pick");
+        }
+        function flipCard() {
+          var card = $("card"); if (card.classList.contains("is-flip")) return;
+          card.classList.add("is-flip"); sfx("card");
+          var c = T.card, me = team();
+          if (c.mult) T.mult = c.mult;
+          if (c.time) T.total = Math.max(15, T.total + c.time);
+          if (c.noskip) T.noskip = true;
+          if (c.skips) T.skips = Math.min(99, T.skips + c.skips);
+          if (c.rule) T.rule = c.rule;
+          if (c.gift) me.score += c.gift;
+          if (c.steal) {
+            var top = G.teams.filter(function (x) { return x !== me && x.score > 0; }).sort(function (a, b) { return b.score - a.score; })[0];
+            if (top) { top.score -= 1; me.score += 1; $("card-d").textContent = "یک امتیاز از " + top.name + " برای شما!"; }
+            else { me.score += 1; $("card-d").textContent = "هنوز کسی امتیاز ندارد؛ یک امتیاز هدیه گرفتید!"; }
+          }
+          setTimeout(function () { $("btn-card").hidden = false; }, 600);
+        }
+        $("card").onclick = flipCard;
+        $("card").onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); } };
+        $("btn-card").onclick = function () { sfx("click"); afterCard(); };
+
+        function countdown() {
+          show("sc-count"); var n = 3, box = $("count");
+          (function step() {
+            box.textContent = ""; var s = mk("span", "", n > 0 ? fa(n) : "🎬"); box.appendChild(s);
+            sfx(n > 0 ? "beep" : "go");
+            if (n > 0) { n--; setTimeout(step, 800); } else setTimeout(startTurn, 600);
+          })();
+        }
+
+        var lock = null;
+        function startTurn() {
+          var t = team();
+          var cl = classic();
+          $("turn-team").textContent = t.e + " " + t.name;
+          $("turn-mode").textContent = modeLabel(G.mode);
+          $("turn-rule").textContent = [cl ? "⚡ +" + fa(1) + " اگر در " + fa(Math.floor(T.total / 3)) + " ثانیه‌ی اول حدس بزنید" : "", T.mult > 1 ? "💎 امتیاز ×" + fa(T.mult) : "", T.rule].filter(Boolean).join(" · ");
+          $("ok-lbl").textContent = cl ? "حدس زدند" : "درست";
+          $("skip-ico").textContent = cl ? "❌" : "⏭️";
+          $("btn-skip").classList.toggle("x-act--skip", !cl); $("btn-skip").classList.toggle("x-act--no", cl);
+          T.left = T.total; T.end = performance.now() + T.total * 1000; T.lastSec = T.total; T.paused = false; T.over = false; T.inBonus = cl;
+          $("btn-swap").hidden = !cl;
+          A.fast = true; showWord(cl && T.chosen ? T.chosen : draw()); turnUi(); show("sc-turn");
+          if (cl && T.cur.d === GOLD && S.wordpick === "random") setTimeout(function () { sfx("gold"); }, 150);
+          try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; }).catch(function () {}); } catch (e) {}
+          T.iv = setInterval(tick, 100); tick();
+        }
+        function showWord(x) {
+          T.cur = x;
+          $("word-text").textContent = x.w; $("word-cat").textContent = x.c.e + " " + x.c.n + (classic() ? " · " + DLAB[x.d] : "");
+          $("word-dbl").hidden = !x.dbl;
+          var gold = x.d === GOLD && classic();
+          $("word-gold").hidden = !gold;
+          var w = $("word"); w.classList.toggle("is-gold", gold); w.classList.remove("is-new"); void w.offsetWidth; w.classList.add("is-new");
+        }
+        function nextWord() { showWord(draw()); }
+        /* skips cost 1 point each, unless the row was later marked as guessed */
+        function pen(list) { return list.filter(function (x) { return x.skip && !x.ok; }).length; }
+        function pts(list) { return list.reduce(function (s, x) { return s + (x.ok ? x.p : 0); }, 0) * T.mult - pen(list); }
+        /* classic: a new word of the same category and tier, never one already seen this turn */
+        function drawSame(cur, peek) {
+          var w;
+          if (teamPick()) { var arr = G.ct[cur.c.id][cur.d]; if (!arr.length) return null; if (peek) return true; w = arr.pop(); }
+          else {
+            var seen = T.words.map(function (x) { return x.w; }).concat([cur.w]);
+            var cand = G.pools[cur.d].filter(function (p) { return p.c === cur.c && seen.indexOf(p.w) < 0; });
+            if (!cand.length) return null; if (peek) return true;
+            w = cand[Math.floor(Math.random() * cand.length)].w;
+          }
+          return { w: w, c: cur.c, d: cur.d, dbl: cur.dbl, ok: false, bonus: 0, p: PTS[cur.d] * (cur.dbl ? 2 : 1) };
+        }
+        function turnUi() {
+          var n = pen(T.words);
+          $("turn-pen").hidden = !n; $("turn-pen").firstChild.textContent = "جریمه: " + fa(-n);
+          if (classic()) {
+            $("turn-score").textContent = "🎯 " + fa(T.cur.p) + (T.inBonus ? " +⚡" + fa(1) : "");
+            $("btn-skip").disabled = false; $("skip-lbl").textContent = "نشد";
+            var ok = !T.noskip && T.skips > 0 && drawSame(T.cur, true);
+            $("btn-swap").disabled = !ok;
+            $("btn-swap").textContent = T.noskip ? "🚫 رد ممنوع" : T.skips <= 0 ? "⏭️ رد تمام شد" : "⏭️ رد کن (−۱)" + (T.skips < 99 ? " · " + fa(T.skips) + " مانده" : "") + (ok ? "" : " · کلمه‌ی دیگری نیست");
+            return;
+          }
+          $("turn-score").textContent = "✅ " + fa(pts(T.words));
+          var can = !T.noskip && T.skips > 0;
+          $("btn-skip").disabled = !can;
+          $("skip-lbl").textContent = T.noskip ? "رد ممنوع" : T.skips >= 99 ? "رد −۱" : "رد −۱ (" + fa(T.skips) + ")";
+        }
+        function tick() {
+          if (!T || T.paused || T.over) return;
+          var left = Math.max(0, (T.end - performance.now()) / 1000), sec = Math.ceil(left);
+          $("ring-bar").style.strokeDashoffset = 339.3 * (1 - left / T.total);
+          $("ring-num").textContent = fa(sec);
+          $("ring").classList.toggle("is-low", sec <= 5);
+          if (sec < T.lastSec) { T.lastSec = sec; if (sec <= 5 && sec > 0) sfx("tick"); }
+          if (T.inBonus && T.total - left > T.total / 3) { T.inBonus = false; turnUi(); }
+          if (left <= 0) endTurn("time");
+        }
+        function flash(k) { var f = $("flash"); f.className = "x-flash"; void f.offsetWidth; f.className = "x-flash is-" + k; }
+        $("btn-ok").onclick = function () {
+          if (!T || T.paused || T.over) return;
+          var gold = classic() && T.cur.d === GOLD;
+          T.cur.ok = true; T.words.push(T.cur); sfx(gold ? "gold" : "ok"); flash(gold ? "gold" : "ok"); if (navigator.vibrate) navigator.vibrate(gold ? [40, 60, 40, 60, 120] : 30);
+          if (classic()) {
+            var used = T.total - Math.max(0, (T.end - performance.now()) / 1000);
+            T.cur.bonus = used <= T.total / 3 ? 1 : 0; T.cur.p += T.cur.bonus;
+            return endTurn("ok");
+          }
+          nextWord(); turnUi();
+        };
+        $("btn-skip").onclick = function () {
+          if (!T || T.paused || T.over) return;
+          if (classic()) { T.words.push(T.cur); sfx("skip"); flash("skip"); return endTurn("fail"); }
+          if (T.noskip || T.skips <= 0) return;
+          if (T.skips < 99) T.skips--; T.cur.skip = true; T.words.push(T.cur); sfx("skip"); flash("skip"); nextWord(); turnUi();
+        };
+        $("btn-swap").onclick = function () {
+          if (!T || T.paused || T.over || !classic() || T.noskip || T.skips <= 0) return;
+          var nx = drawSame(T.cur); if (!nx) return;
+          if (T.skips < 99) T.skips--;
+          T.cur.skip = true; T.words.push(T.cur); sfx("skip"); flash("skip"); if (navigator.vibrate) navigator.vibrate(20);
+          showWord(nx); turnUi();
+        };
+        $("btn-pause").onclick = function () { sfx("click"); T.paused = true; T.left = (T.end - performance.now()) / 1000; musicOff(); $("pause").classList.add("is-on"); };
+        $("btn-resume").onclick = function () { sfx("click"); $("pause").classList.remove("is-on"); T.end = performance.now() + T.left * 1000; T.paused = false; musicOn(); };
+        $("btn-quit").onclick = function () { clearInterval(T.iv); T = null; $("pause").classList.remove("is-on"); musicOn(); A.fast = false; drawSetup(); show("sc-setup"); };
+
+        function endTurn(why) {
+          if (T.over) return;
+          clearInterval(T.iv); T.over = true; A.fast = false;
+          if (lock) { try { lock.release(); } catch (e) {} lock = null; }
+          if (why !== "ok") { sfx("buzz"); if (navigator.vibrate) navigator.vibrate([200, 80, 200]); }
+          if (classic() && T.words.indexOf(T.cur) < 0) T.words.push(T.cur);
+          if (classic() && why !== "ok" && S.steal && G.teams.length > 1) return toSteal(why);
+          toSum(why);
+        }
+        function toSteal(why) {
+          var nt = G.teams[(G.ti + 1) % G.teams.length];
+          T.steal = { t: nt, p: T.cur.p, ok: false, done: false }; T.why = why;
+          $("steal-mode").textContent = modeLabel(G.mode);
+          $("steal-team").textContent = nt.e + " " + nt.name; $("steal-team").style.setProperty("--x-team", nt.col);
+          $("steal-q").textContent = nt.e + " " + nt.name + " حدس زد؟";
+          $("steal-pts").textContent = "یک حدس، ۱۰ ثانیه، " + fa(T.steal.p) + " امتیاز";
+          T.sEnd = performance.now() + 10000; T.sLast = 10;
+          show("sc-steal"); sfx("card"); stealTick(); T.iv = setInterval(stealTick, 100);
+        }
+        function stealTick() {
+          if (!T || !T.steal || T.steal.done) return;
+          var left = Math.max(0, (T.sEnd - performance.now()) / 1000), sec = Math.ceil(left);
+          $("ring2-bar").style.strokeDashoffset = 339.3 * (1 - left / 10);
+          $("ring2-num").textContent = fa(sec);
+          $("ring2").classList.toggle("is-low", sec <= 3);
+          if (sec < T.sLast) { T.sLast = sec; if (sec <= 3 && sec > 0) sfx("tick"); }
+          if (left <= 0) stealDone(false);
+        }
+        function stealDone(ok) {
+          if (!T || !T.steal || T.steal.done) return;
+          T.steal.done = true; clearInterval(T.iv); T.steal.ok = ok;
+          sfx(ok ? "ok" : "buzz"); if (ok) flash("ok");
+          toSum(T.why);
+        }
+        $("steal-yes").onclick = function () { stealDone(true); };
+        $("steal-no").onclick = function () { stealDone(false); };
+        function toSum(why) {
+          var ico = "⏰", title = "وقت تمام شد!";
+          if (classic() && why === "ok") { ico = "🎉"; title = "حدس زدند!"; }
+          else if (classic() && why === "fail") { ico = "😅"; title = "نشد!"; }
+          $("sum-ico").textContent = ico; $("sum-title").textContent = title;
+          $("sum-team").textContent = team().e + " " + team().name + " · " + modeLabel(G.mode) + (T.mult > 1 ? " · 💎 امتیاز ×" + fa(T.mult) : "");
+          drawSum(); show("sc-sum");
+        }
+        function anyOk() { return T.words.some(function (x) { return x.ok; }); }
+        function drawSum() {
+          var host = $("sum-list"); host.textContent = "";
+          if (!T.words.length) host.appendChild(mk("li", "x-hint", "هیچ کلمه‌ای حدس زده نشد 😅"));
+          T.words.forEach(function (x) {
+            var skipped = x.skip && !x.ok, gold = classic() && x.d === GOLD;
+            var li = mk("li", (x.ok ? "" : "is-skip") + (gold && !skipped ? " is-gold" : "")), b = mk("button"); b.type = "button";
+            b.appendChild(mk("i", "", x.ok ? "✅" : skipped ? "⏭️" : "❌"));
+            b.appendChild(mk("span", "", (gold ? "👑 " : "") + x.w));
+            if (x.dbl) b.appendChild(mk("em", "", "⭐ ×۲"));
+            if (x.ok && x.bonus) b.appendChild(mk("em", "", "⚡+" + fa(x.bonus)));
+            b.appendChild(mk("em", "", x.ok ? "+" + fa(x.p * T.mult) : skipped ? "−۱" : "۰"));
+            if (classic() && x.skip) { b.disabled = true; b.setAttribute("aria-label", x.w + "، رد شد، منفی ۱"); }
+            else b.onclick = function () { x.ok = !x.ok; sfx(x.ok ? "ok" : "skip"); drawSum(); };
+            li.appendChild(b); host.appendChild(li);
+          });
+          if (T.steal && !anyOk()) {
+            var st = T.steal, li = mk("li", st.ok ? "" : "is-skip"), b = mk("button"); b.type = "button";
+            b.appendChild(mk("i", "", "🦹"));
+            b.appendChild(mk("span", "", "دزدی " + st.t.e + " " + st.t.name));
+            b.appendChild(mk("em", "", st.ok ? "+" + fa(st.p) : "۰"));
+            b.onclick = function () { st.ok = !st.ok; sfx(st.ok ? "ok" : "skip"); drawSum(); };
+            li.appendChild(b); host.appendChild(li);
+          }
+          $("sum-pts").textContent = fa(pts(T.words));
+          var n = pen(T.words);
+          $("sum-pen").hidden = !n; $("sum-pen").firstChild.textContent = "⏭️ " + fa(n) + " رد · جریمه: " + fa(-n);
+        }
+        $("btn-sum").onclick = function () {
+          sfx("click"); team().score += pts(T.words);
+          if (T.steal && T.steal.ok && !anyOk()) T.steal.t.score += T.steal.p;
+          T = null;
+          G.ti++;
+          if (G.ti >= G.teams.length) { G.ti = 0; toBoard(); } else toPass();
+        };
+
+        function ranked() { return G.teams.slice().sort(function (a, b) { return b.score - a.score; }); }
+        function drawBoard(host) {
+          host.textContent = ""; var list = ranked(), max = Math.max(1, list[0].score), medals = ["🥇", "🥈", "🥉", "🎖️"], bars = [];
+          list.forEach(function (t, i) {
+            var r = mk("div", "x-bar-row"); r.style.setProperty("--x-team", t.col);
+            var place = list.filter(function (x) { return x.score > t.score; }).length;
+            r.appendChild(mk("b", "", medals[place] || t.e));
+            var d = mk("div", "", t.e + " " + t.name), bar = mk("i"); d.appendChild(bar); bars.push([bar, Math.max(0, t.score) / max]);
+            r.appendChild(d); r.appendChild(mk("strong", "", fa(t.score))); host.appendChild(r);
+          });
+          requestAnimationFrame(function () { requestAnimationFrame(function () { bars.forEach(function (b) { b[0].style.width = Math.round(b[1] * 100) + "%"; }); }); });
+        }
+        function toBoard() {
+          if (G.round >= S.rounds) return toWin();
+          $("app").style.setProperty("--x-team", ranked()[0].col);
+          $("board-title").textContent = "پایان دور " + fa(G.round) + " 🎉";
+          $("btn-board").textContent = "⏩ شروع دور " + fa(G.round + 1);
+          drawBoard($("board")); sfx("card"); show("sc-board");
+        }
+        $("btn-board").onclick = function () { sfx("click"); G.round++; makeSet(); toPass(); };
+
+        function toWin() {
+          var list = ranked(), best = list[0].score, wins = list.filter(function (t) { return t.score === best; });
+          $("app").style.setProperty("--x-team", wins[0].col);
+          $("win-title").textContent = wins.length > 1 ? "مساوی! 🤝" : wins[0].e + " " + wins[0].name + " برنده شد!";
+          $("win-sub").textContent = wins.length > 1 ? wins.map(function (t) { return t.e + " " + t.name; }).join(" و ") + " با " + fa(best) + " امتیاز" : "با " + fa(best) + " امتیاز در " + fa(S.rounds) + " دور · " + modeLabel(G.mode);
+          drawBoard($("win-board")); show("sc-win"); sfx("win"); confetti();
+        }
+        $("btn-again").onclick = function () { sfx("click"); startGame(); };
+        $("btn-new").onclick = function () { sfx("click"); drawSetup(); show("sc-setup"); };
+        $("btn-start").onclick = function () { audio(); startGame(); };
+
+        /* ---------- confetti ---------- */
+        function confetti() {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          var cv = $("x-confetti"), cx = cv.getContext("2d"), W, H, ps = [], cols = ["#ff5a7a", "#4f7cff", "#20c08a", "#ffb020", "#a35cff", "#00b3c7"], t0 = performance.now();
+          cv.hidden = false;
+          function size() { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
+          size(); addEventListener("resize", size);
+          for (var i = 0; i < 180; i++) ps.push({ x: Math.random() * W, y: -Math.random() * H, vx: (Math.random() - 0.5) * 4, vy: 2 + Math.random() * 4, s: (6 + Math.random() * 8) * devicePixelRatio, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3, c: cols[i % cols.length] });
+          (function frame(now) {
+            cx.clearRect(0, 0, W, H); var live = now - t0 < 5000;
+            ps.forEach(function (p) {
+              p.x += p.vx; p.y += p.vy * devicePixelRatio; p.r += p.vr;
+              if (p.y > H && live) { p.y = -20; p.x = Math.random() * W; }
+              cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore();
+            });
+            if (live || ps.some(function (p) { return p.y < H; })) requestAnimationFrame(frame);
+            else { cv.hidden = true; removeEventListener("resize", size); }
+          })(t0);
+        }
+
+        drawSetup(); wGo(0);
+      })();
+    </script>
+  </body>
+</html>
