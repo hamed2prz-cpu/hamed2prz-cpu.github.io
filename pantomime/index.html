@@ -176,6 +176,11 @@
       .x-mode small { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
       .x-mode.is-on { opacity: 1; border-color: #7c3aed; background: color-mix(in srgb, #a35cff 16%, var(--fill-primary-on)); transform: translateY(-2px); box-shadow: 0 6px 18px #a35cff33; }
       .x-mode:active { transform: scale(.95); }
+      .x-en { font-family: "Geist", var(--sans), system-ui, sans-serif; direction: ltr; unicode-bidi: isolate; letter-spacing: -0.01em; }
+      .x-word strong.x-en { font-weight: 600; }
+      .x-mstyle { padding: 4px 0 8px; }
+      .x-mstyle__lab { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+      .x-mstyle__lab i { font-style: normal; font-size: 26px; width: 34px; text-align: center; }
       .x-quick { display: flex; gap: 8px; margin-bottom: 10px; }
       .x-quick .x-seg { flex: 0 1 auto; padding-inline: 18px; font-size: 14px; }
       .x-modetag { display: inline-block; padding: 4px 14px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); font-size: 14px; font-weight: 800; margin: 0 0 8px; }
@@ -229,6 +234,15 @@
       .x-homeicons button { display: grid; justify-items: center; gap: 4px; background: none; border: 0; color: var(--text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; }
       .x-homeicons .x-icon { width: 54px; height: 54px; font-size: 24px; display: grid; place-items: center; }
       .x-homeicons button.is-off .x-icon { opacity: .45; }
+      .x-resume { display: grid; gap: 6px; margin-bottom: 4px; }
+      .x-resume[hidden] { display: none; }
+      .x-resume p { margin: 0; font: var(--type-small); opacity: .85; }
+      .x-hist .x-panel { max-height: 84vh; overflow-y: auto; width: min(480px, 100%); }
+      .x-hist h4 { margin: 14px 0 6px; font: var(--type-label); font-weight: 800; }
+      .x-hist ol, .x-hist ul { margin: 0 0 8px; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 15px; line-height: 1.6; }
+      .x-hist li small { display: block; font-size: 12px; opacity: .75; }
+      .x-hist-empty { font-size: 15px; opacity: .85; }
+      .x-hist .x-go { margin-top: 12px; }
       .x-app:has(#sc-home.is-on) .x-sound { display: none; }
       .x-rules { position: absolute; inset: 0; z-index: 20; display: none; place-content: center; padding: 24px; background: var(--mat-agent); backdrop-filter: var(--hark-blur); -webkit-backdrop-filter: var(--hark-blur); }
       .x-rules.is-on { display: grid; }
@@ -477,6 +491,129 @@
       .x-prog { margin: 0 -5px 16px; filter: none; opacity: 1; }
       .x-prog button, .x-prog button.is-done, .x-prog button.is-on { opacity: 1; filter: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
       .x-prog button::before { background: #2a0e55; border: 1.5px solid rgba(255,255,255,.45); }
+
+      /* batch 1: custom words, players, taboo, final round */
+      .x-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .x-chips:empty { display: none; }
+      .x-chips .x-chip { padding: 0 4px 0 0; padding-inline: 12px 2px; font-size: 14px; border-color: var(--x-team, rgba(255,255,255,.35)); background-color: rgba(58,22,112,.9); }
+      .x-chips .x-chip > button { min-width: 36px; min-height: 36px; border: 0; background: none; color: #fff; font-size: 14px; cursor: pointer; border-radius: 50%; }
+      .x-chips .x-chip > .x-cw { padding: 0; min-width: 0; font-weight: 800; font-size: 14px; }
+      .x-addrow { display: flex; gap: 8px; margin-top: 8px; align-items: stretch; }
+      .x-addrow input, .x-ta { flex: 1; min-width: 0; min-height: var(--tap); border-radius: 14px; border: 1px solid rgba(255,255,255,.3);
+        background: rgba(255,255,255,.08); color: #fff; font-size: 16px; padding: 8px 12px; font-family: inherit; }
+      .x-ta { width: 100%; min-height: 96px; resize: vertical; line-height: 1.7; box-sizing: border-box; }
+      .x-addrow .x-seg { flex: 0 0 auto; padding-inline: 16px; }
+      .x-plr { margin: -2px 0 6px; padding-inline-start: 52px; }
+      .x-taboo { text-align: center; margin: 0 0 10px; }
+      .x-taboo span { display: inline-block; padding: 6px 14px; border-radius: var(--r-pill); border: 2px dashed var(--fill-system-red); background: rgba(58,22,112,.9); font-weight: 800; font-size: 15px; }
+      .x-fire { display: inline-block; margin: 0 0 10px; padding: 8px 18px; border-radius: var(--r-pill); font-size: 18px; font-weight: 800; color: #fff;
+        background-color: #c2410c; background-image: linear-gradient(90deg, #ff2e63, #ff8a00, #ffd34e, #ff8a00, #ff2e63); background-size: 300% 100%;
+        text-shadow: 0 1px 2px rgba(0,0,0,.6); box-shadow: 0 0 0 2px #fff, 0 0 26px #ff8a00aa; animation: x-goldsh 2s ease-in-out infinite alternate, x-beat 1.4s infinite; }
+      .x-mvp { margin: 0 0 14px; font-size: 16px; animation: x-goldsh 2s ease-in-out infinite alternate; }
+      .x-addrow.x-hint { margin-bottom: 0; }
+      @media (prefers-reduced-motion: reduce) { .x-fire { animation: none !important; } }
+
+      /* batch 2: bet, reactions, awards, share */
+      .x-bet { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; margin: 0 0 10px; border-radius: var(--r-pill); color: #fff; font-size: 14px; font-weight: 800; line-height: 1.4;
+        background-color: #9a3412; background-image: linear-gradient(180deg, #c2410c, #9a3412); box-shadow: 0 0 0 2px #fff, 0 0 18px #ff8a0088; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+      #sum-bet .x-bet { font-size: 16px; padding: 8px 18px; }
+      .x-betpick { margin: 4px 0 14px; padding: 12px; border-radius: 20px; background-color: rgba(40,12,78,.85); border: 1px solid rgba(255,255,255,.25); }
+      .x-betpick .x-sub { margin: 0 0 10px; color: #fff; font-weight: 800; }
+      .x-betpick .x-seg { min-height: 48px; font-size: 15px; }
+      .x-betpick .x-hint { margin: 10px 0 0; }
+      .x-reacts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 8px 12px; border-radius: var(--r-pill);
+        background-color: rgba(40,12,78,.85); border: 1px solid rgba(255,255,255,.25); }
+      .x-reacts__lbl { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+      .x-reacts button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: #3a1670; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+        transition: transform var(--dur-quick) var(--ease-out); }
+      .x-reacts button:active { transform: scale(.85); }
+      .x-reacts b { min-width: 32px; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); font-size: 14px; text-align: center; }
+      .x-reacts b:empty { display: none; }
+      .x-pops { position: fixed; inset: 0; pointer-events: none; z-index: 55; overflow: hidden; }
+      .x-pop { position: absolute; font-size: 42px; line-height: 1; transform: translate(-50%, -50%); animation: x-popup 1.1s var(--ease-out) forwards; }
+      @keyframes x-popup { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 15% { opacity: 1; transform: translate(-50%, -80%) scale(1.25); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -420%) scale(.9) rotate(var(--rot, 0deg)); } }
+      .x-awards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 4px 0 16px; }
+      .x-awards:empty { display: none; }
+      .x-awards h3 { grid-column: 1 / -1; margin: 0; font-size: 18px; font-weight: 800; color: #d9c2ff; }
+      .x-award { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 10px; border-radius: 20px; text-align: center;
+        background-color: rgba(40,12,78,.85); border: 1px solid rgba(255,255,255,.25); box-shadow: 0 10px 28px rgba(10,0,30,.35); animation: x-in-crisp .5s var(--ease-out) both; }
+      .x-award b { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 30px; margin-bottom: 4px;
+        background-color: #c99400; background-image: linear-gradient(110deg, #b8860b, #ffd34e 40%, #fff6c8 55%, #c99400); box-shadow: 0 0 0 3px #fff, 0 0 18px #ffd34e88; }
+      .x-award strong { font-size: 14px; font-weight: 800; color: #ffd966; }
+      .x-award span { font-size: 15px; font-weight: 800; line-height: 1.5; word-break: break-word; }
+      .x-award small { font-size: 12px; color: var(--text-secondary); }
+      .x-shot { position: fixed; z-index: 70; overflow: auto; }
+      .x-shot .x-panel { display: grid; gap: 10px; justify-items: center; text-align: center; }
+      .x-shot img { display: block; width: auto; max-width: 100%; max-height: 58vh; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5); -webkit-touch-callout: default; user-select: auto; }
+      .x-shot .x-hint { margin: 0; }
+      .x-shot a.x-go { text-decoration: none; }
+      @media (prefers-reduced-motion: reduce) { .x-pop { animation: x-fl 1s forwards !important; } .x-award { animation: none !important; } }
+
+      /* ===== seasonal themes ===== */
+      .x-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 8px; }
+      .x-themes .x-mode { min-height: 120px; }
+      .x-themes .x-mode i { font-size: 38px; font-style: normal; }
+      .x-tfx { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+      .x-tfx span { position: absolute; font-size: 44px; opacity: .16; animation: x-tfloat 16s ease-in-out infinite alternate; }
+      .x-tfx span:nth-child(1) { top: 8%; right: 6%; }
+      .x-tfx span:nth-child(2) { top: 24%; left: 5%; font-size: 56px; animation-delay: -4s; }
+      .x-tfx span:nth-child(3) { top: 46%; right: 10%; font-size: 36px; animation-delay: -8s; }
+      .x-tfx span:nth-child(4) { top: 66%; left: 12%; animation-delay: -2s; }
+      .x-tfx span:nth-child(5) { top: 84%; right: 22%; font-size: 52px; animation-delay: -10s; }
+      .x-tfx span:nth-child(6) { top: 12%; left: 38%; font-size: 32px; animation-delay: -6s; }
+      .x-tfx span:nth-child(7) { top: 58%; left: 46%; font-size: 40px; animation-delay: -12s; }
+      .x-tfx span:nth-child(8) { top: 90%; left: 4%; font-size: 34px; animation-delay: -3s; }
+      @keyframes x-tfloat { from { transform: translate3d(0, 0, 0) rotate(-8deg); } to { transform: translate3d(12px, -28px, 0) rotate(8deg); } }
+      @media (prefers-reduced-motion: reduce) { .x-tfx span { animation: none !important; } }
+
+      body.theme-yalda {
+        --text-secondary: #ffd9cc;
+        background-color: #2a0612;
+        background-image:
+          radial-gradient(40% 50% at 15% 20%, #b3123aaa, transparent 70%),
+          radial-gradient(35% 45% at 85% 15%, #d7263d99, transparent 70%),
+          radial-gradient(40% 50% at 80% 85%, #ff7a1a80, transparent 70%),
+          radial-gradient(45% 50% at 20% 85%, #4a1240cc, transparent 70%);
+      }
+      body.theme-yalda .x-app { background-color: rgba(42,6,18,.84); --x-c1: #d7263d; --x-c2: #ff7a1a; --x-c4: #7a1550; }
+      body.theme-yalda .x-panel, body.theme-yalda .x-summary { background-color: rgba(66,10,30,.88); }
+      body.theme-yalda .x-cat, body.theme-yalda .x-mode { background-color: rgba(66,10,30,.74); }
+      body.theme-yalda .x-icon { background-color: #5a0f26; }
+      body.theme-yalda .x-go:not(.x-alt) { background-color: #9b1030; background-image: linear-gradient(180deg, #d42a3c, #8a0e2e); box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 10px 26px #ff7a1a66; }
+      body.theme-yalda .x-mode.is-on { border-color: #ff7a1a; box-shadow: 0 6px 18px #ff7a1a44; }
+
+      body.theme-nowruz {
+        --text-secondary: #d6fff0;
+        background-color: #04323a;
+        background-image:
+          radial-gradient(40% 50% at 15% 20%, #2ecc71aa, transparent 70%),
+          radial-gradient(35% 45% at 85% 15%, #4fc3f799, transparent 70%),
+          radial-gradient(40% 50% at 80% 85%, #ff8fb880, transparent 70%),
+          radial-gradient(45% 50% at 20% 85%, #1abc9c99, transparent 70%);
+      }
+      body.theme-nowruz .x-app { background-color: rgba(4,46,52,.84); --x-c1: #2ecc71; --x-c2: #4fc3f7; --x-c4: #ff8fb8; }
+      body.theme-nowruz .x-panel, body.theme-nowruz .x-summary { background-color: rgba(6,62,66,.88); }
+      body.theme-nowruz .x-cat, body.theme-nowruz .x-mode { background-color: rgba(6,62,66,.74); }
+      body.theme-nowruz .x-icon { background-color: #0b5560; }
+      body.theme-nowruz .x-go:not(.x-alt) { background-color: #0d7a56; background-image: linear-gradient(180deg, #149a62, #0b6a78); box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 10px 26px #ff8fb866; }
+      body.theme-nowruz .x-mode.is-on { border-color: #ff8fb8; box-shadow: 0 6px 18px #ff8fb844; }
+
+      body.theme-birthday {
+        --text-secondary: #fbe6ff;
+        background-color: #34204a;
+        background-image:
+          radial-gradient(40% 50% at 15% 20%, #ffb3d9aa, transparent 70%),
+          radial-gradient(35% 45% at 85% 15%, #c9a7ff99, transparent 70%),
+          radial-gradient(40% 50% at 80% 85%, #ffd34e70, transparent 70%),
+          radial-gradient(45% 50% at 20% 85%, #9fd8ff90, transparent 70%);
+      }
+      body.theme-birthday .x-app { background-color: rgba(52,32,74,.84); --x-c1: #ff8fc8; --x-c2: #9fd8ff; --x-c4: #ffd34e; }
+      body.theme-birthday .x-panel, body.theme-birthday .x-summary { background-color: rgba(70,40,96,.88); }
+      body.theme-birthday .x-cat, body.theme-birthday .x-mode { background-color: rgba(70,40,96,.74); }
+      body.theme-birthday .x-icon { background-color: #5b3a7e; }
+      body.theme-birthday .x-go:not(.x-alt) { background-color: #b23a86; background-image: linear-gradient(180deg, #d0468f, #7d4fc0); box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 0 2px #ffd34e, 0 10px 26px #ffd34e55; }
+      body.theme-birthday .x-mode.is-on { border-color: #ffd34e; box-shadow: 0 6px 18px #ffd34e44; }
     </style>
   <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -490,6 +627,7 @@
       <main class="main">
         <div class="x-app" id="app">
           <div class="x-blob"></div><div class="x-blob"></div><div class="x-blob"></div>
+          <div class="x-tfx" id="tfx" aria-hidden="true"></div>
           <div class="x-sound">
             <button class="x-icon" id="tg-music" type="button" aria-label="موسیقی">🎵</button>
             <button class="x-icon" id="tg-sfx" type="button" aria-label="صداها">🔊</button>
@@ -502,10 +640,16 @@
               <h1>پانتومیم</h1>
               <p>بدون حرف، فقط با اشاره!</p>
             </div>
+            <div class="x-resume" id="home-resume" hidden>
+              <button class="x-go x-alt" type="button" id="btn-resume-game">▶️ ادامه بازی قبلی</button>
+              <p id="home-resume-info"></p>
+            </div>
             <button class="x-go" type="button" id="btn-home">شروع بازی 🎬</button>
             <div class="x-homeicons">
               <button type="button" id="home-rules"><span class="x-icon">📜</span>قوانین</button>
+              <button type="button" id="home-hist"><span class="x-icon">📊</span>سابقه</button>
               <button type="button" id="home-sound" aria-pressed="true"><span class="x-icon" id="home-sound-ico">🔊</span>صدا</button>
+              <button type="button" id="home-theme"><span class="x-icon">🎨</span>تم</button>
             </div>
           </section>
 
@@ -532,6 +676,7 @@
               <div class="x-toggles">
                 <label class="x-tog" id="tog-once"><i>🔒</i><span>هر دسته فقط یک بار برای هر تیم<small>یک تیم نمی‌تواند یک دسته را دو نوبت پشت سر هم انتخاب کند</small></span><input type="checkbox" id="o-once" /></label>
                 <label class="x-tog"><i>🦹</i><span>امتیاز دزدی<small>اگر تیم نتواند، تیم بعدی ۱۰ ثانیه فرصت دزدی دارد</small></span><input type="checkbox" id="o-steal" checked /></label>
+                <label class="x-tog"><i>🚫</i><span>کلمه ممنوع<small>بازیکن یک کلمه‌ی ممنوع هم می‌بیند؛ اگر تیم آن را بگوید ۲ امتیاز کم می‌شود</small></span><input type="checkbox" id="o-taboo" /></label>
               </div>
             </div>
             <div class="x-panel">
@@ -555,7 +700,11 @@
             <div class="x-panel x-toggles">
               <label class="x-tog"><i>🎴</i><span>کارت شانس<small>گاهی قبل از نوبت یک کارت غافلگیری می‌آید</small></span><input type="checkbox" id="o-chance" checked /></label>
               <label class="x-tog"><i>⭐</i><span>کلمه‌های دو امتیازی<small>بعضی کلمه‌ها ×۲ امتیاز دارند</small></span><input type="checkbox" id="o-dbl" checked /></label>
+              <label class="x-tog"><i>🔥</i><span>راند آخر دوبرابر<small>همه‌ی امتیازهای دور آخر ×۲ حساب می‌شود</small></span><input type="checkbox" id="o-final2" checked /></label>
+              <label class="x-tog"><i>🎲</i><span>شرط‌بندی<small>قبل از هر نوبت تیم می‌تواند شرط ببندد: امتیاز مثبت ×۲، صفر یا کمتر −۳</small></span><input type="checkbox" id="o-bet" /></label>
+              <label class="x-tog"><i>😂</i><span>واکنش‌ها<small>تماشاچی‌ها وسط نوبت با ایموجی واکنش نشان می‌دهند؛ آخر بازی جایزه‌ی بامزه‌ترین اجرا</small></span><input type="checkbox" id="o-react" checked /></label>
               <label class="x-tog"><i>🎵</i><span>موسیقی پس‌زمینه</span><input type="checkbox" id="o-music" checked /></label>
+              <div class="x-mstyle"><p class="x-mstyle__lab"><i>🎼</i><span>سبک موسیقی</span></p><div class="x-row" id="opt-mstyle" role="group" aria-label="سبک موسیقی"></div></div>
               <label class="x-tog"><i>🔊</i><span>جلوه‌های صوتی</span><input type="checkbox" id="o-sfx" checked /></label>
             </div>
             </div>
@@ -566,6 +715,9 @@
               <div class="x-row" id="opt-teams"></div>
               <div class="x-names" id="team-names"></div>
             </div>
+            <div class="x-panel x-toggles">
+              <label class="x-tog"><i>👤</i><span>بازیکن‌ها<small>اسم بازیکن‌های هر تیم؛ هر نوبت نفر بعدی بازی می‌کند و امتیاز هر نفر ثبت می‌شود</small></span><input type="checkbox" id="o-players" /></label>
+            </div>
             </div>
             <div class="x-wstep">
             <h2>دسته‌بندی‌ها</h2>
@@ -574,8 +726,18 @@
               <div class="x-quick">
                 <button class="x-seg" type="button" id="cats-all">✔️ همه</button>
                 <button class="x-seg" type="button" id="cats-none">✖️ هیچ‌کدام</button>
+                <button class="x-seg" type="button" id="cw-open" aria-expanded="false" aria-controls="cw-panel">✍️ خودمونی</button>
               </div>
               <div class="x-cats" id="opt-cats"></div>
+            </div>
+            <div class="x-panel" id="cw-panel" hidden>
+              <h3><span>✍️</span> کلمه‌های خودمونی</h3>
+              <p class="x-hint">هر خط یک کلمه یا جمله. سختی را انتخاب کن و «افزودن» را بزن. روی هر کلمه بزن تا سختی‌اش عوض شود.</p>
+              <textarea class="x-ta" id="cw-text" rows="3" maxlength="2000" aria-label="کلمه‌های خودمونی، هر خط یکی" placeholder="مثلاً: عمو جان در عروسی"></textarea>
+              <div class="x-row x-diffs x-addrow" id="cw-diff"></div>
+              <div class="x-addrow"><button class="x-go" type="button" id="cw-add">➕ افزودن</button></div>
+              <div class="x-chips" id="cw-list"></div>
+              <p class="x-hint x-addrow" id="cw-count"></p>
             </div>
             <div class="x-panel" id="panel-diff">
               <h3><span>🎯</span> سختی کلمه‌ها</h3>
@@ -605,21 +767,52 @@
                 <li>هم‌تیمی‌ها باید قبل از تمام شدن وقت کلمه را حدس بزنند.</li>
                 <li>⚡ حالت سرعتی: هرچه بیشتر کلمه در زمان نوبت. 🔄 حالت نوبتی: هر نوبت یک کلمه.</li>
                 <li>هر رد کردن ۱ امتیاز کم می‌کند. کارت شانس و کلمه‌های ×۲ و 👑 طلایی هیجان را بیشتر می‌کنند.</li>
-                <li>بعد از آخرین دور، تیمی که امتیاز بیشتری دارد برنده است.</li>
+                <li>✍️ کلمه‌های خودمونی، 👤 بازیکن‌ها، 🚫 کلمه ممنوع (−۲) و 🔥 راند آخر دوبرابر را در تنظیمات روشن کنید.</li>
+                <li>🎲 شرط‌بندی: با شرط، امتیاز مثبت نوبت ×۲ می‌شود و نوبت بی‌امتیاز −۳. 😂 تماشاچی‌ها وسط نوبت با ایموجی واکنش نشان می‌دهند.</li>
+                <li>بعد از آخرین دور، تیمی که امتیاز بیشتری دارد برنده است. جوایز بازی هم اعلام می‌شود و می‌توانید تصویر نتیجه را به اشتراک بگذارید. 📸</li>
               </ul>
               <button class="x-go" type="button" id="rules-close">👍 فهمیدم</button>
+            </div>
+          </div>
+
+          <div class="x-rules" id="theme" role="dialog" aria-label="تم مناسبتی">
+            <div class="x-panel">
+              <h3><span>🎨</span> تم مناسبتی</h3>
+              <div class="x-themes" id="theme-opts"></div>
+              <button class="x-go" type="button" id="theme-close">👍 تمام</button>
+            </div>
+          </div>
+
+          <div class="x-rules x-hist" id="hist" role="dialog" aria-label="سابقه بازی‌ها">
+            <div class="x-panel">
+              <h3><span>📊</span> سابقه بازی‌ها</h3>
+              <p class="x-hist-empty" id="hist-empty">هنوز بازی‌ای تمام نشده است.</p>
+              <div id="hist-body">
+                <h4>🏆 قهرمان کل</h4>
+                <ol id="hist-champ"></ol>
+                <h4>🕘 بازی‌های قبلی</h4>
+                <ul id="hist-list"></ul>
+                <button class="x-go x-alt" type="button" id="hist-clear">🗑️ پاک کردن سابقه</button>
+              </div>
+              <button class="x-go" type="button" id="hist-close">بستن</button>
             </div>
           </div>
 
           <!-- pass the phone -->
           <section class="x-screen x-pass" id="sc-pass" aria-label="دست به دست">
             <p class="x-modetag" id="pass-mode"></p>
+            <p class="x-fire" id="pass-final" hidden>🔥 راند آخر! امتیازها ×۲</p>
             <p class="x-sub" id="pass-round"></p>
             <span class="x-phone">📱</span>
-            <p class="x-sub">گوشی را بده به</p>
+            <p class="x-sub" id="pass-give">گوشی را بده به</p>
             <div class="x-teamtag" id="pass-team"></div>
             <p class="x-sub">یک نفر بازی می‌کند، بقیه‌ی تیم حدس می‌زنند. 🤫</p>
             <div class="x-mini" id="pass-scores"></div>
+            <div class="x-betpick" id="pass-bet" hidden>
+              <p class="x-sub">🎲 شرط می‌بندید؟</p>
+              <div class="x-row" id="bet-opts"></div>
+              <p class="x-hint">با شرط: امتیاز مثبت ×۲ · صفر یا کمتر = −۳</p>
+            </div>
             <button class="x-go" type="button" id="btn-ready">▶️ آماده‌ایم!</button>
           </section>
 
@@ -672,7 +865,7 @@
               <span class="x-chip" id="turn-score"></span>
               <button class="x-icon" type="button" id="btn-pause" aria-label="توقف">⏸️</button>
             </div>
-            <p class="x-center"><span class="x-modetag" id="turn-mode"></span></p>
+            <p class="x-center"><span class="x-modetag" id="turn-mode"></span> <span class="x-bet" id="turn-bet" hidden>🎲 شرط ×۲</span></p>
             <div class="x-ring" id="ring">
               <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="x-track" cx="60" cy="60" r="54" /><circle class="x-bar" id="ring-bar" cx="60" cy="60" r="54" /></svg>
               <output id="ring-num" aria-live="off"></output>
@@ -683,6 +876,7 @@
               <small id="word-cat"></small>
               <strong id="word-text"></strong>
             </div>
+            <p class="x-taboo" id="turn-taboo" hidden><span></span></p>
             <p class="x-pen" id="turn-pen" aria-live="polite" hidden><span></span></p>
             <p class="x-rule" id="turn-rule"></p>
             <div class="x-acts">
@@ -690,6 +884,15 @@
               <button class="x-act x-act--skip" type="button" id="btn-skip"><i id="skip-ico">⏭️</i><span id="skip-lbl">رد</span></button>
             </div>
             <button class="x-go x-alt x-swap" type="button" id="btn-swap" hidden>⏭️ رد کن (−۱)</button>
+            <button class="x-go x-alt x-swap" type="button" id="btn-taboo" hidden>🚫 گفتند! (−۲)</button>
+            <div class="x-reacts" id="reacts" role="group" aria-label="واکنش تماشاچی‌ها">
+              <span class="x-reacts__lbl">👀 تماشاچی‌ها</span>
+              <button type="button" data-r="😂" aria-label="خنده">😂</button>
+              <button type="button" data-r="👏" aria-label="تشویق">👏</button>
+              <button type="button" data-r="🔥" aria-label="آتیش">🔥</button>
+              <button type="button" data-r="😱" aria-label="وای">😱</button>
+              <b id="react-n" aria-live="polite"></b>
+            </div>
           </section>
 
           <!-- steal chance (classic) -->
@@ -713,6 +916,7 @@
             <div class="x-title"><span class="x-big" id="sum-ico">⏰</span><h2 id="sum-title">وقت تمام شد!</h2><p id="sum-team"></p></div>
             <div class="x-total"><b id="sum-pts"></b>امتیاز این نوبت</div>
             <p class="x-pen" id="sum-pen" hidden><span></span></p>
+            <p class="x-center" id="sum-bet" hidden><span class="x-bet"></span></p>
             <p class="x-hint">اشتباه شد؟ روی هر ردیف بزن تا درست ↔ نادرست عوض شود.</p>
             <ul class="x-list" id="sum-list"></ul>
             <button class="x-go" type="button" id="btn-sum">✔️ ثبت و ادامه</button>
@@ -729,8 +933,10 @@
           <section class="x-screen x-win" id="sc-win" aria-label="برنده">
             <span class="x-trophy">🏆</span>
             <div class="x-title"><h2 id="win-title"></h2><p id="win-sub"></p></div>
+            <div class="x-awards" id="win-awards"></div>
             <div class="x-board" id="win-board"></div>
             <div class="x-stack">
+              <button class="x-go" type="button" id="btn-share">اشتراک نتیجه 📸</button>
               <button class="x-go" type="button" id="btn-again">🔄 دوباره با همین تیم‌ها</button>
               <button class="x-go x-alt" type="button" id="btn-new">⚙️ تنظیمات جدید</button>
             </div>
@@ -741,6 +947,16 @@
             <button class="x-go" type="button" id="btn-resume">▶️ ادامه</button>
             <button class="x-go x-alt" type="button" id="btn-quit">🏠 خروج از بازی</button>
           </div>
+
+          <div class="x-rules x-shot" id="shot" role="dialog" aria-label="تصویر نتیجه">
+            <div class="x-panel">
+              <h3><span>📸</span> تصویر نتیجه</h3>
+              <div id="shot-img"></div>
+              <p class="x-hint">روی تصویر انگشت نگه دار و «ذخیره» را بزن.</p>
+              <a class="x-go x-alt" id="shot-open" target="_blank" rel="noopener" download="pantomime.png">⬇️ دانلود / باز کردن در برگه‌ی جدید</a>
+              <button class="x-go" type="button" id="shot-close">بستن</button>
+            </div>
+          </div>
         </div>
       </main>
       <footer class="foot">
@@ -749,6 +965,7 @@
       </footer>
     </div>
     <div class="x-flash" id="flash"></div>
+    <div class="x-pops" id="pops" aria-hidden="true"></div>
     <canvas id="x-confetti" hidden></canvas>
     <script src="hark.js"></script>
     <script>
@@ -781,10 +998,17 @@
           { id: "vehicle", n: "وسایل نقلیه", e: "🚗", h: "#64748b", w: "دوچرخه،اتوبوس،هواپیما،قطار،قایق،موتور،ماشین،تاکسی|هلیکوپتر،آمبولانس،کشتی،اسکیت‌برد،تراکتور،مترو،موشک،زیردریایی،بالن،ترن هوایی|کالسکه،چتر نجات،تله‌کابین،جت‌اسکی،درشکه،کشتی بادبانی،سورتمه‌ی سگ‌کش،کاروان شتر،جرثقیل،اسکوتر برقی|شاتل فضایی،هاورکرافت،قطار مغناطیسی،کشتی یخ‌شکن،زپلین" },
           { id: "nature", n: "طبیعت و آب‌وهوا", e: "🌳", h: "#22c55e", w: "باران،برف،خورشید،رنگین‌کمان،رعد و برق،آبشار،باد،ماه|طوفان،مه،برگ‌ریزان پاییز،کویر،غار،جنگل،زلزله،آتش‌فشان،گردباد،تگرگ|سونامی،خورشیدگرفتگی،بهمن،سراب،شفق قطبی،جزر و مد،فتوسنتز،ریزگرد،شهاب‌سنگ،چرخه‌ی آب|گرمایش جهانی،سوراخ لایه‌ی ازن،انفجار بزرگ،سیاه‌چاله،زنجیره‌ی غذایی" },
           { id: "holiday", n: "جشن‌ها و مناسبت‌ها", e: "🎉", h: "#ef4444", w: "نوروز،یلدا،چهارشنبه‌سوری،تولد،عروسی،هالووین،عیدی گرفتن،کریسمس|سیزده‌به‌در،هفت‌سین،سال تحویل،فارغ‌التحصیلی،روز مادر،روز پدر،روز معلم،خواستگاری،دید و بازدید عید|حنابندان،سفره‌ی عقد،جشن سده،مهرگان،گره زدن سبزه،قاشق‌زنی،فال حافظ شب یلدا،جشن تیرگان،پاتختی،حاجی فیروز|مراسم افتتاحیه‌ی المپیک،جشن شکرگزاری،کارناوال ریو،جشنواره‌ی گوجه‌پرانی در اسپانیا،سال نوی چینی" },
-          { id: "place", n: "مکان‌ها و بناهای معروف", e: "🏛️", h: "#7a8cff", w: "برج میلاد،تخت جمشید،برج ایفل،اهرام مصر،مجسمه‌ی آزادی،دیوار چین،برج کج پیزا،میدان آزادی|میدان نقش جهان،سی‌وسه‌پل،کولوسئوم،تاج محل،حافظیه،کاخ گلستان،پل طبیعت،اپرای سیدنی،ابوالهول|بیستون،استون‌هنج،ارگ بم،ماچوپیچو،قلعه‌ی الموت،چغازنبیل،کاخ ورسای،مجسمه‌ی مسیح در ریو،جزیره‌ی ایستر،شهر سوخته|ساگرادا فامیلیا،انگکور وات،پترا،کاخ کرملین،آکروپولیس،تخت سلیمان" }
+          { id: "place", n: "مکان‌ها و بناهای معروف", e: "🏛️", h: "#7a8cff", w: "برج میلاد،تخت جمشید،برج ایفل،اهرام مصر،مجسمه‌ی آزادی،دیوار چین،برج کج پیزا،میدان آزادی|میدان نقش جهان،سی‌وسه‌پل،کولوسئوم،تاج محل،حافظیه،کاخ گلستان،پل طبیعت،اپرای سیدنی،ابوالهول|بیستون،استون‌هنج،ارگ بم،ماچوپیچو،قلعه‌ی الموت،چغازنبیل،کاخ ورسای،مجسمه‌ی مسیح در ریو،جزیره‌ی ایستر،شهر سوخته|ساگرادا فامیلیا،انگکور وات،پترا،کاخ کرملین،آکروپولیس،تخت سلیمان" },
+          { id: "english", n: "English", e: "🇬🇧", h: "#3b82f6", w: "elephant،sleep،dance،cry،swim،laugh،run،eat،cat،rabbit،monkey،drink،jump،sing،read|brush your teeth،traffic jam،selfie،birthday party،superhero،cooking dinner،riding a bike،taking a shower،playing football،walking the dog،fishing،painting a wall،rock star،haircut،lazy Sunday|déjà vu،procrastination،stuck in an elevator،jet lag،social media addict،first day at school،losing your keys،awkward silence،sleepwalking،job interview،power cut،running late،food poisoning،Wi-Fi is down،stand-up comedy|it's raining cats and dogs،break a leg،the elephant in the room،piece of cake،once in a blue moon" },
+          { id: "yalda", th: "yalda", n: "شب یلدا", e: "🍉", h: "#d7263d", w: "هندوانه قاچ کردن،آجیل شکستن،انار دون کردن،قصه گفتن،چای ریختن،خوردن انار|فال حافظ،کرسی،شب‌نشینی با مادربزرگ،لباس قرمز پوشیدن،شعرخوانی،خرید آجیل|بلندترین شب سال،شاهنامه‌خوانی،تولد خورشید،بیدار ماندن تا صبح|نقالی با طومار،چیستان گفتن زیر کرسی" },
+          { id: "nowruz", th: "nowruz", n: "نوروز", e: "🌱", h: "#22c55e", w: "ماهی قرمز در تنگ،عیدی گرفتن،خانه‌تکانی،رنگ کردن تخم‌مرغ،لباس نو پوشیدن،روبوسی|سفره هفت‌سین،سیزده‌بدر،سبزه گره زدن،دید و بازدید،سبز کردن سبزه،شیرینی تعارف کردن|چهارشنبه‌سوری پریدن از آتش،سال تحویل،حاجی فیروز،قاشق‌زنی|لحظه‌ی تحویل سال پای تلویزیون،سمنو پختن" },
+          { id: "bday", th: "birthday", n: "تولد", e: "🎂", h: "#ff8fc8", w: "فوت کردن شمع،باز کردن کادو،باد کردن بادکنک،بریدن کیک،کلاه تولد گذاشتن،دست زدن|مالیدن کیک به صورت،سورپرایز شدن،آواز تولدت مبارک،آرزو کردن،ترکاندن بادکنک،عکس دسته‌جمعی|مهمانی غافلگیرانه،کادوی بی‌مصرف،پیدا کردن کادوی پنهان،فراموش کردن تولد|شمع‌هایی که خاموش نمی‌شوند،کیک افتاده روی زمین" },
         ];
         var MODES = { speed: { e: "⚡", n: "حالت سرعتی", d: "هرچه بیشتر کلمه در زمان نوبت" }, classic: { e: "🔄", n: "حالت نوبتی", d: "هر نوبت فقط یک کلمه؛ قبل از تمام شدن وقت حدس بزنید" } };
         var modeLabel = function (m) { return MODES[m].n + " " + MODES[m].e; };
+        /* 21st category: the players' own words, rebuilt from S.custom */
+        var CUSTOM = { id: "custom", n: "خودمونی", e: "✍️", h: "#f107a3", w: "|||" };
+        CATS.push(CUSTOM);
         var DLAB = ["😊 آسان", "😎 متوسط", "🔥 سخت", "👑 طلایی"];
         var PTS = [2, 4, 6, 20];
         var GOLD = 3;
@@ -808,7 +1032,9 @@
         ];
 
         /* settings */
-        var S = { n: 2, names: TEAMS.map(function (t) { return t[0]; }), rounds: 5, time: 60, cats: CATS.map(function (c) { return c.id; }), diff: "mix", skips: 3, chance: true, dbl: true, music: true, sfx: true, mode: "speed", pick: true, wordpick: "pick3", once: false, steal: true, gold: true, v: 5 };
+        var MSTYLES = [["happy", "😄 شاد"], ["hype", "⚡ هیجانی"], ["trad", "🪘 سنتی"]];
+        var S = { mstyle: "happy", n: 2, names: TEAMS.map(function (t) { return t[0]; }), rounds: 5, time: 60, cats: CATS.map(function (c) { return c.id; }), diff: "mix", skips: 3, chance: true, dbl: true, music: true, sfx: true, mode: "speed", pick: true, wordpick: "pick3", once: false, steal: true, gold: true, custom: [], useP: false, players: [[], [], [], []], taboo: false, final2: true, bet: false, react: true, v: 5 };
+        S.theme = "normal";
         try { var saved = JSON.parse(localStorage.getItem("x-panto") || "null"); if (saved) for (var k in saved) if (k in S) S[k] = saved[k]; } catch (e) {}
         var sv = (saved && saved.v) || 0;
         if (sv < 2) S.cats = CATS.map(function (c) { return c.id; });
@@ -816,9 +1042,28 @@
         if (sv < 4) S.wordpick = S.pick === false ? "random" : "pick3";
         if (!WNOTE[S.wordpick]) S.wordpick = "pick3";
         S.rounds = Math.min(20, Math.max(1, parseInt(S.rounds, 10) || 5));
-        S.v = 5;
+        if (sv < 6 && S.cats.indexOf("english") < 0) S.cats.push("english");
+        if (!MSTYLES.some(function (m) { return m[0] === S.mstyle; })) S.mstyle = "happy";
+        S.v = 6;
         S.cats = S.cats.filter(function (id) { return CATS.some(function (c) { return c.id === id; }); });
+        /* seasonal themes: one extra category each, visible only while active */
+        var THEMES = [["normal", "عادی", "✨", "همان ظاهر همیشگی"], ["yalda", "یلدا", "🍉", "انار، آجیل و فال حافظ"], ["nowruz", "نوروز", "🌱", "سبزه، هفت‌سین و عیدی"], ["birthday", "تولد", "🎂", "شمع، کیک و کادو"]];
+        var TFX = { yalda: ["🍉", "🔥", "📖", "🍇"], nowruz: ["🌱", "🐟", "🌸", "🪺"], birthday: ["🎈", "🎂", "🎉", "🎁"] };
+        if (!THEMES.some(function (t) { return t[0] === S.theme; })) S.theme = "normal";
+        var catVis = function (c) { return !c.th || c.th === S.theme; };
+        var visCats = function () { return CATS.filter(catVis); };
+        S.cats = S.cats.filter(function (id) { return CATS.some(function (c) { return c.id === id && catVis(c); }); });
         if (!MODES[S.mode]) S.mode = "speed";
+        if (!Array.isArray(S.custom)) S.custom = [];
+        S.custom = S.custom.filter(function (x) { return x && typeof x.w === "string" && x.w && [0, 1, 2].indexOf(x.d) >= 0; });
+        if (!Array.isArray(S.players)) S.players = [];
+        for (var pi0 = 0; pi0 < 4; pi0++) if (!Array.isArray(S.players[pi0])) S.players[pi0] = [];
+        function refreshCustom() {
+          CUSTOM.w = [0, 1, 2].map(function (d) { return S.custom.filter(function (x) { return x.d === d; }).map(function (x) { return x.w; }).join("،"); }).join("|") + "|";
+        }
+        refreshCustom();
+        var cwDiff = 1;
+        var cleanW = function (s) { return String(s).replace(/[،|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40); };
         var save = function () { try { localStorage.setItem("x-panto", JSON.stringify(S)); } catch (e) {} };
 
         /* ---------- audio ---------- */
@@ -841,22 +1086,65 @@
         var hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
         var PROG = [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]];
         var MEL = [0, 2, 1, 3, 2, 1, 3, 2];
-        function musicTick() {
-          var c = A.ctx; if (!c) return;
-          var spb = 60 / (A.fast ? 150 : 108) / 2;
-          while (A.next < c.currentTime + 0.12) {
-            var bar = Math.floor(A.step / 8) % 4, s = A.step % 8, ch = PROG[bar], t = A.next;
+        /* hype: A minor (Am F C E) */
+        var PROG_M = [[57, 60, 64, 69], [53, 57, 60, 65], [48, 52, 55, 60], [52, 56, 59, 64]];
+        var MEL_M = [0, 3, 2, 3, 1, 3, 2, 1];
+        /* trad: Shur-like on D (D Eb F G A Bb C), 6/8, phrase of scale degrees (-1 = rest) */
+        var SHUR = [62, 63, 65, 67, 69, 70, 72, 74];
+        var PHRASE = [[0, -1, 1, 2, 1, 0], [2, 3, 4, 3, 2, 1], [4, -1, 5, 4, 3, 2], [1, 2, 1, 0, -1, 0]];
+        var DAF = ["D", "", "t", "T", "t", ""];
+        var NOISE = null;
+        function noise(t, dur, vol, freq) {
+          var c = A.ctx;
+          if (!NOISE) { NOISE = c.createBuffer(1, c.sampleRate * 0.5, c.sampleRate); var d = NOISE.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+          var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+          src.buffer = NOISE; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = 0.9;
+          g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          src.connect(f); f.connect(g); g.connect(A.mus); src.start(t); src.stop(t + dur + 0.05);
+        }
+        function pluck(f, t, vol) {
+          tone(f, t, 0.38, "triangle", vol, A.mus);
+          tone(f * 1.006, t, 0.3, "sine", vol * 0.6, A.mus);
+          tone(f * 2, t, 0.12, "sine", vol * 0.25, A.mus);
+        }
+        var MPAT = {
+          happy: { bpm: 108, fast: 150, steps: 8, play: function (n, t, spb) {
+            var bar = Math.floor(n / 8) % 4, s = n % 8, ch = PROG[bar];
             tone(hz(ch[MEL[s]] + 12), t, spb * 0.9, "triangle", 0.22, A.mus);
             if (s % 2 === 0) tone(hz(ch[0] - 24), t, spb * 1.8, "sine", 0.5, A.mus);
             if (s === 0 || s === 4) tone(hz(ch[2]), t, spb * 3.5, "sine", 0.12, A.mus);
             if (s % 2 === 1) tone(5000, t, 0.03, "square", 0.025, A.mus);
+          } },
+          hype: { bpm: 150, fast: 176, steps: 8, play: function (n, t, spb) {
+            var bar = Math.floor(n / 8) % 4, s = n % 8, ch = PROG_M[bar];
+            tone(hz(ch[MEL_M[s]] + 12), t, spb * 0.7, "square", 0.08, A.mus);
+            if (s % 2 === 0) { tone(hz(ch[0] - 24), t, spb * 1.6, "sawtooth", 0.2, A.mus); tone(150, t, 0.12, "sine", 0.55, A.mus, 45); }
+            else { tone(hz(ch[0] - 12), t, spb * 0.8, "sawtooth", 0.1, A.mus); noise(t, 0.04, 0.12, 7000); }
+            if (s === 2 || s === 6) noise(t, 0.12, 0.2, 1800);
+          } },
+          trad: { bpm: 160, fast: 210, steps: 6, play: function (n, t, spb) {
+            var bar = Math.floor(n / 6) % 4, s = n % 6, deg = PHRASE[bar][s], k = DAF[s];
+            if (deg >= 0) pluck(hz(SHUR[deg] + 12), t, 0.2);
+            if (s === 0) tone(hz(50), t, spb * 5.5, "sine", 0.22, A.mus);
+            if (k === "D") { tone(110, t, 0.22, "sine", 0.6, A.mus, 50); noise(t, 0.09, 0.2, 300); }
+            else if (k === "T") { noise(t, 0.08, 0.3, 2400); tone(180, t, 0.08, "sine", 0.2, A.mus, 90); }
+            else if (k === "t") noise(t, 0.04, 0.12, 3500);
+          } }
+        };
+        function musicTick(style) {
+          var c = A.ctx; if (!c) return;
+          var P = MPAT[style] || MPAT.happy;
+          var spb = 60 / (A.fast ? P.fast : P.bpm) / 2;
+          while (A.next < c.currentTime + 0.12) {
+            P.play(A.step % (P.steps * 4), A.next, spb);
             A.next += spb; A.step++;
           }
         }
         function musicOn() {
           if (!S.music || !audio() || A.timer) return;
-          A.next = A.ctx.currentTime + 0.05; A.timer = setInterval(musicTick, 25);
+          A.next = A.ctx.currentTime + 0.05; A.timer = setInterval(function () { musicTick(S.mstyle); }, 25);
         }
+        function setMStyle(v) { S.mstyle = v; A.step = 0; if (A.ctx) A.next = Math.max(A.next, A.ctx.currentTime + 0.05); audio(); musicOn(); }
         function musicOff() { if (A.timer) { clearInterval(A.timer); A.timer = null; } }
         function sfx(name) {
           if (!S.sfx || !audio()) return;
@@ -865,6 +1153,7 @@
           else if (name === "ok") { [72, 76, 79, 84].forEach(function (m, i) { tone(hz(m), t + i * 0.07, 0.22, "triangle", 0.35); }); }
           else if (name === "skip") tone(500, t, 0.3, "sawtooth", 0.15, null, 160);
           else if (name === "tick") tone(1200, t, 0.06, "sine", 0.3);
+          else if (name === "pop") { var pm = 79 + Math.floor(Math.random() * 6) * 2; tone(hz(pm), t, 0.09, "sine", 0.22, null, hz(pm + 12)); tone(hz(pm + 7), t + 0.05, 0.08, "triangle", 0.12); }
           else if (name === "beep") tone(hz(72), t, 0.18, "square", 0.15);
           else if (name === "go") tone(hz(84), t, 0.4, "square", 0.18);
           else if (name === "buzz") { tone(160, t, 0.7, "sawtooth", 0.3, null, 90); tone(163, t, 0.7, "square", 0.12, null, 92); }
@@ -894,6 +1183,7 @@
         var cur = "sc-home";
         function show(id) {
           $(cur).classList.remove("is-on"); cur = id; $(id).classList.add("is-on");
+          if (id === "sc-home") refreshHome();
           var app = $("app"); if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ behavior: "smooth" });
         }
 
@@ -915,15 +1205,83 @@
             var inp = mk("input"); inp.value = S.names[i] || TEAMS[i][0]; inp.maxLength = 20; inp.setAttribute("aria-label", "نام تیم " + fa(i + 1));
             inp.oninput = function () { S.names[i] = inp.value; save(); };
             row.appendChild(inp); host.appendChild(row);
+            if (S.useP) host.appendChild(playerBox(i));
           })(i);
         }
+        /* player chips under a team: add with Enter or ➕, remove with ✕ */
+        function playerBox(i) {
+          var box = mk("div", "x-plr"); box.style.setProperty("--x-team", TEAMS[i][2]);
+          var chips = mk("div", "x-chips");
+          S.players[i].forEach(function (p, k) {
+            var c = mk("span", "x-chip"); c.appendChild(mk("span", "", "👤 " + p));
+            var x = mk("button", "", "✕"); x.type = "button"; x.setAttribute("aria-label", "حذف " + p);
+            x.onclick = function () { sfx("click"); S.players[i].splice(k, 1); save(); drawNames(); };
+            c.appendChild(x); chips.appendChild(c);
+          });
+          var row = mk("div", "x-addrow"), inp = mk("input"); inp.maxLength = 16; inp.placeholder = "اسم بازیکن";
+          inp.setAttribute("aria-label", "اسم بازیکن " + ((S.names[i] || "").trim() || TEAMS[i][0]));
+          var add = mk("button", "x-seg", "➕"); add.type = "button"; add.setAttribute("aria-label", "افزودن بازیکن");
+          var go = function () {
+            var v = cleanW(inp.value).slice(0, 16); if (!v || S.players[i].length >= 10) return;
+            if (S.players[i].indexOf(v) < 0) S.players[i].push(v);
+            sfx("click"); save(); drawNames();
+            var again = $("team-names").querySelectorAll(".x-plr input")[i]; if (again) again.focus();
+          };
+          add.onclick = go; inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } };
+          row.appendChild(inp); row.appendChild(add);
+          box.appendChild(chips); box.appendChild(row);
+          return box;
+        }
+        /* custom words editor */
+        function drawCustom() {
+          seg("cw-diff", [[0, DLAB[0]], [1, DLAB[1]], [2, DLAB[2]]], function () { return cwDiff; }, function (v) { cwDiff = v; });
+          var host = $("cw-list"); host.textContent = "";
+          S.custom.forEach(function (x, k) {
+            var c = mk("span", "x-chip");
+            var t = mk("button", "x-cw", DLAB[x.d].split(" ")[0] + " " + x.w); t.type = "button";
+            t.setAttribute("aria-label", x.w + "، " + DLAB[x.d] + "؛ برای عوض کردن سختی بزن");
+            t.onclick = function () { sfx("click"); x.d = (x.d + 1) % 3; refreshCustom(); save(); drawCustom(); };
+            var del = mk("button", "", "✕"); del.type = "button"; del.setAttribute("aria-label", "حذف " + x.w);
+            del.onclick = function () { sfx("click"); S.custom.splice(k, 1); refreshCustom(); save(); drawCustom(); drawCats(); };
+            c.appendChild(t); c.appendChild(del); host.appendChild(c);
+          });
+          var n = [0, 1, 2].map(function (d) { return S.custom.filter(function (x) { return x.d === d; }).length; });
+          $("cw-count").textContent = S.custom.length ? fa(S.custom.length) + " کلمه · 😊 " + fa(n[0]) + " · 😎 " + fa(n[1]) + " · 🔥 " + fa(n[2]) : "هنوز کلمه‌ای اضافه نشده.";
+        }
+        $("cw-add").onclick = function () {
+          var added = 0;
+          $("cw-text").value.split(/\n|,|٬/).forEach(function (s) {
+            var w = cleanW(s); if (!w || S.custom.length >= 300) return;
+            if (S.custom.some(function (x) { return x.w === w; })) return;
+            S.custom.push({ w: w, d: cwDiff }); added++;
+          });
+          if (!added) { sfx("skip"); return; }
+          sfx("ok"); $("cw-text").value = "";
+          if (S.cats.indexOf("custom") < 0) S.cats.push("custom");
+          refreshCustom(); save(); drawCustom(); drawCats(); $("setup-warn").textContent = "";
+        };
+        $("cw-open").onclick = function () {
+          sfx("click"); var p = $("cw-panel"), open = p.hidden; p.hidden = !open;
+          this.classList.toggle("is-on", open); this.setAttribute("aria-expanded", open);
+          if (open) { drawCustom(); $("cw-text").focus({ preventScroll: true }); p.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+        };
+        $("o-players").onchange = function () { S.useP = this.checked; save(); drawNames(); };
+        $("o-taboo").onchange = function () { S.taboo = this.checked; save(); };
+        $("o-final2").onchange = function () { S.final2 = this.checked; save(); };
+        $("o-bet").onchange = function () { S.bet = this.checked; save(); };
+        $("o-react").onchange = function () { S.react = this.checked; save(); };
         function drawCats() {
           var host = $("opt-cats"); host.textContent = "";
-          CATS.forEach(function (c) {
+          visCats().forEach(function (c) {
             var b = mk("button", "x-cat"); b.type = "button"; b.style.setProperty("--x-h", c.h);
             var on = S.cats.indexOf(c.id) >= 0; if (on) b.classList.add("is-on"); b.setAttribute("aria-pressed", on);
             b.appendChild(mk("i", "", c.e)); b.appendChild(mk("span", "", c.n));
-            b.onclick = function () { sfx("click"); var k = S.cats.indexOf(c.id); if (k >= 0) S.cats.splice(k, 1); else S.cats.push(c.id); save(); drawCats(); };
+            if (c === CUSTOM) b.appendChild(mk("small", "", S.custom.length ? fa(S.custom.length) + " کلمه" : "✏️ خالی"));
+            b.onclick = function () {
+              sfx("click");
+              if (c === CUSTOM && !S.custom.length) { if ($("cw-panel").hidden) $("cw-open").click(); return; }
+              var k = S.cats.indexOf(c.id); if (k >= 0) S.cats.splice(k, 1); else S.cats.push(c.id); save(); drawCats();
+            };
             host.appendChild(b);
           });
         }
@@ -948,7 +1306,7 @@
         $("o-gold").onchange = function () { S.gold = this.checked; save(); };
         $("o-once").onchange = function () { S.once = this.checked; save(); };
         $("o-steal").onchange = function () { S.steal = this.checked; save(); };
-        $("cats-all").onclick = function () { sfx("click"); S.cats = CATS.map(function (c) { return c.id; }); save(); drawCats(); };
+        $("cats-all").onclick = function () { sfx("click"); S.cats = visCats().map(function (c) { return c.id; }); save(); drawCats(); };
         $("cats-none").onclick = function () { sfx("click"); S.cats = []; save(); drawCats(); };
         function drawSetup() {
           seg("opt-wpick", WPICK, function () { return S.wordpick; }, function (v) { S.wordpick = v; }, classicUi);
@@ -961,6 +1319,10 @@
           seg("opt-diff", DIFFS, function () { return S.diff; }, function (v) { S.diff = v; });
           seg("opt-skips", [[0, "۰"], [1, "۱"], [2, "۲"], [3, "۳"], [99, "∞"]], function () { return S.skips; }, function (v) { S.skips = v; });
           $("o-chance").checked = S.chance; $("o-dbl").checked = S.dbl; $("o-gold").checked = S.gold; soundIcons();
+          $("o-players").checked = S.useP; $("o-taboo").checked = S.taboo; $("o-final2").checked = S.final2;
+          $("o-bet").checked = S.bet; $("o-react").checked = S.react;
+          seg("opt-mstyle", MSTYLES, function () { return S.mstyle; }, setMStyle);
+          if (!$("cw-panel").hidden) drawCustom();
         }
         function setRounds(v) {
           S.rounds = Math.min(20, Math.max(1, v)); save();
@@ -983,8 +1345,15 @@
           if (S.mode === "classic") rows.push(["انتخاب کلمه", lbl(WPICK, S.wordpick)]);
           rows.push(["زمان هر نوبت", fa(S.time) + " ثانیه"], ["تعداد دورها", fa(S.rounds) + " دور"], ["رد در هر نوبت", S.skips === 99 ? "نامحدود" : fa(S.skips)]);
           rows.push(["تیم‌ها", G_names().join("، ")]);
-          rows.push(["دسته‌بندی‌ها", S.cats.length === CATS.length ? "همه (" + fa(S.cats.length) + ")" : fa(S.cats.length) + " دسته"]);
+          var thm = THEMES.filter(function (t) { return t[0] === S.theme; })[0];
+          rows.push(["🎨 تم", thm[1] + " " + thm[2]]);
+          rows.push(["دسته‌بندی‌ها", S.cats.length === visCats().length ? "همه (" + fa(S.cats.length) + ")" : fa(S.cats.length) + " دسته"]);
           if (!(S.mode === "classic" && S.wordpick === "team")) rows.push(["سختی", lbl(DIFFS, S.diff)]);
+          if (S.cats.indexOf("custom") >= 0) rows.push(["✍️ خودمونی", fa(S.custom.length) + " کلمه"]);
+          if (S.useP) { var np = 0; for (var q = 0; q < S.n; q++) np += S.players[q].length; rows.push(["👤 بازیکن‌ها", np ? fa(np) + " نفر" : "بدون اسم"]); }
+          if (S.mode === "classic" && S.taboo) rows.push(["🚫 کلمه ممنوع", "روشن"]);
+          rows.push(["🔥 راند آخر", S.final2 ? "امتیاز ×۲" : "عادی"]);
+          rows.push(["🎲 شرط‌بندی", S.bet ? "روشن" : "خاموش"], ["😂 واکنش‌ها", S.react ? "روشن" : "خاموش"]);
           rows.forEach(function (r) { var d = mk("div"); d.appendChild(mk("dt", "", r[0])); d.appendChild(mk("dd", "", r[1])); host.appendChild(d); });
         }
         function G_names() { var a = []; for (var i = 0; i < S.n; i++) a.push(TEAMS[i][1] + " " + ((S.names[i] || "").trim() || TEAMS[i][0])); return a; }
@@ -999,13 +1368,41 @@
           if (W === WSTEPS.length - 1) drawSummary();
           var app = $("app"); if (app.getBoundingClientRect().top < 0) app.scrollIntoView({ behavior: "smooth" });
         }
-        function catsOk() { if (S.cats.length) return true; $("setup-warn").textContent = "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; sfx("skip"); return false; }
+        function catsOk() {
+          var real = S.cats.filter(function (id) { return id !== "custom" || S.custom.length; });
+          if (real.length) return true;
+          $("setup-warn").textContent = S.cats.length ? "⚠️ اول چند کلمه‌ی خودمونی اضافه کن." : "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; sfx("skip"); return false;
+        }
         $("w-next").onclick = function () { sfx("click"); if (W === 3 && !catsOk()) return; wGo(W + 1); };
         $("w-back").onclick = function () { sfx("click"); if (W === 0) show("sc-home"); else wGo(W - 1); };
         WDOTS.forEach(function (d, i) { d.onclick = function () { sfx("click"); if (i > 3 && !catsOk()) { wGo(3); return; } wGo(i); }; });
         $("btn-home").onclick = function () { audio(); sfx("click"); drawSetup(); show("sc-setup"); wGo(W); };
         $("home-rules").onclick = function () { sfx("click"); $("rules").classList.add("is-on"); $("rules-close").focus(); };
         $("rules-close").onclick = function () { sfx("click"); $("rules").classList.remove("is-on"); $("home-rules").focus(); };
+        function applyTheme() {
+          THEMES.forEach(function (t) { document.body.classList.remove("theme-" + t[0]); });
+          if (S.theme !== "normal") document.body.classList.add("theme-" + S.theme);
+          var fx = $("tfx"); fx.textContent = "";
+          (TFX[S.theme] || []).concat(TFX[S.theme] || []).forEach(function (e) { fx.appendChild(mk("span", "", e)); });
+        }
+        function drawThemes() {
+          var host = $("theme-opts"); host.textContent = "";
+          THEMES.forEach(function (t) {
+            var b = mk("button", "x-mode"); b.type = "button";
+            var on = S.theme === t[0]; if (on) b.classList.add("is-on"); b.setAttribute("aria-pressed", on);
+            b.appendChild(mk("i", "", t[2])); b.appendChild(mk("strong", "", t[1])); b.appendChild(mk("small", "", t[3]));
+            b.onclick = function () {
+              sfx("click"); S.theme = t[0];
+              S.cats = S.cats.filter(function (id) { return CATS.some(function (c) { return c.id === id && catVis(c); }); });
+              CATS.forEach(function (c) { if (c.th && c.th === S.theme && S.cats.indexOf(c.id) < 0) S.cats.push(c.id); });
+              save(); applyTheme(); drawThemes(); drawCats();
+            };
+            host.appendChild(b);
+          });
+        }
+        applyTheme();
+        $("home-theme").onclick = function () { sfx("click"); drawThemes(); $("theme").classList.add("is-on"); $("theme-close").focus(); };
+        $("theme-close").onclick = function () { sfx("click"); $("theme").classList.remove("is-on"); $("home-theme").focus(); };
         function homeSound() { var on = S.music || S.sfx; $("home-sound").classList.toggle("is-off", !on); $("home-sound").setAttribute("aria-pressed", on); $("home-sound-ico").textContent = on ? "🔊" : "🔇"; }
         $("home-sound").onclick = function () { audio(); var on = !(S.music || S.sfx); setSfx(on); setMusic(on); if (on) sfx("click"); };
 
@@ -1015,7 +1412,7 @@
           var pools = [[], [], [], []];
           CATS.forEach(function (c) {
             if (S.cats.indexOf(c.id) < 0) return;
-            c.w.split("|").forEach(function (grp, d) { grp.split("،").forEach(function (w) { pools[d].push({ w: w, c: c, d: d }); }); });
+            c.w.split("|").forEach(function (grp, d) { grp.split("،").forEach(function (w) { if (w) pools[d].push({ w: w, c: c, d: d }); }); });
           });
           return pools.map(shuffle);
         }
@@ -1023,6 +1420,7 @@
         function pickTier(not) {
           var w = TW[S.diff] || TW.mix, ok = TIERS.filter(function (d) { return w[d] > 0 && G.pools[d].length && not.indexOf(d) < 0; });
           if (!ok.length) ok = TIERS.filter(function (d) { return w[d] > 0 && G.pools[d].length; });
+          if (!ok.length) { ok = TIERS.filter(function (d) { return G.pools[d].length; }); w = [1, 1, 1]; }
           var sum = ok.reduce(function (s, d) { return s + w[d]; }, 0), r = Math.random() * sum;
           for (var i = 0; i < ok.length; i++) { r -= w[ok[i]]; if (r < 0) return ok[i]; }
           return ok[ok.length - 1];
@@ -1033,7 +1431,7 @@
         /* team sub-mode: per category, per tier, words left (never repeated) */
         function buildCT() {
           var m = {};
-          CATS.forEach(function (c) { if (S.cats.indexOf(c.id) >= 0) m[c.id] = c.w.split("|").map(function (g) { return shuffle(g.split("،")); }); });
+          CATS.forEach(function (c) { if (S.cats.indexOf(c.id) >= 0 && (c !== CUSTOM || S.custom.length)) m[c.id] = c.w.split("|").map(function (g) { return shuffle(g.split("،").filter(Boolean)); }); });
           return m;
         }
         function catLeft(id) { return G.ct[id].reduce(function (s, a, d) { return s + (d === GOLD && !S.gold ? 0 : a.length); }, 0); }
@@ -1053,15 +1451,20 @@
           G.set = set; G.lastSig = sig;
         }
         function startGame() {
-          if (!S.cats.length) { $("setup-warn").textContent = "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; sfx("skip"); return; }
+          if (!catsOk()) { if (cur !== "sc-setup") { drawSetup(); show("sc-setup"); } wGo(3); $("setup-warn").textContent = S.cats.length ? "⚠️ اول چند کلمه‌ی خودمونی اضافه کن." : "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; return; }
           $("setup-warn").textContent = "";
-          G = { round: 1, ti: 0, teams: [], pools: buildPools(), pi: [0, 0, 0, 0], mode: S.mode, lastSig: "" };
+          clearResume();
+          G = { round: 1, ti: 0, teams: [], pools: buildPools(), pi: [0, 0, 0, 0], mode: S.mode, lastSig: "", fast: null, betPick: false, awards: [] };
           G.ct = teamPick() ? buildCT() : null;
           makeSet();
-          for (var i = 0; i < S.n; i++) G.teams.push({ name: (S.names[i] || "").trim() || TEAMS[i][0], e: TEAMS[i][1], col: TEAMS[i][2], score: 0, lastCat: null });
+          for (var i = 0; i < S.n; i++) G.teams.push({ name: (S.names[i] || "").trim() || TEAMS[i][0], e: TEAMS[i][1], col: TEAMS[i][2], score: 0, lastCat: null, pl: S.useP ? S.players[i].map(function (p) { return { n: p, pts: 0, sk: 0, gold: 0, rx: 0 }; }) : [], pk: 0, sk: 0, gold: 0, stl: 0, rx: 0 });
           sfx("go"); musicOn(); toPass();
         }
         function team() { return G.teams[G.ti]; }
+        /* the player whose turn it is in the current team, if names were given */
+        function player(t) { t = t || team(); return t.pl.length ? t.pl[t.pk % t.pl.length] : null; }
+        /* final round doubles every point of that round */
+        function fx() { return G && S.final2 && G.round === S.rounds ? 2 : 1; }
         function paint(t) { $("app").style.setProperty("--x-team", t.col); }
         function miniScores(host) {
           host.textContent = "";
@@ -1070,14 +1473,27 @@
         function toPass() {
           var t = team(); paint(t);
           $("pass-round").textContent = "🔁 دور " + fa(G.round) + " از " + fa(S.rounds) + (teamPick() ? " · 🎯 تیم خودش دسته و سختی را انتخاب می‌کند" : classic() ? " · 🎯 امتیازهای این دور برای همه: " + G.set.map(function (s) { return fa(specPts(s)) + (s.dbl ? "⭐" : "") + (s.d === GOLD ? "👑" : ""); }).join("، ") : "");
-          $("pass-team").textContent = t.e + " " + t.name;
+          var pl = player(t);
+          $("pass-team").textContent = pl ? "نوبت " + pl.n + " از " + t.e + " " + t.name : t.e + " " + t.name;
+          $("pass-give").textContent = pl ? "گوشی دست به دست!" : "گوشی را بده به";
+          $("pass-final").hidden = fx() < 2;
           $("pass-mode").textContent = modeLabel(G.mode);
+          G.betPick = false; $("pass-bet").hidden = !S.bet; if (S.bet) drawBet();
           miniScores($("pass-scores")); A.fast = false; show("sc-pass");
         }
+        /* bet: chosen on the pass screen, before the word is revealed */
+        function drawBet() {
+          seg("bet-opts", [[true, "🎲 شرط می‌بندیم ×۲"], [false, "بدون شرط"]], function () { return G.betPick; }, function (v) { G.betPick = v; });
+        }
+        /* who gets credit for this turn: the named player, or the team */
+        function actor() { return player() || team(); }
+        function actorName() { var t = team(), pl = player(t); return pl ? pl.n + " (" + t.e + " " + t.name + ")" : t.e + " " + t.name; }
+        /* turn seconds used so far (pauses excluded) */
+        function used() { return T.total - Math.max(0, (T.end - performance.now()) / 1000); }
         function classic() { return G && G.mode === "classic"; }
         $("btn-ready").onclick = function () {
           sfx("click");
-          T = { total: S.time, skips: S.skips, mult: 1, noskip: false, rule: "", words: [], card: null, chosen: null, steal: null };
+          T = { total: S.time, skips: S.skips, mult: 1, noskip: false, rule: "", words: [], card: null, chosen: null, steal: null, tab: null, tabHit: false, bet: !!(S.bet && G.betPick), rx: 0 };
           var deck = CARDS;
           if (S.chance && Math.random() < 0.35) {
             var c = deck[Math.floor(Math.random() * deck.length)]; T.card = c;
@@ -1155,7 +1571,9 @@
           offer.forEach(function (x) {
             var gold = x.d === GOLD, li = mk("li", gold ? "is-gold" : ""), b = mk("button"); b.type = "button";
             b.appendChild(mk("i", "", gold ? "👑" : x.c.e));
-            var s = mk("span", "", x.w); s.appendChild(mk("small", "", x.c.e + " " + x.c.n + " · " + DLAB[x.d])); b.appendChild(s);
+            var s = mk("span");
+            if (x.c.id === "english") { var wb = mk("bdi", "x-en", x.w); wb.setAttribute("dir", "ltr"); s.appendChild(wb); } else s.appendChild(document.createTextNode(x.w));
+            s.appendChild(mk("small", "", x.c.e + " " + x.c.n + " · " + DLAB[x.d])); b.appendChild(s);
             if (x.dbl) b.appendChild(mk("em", "", "⭐ ×۲"));
             b.appendChild(mk("em", "x-pts", fa(x.p) + " امتیاز"));
             b.onclick = function () { sfx(gold ? "gold" : "click"); T.chosen = x; countdown(); };
@@ -1197,31 +1615,58 @@
         function startTurn() {
           var t = team();
           var cl = classic();
-          $("turn-team").textContent = t.e + " " + t.name;
+          var pl = player(t);
+          $("turn-team").textContent = t.e + " " + (pl ? pl.n : t.name);
           $("turn-mode").textContent = modeLabel(G.mode);
-          $("turn-rule").textContent = [cl ? "⚡ +" + fa(1) + " اگر در " + fa(Math.floor(T.total / 3)) + " ثانیه‌ی اول حدس بزنید" : "", T.mult > 1 ? "💎 امتیاز ×" + fa(T.mult) : "", T.rule].filter(Boolean).join(" · ");
+          $("turn-rule").textContent = [fx() > 1 ? "🔥 راند آخر ×۲" : "", cl ? "⚡ +" + fa(1) + " اگر در " + fa(Math.floor(T.total / 3)) + " ثانیه‌ی اول حدس بزنید" : "", T.mult > 1 ? "💎 امتیاز ×" + fa(T.mult) : "", T.rule].filter(Boolean).join(" · ");
           $("ok-lbl").textContent = cl ? "حدس زدند" : "درست";
           $("skip-ico").textContent = cl ? "❌" : "⏭️";
           $("btn-skip").classList.toggle("x-act--skip", !cl); $("btn-skip").classList.toggle("x-act--no", cl);
           T.left = T.total; T.end = performance.now() + T.total * 1000; T.lastSec = T.total; T.paused = false; T.over = false; T.inBonus = cl;
           $("btn-swap").hidden = !cl;
+          $("turn-bet").hidden = !T.bet;
+          $("reacts").hidden = !S.react; $("react-n").textContent = "";
           A.fast = true; showWord(cl && T.chosen ? T.chosen : draw()); turnUi(); show("sc-turn");
           if (cl && T.cur.d === GOLD && S.wordpick === "random") setTimeout(function () { sfx("gold"); }, 150);
           try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; }).catch(function () {}); } catch (e) {}
           T.iv = setInterval(tick, 100); tick();
         }
         function showWord(x) {
-          T.cur = x;
-          $("word-text").textContent = x.w; $("word-cat").textContent = x.c.e + " " + x.c.n + (classic() ? " · " + DLAB[x.d] : "");
+          T.cur = x; x.t0 = used();
+          $("word-text").textContent = x.w; var en = x.c.id === "english"; $("word-text").classList.toggle("x-en", en); if (en) $("word-text").setAttribute("dir", "ltr"); else $("word-text").removeAttribute("dir");
+          $("word-cat").textContent = x.c.e + " " + x.c.n + (classic() ? " · " + DLAB[x.d] : "");
           $("word-dbl").hidden = !x.dbl;
           var gold = x.d === GOLD && classic();
           $("word-gold").hidden = !gold;
           var w = $("word"); w.classList.toggle("is-gold", gold); w.classList.remove("is-new"); void w.offsetWidth; w.classList.add("is-new");
+          setTaboo();
         }
+        /* taboo (classic only): another word of the same category the guessers must not say */
+        function setTaboo(keep) {
+          var on = classic() && S.taboo;
+          if (!keep) T.tab = null;
+          if (on && !keep) {
+            var all = [];
+            T.cur.c.w.split("|").forEach(function (g) { g.split("،").forEach(function (x) { if (x && x !== T.cur.w) all.push(x); }); });
+            if (all.length) T.tab = all[Math.floor(Math.random() * all.length)];
+          }
+          $("turn-taboo").hidden = !T.tab; $("turn-taboo").firstChild.textContent = T.tab ? "🚫 کلمه ممنوع: \u2068" + T.tab + "\u2069" : "";
+          $("btn-taboo").hidden = !T.tab && !T.tabHit;
+          $("btn-taboo").disabled = T.tabHit;
+          $("btn-taboo").textContent = T.tabHit ? "🚫 −۲ ثبت شد" : "🚫 گفتند! (−۲)";
+        }
+        $("btn-taboo").onclick = function () {
+          if (!T || T.paused || T.over || T.tabHit) return;
+          T.tabHit = true; sfx("buzz"); flash("skip"); if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+          setTaboo(true); turnUi();
+        };
         function nextWord() { showWord(draw()); }
         /* skips cost 1 point each, unless the row was later marked as guessed */
         function pen(list) { return list.filter(function (x) { return x.skip && !x.ok; }).length; }
-        function pts(list) { return list.reduce(function (s, x) { return s + (x.ok ? x.p : 0); }, 0) * T.mult - pen(list); }
+        function tabPen() { return T.tabHit ? 2 : 0; }
+        function rawPts(list) { return (list.reduce(function (s, x) { return s + (x.ok ? x.p : 0); }, 0) * T.mult - pen(list) - tabPen()) * fx(); }
+        /* bet: a scoring turn doubles, a turn of 0 or less costs 3 */
+        function pts(list) { var p = rawPts(list); return T.bet ? (p > 0 ? p * 2 : -3) : p; }
         /* classic: a new word of the same category and tier, never one already seen this turn */
         function drawSame(cur, peek) {
           var w;
@@ -1235,17 +1680,17 @@
           return { w: w, c: cur.c, d: cur.d, dbl: cur.dbl, ok: false, bonus: 0, p: PTS[cur.d] * (cur.dbl ? 2 : 1) };
         }
         function turnUi() {
-          var n = pen(T.words);
+          var n = pen(T.words) + tabPen();
           $("turn-pen").hidden = !n; $("turn-pen").firstChild.textContent = "جریمه: " + fa(-n);
           if (classic()) {
-            $("turn-score").textContent = "🎯 " + fa(T.cur.p) + (T.inBonus ? " +⚡" + fa(1) : "");
+            $("turn-score").textContent = "🎯 " + fa(T.cur.p * fx()) + (T.inBonus ? " +⚡" + fa(1) : "");
             $("btn-skip").disabled = false; $("skip-lbl").textContent = "نشد";
             var ok = !T.noskip && T.skips > 0 && drawSame(T.cur, true);
             $("btn-swap").disabled = !ok;
             $("btn-swap").textContent = T.noskip ? "🚫 رد ممنوع" : T.skips <= 0 ? "⏭️ رد تمام شد" : "⏭️ رد کن (−۱)" + (T.skips < 99 ? " · " + fa(T.skips) + " مانده" : "") + (ok ? "" : " · کلمه‌ی دیگری نیست");
             return;
           }
-          $("turn-score").textContent = "✅ " + fa(pts(T.words));
+          $("turn-score").textContent = "✅ " + fa(rawPts(T.words));
           var can = !T.noskip && T.skips > 0;
           $("btn-skip").disabled = !can;
           $("skip-lbl").textContent = T.noskip ? "رد ممنوع" : T.skips >= 99 ? "رد −۱" : "رد −۱ (" + fa(T.skips) + ")";
@@ -1264,7 +1709,7 @@
         $("btn-ok").onclick = function () {
           if (!T || T.paused || T.over) return;
           var gold = classic() && T.cur.d === GOLD;
-          T.cur.ok = true; T.words.push(T.cur); sfx(gold ? "gold" : "ok"); flash(gold ? "gold" : "ok"); if (navigator.vibrate) navigator.vibrate(gold ? [40, 60, 40, 60, 120] : 30);
+          T.cur.ok = true; T.cur.dt = Math.max(0.1, used() - (T.cur.t0 || 0)); T.words.push(T.cur); sfx(gold ? "gold" : "ok"); flash(gold ? "gold" : "ok"); if (navigator.vibrate) navigator.vibrate(gold ? [40, 60, 40, 60, 120] : 30);
           if (classic()) {
             var used = T.total - Math.max(0, (T.end - performance.now()) / 1000);
             T.cur.bonus = used <= T.total / 3 ? 1 : 0; T.cur.p += T.cur.bonus;
@@ -1285,6 +1730,18 @@
           T.cur.skip = true; T.words.push(T.cur); sfx("skip"); flash("skip"); if (navigator.vibrate) navigator.vibrate(20);
           showWord(nx); turnUi();
         };
+        /* reactions from the watching players */
+        Array.prototype.forEach.call(document.querySelectorAll("#reacts button"), function (b) {
+          b.onclick = function () {
+            if (!T || T.paused || T.over || !S.react) return;
+            T.rx++; var a = actor(); a.rx = (a.rx || 0) + 1;
+            $("react-n").textContent = fa(T.rx); sfx("pop"); if (navigator.vibrate) navigator.vibrate(10);
+            var r = b.getBoundingClientRect(), s = mk("span", "x-pop", b.getAttribute("data-r"));
+            s.style.left = (r.left + r.width / 2) + "px"; s.style.top = (r.top + r.height / 2) + "px";
+            s.style.setProperty("--dx", Math.round(Math.random() * 120 - 60) + "px"); s.style.setProperty("--rot", Math.round(Math.random() * 50 - 25) + "deg");
+            $("pops").appendChild(s); setTimeout(function () { s.remove(); }, 1200);
+          };
+        });
         $("btn-pause").onclick = function () { sfx("click"); T.paused = true; T.left = (T.end - performance.now()) / 1000; musicOff(); $("pause").classList.add("is-on"); };
         $("btn-resume").onclick = function () { sfx("click"); $("pause").classList.remove("is-on"); T.end = performance.now() + T.left * 1000; T.paused = false; musicOn(); };
         $("btn-quit").onclick = function () { clearInterval(T.iv); T = null; $("pause").classList.remove("is-on"); musicOn(); A.fast = false; drawSetup(); show("sc-setup"); };
@@ -1300,7 +1757,7 @@
         }
         function toSteal(why) {
           var nt = G.teams[(G.ti + 1) % G.teams.length];
-          T.steal = { t: nt, p: T.cur.p, ok: false, done: false }; T.why = why;
+          T.steal = { t: nt, p: T.cur.p * fx(), ok: false, done: false }; T.why = why;
           $("steal-mode").textContent = modeLabel(G.mode);
           $("steal-team").textContent = nt.e + " " + nt.name; $("steal-team").style.setProperty("--x-team", nt.col);
           $("steal-q").textContent = nt.e + " " + nt.name + " حدس زد؟";
@@ -1330,7 +1787,7 @@
           if (classic() && why === "ok") { ico = "🎉"; title = "حدس زدند!"; }
           else if (classic() && why === "fail") { ico = "😅"; title = "نشد!"; }
           $("sum-ico").textContent = ico; $("sum-title").textContent = title;
-          $("sum-team").textContent = team().e + " " + team().name + " · " + modeLabel(G.mode) + (T.mult > 1 ? " · 💎 امتیاز ×" + fa(T.mult) : "");
+          $("sum-team").textContent = team().e + " " + team().name + " · " + modeLabel(G.mode) + (T.mult > 1 ? " · 💎 امتیاز ×" + fa(T.mult) : "") + (fx() > 1 ? " · 🔥 راند آخر ×۲" : "") + (player() ? " · 👤 " + player().n : "") + (T.bet ? " · 🎲 با شرط" : "");
           drawSum(); show("sc-sum");
         }
         function anyOk() { return T.words.some(function (x) { return x.ok; }); }
@@ -1344,7 +1801,7 @@
             b.appendChild(mk("span", "", (gold ? "👑 " : "") + x.w));
             if (x.dbl) b.appendChild(mk("em", "", "⭐ ×۲"));
             if (x.ok && x.bonus) b.appendChild(mk("em", "", "⚡+" + fa(x.bonus)));
-            b.appendChild(mk("em", "", x.ok ? "+" + fa(x.p * T.mult) : skipped ? "−۱" : "۰"));
+            b.appendChild(mk("em", "", x.ok ? "+" + fa(x.p * T.mult * fx()) : skipped ? "−۱" : "۰"));
             if (classic() && x.skip) { b.disabled = true; b.setAttribute("aria-label", x.w + "، رد شد، منفی ۱"); }
             else b.onclick = function () { x.ok = !x.ok; sfx(x.ok ? "ok" : "skip"); drawSum(); };
             li.appendChild(b); host.appendChild(li);
@@ -1357,17 +1814,102 @@
             b.onclick = function () { st.ok = !st.ok; sfx(st.ok ? "ok" : "skip"); drawSum(); };
             li.appendChild(b); host.appendChild(li);
           }
+          if (T.tab || T.tabHit) {
+            var tli = mk("li", T.tabHit ? "" : "is-skip"), tb = mk("button"); tb.type = "button";
+            tb.appendChild(mk("i", "", "🚫"));
+            tb.appendChild(mk("span", "", "کلمه ممنوع: " + (T.tab || "")));
+            tb.appendChild(mk("em", "", T.tabHit ? fa(-2 * fx()) : "۰"));
+            tb.setAttribute("aria-label", "کلمه ممنوع " + (T.tabHit ? "گفته شد، منفی ۲" : "گفته نشد"));
+            tb.onclick = function () { T.tabHit = !T.tabHit; sfx(T.tabHit ? "skip" : "ok"); drawSum(); };
+            tli.appendChild(tb); host.appendChild(tli);
+          }
           $("sum-pts").textContent = fa(pts(T.words));
-          var n = pen(T.words);
-          $("sum-pen").hidden = !n; $("sum-pen").firstChild.textContent = "⏭️ " + fa(n) + " رد · جریمه: " + fa(-n);
+          var raw = rawPts(T.words);
+          $("sum-bet").hidden = !T.bet;
+          $("sum-bet").firstChild.textContent = raw > 0 ? "🎲 شرط بردید! " + fa(raw) + " × ۲ = " + fa(raw * 2) : "🎲 شرط باختید! " + fa(-3) + " امتیاز";
+          var n = pen(T.words), tp = tabPen();
+          $("sum-pen").hidden = !(n || tp);
+          $("sum-pen").firstChild.textContent = [n ? "⏭️ " + fa(n) + " رد" : "", tp ? "🚫 کلمه ممنوع" : ""].filter(Boolean).join(" · ") + " · جریمه: " + fa(-(n + tp) * fx());
         }
         $("btn-sum").onclick = function () {
-          sfx("click"); team().score += pts(T.words);
-          if (T.steal && T.steal.ok && !anyOk()) T.steal.t.score += T.steal.p;
+          sfx("click"); var got = pts(T.words); team().score += got;
+          /* stats for the end-game awards */
+          var who = actor(), whoN = actorName();
+          who.sk = (who.sk || 0) + pen(T.words);
+          T.words.forEach(function (x) {
+            if (!x.ok) return;
+            if (classic() && x.d === GOLD) who.gold = (who.gold || 0) + 1;
+            if (x.dt && (!G.fast || x.dt < G.fast.dt)) G.fast = { dt: x.dt, who: whoN };
+          });
+          var pl = player(); if (pl) { pl.pts += got; team().pk++; }
+          if (T.steal && T.steal.ok && !anyOk()) { T.steal.t.score += T.steal.p; T.steal.t.stl = (T.steal.t.stl || 0) + 1; }
           T = null;
           G.ti++;
-          if (G.ti >= G.teams.length) { G.ti = 0; toBoard(); } else toPass();
+          if (G.ti >= G.teams.length) { G.ti = 0; if (G.round < S.rounds) saveResume(true); toBoard(); } else { saveResume(false); toPass(); }
         };
+
+        /* ---------- resume an unfinished game ---------- */
+        function saveResume(bump) {
+          try {
+            var g = {};
+            for (var k in G) if (k !== "pools") g[k] = G[k];
+            g.pools = G.pools.map(function (a) { return a.map(function (p) { return { w: p.w, c: p.c.id, d: p.d }; }); });
+            if (bump) { g.round = G.round + 1; g.needSet = true; }
+            localStorage.setItem("pm_resume", JSON.stringify({ v: 1, S: S, G: g }));
+          } catch (e) {}
+        }
+        function clearResume() { try { localStorage.removeItem("pm_resume"); } catch (e) {} }
+        function readResume() {
+          try { var r = JSON.parse(localStorage.getItem("pm_resume") || "null"); return r && r.S && r.G && r.G.teams && r.G.pools ? r : null; } catch (e) { return null; }
+        }
+        function refreshHome() {
+          var r = readResume(), box = $("home-resume");
+          if (!box) return;
+          box.hidden = !r;
+          if (r) $("home-resume-info").textContent = r.G.teams.map(function (t) { return t.e + " " + t.name; }).join(" · ") + " — دور " + fa(r.G.round) + " از " + fa(r.S.rounds);
+        }
+        $("btn-resume-game").onclick = function () {
+          audio(); sfx("click");
+          var r = readResume(); if (!r) { refreshHome(); return; }
+          try {
+            for (var k in r.S) if (k in S) S[k] = r.S[k];
+            refreshCustom();
+            var g = r.G, byId = {};
+            CATS.forEach(function (c) { byId[c.id] = c; });
+            g.pools = g.pools.map(function (a) { return a.filter(function (p) { return byId[p.c]; }).map(function (p) { return { w: p.w, c: byId[p.c], d: p.d }; }); });
+            G = g; T = null;
+            if (G.needSet) { delete G.needSet; makeSet(); }
+            save(); soundIcons(); homeSound(); musicOn(); toPass();
+          } catch (e) { clearResume(); refreshHome(); }
+        };
+        /* ---------- game history ---------- */
+        function readHist() { try { var h = JSON.parse(localStorage.getItem("pm_history") || "[]"); return Array.isArray(h) ? h : []; } catch (e) { return []; } }
+        function pushHist(wins) {
+          try {
+            var h = readHist();
+            h.unshift({ date: Date.now(), mode: G.mode, teams: G.teams.map(function (t) { return { name: t.e + " " + t.name, score: t.score }; }), winner: wins.map(function (t) { return t.e + " " + t.name; }).join(" و "), winners: wins.map(function (t) { return t.e + " " + t.name; }) });
+            localStorage.setItem("pm_history", JSON.stringify(h.slice(0, 30)));
+          } catch (e) {}
+        }
+        function drawHist() {
+          var h = readHist(), champ = $("hist-champ"), list = $("hist-list");
+          champ.textContent = ""; list.textContent = "";
+          $("hist-empty").hidden = h.length > 0; $("hist-body").hidden = !h.length;
+          var count = {};
+          h.forEach(function (g) { (g.winners || (g.winner ? [g.winner] : [])).forEach(function (n) { count[n] = (count[n] || 0) + 1; }); });
+          Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).forEach(function (n) { champ.appendChild(mk("li", "", n + " — " + fa(count[n]) + " برد")); });
+          h.forEach(function (g) {
+            var d = ""; try { d = new Date(g.date).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" }); } catch (e) {}
+            var li = mk("li", "", "🏆 " + (g.winner || "—"));
+            li.appendChild(mk("small", "", (g.teams || []).map(function (t) { return t.name + ": " + fa(t.score); }).join(" · ")));
+            li.appendChild(mk("small", "", d + (MODES[g.mode] ? " · " + modeLabel(g.mode) : "")));
+            list.appendChild(li);
+          });
+        }
+        $("home-hist").onclick = function () { sfx("click"); drawHist(); $("hist").classList.add("is-on"); $("hist-close").focus(); };
+        $("hist-close").onclick = function () { sfx("click"); $("hist").classList.remove("is-on"); $("home-hist").focus(); };
+        $("hist-clear").onclick = function () { sfx("click"); try { localStorage.removeItem("pm_history"); } catch (e) {} drawHist(); $("hist-close").focus(); };
+        refreshHome();
 
         function ranked() { return G.teams.slice().sort(function (a, b) { return b.score - a.score; }); }
         function drawBoard(host) {
@@ -1392,11 +1934,129 @@
 
         function toWin() {
           var list = ranked(), best = list[0].score, wins = list.filter(function (t) { return t.score === best; });
+          clearResume(); pushHist(wins);
           $("app").style.setProperty("--x-team", wins[0].col);
           $("win-title").textContent = wins.length > 1 ? "مساوی! 🤝" : wins[0].e + " " + wins[0].name + " برنده شد!";
           $("win-sub").textContent = wins.length > 1 ? wins.map(function (t) { return t.e + " " + t.name; }).join(" و ") + " با " + fa(best) + " امتیاز" : "با " + fa(best) + " امتیاز در " + fa(S.rounds) + " دور · " + modeLabel(G.mode);
+          var pls = []; G.teams.forEach(function (t) { t.pl.forEach(function (p) { pls.push({ p: p, t: t }); }); });
+          var top = pls.length ? Math.max.apply(null, pls.map(function (x) { return x.p.pts; })) : 0;
+          var mvp = pls.filter(function (x) { return x.p.pts === top; });
+          /* awards: only those with data */
+          var aw = [];
+          if (G.fast) aw.push({ e: "⚡", t: "سریع‌ترین حدس", who: G.fast.who, x: fa(G.fast.dt.toFixed(1)).replace(".", "٫") + " ثانیه" });
+          var u = units(), tu = G.teams.map(function (t) { return { o: t, n: t.e + " " + t.name }; });
+          var a1 = topOf(u, "sk"); if (a1) aw.push({ e: "⏭️", t: "سلطان رد کردن", who: a1.who, x: fa(a1.v) + " رد" });
+          var a2 = topOf(u, "gold"); if (a2) aw.push({ e: "👑", t: "شکارچی طلا", who: a2.who, x: fa(a2.v) + " کلمه‌ی طلایی" });
+          var a3 = topOf(tu, "stl"); if (a3) aw.push({ e: "🦹", t: "دزد قهار", who: a3.who, x: fa(a3.v) + " دزدی موفق" });
+          var a4 = topOf(u, "rx"); if (a4) aw.push({ e: "🎭", t: "بامزه‌ترین اجرا", who: a4.who, x: fa(a4.v) + " واکنش" });
+          if (pls.length && top > 0) aw.push({ e: "⭐", t: "بهترین بازیکن", who: mvp.map(function (x) { return x.p.n + " (" + x.t.e + " " + x.t.name + ")"; }).join(" و "), x: fa(top) + " امتیاز" });
+          G.awards = aw;
+          var host = $("win-awards"); host.textContent = "";
+          if (aw.length) host.appendChild(mk("h3", "", "🏅 جوایز بازی"));
+          aw.forEach(function (a, i) {
+            var c = mk("div", "x-award"); c.style.animationDelay = (0.3 + i * 0.12) + "s";
+            c.appendChild(mk("b", "", a.e)); c.appendChild(mk("strong", "", a.t)); c.appendChild(mk("span", "", a.who)); c.appendChild(mk("small", "", a.x));
+            host.appendChild(c);
+          });
+          $("btn-share").disabled = false; $("btn-share").textContent = "اشتراک نتیجه 📸";
           drawBoard($("win-board")); show("sc-win"); sfx("win"); confetti();
         }
+        /* award candidates: each named player, or the team when it has none */
+        function units() {
+          var u = [];
+          G.teams.forEach(function (t) { if (t.pl.length) t.pl.forEach(function (p) { u.push({ o: p, n: p.n + " (" + t.e + " " + t.name + ")" }); }); else u.push({ o: t, n: t.e + " " + t.name }); });
+          return u;
+        }
+        function topOf(list, key) {
+          var m = Math.max.apply(null, list.map(function (x) { return x.o[key] || 0; }).concat([0]));
+          if (m <= 0) return null;
+          return { v: m, who: list.filter(function (x) { return (x.o[key] || 0) === m; }).map(function (x) { return x.n; }).join(" و ") };
+        }
+
+        /* ---------- share image (1080x1350) ---------- */
+        function rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+        function fit(x, s, w) { s = String(s); if (x.measureText(s).width <= w) return s; while (s.length > 1 && x.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
+        var FONT = "Vazirmatn, Geist, sans-serif";
+        function fontsReady() {
+          var f = document.fonts; if (!f) return Promise.resolve();
+          return Promise.all(["800 110px", "600 40px", "400 30px"].map(function (s) { return f.load(s + " Vazirmatn", "پانتومیم ۱۲۳"); })).catch(function () {}).then(function () { return f.ready; });
+        }
+        function logoReady() {
+          var img = document.querySelector(".x-logo");
+          if (!img) return Promise.resolve(null);
+          if (img.complete && img.naturalWidth) return Promise.resolve(img);
+          return new Promise(function (res) { img.addEventListener("load", function () { res(img); }, { once: true }); img.addEventListener("error", function () { res(null); }, { once: true }); setTimeout(function () { res(img.naturalWidth ? img : null); }, 2500); });
+        }
+        function drawShot(logo) {
+          var W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+          var x = cv.getContext("2d"); x.direction = "rtl"; x.textBaseline = "alphabetic";
+          var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#2a0a5e"); g.addColorStop(0.55, "#7b2ff7"); g.addColorStop(1, "#f107a3");
+          x.fillStyle = g; x.fillRect(0, 0, W, H);
+          [[160, 220, 420, "rgba(0,194,184,.45)"], [940, 1180, 480, "rgba(255,138,0,.4)"], [980, 140, 360, "rgba(241,7,163,.45)"]].forEach(function (b) {
+            var rg = x.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]); rg.addColorStop(0, b[3]); rg.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H);
+          });
+          x.textAlign = "center";
+          if (logo) { try { x.save(); rr(x, W / 2 - 100, 60, 200, 200, 56); x.clip(); x.drawImage(logo, W / 2 - 100, 60, 200, 200); x.restore(); } catch (e) { x.restore(); } }
+          x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 18; x.fillStyle = "#fff";
+          x.font = "800 108px " + FONT; x.fillText("پانتومیم", W / 2, 375);
+          x.shadowBlur = 0;
+          var date = ""; try { date = new Date().toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" }); } catch (e) { date = fa(new Date().toISOString().slice(0, 10)); }
+          x.font = "400 34px " + FONT; x.fillStyle = "#e4d8ff"; x.fillText(fit(x, date + " · " + fa(S.rounds) + " دور · " + modeLabel(G.mode), W - 120), W / 2, 432);
+          x.font = "800 50px " + FONT; x.fillStyle = "#ffd966"; x.fillText(fit(x, $("win-title").textContent, W - 120), W / 2, 512);
+          /* teams */
+          var list = ranked(), medals = ["🥇", "🥈", "🥉", "🎖️"], n = list.length, rowH = 112, gap = 18;
+          var top = 560 + Math.max(0, (480 - n * (rowH + gap) + gap) / 2), max = Math.max(1, list[0].score);
+          list.forEach(function (t, i) {
+            var y = top + i * (rowH + gap), place = list.filter(function (o) { return o.score > t.score; }).length;
+            x.fillStyle = "rgba(255,255,255,.14)"; rr(x, 80, y, W - 160, rowH, 30); x.fill();
+            x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = 2; x.stroke();
+            x.fillStyle = t.col; rr(x, W - 92, y + 18, 10, rowH - 36, 5); x.fill();
+            var bw = Math.max(12, (W - 215 - 230) * Math.max(0, t.score) / max);
+            x.fillStyle = t.col; x.globalAlpha = 0.9; rr(x, W - 215 - bw, y + rowH - 24, bw, 8, 4); x.fill(); x.globalAlpha = 1;
+            x.textAlign = "center"; x.font = "400 60px " + FONT; x.fillStyle = "#fff"; x.fillText(medals[place] || t.e, W - 155, y + 76);
+            x.textAlign = "right"; x.font = "600 42px " + FONT; x.fillText(fit(x, t.e + " " + t.name, W - 230 - 340), W - 215, y + 68);
+            x.textAlign = "left"; x.font = "800 60px " + FONT; x.fillStyle = "#fff"; x.fillText(fa(t.score), 120, y + 76);
+          });
+          /* top 2 awards */
+          var aw = (G.awards || []).slice(0, 2), ay = 1065, ah = 170;
+          if (aw.length) {
+            var cw = aw.length === 2 ? (W - 160 - 24) / 2 : W - 160;
+            aw.forEach(function (a, i) {
+              var ax = aw.length === 2 ? (i === 0 ? W - 80 - cw : 80) : 80;
+              x.fillStyle = "rgba(40,12,78,.72)"; rr(x, ax, ay, cw, ah, 30); x.fill();
+              x.strokeStyle = "rgba(255,211,78,.7)"; x.lineWidth = 3; x.stroke();
+              var cx = ax + cw / 2; x.textAlign = "center";
+              x.font = "400 46px " + FONT; x.fillStyle = "#fff"; x.fillText(a.e, cx, ay + 56);
+              x.font = "800 32px " + FONT; x.fillStyle = "#ffd966"; x.fillText(fit(x, a.t, cw - 40), cx, ay + 100);
+              x.font = "600 28px " + FONT; x.fillStyle = "#fff"; x.fillText(fit(x, a.who + " · " + a.x, cw - 40), cx, ay + 145);
+            });
+          }
+          x.textAlign = "center"; x.font = "400 28px " + FONT; x.fillStyle = "rgba(255,255,255,.8)"; x.fillText("🎭 بدون حرف، فقط با اشاره!", W / 2, 1300);
+          return cv;
+        }
+        function showShot(blob) {
+          var url = URL.createObjectURL(blob);
+          var box = $("shot-img"), im = document.createElement("img"); im.alt = "تصویر نتیجه‌ی بازی پانتومیم"; im.src = url;
+          box.textContent = ""; box.appendChild(im); $("shot-open").href = url;
+          $("shot").classList.add("is-on"); $("shot-close").focus();
+        }
+        $("shot-close").onclick = function () { sfx("click"); $("shot").classList.remove("is-on"); $("btn-share").focus(); };
+        $("btn-share").onclick = function () {
+          var btn = this; if (btn.disabled || !G) return;
+          sfx("click"); btn.disabled = true; btn.textContent = "در حال ساخت تصویر… ⏳";
+          var done = function () { btn.disabled = false; btn.textContent = "اشتراک نتیجه 📸"; };
+          fontsReady().then(logoReady).then(function (logo) {
+            var cv = drawShot(logo);
+            return new Promise(function (res, rej) { try { cv.toBlob(function (b) { if (b) res(b); else rej(new Error("blob")); }, "image/png"); } catch (e) { rej(e); } });
+          }).then(function (blob) {
+            var file = null; try { file = new File([blob], "pantomime.png", { type: "image/png" }); } catch (e) {}
+            if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+              return navigator.share({ files: [file], title: "پانتومیم", text: "نتیجه‌ی بازی پانتومیم 🎭" }).then(done, function (err) { if (!err || err.name !== "AbortError") showShot(blob); done(); });
+            }
+            try { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pantomime.png"; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+            showShot(blob); done();
+          }).catch(function () { btn.textContent = "⚠️ ساخت تصویر نشد، دوباره بزن"; btn.disabled = false; });
+        };
         $("btn-again").onclick = function () { sfx("click"); startGame(); };
         $("btn-new").onclick = function () { sfx("click"); drawSetup(); show("sc-setup"); };
         $("btn-start").onclick = function () { audio(); startGame(); };
