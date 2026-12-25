@@ -1614,6 +1614,291 @@
         :where(.x-app) :where(button, a.x-go) { transition: none; }
       }
     </style>
+    <style id="v11">
+      /* ===== v1.1 final polish: one radius, depth, selection and spacing system ===== */
+      .x-app {
+        /* spacing scale is 4 / 8 / 12 / 16 / 24 / 32 only: the two odd steps snap onto it */
+        --sp-5: 16px; --sp-7: 24px;
+        --rad-pill: 999px; --rad-btn: 18px; --rad-card: 22px; --rad-tile: 18px;
+        --r-md: var(--rad-tile); --r-lg: var(--rad-card); --r-xl: var(--rad-card);
+      }
+
+      /* ---- inline line icons (same stroke as the setup icons) ---- */
+      .x-app .x-i { display: inline-block; flex: none; width: 1.15em; height: 1.15em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .x-app .x-i.x-count__go { width: min(40vw, 150px); height: min(40vw, 150px); color: var(--c-cta-1); filter: drop-shadow(0 6px 0 var(--c-cta-ink)) drop-shadow(0 0 30px rgba(255, 159, 28, .55)); }
+      body .x-app .x-bigico svg { width: 34px; height: 34px; stroke: var(--c-cta-ink); stroke-width: 2.6; }
+      body .x-app .x-herocard .x-phone { display: inline-block; font-size: 56px; line-height: 1; color: var(--c-cta-1); }
+      body .x-app .x-herocard .x-phone .x-i { stroke-width: 1.6; filter: drop-shadow(0 0 14px rgba(255, 210, 63, .45)); }
+      .x-app .x-modetag .x-i, .x-app .x-bet .x-i, .x-app .x-fire .x-i, .x-app .x-sheet li .x-i, .x-app .x-hist h4 .x-i { color: var(--c-cta-1); }
+      .x-app .x-seg .x-i { width: 16px; height: 16px; margin-inline-end: 4px; }
+      .x-app .x-seg.x-seg--ico .x-i { margin: 0; width: 18px; height: 18px; }
+      .x-app .x-chips .x-chip > button .x-i { width: 14px; height: 14px; stroke-width: 2.6; }
+      .x-app .x-warn .x-i { margin-inline-end: 2px; }
+
+      /* ---- team emblems: 3D image in every emblem slot ---- */
+      .x-app .x-emb.has-img, body .x-app .x-name b.has-img { background: none; border: 0; box-shadow: none; overflow: visible; }
+      body .x-app .x-podium .x-rank__name .x-emb.has-img { background: none; border: 0; box-shadow: none; }
+      .x-app .x-emb img, body .x-app .x-name b img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(8, 0, 24, .45)); }
+      .x-app .x-emb--s { width: 26px; height: 26px; font-size: 15px; vertical-align: middle; }
+      .x-app .x-sheet .x-emb--s, .x-app .x-hint .x-emb--s, .x-app .x-sub .x-emb--s, .x-app .x-champ__sub .x-emb--s { width: 1.4em; height: 1.4em; }
+      .x-app .x-bigemb img { display: block; width: 90%; height: 90%; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(8, 0, 24, .45)); }
+      body .x-app .x-mini span { display: inline-flex; align-items: center; gap: 6px; padding-inline: 4px 12px; }
+      body .x-app .x-mini .x-emb--s { width: 24px; height: 24px; }
+
+      /* ---- radius scale: pills 999 · buttons 18 · cards 22 · tiles 18 ---- */
+      body .x-app :is(.x-panel, .x-mode, .x-word, .x-herocard, .x-champ, .x-betpick, .x-sheet, .x-sumcard, .x-name, .x-award, .x-tier, .x-list li button),
+      body .x-app .x-podium > .x-rank, body .x-app #opt-mode .x-mode { border-radius: var(--rad-card); }
+      body .x-app :is(.x-cat, .x-homeicons button, .x-tog, .x-mstyle, .x-wpick .x-seg), body .x-app #opt-cats .x-cat { border-radius: var(--rad-tile); }
+      body .x-app :is(.x-act, .x-step .x-round) { border-radius: var(--rad-btn); }
+      body .x-app .x-act::after { border-radius: var(--rad-btn) var(--rad-btn) 40% 40%; }
+      body .x-app :is(.x-go, .x-chip, .x-modetag, .x-dpill, .x-dbl, .x-hudscore, .x-hudteam, .x-teamtag, .x-bet, .x-rule, .x-reacts) { border-radius: var(--rad-pill); }
+      body .x-app .x-seg:not(.x-wpick .x-seg) { border-radius: var(--rad-pill); }
+      .x-wordwrap::after { border-radius: calc(var(--rad-card) + 6px); }
+
+      /* ---- spacing: panels and stacks on the 4/8/12/16/24/32 scale ---- */
+      body .x-app .x-panel { padding: var(--sp-4); margin: 0 0 var(--sp-3); }
+      body .x-app .x-wstep > h2 { margin: var(--sp-1) 0 var(--sp-4); }
+      body .x-app .x-panel h3 { margin: 0 0 var(--sp-3); }
+      body .x-app .x-toggles { gap: var(--sp-2); }
+      body .x-app .x-panel.x-toggles { padding: var(--sp-3); }
+      body .x-app .x-title { margin-bottom: var(--sp-4); }
+      body .x-app .x-wnav { margin-top: var(--sp-3); }
+
+      /* ---- one button depth recipe: top highlight + lip; press = scale .96 + lip shrinks ---- */
+      body .x-app :is(.x-go:not(.x-ghost), .x-act, .x-step .x-round, .x-seg) {
+        --lip: 4px;
+        box-shadow: inset 0 0 0 1.5px var(--ring-c, transparent), inset 0 1px 0 var(--hl-c, rgba(255, 255, 255, .4)), 0 var(--lip) 0 var(--lip-c, rgba(20, 5, 45, .6)), 0 calc(var(--lip) * 2 + 2px) 18px var(--glow-c, rgba(8, 0, 24, .3));
+        transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), filter var(--dur-fast);
+      }
+      body .x-app :is(.x-go:not(.x-ghost), .x-act, .x-step .x-round, .x-seg):not(:disabled):active { --lip: 1px; transform: translateY(3px) scale(.96); }
+      body .x-app .x-go:not(.x-alt):not(.x-ghost) { --lip-c: var(--c-cta-lip); --hl-c: rgba(255, 255, 255, .6); --glow-c: rgba(255, 159, 28, .3); }
+      body .x-app .x-go.x-alt { --lip-c: var(--c-sec-lip); --hl-c: rgba(255, 255, 255, .22); --glow-c: rgba(8, 0, 24, .35); }
+      body .x-app .x-act--ok { --lip-c: #0f6b30; --hl-c: rgba(255, 255, 255, .45); --glow-c: rgba(34, 197, 94, .3); }
+      body .x-app .x-act--no, body .x-app .x-act--skip { --lip-c: #7f1031; --hl-c: rgba(255, 255, 255, .4); --glow-c: rgba(244, 63, 94, .28); }
+      body .x-app .x-step .x-round { --lip-c: var(--wz-blue-lip); --hl-c: rgba(255, 255, 255, .45); --glow-c: rgba(91, 46, 224, .4); }
+      body .x-app .x-seg { --ring-c: var(--border-soft); --lip-c: rgba(20, 5, 45, .6); --hl-c: rgba(255, 255, 255, .14); --glow-c: transparent; }
+      body .x-app .x-seg.is-on { --ring-c: transparent; --lip-c: var(--c-cta-lip); --hl-c: rgba(255, 255, 255, .6); --glow-c: rgba(255, 159, 28, .45); }
+      /* every other tappable surface presses the same way */
+      :where(.x-app) :where(button:not(:disabled), a.x-go):active { transform: translateY(2px) scale(.96); }
+      body .x-app :is(.x-homeicons button, .x-tier, .x-list li button, .x-cat, .x-mode, .x-x, .x-edit, .x-reacts button, .x-sumedit, .x-icon):not(:disabled):active { transform: translateY(2px) scale(.96); }
+
+      /* ---- one selected state for cards: orange border + glow + check ---- */
+      body .x-app .x-mode.is-on, body .x-app #opt-mode .x-mode.is-on, body .x-app #pick-list li.is-picked button {
+        border: 2px solid #ffb21f; background-color: rgba(58, 22, 110, .94); transform: translateY(-2px);
+        box-shadow: var(--hl-top), 0 0 0 3px rgba(255, 178, 31, .22), 0 0 24px rgba(255, 159, 28, .45), var(--sh-2);
+      }
+      body .x-app .x-mode.is-on::after, body .x-app #opt-mode .x-mode.is-on::after, body .x-app #pick-list li.is-picked button::after {
+        content: ""; position: absolute; inset: 10px auto auto 10px; width: 26px; height: 26px; border-radius: 50%; transform: none; opacity: 1;
+        background: var(--chk-dark) center / 15px no-repeat, linear-gradient(180deg, var(--c-cta-1), var(--c-cta-2));
+        box-shadow: 0 0 0 2px var(--c-bg-2), 0 2px 0 var(--c-cta-lip);
+      }
+      body .x-app .x-modes, body .x-app .x-themes, body .x-app #opt-mode { row-gap: var(--sp-3); padding-bottom: var(--sp-1); }
+
+      /* ---- one selected state for tiles: magenta ring + check ---- */
+      body .x-app #opt-cats .x-cat.is-on, body .x-app .x-wpick .x-seg.is-on {
+        color: var(--text-1); border: 2px solid transparent; transform: translateY(-2px);
+        background: linear-gradient(rgba(58, 22, 110, .96), rgba(58, 22, 110, .96)) padding-box, linear-gradient(135deg, var(--c-primary), var(--c-secondary)) border-box;
+      }
+      body .x-app #opt-cats .x-cat.is-on { box-shadow: 0 0 18px rgba(224, 33, 138, .32), var(--sh-2); }
+      body .x-app .x-wpick .x-seg { position: relative; border: 2px solid transparent; }
+      body .x-app .x-wpick .x-seg.is-on { --ring-c: transparent; --lip-c: rgba(20, 5, 45, .6); --hl-c: rgba(255, 255, 255, .14); --glow-c: rgba(224, 33, 138, .32); }
+      body .x-app #opt-cats .x-cat.is-on::after, body .x-app .x-wpick .x-seg.is-on::after {
+        content: ""; position: absolute; inset: 6px auto auto 6px; width: 22px; height: 22px; border-radius: 50%; opacity: 1;
+        background: var(--chk-white) center / 13px no-repeat, linear-gradient(180deg, #f0359b, #c0106f); box-shadow: 0 0 0 2px var(--c-bg-2), 0 2px 6px rgba(0, 0, 0, .35);
+      }
+
+      /* ---- selection pop ---- */
+      .x-app .is-pop { animation: x-selpop .32s var(--ease-out); }
+      @keyframes x-selpop { 0% { transform: scale(.94); } 55% { transform: translateY(-2px) scale(1.04); } 100% { transform: translateY(-2px) scale(1); } }
+
+      /* ---- home: content centred, tiles close to the start button ---- */
+      body .x-app #sc-home.is-on { display: flex; flex-direction: column; justify-content: center; min-height: calc(min(92vh, 860px) - 96px); }
+      @supports (height: 1dvh) { body .x-app #sc-home.is-on { min-height: calc(min(92dvh, 860px) - 96px); } }
+      body .x-app .x-hero { margin-bottom: var(--sp-4); }
+      body .x-app .x-homeicons { margin-top: var(--sp-4); gap: var(--sp-2); }
+      body .x-app .x-home .x-resume { margin-bottom: var(--sp-3); }
+      body .x-app .x-home .x-resume p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; font-size: var(--fs-xs); }
+      .x-app .x-resume[hidden] { display: none !important; }
+      .x-app .x-homeicons .x-icon { margin: 0 auto; }
+
+      /* ---- setup progress: 5 nodes fit at 360px, current node labelled ---- */
+      body .x-app .x-prog { height: auto; padding: 6px 0 28px; margin: 0 0 var(--sp-2); }
+      body .x-app .x-prog::before, body .x-app .x-prog i { top: 28px; margin-top: -1.5px; }
+      body .x-app .x-prog button, body .x-app .x-prog button.is-done, body .x-app .x-prog button.is-on { width: 44px; height: 44px; min-width: 44px; }
+      body .x-app .x-prog button svg { width: 18px; height: 18px; }
+      body .x-app .x-prog button.is-on { transform: scale(1.12); }
+      body .x-app .x-prog button.is-on::after {
+        display: block; content: attr(aria-label); position: absolute; top: calc(100% + 6px); left: 50%; width: auto; height: auto; border-radius: 0;
+        transform: translateX(-50%) scale(.9); transform-origin: 50% 0; white-space: nowrap; background: none; box-shadow: none;
+        font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--text-1); text-shadow: 0 1px 6px rgba(8, 0, 24, .6);
+      }
+      body .x-app .x-prog button.is-on:first-of-type::after { left: auto; right: 0; transform: scale(.9); transform-origin: 100% 0; }
+      body .x-app .x-prog button.is-on:last-of-type::after { left: 0; transform: scale(.9); transform-origin: 0 0; }
+
+      /* ---- final setup summary: glass card grid ---- */
+      body .x-app .x-sumgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+      .x-app .x-sumcard {
+        display: grid; align-content: start; gap: var(--sp-2); min-width: 0; padding: var(--sp-3);
+        background-color: var(--surface-1); background-image: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 50%);
+        border: 1.5px solid var(--border-soft); box-shadow: var(--hl-top), var(--sh-1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      }
+      .x-app .x-sumcard--wide { grid-column: 1 / -1; }
+      .x-app .x-sumcard__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 24px; }
+      .x-app .x-sumcard__t { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: var(--fs-xs); font-weight: 700; color: var(--text-3); }
+      .x-app .x-sumcard__t .x-i { width: 16px; height: 16px; color: var(--c-cta-1); }
+      .x-app .x-sumedit {
+        flex: none; min-height: 44px; min-width: 44px; margin: -10px -8px; padding: 0 8px; border: 0; border-radius: var(--rad-pill); background: none; cursor: pointer;
+        font: inherit; font-size: var(--fs-xs); font-weight: 800; color: var(--c-accent); text-decoration: underline; text-underline-offset: 3px;
+      }
+      .x-app .x-sumcard__v { font-size: var(--fs-md); font-weight: 800; line-height: 1.5; color: var(--text-1); overflow-wrap: anywhere; }
+      .x-app .x-sumcard__v .x-i { width: 16px; height: 16px; color: var(--c-cta-1); }
+      .x-app .x-sumteams, .x-app .x-sumrules { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+      .x-app .x-sumteam {
+        display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 34px; padding-block: 3px; padding-inline: 4px 12px; border-radius: var(--rad-pill);
+        font-size: var(--fs-sm); font-weight: 800; background: color-mix(in srgb, var(--x-team) 28%, rgba(43, 18, 82, .85)); border: 1.5px solid color-mix(in srgb, var(--x-team) 70%, transparent);
+      }
+      .x-app .x-sumteam small { font-size: 12px; font-weight: 600; color: var(--text-2); }
+      .x-app .x-sumteam small:empty { display: none; }
+      .x-app .x-rchip {
+        display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 2px 10px; border-radius: var(--rad-pill);
+        font-size: var(--fs-xs); font-weight: 800; color: #fff; background: #3a1670; border: 1px solid var(--border-soft);
+      }
+      .x-app .x-rchip .x-i { width: 14px; height: 14px; color: var(--c-cta-1); }
+      body .x-app #sc-setup #btn-start { margin-top: var(--sp-4); min-height: 60px; justify-content: space-between; padding-inline: var(--sp-6) var(--sp-2); }
+
+      /* ---- gameplay toolbar: one row, equal 40px glass buttons ---- */
+      body .x-app .x-hud { grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); gap: var(--sp-2); min-height: 40px; }
+      body .x-app .x-hudend { gap: var(--sp-2); flex-wrap: nowrap; }
+      body .x-app .x-hud .x-icon, body .x-app .x-hud .x-icon.is-off { width: 40px; height: 40px; min-width: 40px; }
+      body .x-app .x-hud .x-icon.is-off::after { left: 8px; right: 8px; }
+      .x-app .x-hudteam { min-height: 40px; padding-block: 3px; overflow: hidden; }
+      .x-app .x-hudteam .x-emb { width: 34px; height: 34px; }
+      .x-app .x-hudscore { gap: 4px; min-width: 0; min-height: 40px; padding: 0 var(--sp-3); }
+      .x-app .x-hudscore .x-i { width: 16px; height: 16px; }
+      .x-app .x-hudbonus { display: inline-flex; align-items: center; margin-inline-start: 2px; font-size: var(--fs-xs); color: var(--c-accent); }
+      .x-app .x-hudbonus .x-i { width: 12px; height: 12px; }
+      body .x-app .x-hudrow { margin-bottom: var(--sp-1); }
+      @media (max-width: 380px) {
+        .x-app .x-hudteam { gap: 6px; padding-inline: 3px 10px; }
+        .x-app .x-hudteam .x-emb { width: 30px; height: 30px; }
+        .x-app .x-hudscore { padding: 0 10px; }
+      }
+
+      /* ---- timer: the focal point ---- */
+      body .x-app .x-ring--big { --rs: min(62vw, 260px); margin: var(--sp-2) auto var(--sp-1); }
+      @supports (height: 1dvh) { body .x-app .x-ring--big { --rs: min(62vw, 260px); } }
+      @media (max-height: 700px) { body .x-app .x-ring--big { --rs: min(56vw, 34vh, 230px); } }
+      @media (min-width: 600px) { body .x-app .x-ring--big { --rs: 260px; } }
+      body .x-app .x-ring--big circle { stroke-width: 13; }
+      body .x-app .x-ring--big .x-track { stroke-width: 14; }
+      body .x-app .x-ring--big svg { filter: drop-shadow(0 0 12px rgba(255, 138, 28, .5)) drop-shadow(0 0 28px rgba(124, 58, 237, .4)); }
+      body .x-app .x-ring--big::before { inset: 4%; background: radial-gradient(circle, rgba(124, 58, 237, .45), rgba(224, 33, 138, .14) 60%, transparent 74%); }
+      /* last 10 s: stroke colour eased in JS (yellow → orange → red), one gentle pulse */
+      body .x-app .x-ring.is-hot svg { filter: drop-shadow(0 0 14px var(--rc)) drop-shadow(0 0 30px color-mix(in srgb, var(--rc) 45%, transparent)); animation: x-ringbreath 1s ease-in-out infinite; }
+      body .x-app .x-ring.is-hot output { color: color-mix(in srgb, var(--rc) 38%, #fff); text-shadow: 0 0 18px var(--rc); }
+      body .x-app .x-ring .x-bar { transition: stroke-dashoffset .15s linear, stroke .25s linear; }
+      @keyframes x-ringbreath { 50% { transform: rotate(-90deg) scale(1.025); } }
+
+      /* ---- word card: muted category · huge word · one badge row ---- */
+      body .x-app .x-wordwrap { margin: var(--sp-2) 0 var(--sp-4); }
+      body .x-app .x-word { gap: var(--sp-2); min-height: 160px; padding: var(--sp-4); }
+      body .x-app #word-cat { justify-content: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--text-3); }
+      body .x-app #word-cat .x-ci { width: 22px; height: 22px; }
+      .x-app .x-word__chips { gap: 6px; align-items: center; }
+      body .x-app .x-word__chips :is(.x-dpill, .x-dbl, .x-taboo span, .x-pen span) {
+        display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 2px 10px; font-size: var(--fs-xs); font-weight: 900; line-height: 1.3;
+      }
+      .x-app .x-word__chips .x-i, .x-app #pick-list .x-dpill .x-i, .x-app .x-dpill .x-i { width: 14px; height: 14px; }
+
+      /* ---- answer feedback ---- */
+      .x-wordwrap.is-ok { animation: x-okpulse .45s var(--ease-out); }
+      @keyframes x-okpulse { 35% { transform: scale(1.035); } }
+      .x-word--ghost.is-skip { animation: x-skipout .34s cubic-bezier(.5, 0, .75, 0) forwards !important; }
+      @keyframes x-skipout { to { opacity: 0; transform: translateX(-115%) rotate(-7deg); } }
+      .x-fly.x-fly--skip { color: #3b1a00; background: linear-gradient(180deg, #ffb547, #ff8a1c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 3px 0 #c25e00, 0 0 22px rgba(255, 138, 28, .6); animation: x-flyup .72s var(--ease-out) forwards; }
+      @keyframes x-flyup { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 25% { opacity: 1; transform: translate(-50%, -80%) scale(1.12); } 100% { opacity: 0; transform: translate(-50%, -190%) scale(.9); } }
+
+      /* ---- pick from 3: stacked glass cards ---- */
+      body .x-app #pick-list { gap: var(--sp-3); }
+      body .x-app #pick-list li button { position: relative; min-height: 96px; padding: var(--sp-4); gap: var(--sp-3); align-items: center;
+        transition: transform var(--dur) var(--ease-out), border-color var(--dur), box-shadow var(--dur), opacity var(--dur); }
+      body .x-app #pick-list li button > .x-ci { width: 44px; height: 44px; }
+      body .x-app #pick-list li button > .x-pick__w { flex: 1 1 auto; min-width: 0; display: grid; gap: 4px; font-size: clamp(22px, 6.4vw, 28px); font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; text-align: start; }
+      body .x-app #pick-list li button > .x-pick__w small { margin: 0; font-size: var(--fs-xs); font-weight: 700; color: var(--text-3); }
+      body .x-app #pick-list li button > .x-pick__end { flex: none; display: grid; justify-items: end; gap: 6px; font-size: var(--fs-sm); }
+      body .x-app #pick-list .x-pick__end .x-dpill { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 2px 10px; }
+      .x-app .x-pick__pts { display: inline-flex; align-items: baseline; gap: 4px; font-size: var(--fs-2xl); font-weight: 900; line-height: 1; color: var(--c-cta-1); text-shadow: 0 0 14px rgba(255, 191, 36, .35); }
+      .x-app .x-pick__pts small { font-size: var(--fs-xs); font-weight: 700; color: var(--text-3); text-shadow: none; }
+      .x-app .x-pick__pts .x-i { align-self: center; width: 16px; height: 16px; }
+      body .x-app #pick-list li.is-picked button { animation: x-selpop .32s var(--ease-out); }
+      body .x-app #pick-list.is-locked li:not(.is-picked) button { opacity: .4; transform: scale(.97); }
+      body .x-app #pick-list li button:disabled { cursor: default; }
+
+      /* ---- final screen: non-winners step back ---- */
+      body .x-app #win-board > .x-rank.is-lose { opacity: .88; filter: saturate(.4) brightness(.92); }
+      .x-app .x-nexttime {
+        flex: none; margin-inline-start: auto; padding: 2px 8px; border-radius: var(--rad-pill); font-size: 12px; font-weight: 800; line-height: 1.4; white-space: nowrap;
+        color: var(--text-2); background: rgba(255, 255, 255, .08); border: 1px dashed var(--border-soft); animation: x-nudge .5s var(--ease-out) 1s both;
+      }
+      @keyframes x-nudge { from { opacity: 0; transform: translateY(6px); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-app .is-pop, .x-wordwrap.is-ok, .x-word--ghost.is-skip, .x-fly.x-fly--skip, .x-app .x-nexttime, body .x-app .x-ring.is-hot svg, body .x-app #pick-list li.is-picked button { animation: none !important; }
+        body .x-app .x-ring .x-bar, body .x-app #pick-list li button { transition: none; }
+        :where(.x-app) :where(button:not(:disabled), a.x-go):active, body .x-app :is(.x-go:not(.x-ghost), .x-act, .x-step .x-round, .x-seg):not(:disabled):active { transform: none; }
+      }
+    </style>
+    <style id="qa12">
+      /* 1) HUD: team pill takes the room, score shrinks to its content, 36px icon buttons */
+      body .x-app .x-hud { display: flex; align-items: center; gap: 6px; }
+      body .x-app .x-hud .x-hudteam { flex: 1 1 auto; min-width: 0; max-width: max-content; font-size: clamp(12px, 3.6vw, 15px); }
+      body .x-app .x-hud .x-hudteam .x-tname { flex: 1 1 auto; }
+      body .x-app .x-hud .x-hudscore { flex: none; width: min-content; min-width: 0; margin-inline: auto; padding: 0 8px; gap: 3px; }
+      body .x-app .x-hud .x-hudend { flex: none; gap: 6px; }
+      body .x-app .x-hud .x-icon, body .x-app .x-hud .x-icon.is-off { width: 36px; height: 36px; min-width: 36px; }
+      body .x-app .x-hud .x-icon svg { width: 17px; height: 17px; }
+      body .x-app .x-hud .x-icon.is-off::after { left: 7px; right: 7px; }
+      @media (max-width: 380px) {
+        body .x-app .x-hud .x-hudteam { gap: 5px; padding-inline: 3px 8px; }
+        body .x-app .x-hud .x-hudteam .x-emb { width: 28px; height: 28px; font-size: 16px; }
+      }
+
+      /* 2) skip label on one line: «رد» + −۱ chip + count badge */
+      body .x-app .x-act > span { white-space: nowrap; }
+      body .x-app #skip-lbl { display: inline-flex; align-items: center; gap: 4px; }
+      .x-app .x-skchip { display: inline-block; padding: 1px 5px; border-radius: var(--r-pill); font-size: 12px; font-weight: 800; line-height: 1.4; background: rgba(0, 0, 0, .22); text-shadow: none; }
+      .x-app .x-skbadge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 50%; font-size: 12px; font-weight: 900; line-height: 1; color: #be123c; background: #fff; text-shadow: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+
+      /* 3) final board: «دفعه بعد!» sits under the name */
+      body .x-app .x-rank__name:has(.x-nexttime) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-2); row-gap: 2px; align-items: center; }
+      body .x-app .x-rank__name:has(.x-nexttime) .x-emb { grid-row: 1 / span 2; }
+      body .x-app .x-rank__name .x-nexttime { grid-column: 2; justify-self: start; margin: 0; padding: 0 7px; font-size: 12px; line-height: 1.5; }
+
+      /* 4) summary cards: pencil button in the corner, long cards full width on narrow screens */
+      .x-app .x-sumcard { position: relative; }
+      .x-app .x-sumcard__head { padding-inline-end: 32px; }
+      .x-app .x-sumcard__t { flex-wrap: wrap; }
+      body .x-app .x-sumedit {
+        position: absolute; top: 0; inset-inline-end: 0; display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: 0; padding: 0;
+        background: none; color: var(--c-accent); text-decoration: none;
+      }
+      body .x-app .x-sumedit::before { content: ""; position: absolute; top: 6px; left: 6px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid var(--border-soft); box-shadow: var(--hl-top); }
+      body .x-app .x-sumedit .x-i { position: relative; width: 15px; height: 15px; }
+      @media (max-width: 379px) {
+        body .x-app .x-sumgrid .x-sumcard:is([data-k="cards"], [data-k="palette"], [data-k="users"], [data-k="book"]),
+        body .x-app .x-sumgrid .x-sumcard[data-k="skip"]:nth-child(odd) { grid-column: 1 / -1; }
+      }
+
+      /* 5) mode cards: full description */
+      body .x-app #opt-mode .x-mode small { display: block; font-size: 13px; line-height: 1.6; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+
+      /* 6) toggle descriptions: no ellipsis */
+      body .x-app .x-tog small { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+
+      /* 7) chance card back: violet/magenta stripes, gold «?» medallion */
+      body .x-app .x-face--back { background: repeating-linear-gradient(45deg, #6d28d9 0 18px, #a21caf 18px 36px); place-content: center; place-items: center; }
+      .x-medal-q { display: block; width: min(150px, 52%); height: auto; filter: drop-shadow(0 8px 16px rgba(20, 0, 40, .5)); }
+    </style>
   <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="پانتومیم">
@@ -1633,12 +1918,55 @@
             <img id="ci-animal" src="cat-animal.webp" alt="" decoding="async" /><img id="ci-food" src="cat-food.webp" alt="" decoding="async" /><img id="ci-object" src="cat-object.webp" alt="" decoding="async" /><img id="ci-city" src="cat-city.webp" alt="" decoding="async" /><img id="ci-country" src="cat-country.webp" alt="" decoding="async" /><img id="ci-proverb" src="cat-proverb.webp" alt="" decoding="async" /><img id="ci-abstract" src="cat-abstract.webp" alt="" decoding="async" /><img id="ci-job" src="cat-job.webp" alt="" decoding="async" /><img id="ci-movie" src="cat-movie.webp" alt="" decoding="async" /><img id="ci-hero" src="cat-hero.webp" alt="" decoding="async" /><img id="ci-sport" src="cat-sport.webp" alt="" decoding="async" /><img id="ci-music" src="cat-music.webp" alt="" decoding="async" /><img id="ci-home" src="cat-home.webp" alt="" decoding="async" /><img id="ci-funny" src="cat-funny.webp" alt="" decoding="async" /><img id="ci-emotion" src="cat-emotion.webp" alt="" decoding="async" /><img id="ci-action" src="cat-action.webp" alt="" decoding="async" /><img id="ci-vehicle" src="cat-vehicle.webp" alt="" decoding="async" /><img id="ci-nature" src="cat-nature.webp" alt="" decoding="async" /><img id="ci-holiday" src="cat-holiday.webp" alt="" decoding="async" /><img id="ci-place" src="cat-place.webp" alt="" decoding="async" /><img id="ci-english" src="cat-english.webp" alt="" decoding="async" /><img id="ci-yalda" src="cat-yalda.webp" alt="" decoding="async" /><img id="ci-nowruz" src="cat-nowruz.webp" alt="" decoding="async" /><img id="ci-bday" src="cat-bday.webp" alt="" decoding="async" /><img id="ci-custom" src="cat-custom.webp" alt="" decoding="async" />
             <img id="mi-speed" src="mode-speed.webp" alt="" width="256" height="256" decoding="async" /><img id="mi-classic" src="mode-turn.webp" alt="" width="256" height="256" decoding="async" />
             <img class="x-logo" src="icon-512.png" alt="" width="250" height="250" />
+            <img id="ti-0" src="team-lion.webp" alt="" width="192" height="192" decoding="async" /><img id="ti-1" src="team-eagle.webp" alt="" width="192" height="192" decoding="async" /><img id="ti-2" src="team-cheetah.webp" alt="" width="192" height="192" decoding="async" /><img id="ti-3" src="team-dolphin.webp" alt="" width="192" height="192" decoding="async" />
           </div>
           <svg class="x-defs" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="rg-norm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f" /><stop offset=".5" stop-color="#ff8a1c" /><stop offset="1" stop-color="#e0218a" /></linearGradient>
               <linearGradient id="rg-warn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb020" /><stop offset=".55" stop-color="#ff6a1a" /><stop offset="1" stop-color="#ef3b3b" /></linearGradient>
               <linearGradient id="rg-low" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b" /><stop offset="1" stop-color="#dc1c3c" /></linearGradient>
+              <!-- line-icon set (stroke 2, 24 grid), used with <use href="#i-…"> -->
+              <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.3 2.8 2.5 2.8z" /></symbol>
+              <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></symbol>
+              <symbol id="i-crown" viewBox="0 0 24 24"><path d="m2 7 5 5 5-8 5 8 5-5-2 12H4z" /><path d="M4 21h16" /></symbol>
+              <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="3" /></symbol>
+              <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m5.6 5.6 12.8 12.8" /></symbol>
+              <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></symbol>
+              <symbol id="i-party" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.8" /><path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01" /><path d="m22 2-2.2.8a2.9 2.9 0 0 0-2 3.1c.1.9-.6 1.6-1.4 1.6H16c-.9 0-1.6.6-1.8 1.4L14 10" /><path d="m11 2 .3.8c.4.9-.2 1.8-1.1 2C9.5 4.9 9 5.5 9 6.2V7" /><path d="M11 13c1.9 1.9 2.8 4.2 2 5s-3.1-.1-5-2-2.8-4.2-2-5 3.1.1 5 2z" /></symbol>
+              <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9v4M12 17h.01" /></symbol>
+              <symbol id="i-swap" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2" /><path d="M3 12A9 9 0 0 1 18.5 5.8" /><path d="M18.5 2v4h-4" /><path d="M5.5 22v-4h4" /></symbol>
+              <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z" /><path d="M2 9h20M11 3 8 9l4 13 4-13-3-6" /></symbol>
+              <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></symbol>
+              <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+              <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+              <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+              <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z" /><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" /><path d="M9 7.5h7M9 11h5" /></symbol>
+              <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></symbol>
+              <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.2-4-7.7-9-7.7z" /><circle cx="7.5" cy="11" r="1.3" /><circle cx="10.5" cy="7" r="1.3" /><circle cx="15" cy="7.5" r="1.3" /></symbol>
+              <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></symbol>
+              <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></symbol>
+              <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" /></symbol>
+              <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M10 2h4" /></symbol>
+              <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16" /><path d="M10 14.7V17c0 .6-.5 1-1 1.2-1.1.5-2 2-2 3.8M14 14.7V17c0 .6.5 1 1 1.2 1.1.5 2 2 2 3.8" /><path d="M18 2H6v7a6 6 0 0 0 12 0z" /></symbol>
+              <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></symbol>
+              <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z" /><circle cx="12" cy="13" r="3.5" /></symbol>
+              <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+              <symbol id="i-steal" viewBox="0 0 24 24"><path d="M2 10c0-2 2-3.5 5-3.5 2 0 3 1 5 1s3-1 5-1c3 0 5 1.5 5 3.5 0 4-2 6.5-5 6.5-2 0-3-2-5-2s-3 2-5 2c-3 0-5-2.5-5-6.5z" /><path d="M6 11h3M15 11h3" /></symbol>
+              <symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7z" /><path d="M19 5v14" /></symbol>
+              <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></symbol>
+              <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8c2 0 3.8-.6 5.4-1.6" /><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20" /></symbol>
+              <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></symbol>
+              <symbol id="i-rounds" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4" /><path d="M3 11V9a3 3 0 0 1 3-3h15" /><path d="M7 22l-4-4 4-4" /><path d="M21 13v2a3 3 0 0 1-3 3H3" /></symbol>
+              <symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="6" width="8" height="13" rx="1.5" transform="rotate(-10 6 12)" /><rect x="8" y="4" width="8" height="14" rx="1.5" /><rect x="14" y="6" width="8" height="13" rx="1.5" transform="rotate(10 18 12)" /></symbol>
+              <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z" /></symbol>
+              <symbol id="i-xcirc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6M15 9l-6 6" /></symbol>
+              <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5M9 9h.01M15 9h.01" /></symbol>
+              <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="9" ry="3" /><path d="M3 8v8c0 1.7 4 3 9 3s9-1.3 9-3V8M7 3.5l3 4.5M17 3.5 14 8" /></symbol>
+              <symbol id="i-chance" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5" /><path d="M12 7.5c1.5-2 4 0 2.5 2L12 12l-2.5-2.5c-1.5-2 1-4 2.5-2z" /><path d="M9 17h6" /></symbol>
+              <symbol id="i-d0" viewBox="0 0 24 24"><path d="M6 20v-5" /><path d="M12 20v-9M18 20V6" opacity=".3" /></symbol>
+              <symbol id="i-d1" viewBox="0 0 24 24"><path d="M6 20v-5M12 20v-9" /><path d="M18 20V6" opacity=".3" /></symbol>
+              <symbol id="i-d2" viewBox="0 0 24 24"><path d="M6 20v-5M12 20v-9M18 20V6" /></symbol>
+              <symbol id="i-clap" viewBox="0 0 64 64"><path fill="currentColor" stroke="none" d="M6 26h52v30a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" /><path fill="currentColor" stroke="none" d="m5 14 49-10 2.4 11.6L7.4 25.6z" /></symbol>
             </defs>
           </svg>
           <div class="x-sound" id="sound-row">
@@ -1660,10 +1988,10 @@
             </div>
             <button class="x-go btn-primary" type="button" id="btn-home"><span>شروع بازی</span><span class="x-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg></span></button>
             <div class="x-homeicons" role="group" aria-label="بیشتر">
-              <button type="button" id="home-theme"><span class="x-icon" aria-hidden="true">🎨</span>تم</button>
-              <button type="button" id="home-rules"><span class="x-icon" aria-hidden="true">📜</span>قوانین</button>
-              <button type="button" id="home-hist"><span class="x-icon" aria-hidden="true">📊</span>سابقه</button>
-              <button type="button" id="home-sound" aria-pressed="true"><span class="x-icon" id="home-sound-ico" aria-hidden="true">🔊</span>صدا</button>
+              <button type="button" id="home-theme"><span class="x-icon" aria-hidden="true"></span>تم</button>
+              <button type="button" id="home-rules"><span class="x-icon" aria-hidden="true"></span>قوانین</button>
+              <button type="button" id="home-hist"><span class="x-icon" aria-hidden="true"></span>سابقه</button>
+              <button type="button" id="home-sound" aria-pressed="true"><span class="x-icon" id="home-sound-ico" aria-hidden="true"></span>صدا</button>
             </div>
           </section>
 
@@ -1763,7 +2091,7 @@
             </div>
             <div class="x-wstep">
             <h2>آماده‌اید؟</h2>
-            <div class="x-panel"><dl class="x-summary" id="w-sum"></dl></div>
+            <div class="x-sumgrid" id="w-sum"></div>
             <button class="x-go btn-primary" type="button" id="btn-start"><span>بزن بریم!</span><span class="x-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" /></svg></span></button>
             </div>
             <p class="x-warn" id="setup-warn" role="alert"></p>
@@ -1780,11 +2108,11 @@
               <ul>
                 <li>بازیکن کلمه را بدون حرف زدن، فقط با اشاره و حرکت بدن نشان می‌دهد.</li>
                 <li>هم‌تیمی‌ها باید قبل از تمام شدن وقت کلمه را حدس بزنند.</li>
-                <li>⚡ حالت سرعتی: هرچه بیشتر کلمه در زمان نوبت. 🔄 حالت نوبتی: هر نوبت یک کلمه.</li>
-                <li>هر رد کردن ۱ امتیاز کم می‌کند. کارت شانس و کلمه‌های ×۲ و 👑 طلایی هیجان را بیشتر می‌کنند.</li>
-                <li>✍️ کلمه‌های خودمونی، 👤 بازیکن‌ها، 🚫 کلمه ممنوع (−۲) و 🔥 راند آخر دوبرابر را در تنظیمات روشن کنید.</li>
-                <li>🎲 شرط‌بندی: با شرط، امتیاز مثبت نوبت ×۲ می‌شود و نوبت بی‌امتیاز −۳. 😂 تماشاچی‌ها وسط نوبت با ایموجی واکنش نشان می‌دهند.</li>
-                <li>بعد از آخرین دور، تیمی که امتیاز بیشتری دارد برنده است. جوایز بازی هم اعلام می‌شود و می‌توانید تصویر نتیجه را به اشتراک بگذارید. 📸</li>
+                <li><svg class="x-i"><use href="#i-bolt" /></svg> حالت سرعتی: هرچه بیشتر کلمه در زمان نوبت. <svg class="x-i"><use href="#i-swap" /></svg> حالت نوبتی: هر نوبت یک کلمه.</li>
+                <li>هر رد کردن ۱ امتیاز کم می‌کند. کارت شانس و کلمه‌های ×۲ و <svg class="x-i"><use href="#i-crown" /></svg> طلایی هیجان را بیشتر می‌کنند.</li>
+                <li><svg class="x-i"><use href="#i-pen" /></svg> کلمه‌های خودمونی، <svg class="x-i"><use href="#i-user" /></svg> بازیکن‌ها، <svg class="x-i"><use href="#i-ban" /></svg> کلمه ممنوع (−۲) و <svg class="x-i"><use href="#i-fire" /></svg> راند آخر دوبرابر را در تنظیمات روشن کنید.</li>
+                <li><svg class="x-i"><use href="#i-dice" /></svg> شرط‌بندی: با شرط، امتیاز مثبت نوبت ×۲ می‌شود و نوبت بی‌امتیاز −۳. <svg class="x-i"><use href="#i-smile" /></svg> تماشاچی‌ها وسط نوبت با ایموجی واکنش نشان می‌دهند.</li>
+                <li>بعد از آخرین دور، تیمی که امتیاز بیشتری دارد برنده است. جوایز بازی هم اعلام می‌شود و می‌توانید تصویر نتیجه را به اشتراک بگذارید. <svg class="x-i"><use href="#i-camera" /></svg></li>
               </ul>
               </div>
               <div class="x-sheet__foot"><button class="x-go" type="button" id="rules-close">فهمیدم</button></div>
@@ -1805,9 +2133,9 @@
               <div class="x-sheet__body">
               <p class="x-hist-empty" id="hist-empty">هنوز بازی‌ای تمام نشده است.</p>
               <div id="hist-body">
-                <h4>🏆 قهرمان کل</h4>
+                <h4><svg class="x-i"><use href="#i-trophy" /></svg> قهرمان کل</h4>
                 <ol id="hist-champ"></ol>
-                <h4>🕘 بازی‌های قبلی</h4>
+                <h4><svg class="x-i"><use href="#i-history" /></svg> بازی‌های قبلی</h4>
                 <ul id="hist-list"></ul>
                 <button class="x-go x-alt" type="button" id="hist-clear">پاک کردن سابقه</button>
               </div>
@@ -1819,17 +2147,17 @@
           <!-- pass the phone -->
           <section class="x-screen x-pass" id="sc-pass" aria-label="دست به دست">
             <p class="x-modetag" id="pass-mode"></p>
-            <p class="x-fire" id="pass-final" hidden>🔥 راند آخر! امتیازها ×۲</p>
+            <p class="x-fire" id="pass-final" hidden><svg class="x-i"><use href="#i-fire" /></svg> راند آخر! امتیازها ×۲</p>
             <p class="x-sub" id="pass-round"></p>
             <div class="x-herocard">
-              <span class="x-phone">📱</span>
+              <span class="x-phone" aria-hidden="true"><svg class="x-i"><use href="#i-phone" /></svg></span>
               <p class="x-sub" id="pass-give">گوشی را بده به</p>
               <div class="x-teamtag" id="pass-team"></div>
-              <p class="x-sub">یک نفر بازی می‌کند، بقیه‌ی تیم حدس می‌زنند. 🤫</p>
+              <p class="x-sub">یک نفر بازی می‌کند، بقیه‌ی تیم حدس می‌زنند.</p>
             </div>
             <div class="x-mini" id="pass-scores"></div>
             <div class="x-betpick" id="pass-bet" hidden>
-              <p class="x-sub">🎲 شرط می‌بندید؟</p>
+              <p class="x-sub"><svg class="x-i"><use href="#i-dice" /></svg> شرط می‌بندید؟</p>
               <div class="x-row" id="bet-opts"></div>
               <p class="x-hint">با شرط: امتیاز مثبت ×۲ · صفر یا کمتر = −۳</p>
             </div>
@@ -1841,7 +2169,7 @@
             <div class="x-title"><h2>کارت شانس!</h2><p>روی کارت بزن تا برگردد</p></div>
             <div class="x-card" id="card" role="button" tabindex="0" aria-label="برگرداندن کارت">
               <div class="x-card__in">
-                <div class="x-face x-face--back">🎴<small>؟</small></div>
+                <div class="x-face x-face--back"><svg class="x-medal-q" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="x-medg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8" /><stop offset=".45" stop-color="#ffd34e" /><stop offset="1" stop-color="#c98a00" /></linearGradient><linearGradient id="x-medr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a" /><stop offset="1" stop-color="#9a6400" /></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#2b1252" opacity=".35" /><circle cx="60" cy="58" r="50" fill="url(#x-medr)" /><circle cx="60" cy="58" r="43" fill="url(#x-medg)" /><circle cx="60" cy="58" r="43" fill="none" stroke="#fff6c8" stroke-opacity=".7" stroke-width="1.5" /><circle cx="60" cy="58" r="36" fill="none" stroke="#9a6400" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 4" /><path d="M46 46c0-8 6.5-13.5 14.5-13.5S75 37.5 75 45.5c0 6-3.6 9-8 11.8-3.6 2.3-5 4-5 7.7v2" fill="none" stroke="#5a3500" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><circle cx="62" cy="80" r="5.5" fill="#5a3500" /></svg></div>
                 <div class="x-face x-face--front"><b id="card-e"></b><strong id="card-t"></strong><p id="card-d"></p></div>
               </div>
             </div>
@@ -1850,16 +2178,16 @@
 
           <!-- pick a word (classic) -->
           <section class="x-screen" id="sc-pick" aria-label="انتخاب کلمه">
-            <div class="x-title"><span class="x-big">🤔</span><h2>یک کلمه انتخاب کن</h2><p>فقط بازیکن نگاه کند! 🙈 امتیازها در این دور برای همه‌ی تیم‌ها یکسان است.</p></div>
+            <div class="x-title"><span class="x-bigico" aria-hidden="true"><svg><use href="#i-cards" /></svg></span><h2>یک کلمه انتخاب کن</h2><p><svg class="x-i"><use href="#i-eyeoff" /></svg> فقط بازیکن نگاه کند! امتیازها در این دور برای همه‌ی تیم‌ها یکسان است.</p></div>
             <ul class="x-list" id="pick-list"></ul>
           </section>
 
           <!-- team picks category + difficulty (classic, team sub-mode) -->
           <section class="x-screen" id="sc-tpick" aria-label="انتخاب با تیم">
-            <p class="x-center"><span class="x-modetag">انتخاب با تیم 🎯</span></p>
+            <p class="x-center"><span class="x-modetag"><svg class="x-i"><use href="#i-target" /></svg> انتخاب با تیم</span></p>
             <div class="x-center"><div class="x-teamtag" id="tp-team"></div></div>
             <div id="tp-step-cat">
-              <div class="x-title"><h2>یک دسته انتخاب کنید</h2><p>تیم با هم تصمیم بگیرد 🤝</p></div>
+              <div class="x-title"><h2>یک دسته انتخاب کنید</h2><p><svg class="x-i"><use href="#i-users" /></svg> تیم با هم تصمیم بگیرد</p></div>
               <div class="x-cats" id="tp-cats"></div>
             </div>
             <div id="tp-step-diff" hidden>
@@ -1867,10 +2195,10 @@
               <p class="x-tpcat" id="tp-cat"></p>
               <div class="x-tiers" id="tp-tiers"></div>
               <button class="x-go x-alt" type="button" id="tp-back">دسته‌ی دیگر</button>
-              <p class="x-hint">بعد از انتخاب، فقط بازیکن به صفحه نگاه کند! 🙈</p>
+              <p class="x-hint"><svg class="x-i"><use href="#i-eyeoff" /></svg> بعد از انتخاب، فقط بازیکن به صفحه نگاه کند!</p>
             </div>
             <div id="tp-empty" hidden>
-              <div class="x-title"><span class="x-big">📭</span><h2>کلمه‌ها تمام شد!</h2><p>همه‌ی کلمه‌های دسته‌های انتخاب‌شده بازی شده‌اند.</p></div>
+              <div class="x-title"><span class="x-bigico" aria-hidden="true"><svg><use href="#i-inbox" /></svg></span><h2>کلمه‌ها تمام شد!</h2><p>همه‌ی کلمه‌های دسته‌های انتخاب‌شده بازی شده‌اند.</p></div>
               <button class="x-go" type="button" id="tp-end">پایان بازی</button>
             </div>
           </section>
@@ -1887,7 +2215,7 @@
                 <button class="x-icon x-hudbtn" type="button" id="btn-pause" aria-label="توقف"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" /><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" /></svg></button>
               </div>
             </div>
-            <p class="x-hudrow"><span class="x-modetag x-hudmode"><span id="turn-mode"></span><span class="x-hudround" id="turn-round"></span></span> <span class="x-bet" id="turn-bet" hidden>🎲 شرط ×۲</span></p>
+            <p class="x-hudrow"><span class="x-modetag x-hudmode"><span id="turn-mode"></span><span class="x-hudround" id="turn-round"></span></span> <span class="x-bet" id="turn-bet" hidden><svg class="x-i"><use href="#i-dice" /></svg> شرط ×۲</span></p>
             <div class="x-ring x-ring--big" id="ring">
               <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="x-track" cx="60" cy="60" r="54" /><circle class="x-bar" id="ring-bar" cx="60" cy="60" r="54" /></svg>
               <output id="ring-num" aria-live="off"></output>
@@ -1895,11 +2223,12 @@
             </div>
             <div class="x-wordwrap" id="word-wrap">
               <div class="x-word" id="word">
-                <span class="x-crown" id="word-gold" hidden>👑 موضوع طلایی</span>
-                <div class="x-word__top"><small id="word-cat"></small><span class="x-dpill" id="word-pts"></span></div>
+                <span class="x-crown" id="word-gold" hidden><svg class="x-i"><use href="#i-crown" /></svg> موضوع طلایی</span>
+                <small class="x-word__cat" id="word-cat"></small>
                 <strong id="word-text"></strong>
                 <div class="x-word__chips">
-                  <span class="x-dbl" id="word-dbl" hidden>⭐ ×۲</span>
+                  <span class="x-dpill" id="word-pts"></span>
+                  <span class="x-dbl" id="word-dbl" hidden><svg class="x-i"><use href="#i-star" /></svg> ×۲</span>
                   <p class="x-taboo" id="turn-taboo" hidden><span></span></p>
                   <p class="x-pen" id="turn-pen" aria-live="polite" hidden><span></span></p>
                 </div>
@@ -1914,9 +2243,9 @@
               <button class="x-go x-alt x-swap" type="button" id="btn-taboo" hidden>گفتند! (−۲)</button>
             </div>
             <p class="x-rule" id="turn-rule"></p>
-            <div class="x-timeup" id="timeup" aria-hidden="true"><span>⏰ وقت تمام!</span></div>
+            <div class="x-timeup" id="timeup" aria-hidden="true"><span><svg class="x-i"><use href="#i-clock" /></svg> وقت تمام!</span></div>
             <div class="x-reacts" id="reacts" role="group" aria-label="واکنش تماشاچی‌ها">
-              <span class="x-reacts__lbl">👀 تماشاچی‌ها</span>
+              <span class="x-reacts__lbl"><svg class="x-i"><use href="#i-eye" /></svg> تماشاچی‌ها</span>
               <button type="button" data-r="😂" aria-label="خنده">😂</button>
               <button type="button" data-r="👏" aria-label="تشویق">👏</button>
               <button type="button" data-r="🔥" aria-label="آتیش">🔥</button>
@@ -1928,7 +2257,7 @@
           <!-- steal chance (classic) -->
           <section class="x-screen x-pass" id="sc-steal" aria-label="فرصت دزدی">
             <p class="x-modetag" id="steal-mode"></p>
-            <div class="x-title"><span class="x-big">🦹</span><h2>فرصت دزدی!</h2><p id="steal-pts"></p></div>
+            <div class="x-title"><span class="x-bigico" aria-hidden="true"><svg><use href="#i-steal" /></svg></span><h2>فرصت دزدی!</h2><p id="steal-pts"></p></div>
             <div class="x-teamtag" id="steal-team"></div>
             <p class="x-steal-q" id="steal-q"></p>
             <div class="x-ring" id="ring2">
@@ -1944,7 +2273,7 @@
 
           <!-- summary -->
           <section class="x-screen" id="sc-sum" aria-label="خلاصه‌ی نوبت">
-            <div class="x-title"><span class="x-big" id="sum-ico">⏰</span><h2 id="sum-title">وقت تمام شد!</h2><p id="sum-team"></p></div>
+            <div class="x-title"><span class="x-bigico" id="sum-ico" aria-hidden="true"><svg><use href="#i-clock" /></svg></span><h2 id="sum-title">وقت تمام شد!</h2><p id="sum-team"></p></div>
             <div class="x-total"><b id="sum-pts"></b><span>امتیاز این نوبت</span></div>
             <p class="x-pen" id="sum-pen" hidden><span></span></p>
             <p class="x-center" id="sum-bet" hidden><span class="x-bet"></span></p>
@@ -2033,6 +2362,38 @@
           if (src && src.complete && !src.naturalWidth) { i.textContent = c.e; return i; }
           i.appendChild(im); return i;
         };
+        /* line icon from the inline sprite: <svg class="x-i"><use href="#i-name"></svg> */
+        var SVGNS = "http://www.w3.org/2000/svg";
+        var ico = function (n, cls) {
+          var s = document.createElementNS(SVGNS, "svg"), u = document.createElementNS(SVGNS, "use");
+          s.setAttribute("class", "x-i" + (cls ? " " + cls : "")); s.setAttribute("viewBox", n === "clap" ? "0 0 64 64" : "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+          u.setAttribute("href", "#i-" + n); s.appendChild(u); return s;
+        };
+        /* tokens inside UI strings: I("fire") = icon, TT(0) = team emblem; put() renders them, plain() turns them back into text/emoji */
+        var I = function (n) { return "\u0001i" + n + "\u0002"; };
+        var TT = function (k) { return "\u0001t" + k + "\u0002"; };
+        var TOKRE = /\u0001([it])([\w-]+)\u0002/g;
+        /* team emblem: the 3D image ti-N copied from the static set; the team emoji if it fails */
+        var tix = function (t) { if (t && t.ix != null) return t.ix; for (var q = 0; q < TEAMS.length; q++) if (t && TEAMS[q][1] === t.e) return q; return -1; };
+        var teamEmb = function (k, cls, fb) {
+          var b = mk("b", cls || "x-emb"), src = document.getElementById("ti-" + k), e = fb || (TEAMS[k] ? TEAMS[k][1] : "");
+          if (!src || (src.complete && !src.naturalWidth)) { b.textContent = e; return b; }
+          var im = src.cloneNode(false); im.removeAttribute("id"); im.alt = ""; im.removeAttribute("width"); im.removeAttribute("height");
+          im.onerror = function () { b.textContent = e; }; b.classList.add("has-img"); b.appendChild(im); return b;
+        };
+        var put = function (el, str) {
+          el.textContent = ""; str = String(str == null ? "" : str); var last = 0, m; TOKRE.lastIndex = 0;
+          while ((m = TOKRE.exec(str))) {
+            if (m.index > last) el.appendChild(document.createTextNode(str.slice(last, m.index)));
+            el.appendChild(m[1] === "i" ? ico(m[2]) : teamEmb(+m[2], "x-emb x-emb--s"));
+            last = TOKRE.lastIndex;
+          }
+          if (last < str.length) el.appendChild(document.createTextNode(str.slice(last)));
+          return el;
+        };
+        var plain = function (str) { return String(str == null ? "" : str).replace(TOKRE, function (_, k, v) { return k === "t" ? (TEAMS[+v] ? TEAMS[+v][1] : "") : ""; }).replace(/\s{2,}/g, " ").trim(); };
+        var tname = function (t) { var k = tix(t); return (k >= 0 ? TT(k) : t.e) + " " + t.name; };
+        var buzz = function (p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
 
         /* words: easy (2) | medium (4) | hard (6) | gold (20) */
         var CATS = [
@@ -2061,20 +2422,23 @@
           { id: "nowruz", th: "nowruz", n: "نوروز", e: "🌱", h: "#22c55e", w: "ماهی قرمز در تنگ،عیدی گرفتن،خانه‌تکانی،رنگ کردن تخم‌مرغ،لباس نو پوشیدن،روبوسی|سفره هفت‌سین،سیزده‌بدر،سبزه گره زدن،دید و بازدید،سبز کردن سبزه،شیرینی تعارف کردن|چهارشنبه‌سوری پریدن از آتش،سال تحویل،حاجی فیروز،قاشق‌زنی|لحظه‌ی تحویل سال پای تلویزیون،سمنو پختن" },
           { id: "bday", th: "birthday", n: "تولد", e: "🎂", h: "#ff8fc8", w: "فوت کردن شمع،باز کردن کادو،باد کردن بادکنک،بریدن کیک،کلاه تولد گذاشتن،دست زدن|مالیدن کیک به صورت،سورپرایز شدن،آواز تولدت مبارک،آرزو کردن،ترکاندن بادکنک،عکس دسته‌جمعی|مهمانی غافلگیرانه،کادوی بی‌مصرف،پیدا کردن کادوی پنهان،فراموش کردن تولد|شمع‌هایی که خاموش نمی‌شوند،کیک افتاده روی زمین" },
         ];
-        var MODES = { speed: { e: "⚡", n: "حالت سرعتی", d: "هرچه بیشتر کلمه در زمان نوبت" }, classic: { e: "🔄", n: "حالت نوبتی", d: "هر نوبت فقط یک کلمه؛ قبل از تمام شدن وقت حدس بزنید" } };
+        var MODES = { speed: { e: "⚡", ic: "bolt", n: "حالت سرعتی", d: "هرچه بیشتر کلمه در زمان نوبت" }, classic: { e: "🔄", ic: "swap", n: "حالت نوبتی", d: "هر نوبت فقط یک کلمه؛ قبل از تمام شدن وقت حدس بزنید" } };
+        /* emoji label for the share image and history; modeTag() is the on-screen version with a line icon */
         var modeLabel = function (m) { return MODES[m].n + " " + MODES[m].e; };
+        var modeTag = function (m) { return I(MODES[m].ic) + " " + MODES[m].n; };
         /* 21st category: the players' own words, rebuilt from S.custom */
         var CUSTOM = { id: "custom", n: "خودمونی", e: "✍️", h: "#f107a3", w: "|||" };
         CATS.push(CUSTOM);
-        var DLAB = ["😊 آسان", "😎 متوسط", "🔥 سخت", "👑 طلایی"];
+        var DLAB = ["آسان", "متوسط", "سخت", "طلایی"];
+        var DIC = ["d0", "d1", "d2", "crown"];
         var PTS = [2, 4, 6, 20];
         var GOLD = 3;
         var TIERS = [0, 1, 2];
-        var DIFFS = [["easy", "😊 آسان"], ["mid", "😎 متوسط"], ["hard", "🔥 سخت"], ["mix", "🎲 ترکیبی"]];
+        var DIFFS = [["easy", "آسان", "d0"], ["mid", "متوسط", "d1"], ["hard", "سخت", "d2"], ["mix", "ترکیبی", "dice"]];
         /* tier weights per difficulty setting */
         var TW = { easy: [1, 0, 0], mid: [0, 1, 0], hard: [0, 0, 1], mix: [1, 1, 1] };
         var WPICK = [["random", "تصادفی"], ["pick3", "انتخاب از ۳ کلمه"], ["team", "انتخاب با تیم"]];
-        var WNOTE = { random: "هر نوبت یک کلمه‌ی تصادفی؛ امتیازها در هر دور برای همه یکسان است. گاهی کلمه‌ی طلایی 👑 می‌آید.", pick3: "بازیکن از بین سه کلمه یکی را انتخاب می‌کند؛ امتیازها در هر دور برای همه یکسان است. حدود یک دور از چهار دور، یکی از سه کلمه طلایی 👑 است.", team: "هر تیم در نوبتش اول دسته و بعد سختی را انتخاب می‌کند: آسان ۲، متوسط ۴، سخت ۶ و طلایی 👑 ۲۰ امتیاز. هیچ کلمه‌ای تکرار نمی‌شود." };
+        var WNOTE = { random: "هر نوبت یک کلمه‌ی تصادفی؛ امتیازها در هر دور برای همه یکسان است. گاهی کلمه‌ی طلایی " + I("crown") + " می‌آید.", pick3: "بازیکن از بین سه کلمه یکی را انتخاب می‌کند؛ امتیازها در هر دور برای همه یکسان است. حدود یک دور از چهار دور، یکی از سه کلمه طلایی " + I("crown") + " است.", team: "هر تیم در نوبتش اول دسته و بعد سختی را انتخاب می‌کند: آسان ۲، متوسط ۴، سخت ۶ و طلایی " + I("crown") + " ۲۰ امتیاز. هیچ کلمه‌ای تکرار نمی‌شود." };
         var TEAMS = [["تیم شیرها", "🦁", "#ff5a7a"], ["تیم عقاب‌ها", "🦅", "#4f7cff"], ["تیم پلنگ‌ها", "🐆", "#20c08a"], ["تیم دلفین‌ها", "🐬", "#ffb020"]];
         var CARDS = [
           { e: "💎", t: "امتیاز دو برابر", d: "همه‌ی امتیازهای این نوبت دو برابر حساب می‌شود!", mult: 2 },
@@ -2089,7 +2453,7 @@
         ];
 
         /* settings */
-        var MSTYLES = [["happy", "😄 شاد"], ["hype", "⚡ هیجانی"], ["trad", "🪘 سنتی"]];
+        var MSTYLES = [["happy", "شاد", "smile"], ["hype", "هیجانی", "bolt"], ["trad", "سنتی", "drum"]];
         var S = { mstyle: "happy", n: 2, names: TEAMS.map(function (t) { return t[0]; }), rounds: 5, time: 60, cats: CATS.map(function (c) { return c.id; }), diff: "mix", skips: 3, chance: true, dbl: true, music: true, sfx: true, mode: "speed", pick: true, wordpick: "pick3", once: false, steal: true, gold: true, custom: [], useP: false, players: [[], [], [], []], taboo: false, final2: true, bet: false, react: true, v: 5 };
         S.theme = "normal";
         try { var saved = JSON.parse(localStorage.getItem("x-panto") || "null"); if (saved) for (var k in saved) if (k in S) S[k] = saved[k]; } catch (e) {}
@@ -2248,7 +2612,8 @@
         function seg(box, opts, getv, setv, after) {
           var host = $(box); host.textContent = "";
           opts.forEach(function (o) {
-            var b = mk("button", "x-seg", o[1]); b.type = "button";
+            var b = mk("button", "x-seg"); b.type = "button";
+            if (o[2]) b.appendChild(ico(o[2])); b.appendChild(document.createTextNode(o[1]));
             if (o[0] === getv()) b.classList.add("is-on");
             b.onclick = function () { sfx("click"); setv(o[0]); save(); seg(box, opts, getv, setv, after); if (after) after(); };
             host.appendChild(b);
@@ -2258,7 +2623,7 @@
           var host = $("team-names"); host.textContent = "";
           for (var i = 0; i < S.n; i++) (function (i) {
             var row = mk("label", "x-name x-name--" + i); row.style.setProperty("--x-team", TEAMS[i][2]);
-            row.appendChild(mk("b", "", TEAMS[i][1]));
+            row.appendChild(teamEmb(i, "x-emb"));
             var inp = mk("input"); inp.value = S.names[i] || TEAMS[i][0]; inp.maxLength = 20; inp.setAttribute("aria-label", "نام تیم " + fa(i + 1));
             inp.oninput = function () { S.names[i] = inp.value; save(); };
             var ed = mk("button", "x-edit"); ed.type = "button"; ed.setAttribute("aria-label", "ویرایش نام تیم " + fa(i + 1));
@@ -2272,14 +2637,14 @@
           var box = mk("div", "x-plr"); box.style.setProperty("--x-team", TEAMS[i][2]);
           var chips = mk("div", "x-chips");
           S.players[i].forEach(function (p, k) {
-            var c = mk("span", "x-chip"); c.appendChild(mk("span", "", "👤 " + p));
-            var x = mk("button", "", "✕"); x.type = "button"; x.setAttribute("aria-label", "حذف " + p);
+            var c = mk("span", "x-chip"), cn = mk("span"); cn.appendChild(ico("user")); cn.appendChild(document.createTextNode(" " + p)); c.appendChild(cn);
+            var x = mk("button"); x.appendChild(ico("x")); x.type = "button"; x.setAttribute("aria-label", "حذف " + p);
             x.onclick = function () { sfx("click"); S.players[i].splice(k, 1); save(); drawNames(); };
             c.appendChild(x); chips.appendChild(c);
           });
           var row = mk("div", "x-addrow"), inp = mk("input"); inp.maxLength = 16; inp.placeholder = "اسم بازیکن";
           inp.setAttribute("aria-label", "اسم بازیکن " + ((S.names[i] || "").trim() || TEAMS[i][0]));
-          var add = mk("button", "x-seg", "➕"); add.type = "button"; add.setAttribute("aria-label", "افزودن بازیکن");
+          var add = mk("button", "x-seg x-seg--ico"); add.appendChild(ico("plus")); add.type = "button"; add.setAttribute("aria-label", "افزودن بازیکن");
           var go = function () {
             var v = cleanW(inp.value).slice(0, 16); if (!v || S.players[i].length >= 10) return;
             if (S.players[i].indexOf(v) < 0) S.players[i].push(v);
@@ -2293,19 +2658,19 @@
         }
         /* custom words editor */
         function drawCustom() {
-          seg("cw-diff", [[0, DLAB[0]], [1, DLAB[1]], [2, DLAB[2]]], function () { return cwDiff; }, function (v) { cwDiff = v; });
+          seg("cw-diff", [[0, DLAB[0], DIC[0]], [1, DLAB[1], DIC[1]], [2, DLAB[2], DIC[2]]], function () { return cwDiff; }, function (v) { cwDiff = v; });
           var host = $("cw-list"); host.textContent = "";
           S.custom.forEach(function (x, k) {
             var c = mk("span", "x-chip");
-            var t = mk("button", "x-cw", DLAB[x.d].split(" ")[0] + " " + x.w); t.type = "button";
+            var t = put(mk("button", "x-cw"), I(DIC[x.d]) + " " + x.w); t.type = "button";
             t.setAttribute("aria-label", x.w + "، " + DLAB[x.d] + "؛ برای عوض کردن سختی بزن");
             t.onclick = function () { sfx("click"); x.d = (x.d + 1) % 3; refreshCustom(); save(); drawCustom(); };
-            var del = mk("button", "", "✕"); del.type = "button"; del.setAttribute("aria-label", "حذف " + x.w);
+            var del = mk("button"); del.appendChild(ico("x")); del.type = "button"; del.setAttribute("aria-label", "حذف " + x.w);
             del.onclick = function () { sfx("click"); S.custom.splice(k, 1); refreshCustom(); save(); drawCustom(); drawCats(); };
             c.appendChild(t); c.appendChild(del); host.appendChild(c);
           });
           var n = [0, 1, 2].map(function (d) { return S.custom.filter(function (x) { return x.d === d; }).length; });
-          $("cw-count").textContent = S.custom.length ? fa(S.custom.length) + " کلمه · 😊 " + fa(n[0]) + " · 😎 " + fa(n[1]) + " · 🔥 " + fa(n[2]) : "هنوز کلمه‌ای اضافه نشده.";
+          put($("cw-count"), S.custom.length ? fa(S.custom.length) + " کلمه · " + I(DIC[0]) + " " + fa(n[0]) + " · " + I(DIC[1]) + " " + fa(n[1]) + " · " + I(DIC[2]) + " " + fa(n[2]) : "هنوز کلمه‌ای اضافه نشده.");
         }
         $("cw-add").onclick = function () {
           var added = 0;
@@ -2335,11 +2700,13 @@
             var b = mk("button", "x-cat"); b.type = "button"; b.style.setProperty("--x-h", c.h);
             var on = S.cats.indexOf(c.id) >= 0; if (on) b.classList.add("is-on"); b.setAttribute("aria-pressed", on);
             b.appendChild(catImg(c)); b.appendChild(mk("span", "", c.n));
-            if (c === CUSTOM) b.appendChild(mk("small", "", S.custom.length ? fa(S.custom.length) + " کلمه" : "✏️ خالی"));
+            if (c === CUSTOM) b.appendChild(put(mk("small"), S.custom.length ? fa(S.custom.length) + " کلمه" : I("pen") + " خالی"));
+            b.setAttribute("data-k", c.id);
             b.onclick = function () {
               sfx("click");
               if (c === CUSTOM && !S.custom.length) { if ($("cw-panel").hidden) $("cw-open").click(); return; }
               var k = S.cats.indexOf(c.id); if (k >= 0) S.cats.splice(k, 1); else S.cats.push(c.id); save(); drawCats();
+              selPop(host.querySelector('[data-k="' + c.id + '"]'));
             };
             host.appendChild(b);
           });
@@ -2354,7 +2721,7 @@
             var mi = mk("i", "", MODES[m].e), msrc = document.getElementById("mi-" + m);
             if (msrc && !(msrc.complete && !msrc.naturalWidth)) { var mim = msrc.cloneNode(false); mim.removeAttribute("id"); mim.alt = ""; mi.textContent = ""; mi.className = "x-mimg"; mim.onerror = function () { mi.className = ""; mi.textContent = MODES[m].e; }; mi.appendChild(mim); }
             b.appendChild(mi); b.appendChild(mk("strong", "", MODES[m].n)); b.appendChild(mk("small", "", MODES[m].d));
-            b.onclick = function () { sfx("click"); S.mode = m; save(); drawMode(); };
+            b.onclick = function () { sfx("click"); S.mode = m; save(); drawMode(); selPop(host.children[Object.keys(MODES).indexOf(m)]); };
             host.appendChild(b);
           });
           var classic = S.mode === "classic";
@@ -2363,7 +2730,7 @@
         }
         function classicUi() {
           var teamPick = S.mode === "classic" && S.wordpick === "team";
-          $("wpick-note").textContent = WNOTE[S.wordpick];
+          put($("wpick-note"), WNOTE[S.wordpick]);
           $("tog-once").hidden = !teamPick; $("opt-diff").hidden = teamPick;
         }
         $("o-gold").onchange = function () { S.gold = this.checked; save(); };
@@ -2404,20 +2771,35 @@
         var lbl = function (list, v) { var o = list.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] : ""; };
         function drawSummary() {
           var host = $("w-sum"); host.textContent = "";
-          var rows = [["حالت", MODES[S.mode].e + " " + MODES[S.mode].n]];
-          if (S.mode === "classic") rows.push(["انتخاب کلمه", lbl(WPICK, S.wordpick)]);
-          rows.push(["زمان هر نوبت", fa(S.time) + " ثانیه"], ["تعداد دورها", fa(S.rounds) + " دور"], ["رد در هر نوبت", S.skips === 99 ? "نامحدود" : fa(S.skips)]);
-          rows.push(["تیم‌ها", G_names().join("، ")]);
+          var cl = S.mode === "classic", tp = cl && S.wordpick === "team";
+          /* [icon, title, step to edit (or "theme"), body string or element, wide] */
+          var cards = [["dice", "حالت", 0, modeTag(S.mode)]];
+          if (cl) cards.push(["target", "انتخاب کلمه", 1, lbl(WPICK, S.wordpick)]);
+          cards.push(["rounds", "دورها", 1, fa(S.rounds) + " دور"], ["clock", "زمان هر نوبت", 1, fa(S.time) + " ثانیه"], ["skip", "رد در هر نوبت", 1, S.skips === 99 ? "نامحدود" : fa(S.skips) + " بار"]);
+          var catTxt = (S.cats.length === visCats().length ? "همه (" + fa(S.cats.length) + ")" : fa(S.cats.length) + " دسته") + (tp ? "" : " · " + I((DIFFS.filter(function (d) { return d[0] === S.diff; })[0] || DIFFS[3])[2]) + " " + lbl(DIFFS, S.diff)) + (S.cats.indexOf("custom") >= 0 ? " · " + I("pen") + " " + fa(S.custom.length) + " کلمه" : "");
+          cards.push(["cards", "دسته‌بندی‌ها", 3, catTxt]);
           var thm = THEMES.filter(function (t) { return t[0] === S.theme; })[0];
-          rows.push(["🎨 تم", thm[1] + " " + thm[2]]);
-          rows.push(["دسته‌بندی‌ها", S.cats.length === visCats().length ? "همه (" + fa(S.cats.length) + ")" : fa(S.cats.length) + " دسته"]);
-          if (!(S.mode === "classic" && S.wordpick === "team")) rows.push(["سختی", lbl(DIFFS, S.diff)]);
-          if (S.cats.indexOf("custom") >= 0) rows.push(["✍️ خودمونی", fa(S.custom.length) + " کلمه"]);
-          if (S.useP) { var np = 0; for (var q = 0; q < S.n; q++) np += S.players[q].length; rows.push(["👤 بازیکن‌ها", np ? fa(np) + " نفر" : "بدون اسم"]); }
-          if (S.mode === "classic" && S.taboo) rows.push(["🚫 کلمه ممنوع", "روشن"]);
-          rows.push(["🔥 راند آخر", S.final2 ? "امتیاز ×۲" : "عادی"]);
-          rows.push(["🎲 شرط‌بندی", S.bet ? "روشن" : "خاموش"], ["😂 واکنش‌ها", S.react ? "روشن" : "خاموش"]);
-          rows.forEach(function (r) { var d = mk("div"); d.appendChild(mk("dt", "", r[0])); d.appendChild(mk("dd", "", r[1])); host.appendChild(d); });
+          cards.push(["palette", "تم", "theme", thm[1] + " " + thm[2]]);
+          if (cards.length % 2) cards[cards.length - 1][4] = true;
+          var tl = mk("div", "x-sumteams");
+          for (var q = 0; q < S.n; q++) { var tc = mk("span", "x-sumteam"); tc.style.setProperty("--x-team", TEAMS[q][2]); tc.appendChild(teamEmb(q, "x-emb x-emb--s")); tc.appendChild(mk("span", "x-tname", (S.names[q] || "").trim() || TEAMS[q][0])); if (S.useP) tc.appendChild(mk("small", "", S.players[q].length ? fa(S.players[q].length) + " بازیکن" : "")); tl.appendChild(tc); }
+          cards.push(["users", "تیم‌ها", 2, tl, true]);
+          var rl = mk("div", "x-sumrules");
+          [[cl && S.taboo, "ban", "کلمه ممنوع"], [cl && S.steal, "steal", "امتیاز دزدی"], [S.final2, "fire", "راند آخر ×۲"], [S.bet, "dice", "شرط‌بندی"], [S.chance, "chance", "کارت شانس"], [S.dbl, "star", "کلمه‌های ×۲"], [cl && S.gold, "crown", "موضوع طلایی"], [S.react, "smile", "واکنش‌ها"]].forEach(function (r) {
+            if (!r[0]) return; var c = mk("span", "x-rchip"); c.appendChild(ico(r[1])); c.appendChild(document.createTextNode(r[2])); rl.appendChild(c);
+          });
+          if (!rl.children.length) rl.appendChild(mk("span", "x-hint", "بدون قانون اضافه"));
+          cards.push(["book", "قوانین فعال", 1, rl, true]);
+          cards.forEach(function (r) {
+            var c = mk("div", "x-sumcard" + (r[4] ? " x-sumcard--wide" : "")), h = mk("div", "x-sumcard__head"), t = mk("span", "x-sumcard__t");
+            t.appendChild(ico(r[0])); t.appendChild(document.createTextNode(r[1])); h.appendChild(t);
+            c.setAttribute("data-k", r[0]);
+            var e = mk("button", "x-sumedit"); e.type = "button"; e.setAttribute("aria-label", "ویرایش " + r[1]); e.title = "ویرایش"; e.appendChild(ico("pen"));
+            e.onclick = function () { sfx("click"); if (r[2] === "theme") { drawThemes(); $("theme").classList.add("is-on"); $("theme-close").focus(); } else wGo(r[2]); };
+            h.appendChild(e); c.appendChild(h);
+            var v = mk("div", "x-sumcard__v"); if (typeof r[3] === "string") put(v, r[3]); else v.appendChild(r[3]); c.appendChild(v);
+            host.appendChild(c);
+          });
         }
         function G_names() { var a = []; for (var i = 0; i < S.n; i++) a.push(TEAMS[i][1] + " " + ((S.names[i] || "").trim() || TEAMS[i][0])); return a; }
         function wGo(k) {
@@ -2434,7 +2816,7 @@
         function catsOk() {
           var real = S.cats.filter(function (id) { return id !== "custom" || S.custom.length; });
           if (real.length) return true;
-          $("setup-warn").textContent = S.cats.length ? "⚠️ اول چند کلمه‌ی خودمونی اضافه کن." : "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; sfx("skip"); return false;
+          put($("setup-warn"), I("warn") + " " + (S.cats.length ? "اول چند کلمه‌ی خودمونی اضافه کن." : "دست‌کم یک دسته‌بندی انتخاب کن.")); sfx("skip"); return false;
         }
         $("w-next").onclick = function () { sfx("click"); if (W === 3 && !catsOk()) return; wGo(W + 1); };
         $("w-back").onclick = function () { sfx("click"); if (W === 0) show("sc-home"); else wGo(W - 1); };
@@ -2459,6 +2841,8 @@
               S.cats = S.cats.filter(function (id) { return CATS.some(function (c) { return c.id === id && catVis(c); }); });
               CATS.forEach(function (c) { if (c.th && c.th === S.theme && S.cats.indexOf(c.id) < 0) S.cats.push(c.id); });
               save(); applyTheme(); drawThemes(); drawCats();
+              selPop(host.children[THEMES.indexOf(t)]);
+              if (cur === "sc-setup" && W === WSTEPS.length - 1) drawSummary();
             };
             host.appendChild(b);
           });
@@ -2467,7 +2851,7 @@
         $("home-theme").onclick = function () { sfx("click"); drawThemes(); $("theme").classList.add("is-on"); $("theme-close").focus(); };
         document.querySelectorAll(".x-x[data-close]").forEach(function (x) { x.onclick = function () { var t = $(x.getAttribute("data-close")); if (t) t.click(); }; });
         $("theme-close").onclick = function () { sfx("click"); $("theme").classList.remove("is-on"); $("home-theme").focus(); };
-        function homeSound() { var on = S.music || S.sfx; $("home-sound").classList.toggle("is-off", !on); $("home-sound").setAttribute("aria-pressed", on); $("home-sound-ico").textContent = on ? "🔊" : "🔇"; }
+        function homeSound() { var on = S.music || S.sfx; $("home-sound").classList.toggle("is-off", !on); $("home-sound").setAttribute("aria-pressed", on); }
         $("home-sound").onclick = function () { audio(); var on = !(S.music || S.sfx); setSfx(on); setMusic(on); if (on) sfx("click"); };
 
         /* ---------- game ---------- */
@@ -2515,13 +2899,13 @@
           G.set = set; G.lastSig = sig;
         }
         function startGame() {
-          if (!catsOk()) { if (cur !== "sc-setup") { drawSetup(); show("sc-setup"); } wGo(3); $("setup-warn").textContent = S.cats.length ? "⚠️ اول چند کلمه‌ی خودمونی اضافه کن." : "⚠️ دست‌کم یک دسته‌بندی انتخاب کن."; return; }
+          if (!catsOk()) { if (cur !== "sc-setup") { drawSetup(); show("sc-setup"); } wGo(3); put($("setup-warn"), I("warn") + " " + (S.cats.length ? "اول چند کلمه‌ی خودمونی اضافه کن." : "دست‌کم یک دسته‌بندی انتخاب کن.")); return; }
           $("setup-warn").textContent = "";
           clearResume();
           G = { round: 1, ti: 0, teams: [], pools: buildPools(), pi: [0, 0, 0, 0], mode: S.mode, lastSig: "", fast: null, betPick: false, awards: [] };
-          G.ct = teamPick() ? buildCT() : null;
+          G.ct = teamPick() ? buildCT() : null; SHOWN = {};
           makeSet();
-          for (var i = 0; i < S.n; i++) G.teams.push({ name: (S.names[i] || "").trim() || TEAMS[i][0], e: TEAMS[i][1], col: TEAMS[i][2], score: 0, lastCat: null, pl: S.useP ? S.players[i].map(function (p) { return { n: p, pts: 0, sk: 0, gold: 0, rx: 0 }; }) : [], pk: 0, sk: 0, gold: 0, stl: 0, rx: 0 });
+          for (var i = 0; i < S.n; i++) G.teams.push({ ix: i, name: (S.names[i] || "").trim() || TEAMS[i][0], e: TEAMS[i][1], col: TEAMS[i][2], score: 0, lastCat: null, pl: S.useP ? S.players[i].map(function (p) { return { n: p, pts: 0, sk: 0, gold: 0, rx: 0 }; }) : [], pk: 0, sk: 0, gold: 0, stl: 0, rx: 0 });
           sfx("go"); musicOn(); toPass();
         }
         function team() { return G.teams[G.ti]; }
@@ -2533,23 +2917,28 @@
         /* ---------- visual helpers for the gameplay screens ---------- */
         var calm = function () { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
         /* team label: emblem in a circle + name */
-        function teamTag(el, e, text) {
-          el.textContent = ""; el.appendChild(mk("b", "x-emb", e)); el.appendChild(mk("span", "x-tname", text));
+        function teamTag(el, t, text) {
+          el.textContent = ""; el.appendChild(teamEmb(tix(t), "x-emb", t.e)); el.appendChild(mk("span", "x-tname", text));
         }
         /* replay a one-shot CSS animation class */
         function replay(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-        /* HUD score: counts up to the new value */
-        var hudV = null, hudRaf = 0;
-        function hudScore(pre, v, tail) {
-          var el = $("turn-score"), from = hudV == null ? v : hudV; hudV = v; cancelAnimationFrame(hudRaf);
-          var txt = function (n) { return pre + (n > 0 ? "+" : "") + fa(n) + (tail || ""); };
-          if (calm() || from === v) { el.textContent = txt(v); return; }
-          var t0 = performance.now(), dur = 420;
-          (function f(now) {
-            var k = Math.min(1, (now - t0) / dur), n = Math.round(from + (v - from) * (1 - Math.pow(1 - k, 3)));
-            el.textContent = txt(n); if (k < 1) hudRaf = requestAnimationFrame(f);
-          })(t0);
-          replay(el, "is-bump");
+        /* selection pop on the card or tile just chosen */
+        function selPop(el) { if (el && !calm()) replay(el, "is-pop"); }
+        /* any number on screen counts from its old value to the new one (static under reduced motion) */
+        function countTo(el, from, to, ms, fmt) {
+          fmt = fmt || fa; if (el._raf) cancelAnimationFrame(el._raf);
+          if (calm() || from === to) { el.textContent = fmt(to); return; }
+          var t0 = performance.now();
+          (function f(now) { var k = Math.min(1, (now - t0) / (ms || 500)); el.textContent = fmt(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) el._raf = requestAnimationFrame(f); })(t0);
+        }
+        /* HUD score: icon + number that counts to the new value (+ an optional bonus tag) */
+        var hudV = null;
+        function hudScore(icon, v, bonus) {
+          var el = $("turn-score"), from = hudV == null ? v : hudV; hudV = v;
+          el.textContent = ""; el.appendChild(ico(icon)); var num = mk("span", "x-hudnum"); el.appendChild(num);
+          if (bonus) { var bt = mk("span", "x-hudbonus"); bt.appendChild(ico("bolt")); bt.appendChild(document.createTextNode(fa(bonus))); el.appendChild(bt); }
+          countTo(num, from, v, 420, function (n) { return (n > 0 ? "+" : "") + fa(n); });
+          if (from !== v) replay(el, "is-bump");
         }
         /* correct: green ring on the card, a +N chip flying to the HUD, a small confetti burst */
         function okFx(n) {
@@ -2562,8 +2951,8 @@
           chip.style.setProperty("--tx", Math.round(h.left + h.width / 2 - cx) + "px"); chip.style.setProperty("--ty", Math.round(h.top + h.height / 2 - cy) + "px");
           pops.appendChild(chip); setTimeout(function () { chip.remove(); }, 760);
           var cols = ["#ffd23f", "#22c55e", "#e0218a", "#22d3ee", "#a78bfa", "#ff9f1c"];
-          for (var i = 0; i < 18; i++) {
-            var p = mk("i", "x-cf"), a = (i / 18) * Math.PI * 2 + Math.random() * 0.3, d = 70 + Math.random() * 70;
+          for (var i = 0; i < 12; i++) {
+            var p = mk("i", "x-cf"), a = (i / 12) * Math.PI * 2 + Math.random() * 0.3, d = 60 + Math.random() * 60;
             p.style.left = cx + "px"; p.style.top = cy + "px"; p.style.background = cols[i % cols.length];
             p.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px"); p.style.setProperty("--dy", Math.round(Math.sin(a) * d - 30) + "px");
             p.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
@@ -2571,7 +2960,14 @@
           }
         }
         /* wrong or skip: a quick red shake of the card */
-        function badFx() { replay($("word-wrap"), "is-bad"); }
+        function badFx() { replay($("word-wrap"), "is-bad"); buzz(40); }
+        /* skip: the card slides away sideways (see showWord) and an orange −1 chip rises from it */
+        function skipFx() {
+          buzz(40); if (calm()) return;
+          var r = $("word").getBoundingClientRect(), chip = mk("span", "x-fly x-fly--skip", "−۱");
+          chip.style.left = (r.left + r.width / 2) + "px"; chip.style.top = (r.top + r.height / 2) + "px";
+          $("pops").appendChild(chip); setTimeout(function () { chip.remove(); }, 760);
+        }
         /* the sound buttons sit in the HUD on the turn screen, in their own row elsewhere */
         function placeSound(id) {
           var host = id === "sc-turn" ? $("hud-end") : $("sound-row");
@@ -2579,16 +2975,21 @@
         }
         function miniScores(host) {
           host.textContent = "";
-          G.teams.forEach(function (t) { var s = mk("span", "", t.e + " " + t.name + ": " + fa(t.score)); s.style.setProperty("--x-team", t.col); host.appendChild(s); });
+          G.teams.forEach(function (t, i) {
+            var s = mk("span"), n = mk("b", "x-mininum"), was = SHOWN[i] != null ? SHOWN[i] : t.score; s.style.setProperty("--x-team", t.col);
+            s.appendChild(teamEmb(tix(t), "x-emb x-emb--s", t.e)); s.appendChild(document.createTextNode(t.name + ": ")); s.appendChild(n); host.appendChild(s);
+            countTo(n, was, t.score, 700); SHOWN[i] = t.score;
+          });
         }
+        var SHOWN = {};
         function toPass() {
           var t = team(); paint(t);
-          $("pass-round").textContent = "🔁 دور " + fa(G.round) + " از " + fa(S.rounds) + (teamPick() ? " · 🎯 تیم خودش دسته و سختی را انتخاب می‌کند" : classic() ? " · 🎯 امتیازهای این دور برای همه: " + G.set.map(function (s) { return fa(specPts(s)) + (s.dbl ? "⭐" : "") + (s.d === GOLD ? "👑" : ""); }).join("، ") : "");
+          put($("pass-round"), I("rounds") + " دور " + fa(G.round) + " از " + fa(S.rounds) + (teamPick() ? " · " + I("target") + " تیم خودش دسته و سختی را انتخاب می‌کند" : classic() ? " · " + I("target") + " امتیازهای این دور برای همه: " + G.set.map(function (s) { return fa(specPts(s)) + (s.dbl ? I("star") : "") + (s.d === GOLD ? I("crown") : ""); }).join("، ") : ""));
           var pl = player(t);
-          teamTag($("pass-team"), t.e, pl ? "نوبت " + pl.n + " از " + t.name : t.name);
+          teamTag($("pass-team"), t, pl ? "نوبت " + pl.n + " از " + t.name : t.name);
           $("pass-give").textContent = pl ? "گوشی دست به دست!" : "گوشی را بده به";
           $("pass-final").hidden = fx() < 2;
-          $("pass-mode").textContent = modeLabel(G.mode);
+          put($("pass-mode"), modeTag(G.mode));
           G.betPick = false; $("pass-bet").hidden = !S.bet; if (S.bet) drawBet();
           miniScores($("pass-scores")); A.fast = false; show("sc-pass");
         }
@@ -2598,7 +2999,7 @@
         }
         /* who gets credit for this turn: the named player, or the team */
         function actor() { return player() || team(); }
-        function actorName() { var t = team(), pl = player(t); return pl ? pl.n + " (" + t.e + " " + t.name + ")" : t.e + " " + t.name; }
+        function actorName() { var t = team(), pl = player(t); return pl ? pl.n + " (" + tname(t) + ")" : tname(t); }
         /* turn seconds used so far (pauses excluded) */
         function used() { return T.total - Math.max(0, (T.end - performance.now()) / 1000); }
         function classic() { return G && G.mode === "classic"; }
@@ -2620,7 +3021,7 @@
         /* team sub-mode: the team picks a category, then a tier */
         function toTeamPick() {
           var t = team(); paint(t);
-          teamTag($("tp-team"), t.e, t.name);
+          teamTag($("tp-team"), t, t.name);
           drawTCats(); show("sc-tpick");
         }
         function drawTCats() {
@@ -2636,7 +3037,7 @@
             var b = mk("button", "x-cat"); b.type = "button"; b.style.setProperty("--x-h", c.h); b.disabled = off;
             if (!off) b.classList.add("is-on");
             b.appendChild(catImg(c)); b.appendChild(mk("span", "", c.n));
-            b.appendChild(mk("small", "", !left ? "تمام شد" : c.id === block ? "🔒 نوبت قبل" : fa(left) + " کلمه"));
+            b.appendChild(put(mk("small"), !left ? "تمام شد" : c.id === block ? I("lock") + " نوبت قبل" : fa(left) + " کلمه"));
             b.onclick = function () { sfx("click"); drawTDiff(c); };
             host.appendChild(b);
           });
@@ -2648,8 +3049,8 @@
           TIERS.concat(S.gold ? [GOLD] : []).forEach(function (d) {
             var left = G.ct[c.id][d].length, gold = d === GOLD;
             var b = mk("button", "x-tier x-tier--" + d); b.type = "button"; b.disabled = !left;
-            var s = mk("span", "", gold ? "طلایی" : DLAB[d]); s.appendChild(mk("small", "", left ? (gold ? "خیلی سخت · " : "") + fa(left) + " کلمه مانده" : "تمام شد"));
-            b.appendChild(s); b.appendChild(mk("b", "", fa(PTS[d]) + " امتیاز" + (gold ? " 👑" : "")));
+            var s = put(mk("span"), I(DIC[d]) + " " + DLAB[d]); s.appendChild(mk("small", "", left ? (gold ? "خیلی سخت · " : "") + fa(left) + " کلمه مانده" : "تمام شد"));
+            b.appendChild(s); b.appendChild(put(mk("b"), fa(PTS[d]) + " امتیاز" + (gold ? " " + I("crown") : "")));
             b.onclick = function () {
               if (!G.ct[c.id][d].length) return;
               sfx(gold ? "gold" : "click");
@@ -2680,14 +3081,23 @@
             offer.push(x);
           });
           offer.forEach(function (x) {
-            var gold = x.d === GOLD, li = mk("li", "x-d" + x.d + (gold ? " is-gold" : "")), b = mk("button"); b.type = "button";
-            b.appendChild(gold ? mk("i", "", "👑") : catImg(x.c));
-            var s = mk("span");
+            var gold = x.d === GOLD, li = mk("li", "x-pick x-d" + x.d + (gold ? " is-gold" : "")), b = mk("button"); b.type = "button";
+            b.appendChild(catImg(x.c));
+            var s = mk("span", "x-pick__w");
             if (x.c.id === "english") { var wb = mk("bdi", "x-en", x.w); wb.setAttribute("dir", "ltr"); s.appendChild(wb); } else s.appendChild(document.createTextNode(x.w));
-            s.appendChild(mk("small", "", x.c.e + " " + x.c.n + " · " + DLAB[x.d])); b.appendChild(s);
-            if (x.dbl) b.appendChild(mk("em", "", "⭐ ×۲"));
-            b.appendChild(mk("em", "x-pts", fa(x.p) + " امتیاز"));
-            b.onclick = function () { sfx(gold ? "gold" : "click"); T.chosen = x; countdown(); };
+            s.appendChild(mk("small", "", x.c.n)); b.appendChild(s);
+            var end = mk("span", "x-pick__end");
+            end.appendChild(put(mk("span", "x-dpill x-dpill--" + x.d), I(DIC[x.d]) + " " + DLAB[x.d]));
+            var pt = put(mk("b", "x-pick__pts"), (x.dbl ? I("star") + " " : "") + fa(x.p)); pt.appendChild(mk("small", "", "امتیاز")); end.appendChild(pt);
+            b.appendChild(end);
+            b.setAttribute("aria-label", x.w + "، " + x.c.n + "، " + DLAB[x.d] + "، " + fa(x.p) + " امتیاز" + (x.dbl ? "، دو برابر" : ""));
+            b.onclick = function () {
+              if (host.classList.contains("is-locked")) return;
+              host.classList.add("is-locked"); li.classList.add("is-picked");
+              Array.prototype.forEach.call(host.querySelectorAll("button"), function (o) { o.disabled = o !== b; });
+              sfx(gold ? "gold" : "click"); buzz(15); T.chosen = x;
+              setTimeout(function () { host.classList.remove("is-locked"); countdown(); }, calm() ? 0 : 320);
+            };
             li.appendChild(b); host.appendChild(li);
           });
           show("sc-pick");
@@ -2716,7 +3126,7 @@
         function countdown() {
           show("sc-count"); var n = 3, box = $("count");
           (function step() {
-            box.textContent = ""; var s = mk("span", "", n > 0 ? fa(n) : "🎬"); box.appendChild(s);
+            box.textContent = ""; var s = mk("span", "", n > 0 ? fa(n) : null); if (!n) s.appendChild(ico("clap", "x-count__go")); box.appendChild(s);
             sfx(n > 0 ? "beep" : "go");
             if (n > 0) { n--; setTimeout(step, 800); } else setTimeout(startTurn, 600);
           })();
@@ -2727,11 +3137,12 @@
           var t = team();
           var cl = classic();
           var pl = player(t);
-          teamTag($("turn-team"), t.e, pl ? pl.n : t.name);
-          $("turn-mode").textContent = MODES[G.mode].n;
+          teamTag($("turn-team"), t, pl ? pl.n : t.name);
+          $("turn-team").setAttribute("title", pl ? pl.n + " · " + t.name : t.name);
+          put($("turn-mode"), modeTag(G.mode));
           $("turn-round").textContent = "دور " + fa(G.round) + " از " + fa(S.rounds);
-          $("ring").classList.remove("is-warn", "is-low", "is-up"); $("timeup").classList.remove("is-on"); hudV = null;
-          $("turn-rule").textContent = [fx() > 1 ? "🔥 راند آخر ×۲" : "", cl ? "⚡ +" + fa(1) + " اگر در " + fa(Math.floor(T.total / 3)) + " ثانیه‌ی اول حدس بزنید" : "", T.mult > 1 ? "💎 امتیاز ×" + fa(T.mult) : "", T.rule].filter(Boolean).join(" · ");
+          $("ring").classList.remove("is-warn", "is-low", "is-up"); ringColor($("ring"), $("ring-bar"), Infinity, 10); $("timeup").classList.remove("is-on"); hudV = null;
+          put($("turn-rule"), [fx() > 1 ? I("fire") + " راند آخر ×۲" : "", cl ? I("bolt") + " +" + fa(1) + " اگر در " + fa(Math.floor(T.total / 3)) + " ثانیه‌ی اول حدس بزنید" : "", T.mult > 1 ? I("gem") + " امتیاز ×" + fa(T.mult) : "", T.rule].filter(Boolean).join(" · "));
           $("ok-lbl").textContent = cl ? "حدس زدند" : "درست";
           $("skip-ico").classList.toggle("x-aico--no", cl); $("skip-ico").classList.toggle("x-aico--skip", !cl);
           $("btn-skip").classList.toggle("x-act--skip", !cl); $("btn-skip").classList.toggle("x-act--no", cl);
@@ -2744,23 +3155,24 @@
           try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; }).catch(function () {}); } catch (e) {}
           T.iv = setInterval(tick, 100); tick();
         }
-        function showWord(x) {
+        function showWord(x, how) {
           T.cur = x; x.t0 = used();
           var wEl = $("word"), wrap = $("word-wrap");
-          /* the old card slides out while the new one scales in */
+          /* the old card leaves while the new one scales in; a skip slides it away sideways */
           if ($("sc-turn").classList.contains("is-on") && !calm() && $("word-text").textContent) {
             var ghost = wEl.cloneNode(true); ghost.removeAttribute("id");
             Array.prototype.forEach.call(ghost.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
-            ghost.classList.remove("is-new"); ghost.classList.add("x-word--ghost"); ghost.setAttribute("aria-hidden", "true");
-            wrap.appendChild(ghost); setTimeout(function () { ghost.remove(); }, 260);
+            ghost.classList.remove("is-new"); ghost.classList.add("x-word--ghost"); if (how === "skip") ghost.classList.add("is-skip"); ghost.setAttribute("aria-hidden", "true");
+            wrap.appendChild(ghost); setTimeout(function () { ghost.remove(); }, how === "skip" ? 360 : 260);
           }
           var L = x.w.length; wEl.setAttribute("data-len", L > 40 ? "xxl" : L > 26 ? "xl" : L > 16 ? "l" : L > 9 ? "m" : "s");
-          var gp = x.d === GOLD && classic();
-          $("word-pts").textContent = (gp ? "👑 " : "") + DLAB[x.d].replace(/^\S+\s/, "") + (classic() ? " " + fa(PTS[x.d]) : "");
+          var cl = classic(), gp = x.d === GOLD && cl;
+          /* one badge row: difficulty · points (classic) | difficulty only, with ×2 folded in (speed) */
+          put($("word-pts"), I(DIC[x.d]) + " " + DLAB[x.d] + (cl ? " · " + fa(PTS[x.d]) + " امتیاز" : x.dbl ? " · ×۲" : ""));
           $("word-pts").className = "x-dpill x-dpill--" + x.d;
           $("word-text").textContent = x.w; var en = x.c.id === "english"; $("word-text").classList.toggle("x-en", en); if (en) $("word-text").setAttribute("dir", "ltr"); else $("word-text").removeAttribute("dir");
           var wc = $("word-cat"); wc.textContent = ""; wc.appendChild(catImg(x.c)); wc.appendChild(mk("span", "", x.c.n));
-          $("word-dbl").hidden = !x.dbl;
+          $("word-dbl").hidden = !x.dbl || !cl;
           var gold = x.d === GOLD && classic();
           $("word-gold").hidden = !gold;
           var w = $("word"); w.classList.toggle("is-gold", gold); w.classList.remove("is-new"); void w.offsetWidth; w.classList.add("is-new");
@@ -2775,17 +3187,17 @@
             T.cur.c.w.split("|").forEach(function (g) { g.split("،").forEach(function (x) { if (x && x !== T.cur.w) all.push(x); }); });
             if (all.length) T.tab = all[Math.floor(Math.random() * all.length)];
           }
-          $("turn-taboo").hidden = !T.tab; $("turn-taboo").firstChild.textContent = T.tab ? "🚫 کلمه ممنوع: \u2068" + T.tab + "\u2069" : "";
+          $("turn-taboo").hidden = !T.tab; put($("turn-taboo").firstChild, T.tab ? I("ban") + " کلمه ممنوع: \u2068" + T.tab + "\u2069" : "");
           $("btn-taboo").hidden = !T.tab && !T.tabHit;
           $("btn-taboo").disabled = T.tabHit;
           $("btn-taboo").textContent = T.tabHit ? "−۲ ثبت شد" : "گفتند! (−۲)";
         }
         $("btn-taboo").onclick = function () {
           if (!T || T.paused || T.over || T.tabHit) return;
-          T.tabHit = true; sfx("buzz"); flash("skip"); badFx(); if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+          T.tabHit = true; sfx("buzz"); flash("skip"); badFx();
           setTaboo(true); turnUi();
         };
-        function nextWord() { showWord(draw()); }
+        function nextWord(how) { showWord(draw(), how); }
         /* skips cost 1 point each, unless the row was later marked as guessed */
         function pen(list) { return list.filter(function (x) { return x.skip && !x.ok; }).length; }
         function tabPen() { return T.tabHit ? 2 : 0; }
@@ -2806,19 +3218,21 @@
         }
         function turnUi() {
           var n = pen(T.words) + tabPen();
-          $("turn-pen").hidden = !n; $("turn-pen").firstChild.textContent = "جریمه: " + fa(-n);
+          $("turn-pen").hidden = !n || !classic(); $("turn-pen").firstChild.textContent = "جریمه: " + fa(-n);
           if (classic()) {
-            hudScore("🎯 ", T.cur.p * fx(), T.inBonus ? " ⚡" + fa(1) : "");
+            hudScore("target", T.cur.p * fx(), T.inBonus ? 1 : 0);
             $("btn-skip").disabled = false; $("skip-lbl").textContent = "نشد";
             var ok = !T.noskip && T.skips > 0 && drawSame(T.cur, true);
             $("btn-swap").disabled = !ok;
             $("btn-swap").textContent = T.noskip ? "رد ممنوع" : T.skips <= 0 ? "رد تمام شد" : "رد کن (−۱)" + (T.skips < 99 ? " · " + fa(T.skips) + " مانده" : "") + (ok ? "" : " · کلمه‌ی دیگری نیست");
             return;
           }
-          hudScore("⚡ ", rawPts(T.words));
+          hudScore("bolt", rawPts(T.words));
           var can = !T.noskip && T.skips > 0;
           $("btn-skip").disabled = !can;
-          $("skip-lbl").textContent = T.noskip ? "رد ممنوع" : T.skips >= 99 ? "رد −۱" : "رد −۱ (" + fa(T.skips) + ")";
+          var sl = $("skip-lbl");
+          if (T.noskip) sl.textContent = "رد ممنوع";
+          else { sl.textContent = "رد"; sl.appendChild(mk("span", "x-skchip", "−۱")); if (T.skips < 99) sl.appendChild(mk("span", "x-skbadge", fa(T.skips))); }
         }
         function tick() {
           if (!T || T.paused || T.over) return;
@@ -2827,18 +3241,27 @@
           $("ring-num").textContent = fa(sec);
           $("ring").classList.toggle("is-low", sec <= 5);
           $("ring").classList.toggle("is-warn", sec < 10 && sec > 5);
+          ringColor($("ring"), $("ring-bar"), left, 10);
           if (sec < T.lastSec) { T.lastSec = sec; if (sec <= 5 && sec > 0) sfx("tick"); if (sec < 10 && sec > 0) replay($("ring-num"), "is-beat"); }
           if (T.inBonus && T.total - left > T.total / 3) { T.inBonus = false; turnUi(); }
           if (left <= 0) endTurn("time");
+        }
+        /* last `span` seconds: the ring stroke eases yellow → orange → red; before that the normal gradient */
+        var RC = [[255, 210, 63], [255, 138, 28], [239, 59, 59]];
+        function ringColor(ring, bar, left, span) {
+          if (!(left <= span)) { bar.style.stroke = ""; ring.style.removeProperty("--rc"); ring.classList.remove("is-hot"); return; }
+          var k = Math.min(1, Math.max(0, 1 - left / span)) * 2, j = Math.min(1, Math.floor(k)), f = k - j, a = RC[j], b = RC[j + 1];
+          var c = "rgb(" + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * f); }).join(",") + ")";
+          bar.style.stroke = c; ring.style.setProperty("--rc", c); ring.classList.add("is-hot");
         }
         function flash(k) { var f = $("flash"); f.className = "x-flash"; void f.offsetWidth; f.className = "x-flash is-" + k; }
         $("btn-ok").onclick = function () {
           if (!T || T.paused || T.over) return;
           var gold = classic() && T.cur.d === GOLD;
-          T.cur.ok = true; T.cur.dt = Math.max(0.1, used() - (T.cur.t0 || 0)); T.words.push(T.cur); sfx(gold ? "gold" : "ok"); flash(gold ? "gold" : "ok"); if (navigator.vibrate) navigator.vibrate(gold ? [40, 60, 40, 60, 120] : 30);
+          T.cur.ok = true; T.cur.dt = Math.max(0.1, used() - (T.cur.t0 || 0)); T.words.push(T.cur); sfx(gold ? "gold" : "ok"); flash(gold ? "gold" : "ok"); buzz(gold ? [40, 60, 40, 60, 120] : 15);
           if (classic()) {
-            var used = T.total - Math.max(0, (T.end - performance.now()) / 1000);
-            T.cur.bonus = used <= T.total / 3 ? 1 : 0; T.cur.p += T.cur.bonus;
+            var spent = T.total - Math.max(0, (T.end - performance.now()) / 1000);
+            T.cur.bonus = spent <= T.total / 3 ? 1 : 0; T.cur.p += T.cur.bonus;
             okFx(T.cur.p * T.mult * fx());
             return endTurn("ok");
           }
@@ -2849,14 +3272,14 @@
           if (!T || T.paused || T.over) return;
           if (classic()) { T.words.push(T.cur); sfx("skip"); flash("skip"); badFx(); return endTurn("fail"); }
           if (T.noskip || T.skips <= 0) return;
-          if (T.skips < 99) T.skips--; T.cur.skip = true; T.words.push(T.cur); sfx("skip"); flash("skip"); badFx(); nextWord(); turnUi();
+          if (T.skips < 99) T.skips--; T.cur.skip = true; T.words.push(T.cur); sfx("skip"); flash("skip"); skipFx(); nextWord("skip"); turnUi();
         };
         $("btn-swap").onclick = function () {
           if (!T || T.paused || T.over || !classic() || T.noskip || T.skips <= 0) return;
           var nx = drawSame(T.cur); if (!nx) return;
           if (T.skips < 99) T.skips--;
-          T.cur.skip = true; T.words.push(T.cur); sfx("skip"); flash("skip"); badFx(); if (navigator.vibrate) navigator.vibrate(20);
-          showWord(nx); turnUi();
+          T.cur.skip = true; T.words.push(T.cur); sfx("skip"); flash("skip"); skipFx();
+          showWord(nx, "skip"); turnUi();
         };
         /* reactions from the watching players */
         Array.prototype.forEach.call(document.querySelectorAll("#reacts button"), function (b) {
@@ -2895,9 +3318,10 @@
         function toSteal(why) {
           var nt = G.teams[(G.ti + 1) % G.teams.length];
           T.steal = { t: nt, p: T.cur.p * fx(), ok: false, done: false }; T.why = why;
-          $("steal-mode").textContent = modeLabel(G.mode);
-          teamTag($("steal-team"), nt.e, nt.name); $("steal-team").style.setProperty("--x-team", nt.col);
-          $("steal-q").textContent = nt.e + " " + nt.name + " حدس زد؟";
+          put($("steal-mode"), modeTag(G.mode));
+          teamTag($("steal-team"), nt, nt.name); $("steal-team").style.setProperty("--x-team", nt.col);
+          $("steal-q").textContent = nt.name + " حدس زد؟";
+          ringColor($("ring2"), $("ring2-bar"), 10, 10);
           $("steal-pts").textContent = "یک حدس، ۱۰ ثانیه، " + fa(T.steal.p) + " امتیاز";
           T.sEnd = performance.now() + 10000; T.sLast = 10;
           show("sc-steal"); sfx("card"); stealTick(); T.iv = setInterval(stealTick, 100);
@@ -2908,6 +3332,7 @@
           $("ring2-bar").style.strokeDashoffset = 339.3 * (1 - left / 10);
           $("ring2-num").textContent = fa(sec);
           $("ring2").classList.toggle("is-low", sec <= 3);
+          ringColor($("ring2"), $("ring2-bar"), left, 10);
           if (sec < T.sLast) { T.sLast = sec; if (sec <= 3 && sec > 0) sfx("tick"); }
           if (left <= 0) stealDone(false);
         }
@@ -2920,25 +3345,26 @@
         $("steal-yes").onclick = function () { stealDone(true); };
         $("steal-no").onclick = function () { stealDone(false); };
         function toSum(why) {
-          var ico = "⏰", title = "وقت تمام شد!";
-          if (classic() && why === "ok") { ico = "🎉"; title = "حدس زدند!"; }
-          else if (classic() && why === "fail") { ico = "😅"; title = "نشد!"; }
-          $("sum-ico").textContent = ico; $("sum-title").textContent = title;
-          $("sum-team").textContent = team().e + " " + team().name + " · " + modeLabel(G.mode) + (T.mult > 1 ? " · 💎 امتیاز ×" + fa(T.mult) : "") + (fx() > 1 ? " · 🔥 راند آخر ×۲" : "") + (player() ? " · 👤 " + player().n : "") + (T.bet ? " · 🎲 با شرط" : "");
-          drawSum(); show("sc-sum");
+          var icn = "clock", title = "وقت تمام شد!";
+          if (classic() && why === "ok") { icn = "party"; title = "حدس زدند!"; }
+          else if (classic() && why === "fail") { icn = "xcirc"; title = "نشد!"; }
+          var si = $("sum-ico"); si.textContent = ""; si.appendChild(ico(icn)); $("sum-title").textContent = title;
+          put($("sum-team"), tname(team()) + " · " + modeTag(G.mode) + (T.mult > 1 ? " · " + I("gem") + " امتیاز ×" + fa(T.mult) : "") + (fx() > 1 ? " · " + I("fire") + " راند آخر ×۲" : "") + (player() ? " · " + I("user") + " " + player().n : "") + (T.bet ? " · " + I("dice") + " با شرط" : ""));
+          sumV = null; drawSum(); show("sc-sum");
         }
         function anyOk() { return T.words.some(function (x) { return x.ok; }); }
+        var sumV = null;
         function drawSum() {
           var host = $("sum-list"); host.textContent = "";
-          if (!T.words.length) host.appendChild(mk("li", "x-hint", "هیچ کلمه‌ای حدس زده نشد 😅"));
+          if (!T.words.length) host.appendChild(mk("li", "x-hint", "هیچ کلمه‌ای حدس زده نشد."));
           T.words.forEach(function (x) {
             var skipped = x.skip && !x.ok, gold = classic() && x.d === GOLD;
             var li = mk("li", (x.ok ? "" : "is-skip") + (gold && !skipped ? " is-gold" : "")), b = mk("button"); b.type = "button";
             b.appendChild(mk("i", "x-st x-st--" + (x.ok ? "ok" : skipped ? "skip" : "no"), x.ok ? "درست" : skipped ? "رد" : "نشد"));
             if (x.c) b.appendChild(catImg(x.c, "x-ci-s"));
-            b.appendChild(mk("span", "", (gold ? "👑 " : "") + x.w));
-            if (x.dbl) b.appendChild(mk("em", "x-tag", "⭐ ×۲"));
-            if (x.ok && x.bonus) b.appendChild(mk("em", "x-tag", "⚡+" + fa(x.bonus)));
+            var wsp = mk("span"); if (gold) { wsp.appendChild(ico("crown")); wsp.appendChild(document.createTextNode(" ")); } wsp.appendChild(document.createTextNode(x.w)); b.appendChild(wsp);
+            if (x.dbl) b.appendChild(put(mk("em", "x-tag"), I("star") + " ×۲"));
+            if (x.ok && x.bonus) b.appendChild(put(mk("em", "x-tag"), I("bolt") + "+" + fa(x.bonus)));
             b.appendChild(mk("em", "x-pv x-pv--" + (x.ok ? "pos" : skipped ? "neg" : "zero"), x.ok ? "+" + fa(x.p * T.mult * fx()) : skipped ? "−۱" : "۰"));
             if (classic() && x.skip) { b.disabled = true; b.setAttribute("aria-label", x.w + "، رد شد، منفی ۱"); }
             else b.onclick = function () { x.ok = !x.ok; sfx(x.ok ? "ok" : "skip"); drawSum(); };
@@ -2947,7 +3373,7 @@
           if (T.steal && !anyOk()) {
             var st = T.steal, li = mk("li", st.ok ? "" : "is-skip"), b = mk("button"); b.type = "button";
             b.appendChild(mk("i", "x-st x-st--" + (st.ok ? "ok" : "no"), st.ok ? "درست" : "نشد"));
-            b.appendChild(mk("span", "", "🦹 دزدی " + st.t.e + " " + st.t.name));
+            b.appendChild(put(mk("span"), I("steal") + " دزدی " + tname(st.t)));
             b.appendChild(mk("em", "x-pv x-pv--" + (st.ok ? "pos" : "zero"), st.ok ? "+" + fa(st.p) : "۰"));
             b.onclick = function () { st.ok = !st.ok; sfx(st.ok ? "ok" : "skip"); drawSum(); };
             li.appendChild(b); host.appendChild(li);
@@ -2955,19 +3381,19 @@
           if (T.tab || T.tabHit) {
             var tli = mk("li", T.tabHit ? "" : "is-skip"), tb = mk("button"); tb.type = "button";
             tb.appendChild(mk("i", "x-st x-st--" + (T.tabHit ? "no" : "ok"), T.tabHit ? "گفته شد" : "گفته نشد"));
-            tb.appendChild(mk("span", "", "🚫 کلمه ممنوع: " + (T.tab || "")));
+            tb.appendChild(put(mk("span"), I("ban") + " کلمه ممنوع: " + (T.tab || "")));
             tb.appendChild(mk("em", "x-pv x-pv--" + (T.tabHit ? "neg" : "zero"), T.tabHit ? fa(-2 * fx()) : "۰"));
             tb.setAttribute("aria-label", "کلمه ممنوع " + (T.tabHit ? "گفته شد، منفی ۲" : "گفته نشد"));
             tb.onclick = function () { T.tabHit = !T.tabHit; sfx(T.tabHit ? "skip" : "ok"); drawSum(); };
             tli.appendChild(tb); host.appendChild(tli);
           }
-          $("sum-pts").textContent = fa(pts(T.words));
+          var tot = pts(T.words); countTo($("sum-pts"), sumV == null ? 0 : sumV, tot, 600); sumV = tot;
           var raw = rawPts(T.words);
           $("sum-bet").hidden = !T.bet;
-          $("sum-bet").firstChild.textContent = raw > 0 ? "🎲 شرط بردید! " + fa(raw) + " × ۲ = " + fa(raw * 2) : "🎲 شرط باختید! " + fa(-3) + " امتیاز";
+          put($("sum-bet").firstChild, raw > 0 ? I("dice") + " شرط بردید! " + fa(raw) + " × ۲ = " + fa(raw * 2) : I("dice") + " شرط باختید! " + fa(-3) + " امتیاز");
           var n = pen(T.words), tp = tabPen();
           $("sum-pen").hidden = !(n || tp);
-          $("sum-pen").firstChild.textContent = [n ? "⏭️ " + fa(n) + " رد" : "", tp ? "🚫 کلمه ممنوع" : ""].filter(Boolean).join(" · ") + " · جریمه: " + fa(-(n + tp) * fx());
+          put($("sum-pen").firstChild, [n ? I("skip") + " " + fa(n) + " رد" : "", tp ? I("ban") + " کلمه ممنوع" : ""].filter(Boolean).join(" · ") + " · جریمه: " + fa(-(n + tp) * fx()));
         }
         $("btn-sum").onclick = function () {
           sfx("click"); var got = pts(T.words); team().score += got;
@@ -2997,15 +3423,27 @@
           } catch (e) {}
         }
         function clearResume() { try { localStorage.removeItem("pm_resume"); } catch (e) {} }
+        /* a saved game counts only if it is complete and still mid-game */
         function readResume() {
-          try { var r = JSON.parse(localStorage.getItem("pm_resume") || "null"); return r && r.S && r.G && r.G.teams && r.G.pools ? r : null; } catch (e) { return null; }
+          try {
+            var r = JSON.parse(localStorage.getItem("pm_resume") || "null");
+            if (!r || r.v !== 1 || !r.S || !r.G) return null;
+            var g = r.G, n = parseInt(r.S.rounds, 10);
+            if (!Array.isArray(g.teams) || g.teams.length < 2 || !Array.isArray(g.pools) || g.pools.length !== 4) return null;
+            if (!(g.round >= 1) || !(n >= 1) || g.round > n || !(g.ti >= 0) || g.ti >= g.teams.length) return null;
+            if (!g.teams.every(function (t) { return t && typeof t.name === "string" && typeof t.score === "number"; })) return null;
+            return r;
+          } catch (e) { return null; }
         }
         function refreshHome() {
           var r = readResume(), box = $("home-resume");
           if (!box) return;
           box.hidden = !r;
-          if (r) $("home-resume-info").textContent = r.G.teams.map(function (t) { return t.e + " " + t.name; }).join(" · ") + " — دور " + fa(r.G.round) + " از " + fa(r.S.rounds);
+          if (!r) clearResume();
+          if (r) put($("home-resume-info"), r.G.teams.map(function (t) { return tname(t); }).join(" · ") + " — دور " + fa(r.G.round) + " از " + fa(r.S.rounds));
         }
+        window.addEventListener("pageshow", function () { if (cur === "sc-home") refreshHome(); });
+        window.addEventListener("storage", function (e) { if (e.key === "pm_resume" && cur === "sc-home") refreshHome(); });
         $("btn-resume-game").onclick = function () {
           audio(); sfx("click");
           var r = readResume(); if (!r) { refreshHome(); return; }
@@ -3015,7 +3453,7 @@
             var g = r.G, byId = {};
             CATS.forEach(function (c) { byId[c.id] = c; });
             g.pools = g.pools.map(function (a) { return a.filter(function (p) { return byId[p.c]; }).map(function (p) { return { w: p.w, c: byId[p.c], d: p.d }; }); });
-            G = g; T = null;
+            G = g; T = null; SHOWN = {};
             if (G.needSet) { delete G.needSet; makeSet(); }
             save(); soundIcons(); homeSound(); musicOn(); toPass();
           } catch (e) { clearResume(); refreshHome(); }
@@ -3038,9 +3476,9 @@
           Object.keys(count).sort(function (a, b) { return count[b] - count[a]; }).forEach(function (n) { champ.appendChild(mk("li", "", n + " — " + fa(count[n]) + " برد")); });
           h.forEach(function (g) {
             var d = ""; try { d = new Date(g.date).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" }); } catch (e) {}
-            var li = mk("li", "", "🏆 " + (g.winner || "—"));
+            var li = put(mk("li"), I("trophy") + " " + (g.winner || "—"));
             li.appendChild(mk("small", "", (g.teams || []).map(function (t) { return t.name + ": " + fa(t.score); }).join(" · ")));
-            li.appendChild(mk("small", "", d + (MODES[g.mode] ? " · " + modeLabel(g.mode) : "")));
+            li.appendChild(put(mk("small"), d + (MODES[g.mode] ? " · " + modeTag(g.mode) : "")));
             list.appendChild(li);
           });
         }
@@ -3050,7 +3488,7 @@
         refreshHome();
 
         function ranked() { return G.teams.slice().sort(function (a, b) { return b.score - a.score; }); }
-        function drawBoard(host) {
+        function drawBoard(host, final) {
           host.textContent = ""; var list = ranked(), max = Math.max(1, list[0].score), bars = [];
           list.forEach(function (t, i) {
             var place = list.filter(function (x) { return x.score > t.score; }).length;
@@ -3058,7 +3496,8 @@
             r.style.setProperty("--x-team", t.col); r.style.setProperty("--i", i);
             r.appendChild(mk("b", "x-medal", fa(place + 1)));
             var d = mk("div", "x-rank__main"), nm = mk("span", "x-rank__name"), bar = mk("i");
-            nm.appendChild(mk("span", "x-emb", t.e)); nm.appendChild(mk("span", "x-tname", t.name));
+            nm.appendChild(teamEmb(tix(t), "x-emb", t.e)); nm.appendChild(mk("span", "x-tname", t.name));
+            if (final && place > 0) nm.appendChild(mk("span", "x-nexttime", "دفعه بعد!"));
             d.appendChild(nm); d.appendChild(bar); bars.push([bar, Math.max(0, t.score) / max]);
             var sc = mk("strong", "x-rank__pts", fa(0)); r.appendChild(d); r.appendChild(sc); host.appendChild(r);
             countUp(sc, t.score, 900);
@@ -3074,7 +3513,7 @@
         function toBoard() {
           if (G.round >= S.rounds) return toWin();
           $("app").style.setProperty("--x-team", ranked()[0].col);
-          $("board-title").textContent = "پایان دور " + fa(G.round) + " 🎉";
+          $("board-title").textContent = "پایان دور " + fa(G.round);
           $("board-next").textContent = "شروع دور " + fa(G.round + 1);
           drawBoard($("board")); sfx("card"); show("sc-board");
         }
@@ -3089,21 +3528,21 @@
           $("win-title").textContent = wn; $("win-title").setAttribute("data-t", wn);
           $("win-ribbon").firstChild.textContent = wins.length > 2 ? "مساوی! همه قهرمان" : wins.length > 1 ? "مساوی! هر دو قهرمان" : "قهرمان!";
           var embs = $("win-embs"); embs.textContent = "";
-          wins.forEach(function (t) { var e = mk("span", "x-bigemb", t.e); e.style.setProperty("--x-team", t.col); embs.appendChild(e); });
+          wins.forEach(function (t) { var e = teamEmb(tix(t), "x-bigemb", t.e); e.style.setProperty("--x-team", t.col); embs.appendChild(e); });
           $("win-champ").classList.toggle("is-tie", wins.length > 1);
-          $("win-sub").textContent = wins.length > 1 ? wins.map(function (t) { return t.e + " " + t.name; }).join(" و ") + " با " + fa(best) + " امتیاز" : "با " + fa(best) + " امتیاز در " + fa(S.rounds) + " دور · " + modeLabel(G.mode);
+          put($("win-sub"), wins.length > 1 ? wins.map(function (t) { return tname(t); }).join(" و ") + " با " + fa(best) + " امتیاز" : "با " + fa(best) + " امتیاز در " + fa(S.rounds) + " دور · " + modeTag(G.mode));
           var pls = []; G.teams.forEach(function (t) { t.pl.forEach(function (p) { pls.push({ p: p, t: t }); }); });
           var top = pls.length ? Math.max.apply(null, pls.map(function (x) { return x.p.pts; })) : 0;
           var mvp = pls.filter(function (x) { return x.p.pts === top; });
           /* awards: only those with data */
           var aw = [];
           if (G.fast) aw.push({ e: "⚡", t: "سریع‌ترین حدس", who: G.fast.who, x: fa(G.fast.dt.toFixed(1)).replace(".", "٫") + " ثانیه" });
-          var u = units(), tu = G.teams.map(function (t) { return { o: t, n: t.e + " " + t.name }; });
+          var u = units(), tu = G.teams.map(function (t) { return { o: t, n: tname(t) }; });
           var a1 = topOf(u, "sk"); if (a1) aw.push({ e: "⏭️", t: "سلطان رد کردن", who: a1.who, x: fa(a1.v) + " رد" });
           var a2 = topOf(u, "gold"); if (a2) aw.push({ e: "👑", t: "شکارچی طلا", who: a2.who, x: fa(a2.v) + " کلمه‌ی طلایی" });
           var a3 = topOf(tu, "stl"); if (a3) aw.push({ e: "🦹", t: "دزد قهار", who: a3.who, x: fa(a3.v) + " دزدی موفق" });
           var a4 = topOf(u, "rx"); if (a4) aw.push({ e: "🎭", t: "بامزه‌ترین اجرا", who: a4.who, x: fa(a4.v) + " واکنش" });
-          if (pls.length && top > 0) aw.push({ e: "⭐", t: "بهترین بازیکن", who: mvp.map(function (x) { return x.p.n + " (" + x.t.e + " " + x.t.name + ")"; }).join(" و "), x: fa(top) + " امتیاز" });
+          if (pls.length && top > 0) aw.push({ e: "⭐", t: "بهترین بازیکن", who: mvp.map(function (x) { return x.p.n + " (" + tname(x.t) + ")"; }).join(" و "), x: fa(top) + " امتیاز" });
           G.awards = aw;
           var host = $("win-awards"); host.textContent = "";
           $("win-awhead").hidden = !aw.length;
@@ -3111,17 +3550,17 @@
           aw.forEach(function (a, i) {
             var c = mk("div", "x-award"); c.style.animationDelay = (0.35 + i * 0.09) + "s";
             var ic = mk("b", "x-awico x-awico--" + (AWK[a.e] || "star")); ic.setAttribute("aria-hidden", "true");
-            c.appendChild(ic); c.appendChild(mk("strong", "", a.t)); c.appendChild(mk("span", "", a.who)); c.appendChild(mk("small", "", a.x));
+            c.appendChild(ic); c.appendChild(mk("strong", "", a.t)); c.appendChild(put(mk("span"), a.who)); c.appendChild(mk("small", "", a.x));
             host.appendChild(c);
           });
           host.scrollLeft = 0;
           $("btn-share").disabled = false; $("share-lbl").textContent = "اشتراک نتیجه";
-          drawBoard($("win-board")); show("sc-win"); replay($("win-champ"), "is-go"); sfx("win"); confetti();
+          drawBoard($("win-board"), true); show("sc-win"); replay($("win-champ"), "is-go"); sfx("win"); confetti();
         }
         /* award candidates: each named player, or the team when it has none */
         function units() {
           var u = [];
-          G.teams.forEach(function (t) { if (t.pl.length) t.pl.forEach(function (p) { u.push({ o: p, n: p.n + " (" + t.e + " " + t.name + ")" }); }); else u.push({ o: t, n: t.e + " " + t.name }); });
+          G.teams.forEach(function (t) { if (t.pl.length) t.pl.forEach(function (p) { u.push({ o: p, n: p.n + " (" + tname(t) + ")" }); }); else u.push({ o: t, n: tname(t) }); });
           return u;
         }
         function topOf(list, key) {
@@ -3184,7 +3623,12 @@
             var mx = W - 150, my = y + rowH / 2, mg = x.createRadialGradient(mx - 10, my - 12, 2, mx, my, 36); mg.addColorStop(0, m[0]); mg.addColorStop(0.55, m[1]); mg.addColorStop(1, m[2]);
             x.beginPath(); x.arc(mx, my, 34, 0, Math.PI * 2); x.fillStyle = mg; x.fill(); x.strokeStyle = "rgba(255,255,255,.7)"; x.lineWidth = 3; x.stroke();
             x.textAlign = "center"; x.font = "900 38px " + FONT; x.fillStyle = place < 3 ? "#3b0a5e" : "#fff"; x.fillText(fa(place + 1), mx, my + 13);
-            x.textAlign = "right"; x.font = "700 42px " + FONT; x.fillStyle = "#fff"; x.fillText(fit(x, t.e + " " + t.name, W - 230 - 340), W - 215, y + 68);
+            /* team emblem: the 3D image when it can be drawn, the emoji otherwise */
+            var em = document.getElementById("ti-" + tix(t)), drew = false;
+            if (em && em.complete && em.naturalWidth) { try { x.drawImage(em, W - 215 - 60, y + rowH / 2 - 30, 60, 60); drew = true; } catch (e) { drew = false; } }
+            x.textAlign = "right"; x.font = "700 42px " + FONT; x.fillStyle = "#fff";
+            if (drew) x.fillText(fit(x, t.name, W - 230 - 340 - 72), W - 215 - 72, y + 68);
+            else x.fillText(fit(x, t.e + " " + t.name, W - 230 - 340), W - 215, y + 68);
             x.textAlign = "left"; x.font = "900 60px " + FONT; x.fillStyle = place === 0 ? "#ffd23f" : "#fff"; x.fillText(fa(t.score), 120, y + 76);
             x.globalAlpha = 1;
           });
@@ -3200,7 +3644,7 @@
               var cx = ax + cw / 2; x.textAlign = "center";
               x.font = "400 46px " + FONT; x.fillStyle = "#fff"; x.fillText(a.e, cx, ay + 56);
               x.font = "800 32px " + FONT; x.fillStyle = "#ffd23f"; x.fillText(fit(x, a.t, cw - 40), cx, ay + 100);
-              x.font = "600 28px " + FONT; x.fillStyle = "#e4d8ff"; x.fillText(fit(x, a.who + " · " + a.x, cw - 40), cx, ay + 145);
+              x.font = "600 28px " + FONT; x.fillStyle = "#e4d8ff"; x.fillText(fit(x, plain(a.who) + " · " + a.x, cw - 40), cx, ay + 145);
             });
           }
           x.textAlign = "center"; x.font = "400 28px " + FONT; x.fillStyle = "#c4b3ea"; x.fillText("🎭 بدون حرف، فقط با اشاره!", W / 2, 1300);
