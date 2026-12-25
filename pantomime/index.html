@@ -1876,13 +1876,13 @@
 
       /* 4) summary cards: pencil button in the corner, long cards full width on narrow screens */
       .x-app .x-sumcard { position: relative; }
-      .x-app .x-sumcard__head { padding-inline-end: 32px; }
+      .x-app .x-sumcard__head { padding-inline-end: 36px; }
       .x-app .x-sumcard__t { flex-wrap: wrap; }
       body .x-app .x-sumedit {
-        position: absolute; top: 0; inset-inline-end: 0; display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: 0; padding: 0;
+        position: absolute; top: 0; inset-inline-end: 0; display: grid; place-items: center; width: 48px; height: 48px; min-width: 48px; min-height: 48px; margin: 0; padding: 0;
         background: none; color: var(--c-accent); text-decoration: none;
       }
-      body .x-app .x-sumedit::before { content: ""; position: absolute; top: 6px; left: 6px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid var(--border-soft); box-shadow: var(--hl-top); }
+      body .x-app .x-sumedit::before { content: ""; position: absolute; top: 8px; left: 8px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid var(--border-soft); box-shadow: var(--hl-top); }
       body .x-app .x-sumedit .x-i { position: relative; width: 15px; height: 15px; }
       @media (max-width: 379px) {
         body .x-app .x-sumgrid .x-sumcard:is([data-k="cards"], [data-k="palette"], [data-k="users"], [data-k="book"]),
@@ -1898,6 +1898,24 @@
       /* 7) chance card back: violet/magenta stripes, gold «?» medallion */
       body .x-app .x-face--back { background: repeating-linear-gradient(45deg, #6d28d9 0 18px, #a21caf 18px 36px); place-content: center; place-items: center; }
       .x-medal-q { display: block; width: min(150px, 52%); height: auto; filter: drop-shadow(0 8px 16px rgba(20, 0, 40, .5)); }
+
+      /* 8) no round sound buttons anywhere; sound lives in the home «صدا» sheet */
+      body .x-app .x-sound, body .x-app:has(#sc-home.is-on) .x-sound, body .x-app:has(#sc-turn.is-on) .x-sound, #sound-row, #tg-music, #tg-sfx { display: none !important; }
+      body .x-app .x-rules.x-snd.is-on { place-content: end center; align-content: end; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+      body .x-app .x-snd .x-sheet { background-color: rgba(38, 14, 74, .72); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); border: 1px solid rgba(255, 255, 255, .12); animation: x-snd-in var(--dur-slow) var(--ease-out); }
+      @keyframes x-snd-in { from { opacity: 0; transform: translateY(40px); } }
+      body .x-app .x-snd .x-toggles { display: grid; gap: var(--sp-2); }
+      @media (prefers-reduced-motion: reduce) { body .x-app .x-snd .x-sheet { animation: none; } }
+
+      /* 9) HUD: the team pill takes the freed space and shows the full name */
+      body .x-app .x-hud .x-hudteam { flex: 0 1 auto; max-width: none; min-width: 0; overflow: visible; }
+      body .x-app .x-hud .x-hudteam .x-tname { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
+
+      /* 10) home: clear space between the logo and the English pill; hero sits a little higher */
+      body .x-app .x-hero { margin-top: calc(-1 * var(--sp-4)); }
+      body .x-app .x-mascot { margin-bottom: 0; }
+      body .x-app .x-wordmark { margin-top: -18px; padding-bottom: .2em; }
+      body .x-app .x-tagpill { margin-top: 6px; }
     </style>
   <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
@@ -1969,7 +1987,7 @@
               <symbol id="i-clap" viewBox="0 0 64 64"><path fill="currentColor" stroke="none" d="M6 26h52v30a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" /><path fill="currentColor" stroke="none" d="m5 14 49-10 2.4 11.6L7.4 25.6z" /></symbol>
             </defs>
           </svg>
-          <div class="x-sound" id="sound-row">
+          <div class="x-sound" id="sound-row" hidden aria-hidden="true">
             <button class="x-icon" id="tg-music" type="button" aria-label="موسیقی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg></button>
             <button class="x-icon" id="tg-sfx" type="button" aria-label="صداها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.5 5.5a9 9 0 0 1 0 13" /></svg></button>
           </div>
@@ -1991,7 +2009,7 @@
               <button type="button" id="home-theme"><span class="x-icon" aria-hidden="true"></span>تم</button>
               <button type="button" id="home-rules"><span class="x-icon" aria-hidden="true"></span>قوانین</button>
               <button type="button" id="home-hist"><span class="x-icon" aria-hidden="true"></span>سابقه</button>
-              <button type="button" id="home-sound" aria-pressed="true"><span class="x-icon" id="home-sound-ico" aria-hidden="true"></span>صدا</button>
+              <button type="button" id="home-sound" aria-haspopup="dialog"><span class="x-icon" id="home-sound-ico" aria-hidden="true"></span>صدا</button>
             </div>
           </section>
 
@@ -2045,9 +2063,6 @@
               <label class="x-tog"><i><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.3 2.8 2.5 2.8z" /></svg></i><span>راند آخر دوبرابر<small>همه‌ی امتیازهای دور آخر ×۲ حساب می‌شود</small></span><input type="checkbox" id="o-final2" checked /></label>
               <label class="x-tog"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" /></svg></i><span>شرط‌بندی<small>قبل از هر نوبت تیم می‌تواند شرط ببندد: امتیاز مثبت ×۲، صفر یا کمتر −۳</small></span><input type="checkbox" id="o-bet" /></label>
               <label class="x-tog"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5M9 9h.01M15 9h.01" /></svg></i><span>واکنش‌ها<small>تماشاچی‌ها وسط نوبت با ایموجی واکنش نشان می‌دهند؛ آخر بازی جایزه‌ی بامزه‌ترین اجرا</small></span><input type="checkbox" id="o-react" checked /></label>
-              <label class="x-tog"><i><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg></i><span>موسیقی پس‌زمینه</span><input type="checkbox" id="o-music" checked /></label>
-              <div class="x-mstyle"><p class="x-mstyle__lab"><i><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></svg></i><span>سبک موسیقی</span></p><div class="x-row" id="opt-mstyle" role="group" aria-label="سبک موسیقی"></div></div>
-              <label class="x-tog"><i><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg></i><span>جلوه‌های صوتی</span><input type="checkbox" id="o-sfx" checked /></label>
             </div>
             </div>
             <div class="x-wstep">
@@ -2116,6 +2131,20 @@
               </ul>
               </div>
               <div class="x-sheet__foot"><button class="x-go" type="button" id="rules-close">فهمیدم</button></div>
+            </div>
+          </div>
+
+          <div class="x-rules x-snd" id="snd" role="dialog" aria-label="صدا">
+            <div class="x-panel x-sheet">
+              <div class="x-sheet__head"><h3><span><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg></span> صدا</h3><button class="x-x" type="button" data-close="snd-close" aria-label="بستن"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
+              <div class="x-sheet__body">
+                <div class="x-toggles">
+                  <label class="x-tog"><i><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg></i><span>موسیقی</span><input type="checkbox" id="o-music" checked /></label>
+                  <div class="x-mstyle"><p class="x-mstyle__lab"><i><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></svg></i><span>سبک موسیقی</span></p><div class="x-row" id="opt-mstyle" role="group" aria-label="سبک موسیقی"></div></div>
+                  <label class="x-tog"><i><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg></i><span>افکت‌های صوتی</span><input type="checkbox" id="o-sfx" checked /></label>
+                </div>
+              </div>
+              <div class="x-sheet__foot"><button class="x-go" type="button" id="snd-close">تمام</button></div>
             </div>
           </div>
 
@@ -2851,8 +2880,10 @@
         $("home-theme").onclick = function () { sfx("click"); drawThemes(); $("theme").classList.add("is-on"); $("theme-close").focus(); };
         document.querySelectorAll(".x-x[data-close]").forEach(function (x) { x.onclick = function () { var t = $(x.getAttribute("data-close")); if (t) t.click(); }; });
         $("theme-close").onclick = function () { sfx("click"); $("theme").classList.remove("is-on"); $("home-theme").focus(); };
-        function homeSound() { var on = S.music || S.sfx; $("home-sound").classList.toggle("is-off", !on); $("home-sound").setAttribute("aria-pressed", on); }
-        $("home-sound").onclick = function () { audio(); var on = !(S.music || S.sfx); setSfx(on); setMusic(on); if (on) sfx("click"); };
+        function homeSound() { var on = S.music || S.sfx; $("home-sound").classList.toggle("is-off", !on); $("home-sound").setAttribute("aria-label", on ? "صدا" : "صدا (خاموش)"); }
+        $("home-sound").onclick = function () { audio(); sfx("click"); seg("opt-mstyle", MSTYLES, function () { return S.mstyle; }, setMStyle); soundIcons(); $("snd").classList.add("is-on"); $("snd-close").focus(); };
+        $("snd-close").onclick = function () { sfx("click"); $("snd").classList.remove("is-on"); $("home-sound").focus(); };
+        $("snd").addEventListener("click", function (e) { if (e.target === this) $("snd-close").click(); });
 
         /* ---------- game ---------- */
         var G, T;
@@ -2970,8 +3001,9 @@
         }
         /* the sound buttons sit in the HUD on the turn screen, in their own row elsewhere */
         function placeSound(id) {
-          var host = id === "sc-turn" ? $("hud-end") : $("sound-row");
-          ["tg-music", "tg-sfx"].forEach(function (b) { if ($(b).parentNode !== host) host.appendChild($(b)); });
+          /* sound buttons stay hidden in #sound-row; sound lives in the home «صدا» sheet */
+          var host = $("sound-row");
+          ["tg-music", "tg-sfx"].forEach(function (b) { if ($(b) && host && $(b).parentNode !== host) host.appendChild($(b)); });
         }
         function miniScores(host) {
           host.textContent = "";
