@@ -4,16 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>پانتومیم 🎭 بازی گروهی</title>
-    <link rel="icon" href="icon-512.png" />
-    <link rel="apple-touch-icon" href="icon-512.png" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
     <meta name="theme-color" content="#140726" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Vazirmatn:wght@400;600;800;900&display=swap"
-    />
+    <link rel="preload" href="fonts/Vazirmatn-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/Vazirmatn-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <style id="local-fonts">
+      @font-face { font-family: "Vazirmatn"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Vazirmatn-Regular.woff2") format("woff2"); }
+      @font-face { font-family: "Vazirmatn"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Vazirmatn-SemiBold.woff2") format("woff2"); }
+      @font-face { font-family: "Vazirmatn"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/Vazirmatn-ExtraBold.woff2") format("woff2"); }
+      @font-face { font-family: "Vazirmatn"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/Vazirmatn-Black.woff2") format("woff2"); }
+      @font-face { font-family: "Geist"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/Geist-Regular.woff2") format("woff2"); }
+      @font-face { font-family: "Geist"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/Geist-Medium.woff2") format("woff2"); }
+      @font-face { font-family: "Geist"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/Geist-SemiBold.woff2") format("woff2"); }
+    </style>
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
     <style>
@@ -1985,7 +1990,7 @@
           <div id="cat-icons" hidden>
             <img id="ci-animal" src="cat-animal.webp" alt="" decoding="async" /><img id="ci-food" src="cat-food.webp" alt="" decoding="async" /><img id="ci-object" src="cat-object.webp" alt="" decoding="async" /><img id="ci-city" src="cat-city.webp" alt="" decoding="async" /><img id="ci-country" src="cat-country.webp" alt="" decoding="async" /><img id="ci-proverb" src="cat-proverb.webp" alt="" decoding="async" /><img id="ci-abstract" src="cat-abstract.webp" alt="" decoding="async" /><img id="ci-job" src="cat-job.webp" alt="" decoding="async" /><img id="ci-movie" src="cat-movie.webp" alt="" decoding="async" /><img id="ci-hero" src="cat-hero.webp" alt="" decoding="async" /><img id="ci-sport" src="cat-sport.webp" alt="" decoding="async" /><img id="ci-music" src="cat-music.webp" alt="" decoding="async" /><img id="ci-home" src="cat-home.webp" alt="" decoding="async" /><img id="ci-funny" src="cat-funny.webp" alt="" decoding="async" /><img id="ci-emotion" src="cat-emotion.webp" alt="" decoding="async" /><img id="ci-action" src="cat-action.webp" alt="" decoding="async" /><img id="ci-vehicle" src="cat-vehicle.webp" alt="" decoding="async" /><img id="ci-nature" src="cat-nature.webp" alt="" decoding="async" /><img id="ci-holiday" src="cat-holiday.webp" alt="" decoding="async" /><img id="ci-place" src="cat-place.webp" alt="" decoding="async" /><img id="ci-english" src="cat-english.webp" alt="" decoding="async" /><img id="ci-yalda" src="cat-yalda.webp" alt="" decoding="async" /><img id="ci-nowruz" src="cat-nowruz.webp" alt="" decoding="async" /><img id="ci-bday" src="cat-bday.webp" alt="" decoding="async" /><img id="ci-custom" src="cat-custom.webp" alt="" decoding="async" />
             <img id="mi-speed" src="mode-speed.webp" alt="" width="256" height="256" decoding="async" /><img id="mi-classic" src="mode-turn.webp" alt="" width="256" height="256" decoding="async" />
-            <img class="x-logo" src="icon-512.png" alt="" width="250" height="250" />
+            <img class="x-logo" src="logo.webp" alt="" width="250" height="250" />
             <img id="ti-0" src="team-lion.webp" alt="" width="192" height="192" decoding="async" /><img id="ti-1" src="team-eagle.webp" alt="" width="192" height="192" decoding="async" /><img id="ti-2" src="team-cheetah.webp" alt="" width="192" height="192" decoding="async" /><img id="ti-3" src="team-dolphin.webp" alt="" width="192" height="192" decoding="async" />
           </div>
           <svg class="x-defs" width="0" height="0" aria-hidden="true" focusable="false">
