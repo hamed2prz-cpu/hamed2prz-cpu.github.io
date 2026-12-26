@@ -1971,7 +1971,17 @@
         body .x-app .x-word__chips :is(.x-dpill, .x-dbl, .x-taboo span, .x-pen span) { min-height: 24px; padding: 2px 8px; }
         body .x-app #pick-list li button { padding: var(--sp-3); gap: var(--sp-2); }
       }
-    </style>
+    
+      /* v1.2.2: active rules — compact 3-per-row grid */
+      body .x-app #w-sum .x-sumrules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      body .x-app #w-sum .x-sumrules .x-rchip {
+        display: flex; justify-content: center; align-items: center; gap: 3px; min-width: 0; min-height: 30px; margin: 0;
+        padding: 3px 5px; font-size: 12px; line-height: 1.25; font-weight: 800; white-space: nowrap; letter-spacing: -0.01em;
+      }
+      body .x-app #w-sum .x-sumrules .x-rchip .x-i { flex: none; width: 13px; height: 13px; }
+      body .x-app #w-sum .x-sumrules .x-hint { grid-column: 1 / -1; }
+      @media (max-width: 350px) { body .x-app #w-sum .x-sumrules { gap: 4px; } body .x-app #w-sum .x-sumrules .x-rchip { font-size: 10.5px; padding-inline: 2px; gap: 2px; letter-spacing: -0.02em; } body .x-app #w-sum .x-sumrules .x-rchip .x-i { width: 12px; height: 12px; } }
+</style>
   <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="پانتومیم">
@@ -2865,8 +2875,6 @@
           cards.push(["rounds", "دورها", 1, fa(S.rounds) + " دور"], ["clock", "زمان هر نوبت", 1, fa(S.time) + " ثانیه"], ["skip", "رد در هر نوبت", 1, S.skips === 99 ? "نامحدود" : fa(S.skips) + " بار"]);
           var catTxt = (S.cats.length === visCats().length ? "همه (" + fa(S.cats.length) + ")" : fa(S.cats.length) + " دسته") + (tp ? "" : " · " + I((DIFFS.filter(function (d) { return d[0] === S.diff; })[0] || DIFFS[3])[2]) + " " + lbl(DIFFS, S.diff)) + (S.cats.indexOf("custom") >= 0 ? " · " + I("pen") + " " + fa(S.custom.length) + " کلمه" : "");
           cards.push(["cards", "دسته‌بندی‌ها", 3, catTxt]);
-          var thm = THEMES.filter(function (t) { return t[0] === S.theme; })[0];
-          cards.push(["palette", "تم", "theme", thm[1] + " " + thm[2]]);
           if (cards.length % 2) cards[cards.length - 1][4] = true;
           var tl = mk("div", "x-sumteams");
           for (var q = 0; q < S.n; q++) { var tc = mk("span", "x-sumteam"); tc.style.setProperty("--x-team", TEAMS[q][2]); tc.appendChild(teamEmb(q, "x-emb x-emb--s")); tc.appendChild(mk("span", "x-tname", (S.names[q] || "").trim() || TEAMS[q][0])); if (S.useP) tc.appendChild(mk("small", "", S.players[q].length ? fa(S.players[q].length) + " بازیکن" : "")); tl.appendChild(tc); }
