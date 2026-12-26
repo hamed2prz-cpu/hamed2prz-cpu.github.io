@@ -2126,7 +2126,7 @@
                 <li><svg class="x-i"><use href="#i-bolt" /></svg> حالت سرعتی: هرچه بیشتر کلمه در زمان نوبت. <svg class="x-i"><use href="#i-swap" /></svg> حالت نوبتی: هر نوبت یک کلمه.</li>
                 <li>هر رد کردن ۱ امتیاز کم می‌کند. کارت شانس و کلمه‌های ×۲ و <svg class="x-i"><use href="#i-crown" /></svg> طلایی هیجان را بیشتر می‌کنند.</li>
                 <li><svg class="x-i"><use href="#i-pen" /></svg> کلمه‌های خودمونی، <svg class="x-i"><use href="#i-user" /></svg> بازیکن‌ها، <svg class="x-i"><use href="#i-ban" /></svg> کلمه ممنوع (−۲) و <svg class="x-i"><use href="#i-fire" /></svg> راند آخر دوبرابر را در تنظیمات روشن کنید.</li>
-                <li><svg class="x-i"><use href="#i-dice" /></svg> شرط‌بندی: با شرط، امتیاز مثبت نوبت ×۲ می‌شود و نوبت بی‌امتیاز −۳. <svg class="x-i"><use href="#i-smile" /></svg> تماشاچی‌ها وسط نوبت با ایموجی واکنش نشان می‌دهند.</li>
+                <li><svg class="x-i"><use href="#i-dice" /></svg> شرط‌بندی: با شرط، امتیاز مثبت نوبت ×۲ می‌شود و نوبت بی‌امتیاز −۳. ضریب‌ها روی هم حداکثر ×۴ حساب می‌شوند. <svg class="x-i"><use href="#i-smile" /></svg> تماشاچی‌ها وسط نوبت با ایموجی واکنش نشان می‌دهند.</li>
                 <li>بعد از آخرین دور، تیمی که امتیاز بیشتری دارد برنده است. جوایز بازی هم اعلام می‌شود و می‌توانید تصویر نتیجه را به اشتراک بگذارید. <svg class="x-i"><use href="#i-camera" /></svg></li>
               </ul>
               </div>
@@ -2306,6 +2306,7 @@
             <div class="x-total"><b id="sum-pts"></b><span>امتیاز این نوبت</span></div>
             <p class="x-pen" id="sum-pen" hidden><span></span></p>
             <p class="x-center" id="sum-bet" hidden><span class="x-bet"></span></p>
+            <p class="x-rule" id="sum-cap" hidden></p>
             <p class="x-hint">اشتباه شد؟ روی هر ردیف بزن تا درست ↔ نادرست عوض شود.</p>
             <ul class="x-list" id="sum-list"></ul>
             <button class="x-go btn-primary x-gobig" type="button" id="btn-sum"><span>ثبت و ادامه</span><span class="x-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.6 5.3a1.2 1.2 0 0 1 0 1.7L10.4 11.2H19a1.2 1.2 0 1 1 0 2.4h-8.6l4.2 4.2a1.2 1.2 0 1 1-1.7 1.7l-6.3-6.3a1.2 1.2 0 0 1 0-1.7l6.3-6.2a1.2 1.2 0 0 1 1.7 0z" /></svg></span></button>
@@ -3174,7 +3175,6 @@
           put($("turn-mode"), modeTag(G.mode));
           $("turn-round").textContent = "دور " + fa(G.round) + " از " + fa(S.rounds);
           $("ring").classList.remove("is-warn", "is-low", "is-up"); ringColor($("ring"), $("ring-bar"), Infinity, 10); $("timeup").classList.remove("is-on"); hudV = null;
-          put($("turn-rule"), [fx() > 1 ? I("fire") + " راند آخر ×۲" : "", cl ? I("bolt") + " +" + fa(1) + " اگر در " + fa(Math.floor(T.total / 3)) + " ثانیه‌ی اول حدس بزنید" : "", T.mult > 1 ? I("gem") + " امتیاز ×" + fa(T.mult) : "", T.rule].filter(Boolean).join(" · "));
           $("ok-lbl").textContent = cl ? "حدس زدند" : "درست";
           $("skip-ico").classList.toggle("x-aico--no", cl); $("skip-ico").classList.toggle("x-aico--skip", !cl);
           $("btn-skip").classList.toggle("x-act--skip", !cl); $("btn-skip").classList.toggle("x-act--no", cl);
@@ -3182,7 +3182,11 @@
           $("btn-swap").hidden = !cl;
           $("turn-bet").hidden = !T.bet;
           $("reacts").hidden = !S.react; $("react-n").textContent = "";
-          A.fast = true; showWord(cl && T.chosen ? T.chosen : draw()); turnUi(); show("sc-turn");
+          A.fast = true; showWord(cl && T.chosen ? T.chosen : draw());
+          /* cap chip: classic knows its one word; speed shows it when a ⭐ word could hit the cap */
+          var capOn = wordCapped(cl ? T.cur : { dbl: S.dbl }, { bet: T.bet });
+          put($("turn-rule"), [fx() > 1 ? I("fire") + " راند آخر ×۲" : "", cl ? I("bolt") + " +" + fa(1) + " اگر در " + fa(Math.floor(T.total / 3)) + " ثانیه‌ی اول حدس بزنید" : "", T.mult > 1 ? I("gem") + " امتیاز ×" + fa(T.mult) : "", capOn ? capChip() : "", T.rule].filter(Boolean).join(" · "));
+          turnUi(); show("sc-turn");
           if (cl && T.cur.d === GOLD && S.wordpick === "random") setTimeout(function () { sfx("gold"); }, 150);
           try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; }).catch(function () {}); } catch (e) {}
           T.iv = setInterval(tick, 100); tick();
@@ -3233,9 +3237,24 @@
         /* skips cost 1 point each, unless the row was later marked as guessed */
         function pen(list) { return list.filter(function (x) { return x.skip && !x.ok; }).length; }
         function tabPen() { return T.tabHit ? 2 : 0; }
-        function rawPts(list) { return (list.reduce(function (s, x) { return s + (x.ok ? x.p : 0); }, 0) * T.mult - pen(list) - tabPen()) * fx(); }
-        /* bet: a scoring turn doubles, a turn of 0 or less costs 3 */
-        function pts(list) { var p = rawPts(list); return T.bet ? (p > 0 ? p * 2 : -3) : p; }
+        /* scoring: ⭐ × chance card × final round × bet, all together capped at ×4.
+           o.mult overrides the chance card (1 for steals); o.bet applies the bet's ×2 inside the cap.
+           The classic fast-guess +1 bonus takes the same multipliers minus ⭐, as before, also capped. */
+        var MAXMUL = 4;
+        function wordMul(x, o) { o = o || {}; return (x.dbl ? 2 : 1) * (o.mult == null ? (T ? T.mult : 1) : o.mult) * fx() * (o.bet ? 2 : 1); }
+        function wordCapped(x, o) { return wordMul(x, o) > MAXMUL; }
+        function wordGain(x, o) {
+          var m = wordMul(x, o), base = classic() ? PTS[x.d] : 1;
+          return base * Math.min(MAXMUL, m) + (x.bonus || 0) * Math.min(MAXMUL, m / (x.dbl ? 2 : 1));
+        }
+        function penPts(list) { return (pen(list) + tabPen()) * fx(); }
+        function gainSum(list, bet) { return list.reduce(function (s, x) { return s + (x.ok ? wordGain(x, { bet: bet }) : 0); }, 0); }
+        function rawPts(list) { return gainSum(list, false) - penPts(list); }
+        /* bet: a scoring turn takes the bet's ×2 inside the ×4 cap, a turn of 0 or less costs 3 */
+        function betWon(list) { return T.bet && rawPts(list) > 0; }
+        function pts(list) { if (!T.bet) return rawPts(list); return rawPts(list) > 0 ? gainSum(list, true) - penPts(list) : -3; }
+        function anyCapped(list) { var b = betWon(list); return list.some(function (x) { return x.ok && wordCapped(x, { bet: b }); }); }
+        function capChip() { return I("gem") + " سقف ×" + fa(MAXMUL); }
         /* classic: a new word of the same category and tier, never one already seen this turn */
         function drawSame(cur, peek) {
           var w;
@@ -3252,7 +3271,7 @@
           var n = pen(T.words) + tabPen();
           $("turn-pen").hidden = !n || !classic(); $("turn-pen").firstChild.textContent = "جریمه: " + fa(-n);
           if (classic()) {
-            hudScore("target", T.cur.p * fx(), T.inBonus ? 1 : 0);
+            hudScore("target", wordGain({ d: T.cur.d, dbl: T.cur.dbl }), T.inBonus ? 1 : 0);
             $("btn-skip").disabled = false; $("skip-lbl").textContent = "نشد";
             var ok = !T.noskip && T.skips > 0 && drawSame(T.cur, true);
             $("btn-swap").disabled = !ok;
@@ -3294,10 +3313,10 @@
           if (classic()) {
             var spent = T.total - Math.max(0, (T.end - performance.now()) / 1000);
             T.cur.bonus = spent <= T.total / 3 ? 1 : 0; T.cur.p += T.cur.bonus;
-            okFx(T.cur.p * T.mult * fx());
+            okFx(wordGain(T.cur));
             return endTurn("ok");
           }
-          okFx(T.cur.p * T.mult * fx());
+          okFx(wordGain(T.cur));
           nextWord(); turnUi();
         };
         $("btn-skip").onclick = function () {
@@ -3349,7 +3368,7 @@
         }
         function toSteal(why) {
           var nt = G.teams[(G.ti + 1) % G.teams.length];
-          T.steal = { t: nt, p: T.cur.p * fx(), ok: false, done: false }; T.why = why;
+          T.steal = { t: nt, p: wordGain({ d: T.cur.d, dbl: T.cur.dbl }, { mult: 1 }), ok: false, done: false }; T.why = why;
           put($("steal-mode"), modeTag(G.mode));
           teamTag($("steal-team"), nt, nt.name); $("steal-team").style.setProperty("--x-team", nt.col);
           $("steal-q").textContent = nt.name + " حدس زد؟";
@@ -3397,7 +3416,7 @@
             var wsp = mk("span"); if (gold) { wsp.appendChild(ico("crown")); wsp.appendChild(document.createTextNode(" ")); } wsp.appendChild(document.createTextNode(x.w)); b.appendChild(wsp);
             if (x.dbl) b.appendChild(put(mk("em", "x-tag"), I("star") + " ×۲"));
             if (x.ok && x.bonus) b.appendChild(put(mk("em", "x-tag"), I("bolt") + "+" + fa(x.bonus)));
-            b.appendChild(mk("em", "x-pv x-pv--" + (x.ok ? "pos" : skipped ? "neg" : "zero"), x.ok ? "+" + fa(x.p * T.mult * fx()) : skipped ? "−۱" : "۰"));
+            b.appendChild(mk("em", "x-pv x-pv--" + (x.ok ? "pos" : skipped ? "neg" : "zero"), x.ok ? "+" + fa(wordGain(x, { bet: betWon(T.words) })) : skipped ? "−۱" : "۰"));
             if (classic() && x.skip) { b.disabled = true; b.setAttribute("aria-label", x.w + "، رد شد، منفی ۱"); }
             else b.onclick = function () { x.ok = !x.ok; sfx(x.ok ? "ok" : "skip"); drawSum(); };
             li.appendChild(b); host.appendChild(li);
@@ -3422,7 +3441,8 @@
           var tot = pts(T.words); countTo($("sum-pts"), sumV == null ? 0 : sumV, tot, 600); sumV = tot;
           var raw = rawPts(T.words);
           $("sum-bet").hidden = !T.bet;
-          put($("sum-bet").firstChild, raw > 0 ? I("dice") + " شرط بردید! " + fa(raw) + " × ۲ = " + fa(raw * 2) : I("dice") + " شرط باختید! " + fa(-3) + " امتیاز");
+          put($("sum-bet").firstChild, raw > 0 ? I("dice") + " شرط بردید! " + (tot === raw * 2 ? fa(raw) + " × ۲ = " + fa(tot) : fa(raw) + " ← " + fa(tot)) : I("dice") + " شرط باختید! " + fa(-3) + " امتیاز");
+          put($("sum-cap"), anyCapped(T.words) ? capChip() : ""); $("sum-cap").hidden = !anyCapped(T.words);
           var n = pen(T.words), tp = tabPen();
           $("sum-pen").hidden = !(n || tp);
           put($("sum-pen").firstChild, [n ? I("skip") + " " + fa(n) + " رد" : "", tp ? I("ban") + " کلمه ممنوع" : ""].filter(Boolean).join(" · ") + " · جریمه: " + fa(-(n + tp) * fx()));
