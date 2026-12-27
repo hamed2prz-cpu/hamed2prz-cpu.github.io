@@ -875,6 +875,13 @@
 
       /* native-app touch: vertical scroll only, no sideways pan or zoom */
       html, body { overscroll-behavior: none; overflow-x: hidden; overflow-x: clip; width: 100%; max-width: 100%; position: relative; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: pan-y; }
+      /* iOS: the document itself never scrolls or pans; .page is the only scroll container */
+      html, body { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+      .page { position: absolute; inset: 0; z-index: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+      .x-lib-lock .page { overflow-y: hidden; }
+      #lib, #stats { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+      .x-lyr__body, .x-psh__card { overflow-x: hidden; }
+      input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select { font-size: 16px; }
       button, .x-btn { touch-action: manipulation; }
       .x-app, #lib, #stats { touch-action: pan-y; overflow-x: clip; max-width: 100vw; }
       .x-car__row, .x-presets, .x-lib__chips { touch-action: pan-x pan-y; }
@@ -1523,6 +1530,7 @@
           }
           return {
             all: function () { return run("readonly", function (s) { return s.getAll(); }); },
+            get: function (id) { return run("readonly", function (s) { return s.get(id); }); },
             put: function (rec) { return run("readwrite", function (s) { s.put(rec); }); },
             del: function (id) { return run("readwrite", function (s) { s["delete"](id); }); },
             clear: function () { return run("readwrite", function (s) { s.clear(); }); }
@@ -2273,11 +2281,24 @@
           $("sub").textContent = ct && ct.artist ? (ct.album ? cleanArtist(ct.artist) + " — " + cleanArtist(ct.album) : cleanArtist(ct.artist)) : tracks.length ? fa((idx + 1) + " از " + tracks.length) : "—";
         }
 
+        var lastSeekAt = 0, loadAt = 0, wantPos = 0, wantPlay = false, errRetry = {};
+        // (re)build a track's object URL from its stored blob; the old one is revoked later, once nothing uses it
+        function freshUrl(t) {
+          if (!t || !t.rec || !t.rec.blob) return;
+          var old = t.url;
+          try { t.url = URL.createObjectURL(t.rec.blob); } catch (e) { return; }
+          if (old && old !== t.url) setTimeout(function () { try { if (audio.src !== old) URL.revokeObjectURL(old); } catch (e) {} }, 60000);
+        }
         function load(i, autoplay) {
           if (!tracks.length) return;
           idx = (i + tracks.length) % tracks.length;
           var t = tracks[idx];
           playMark = { t: t, counted: false, seen: false };
+          if (!t.url || t.err) { freshUrl(t); t.err = false; }
+          errRetry[t.id] = 0;
+          loadAt = Date.now();
+          wantPos = 0;
+          wantPlay = !!autoplay;
           audio.src = t.url;
           audio.playbackRate = state.speed;
           audio.defaultPlaybackRate = state.speed;
@@ -2302,11 +2323,12 @@
           if (!tracks.length) { pick(); return; }
           if (idx < 0) { load(0, true); return; }
           ensureCtx();
+          wantPlay = true;
           var p = audio.play();
           if (p && p.catch) p.catch(function () {});
           playOut();
         }
-        function pause() { audio.pause(); }
+        function pause() { wantPlay = false; audio.pause(); }
         function toggle() { audio.paused ? play() : pause(); }
 
         var queue = null;
@@ -2352,11 +2374,43 @@
         }
 
         var failStreak = 0;
-        audio.addEventListener("playing", function () { failStreak = 0; });
+        audio.addEventListener("playing", function () {
+          failStreak = 0;
+          var t = tracks[idx];
+          if (t) setTimeout(function () { if (tracks[idx] === t && !audio.error && !audio.paused) errRetry[t.id] = 0; }, 3000);
+        });
+        audio.addEventListener("seeking", function () { lastSeekAt = Date.now(); wantPos = audio.currentTime; });
+        audio.addEventListener("seeked", function () { lastSeekAt = Date.now(); });
         audio.addEventListener("error", function () {
           if (idx < 0 || !tracks[idx] || !audio.getAttribute("src")) return;
           var bad = tracks[idx];
           if (audio.src !== bad.url) return;
+          // first failure on this track (often after a seek, or a revoked blob URL): rebuild the URL and resume where the user wanted
+          if (!errRetry[bad.id] && bad.rec && bad.rec.blob) {
+            errRetry[bad.id] = 1;
+            var pos = wantPos || 0, was = wantPlay;
+            if (!(pos > 0) && isFinite(audio.currentTime)) pos = audio.currentTime || 0;
+            lastSeekAt = Date.now();
+            // prefer the stored copy: on iOS a picked File can go stale, the IndexedDB blob does not
+            db.get(bad.id).then(function (r) { return r; }, function () { return null; }).then(function (r) {
+              if (tracks[idx] !== bad) return;
+              if (r && r.blob && r.blob.size) bad.rec.blob = r.blob;
+              freshUrl(bad);
+              lastSeekAt = Date.now();
+              var onMeta = function () {
+                audio.removeEventListener("loadedmetadata", onMeta);
+                if (tracks[idx] !== bad) return;
+                var d = audio.duration;
+                if (pos > 0) { try { audio.currentTime = isFinite(d) && d > 1 ? Math.min(pos, d - 1) : pos; } catch (e) {} }
+                if (was) play();
+              };
+              audio.addEventListener("loadedmetadata", onMeta);
+              audio.src = bad.url;
+              try { audio.load(); } catch (e) {}
+            });
+            return;
+          }
+          bad.err = true;
           toast("این فایل پخش نمیشه: " + cleanTitle(bad.title), "alert");
           failStreak++;
           if (failStreak >= tracks.length) { failStreak = 0; pause(); return; }
@@ -2365,6 +2419,13 @@
         });
 
         audio.addEventListener("ended", function () {
+          // a seek that lands past the real end (VBR duration estimates on iOS) must not skip the track
+          var d = audio.duration;
+          if (Date.now() - lastSeekAt < 2000 && wantPos > 0 && isFinite(d) && wantPos < d - 2) {
+            try { audio.currentTime = Math.max(0, wantPos - 1); } catch (e) {}
+            play();
+            return;
+          }
           if (state.repeat === "one") { audio.currentTime = 0; play(); }
           else next(false);
         });
@@ -2425,6 +2486,7 @@
         audio.addEventListener("loadedmetadata", function () { setSeekUI(audio.currentTime, audio.duration); setPosition(); });
         seek.addEventListener("input", function () {
           dragging = true;
+          lastSeekAt = Date.now();
           var d = audio.duration || 0;
           seek.style.setProperty("--p", (seek.value / 10) + "%");
           $("cur").textContent = fmt((seek.value / 1000) * d);
@@ -2432,7 +2494,13 @@
         });
         seek.addEventListener("change", function () {
           var d = audio.duration;
-          if (isFinite(d) && d > 0) audio.currentTime = (seek.value / 1000) * d;
+          lastSeekAt = Date.now();
+          if (isFinite(d) && d > 0) {
+            // never seek onto the very end, which would fire "ended" and skip the track
+            var to = Math.min((seek.value / 1000) * d, Math.max(0, d - 0.75));
+            wantPos = to;
+            audio.currentTime = to;
+          }
           dragging = false;
         });
         ["pointerup", "touchend", "pointercancel"].forEach(function (ev) {
@@ -2767,6 +2835,7 @@
         });
         function playRow(t) {
           ensureCtx();
+          if (t && tracks.indexOf(t) < 0) t = byId(t.id);
           var j = tracks.indexOf(t);
           if (j < 0) return;
           if (j === idx) toggle(); else load(j, true);
@@ -2826,7 +2895,7 @@
           if (!menu.hidden && !menu.contains(e.target) && !(menuBtn && menuBtn.contains(e.target))) closeMenu();
         });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { var b = menuBtn; closeMenu(); if (b) b.focus(); } });
-        window.addEventListener("scroll", closeMenu, { passive: true });
+        try { document.getElementById("top").addEventListener("scroll", closeMenu, { passive: true }); } catch (e) {}
         window.addEventListener("resize", closeMenu);
 
         /* ---------- playlists, artists, albums, carousels ---------- */
@@ -2873,6 +2942,7 @@
         }
         function openDetail(type, key) { libDetail = { type: type, key: key }; renderList(); markCurrent(); lib.scrollTop = 0; }
         function playGroup(trs, shuffle) {
+          trs = (trs || []).map(function (x) { return x && (byId(x.id) || (tracks.indexOf(x) >= 0 ? x : null)); }).filter(Boolean);
           if (!trs.length) return;
           ensureCtx();
           queue = trs.map(function (t) { return t.id; });
@@ -3053,30 +3123,47 @@
             r.bpm = anBpm(x, sr);
             r.silStart = s0 > 0.3 ? Math.round((s0 - 0.05) * 100) / 100 : 0;
             var D = dur || (whole ? buf.duration : 0);
-            if (whole) { r.silEnd = Math.round((anTail(buf) + 0.3) * 100) / 100; buf = x = null; return; }
+            if (whole) { var se = Math.round((anTail(buf) + 0.3) * 100) / 100; r.silEnd = D > 0 && se >= D - 20 && se <= D ? se : null; buf = x = null; return; }
             buf = x = null;
             if (!dur) { r.silEnd = null; return; }
             var tb = Math.min(size, Math.ceil(size * 21 / dur) + 32768);
             return anDecode(blob.slice(size - tb, size, blob.type)).then(function (eb) {
-              var last = anTail(eb);
-              r.silEnd = last > 0 ? Math.round((D - eb.duration + last + 0.3) * 100) / 100 : null;
+              var last = anTail(eb), se = last > 0 ? Math.round((D - eb.duration + last + 0.3) * 100) / 100 : null;
+              r.silEnd = se != null && se >= D - 20 && se <= D ? se : null;
+              eb = null;
             }, function () { r.silEnd = null; });
           }).then(function () {
             if (r.silEnd != null && !(r.silEnd > r.silStart + 5)) r.silEnd = null;
+            var DD = isFinite(t.dur) && t.dur > 0 ? t.dur : (isFinite(dur) && dur > 0 ? dur : 0);
+            if (r.silEnd != null && DD > 0 && !(r.silEnd >= DD - 20 && r.silEnd <= DD)) r.silEnd = null;
+            head = null;
             if (r.bpm == null) r.bpm = 0;
             try { db.put(r); } catch (e) {}
             Array.prototype.forEach.call(document.querySelectorAll('.x-row[data-id="' + t.id + '"] .x-row__subt'), function (st) { bpmChip(st, t); });
           }, fail);
         }
+        var anWait = null;
+        // background decoding never runs while audio plays or within 10 s of a load: iOS can kill the media element under decode memory pressure
+        function anBlocked() { return !audio.paused || Date.now() - loadAt < 10000; }
+        function anLater(ms) { if (anWait) return; anWait = setTimeout(function () { anWait = null; anSchedule(); }, ms); }
         function anSchedule() {
           if (anBusy) return;
+          if (anBlocked()) { anLater(4000); return; }
           var t = null;
           while (anFirst.length && !t) { var c = byId(anFirst.shift()); if (anNeed(c)) t = c; }
-          if (!t) for (var k = 0; k < tracks.length; k++) if (anNeed(tracks[k])) { t = tracks[k]; break; }
+          if (!t) for (var k = 0; k < tracks.length; k++) {
+            var c2 = tracks[k];
+            if (anNeed(c2) && isIOS && (c2.rec.blob.size || 0) > 15 * 1024 * 1024) { c2.rec.bpm = 0; continue; }
+            if (anNeed(c2)) { t = c2; break; }
+          }
+          if (t && isIOS && (t.rec.blob.size || 0) > 15 * 1024 * 1024) { t.rec.bpm = 0; anLater(600); return; }
           if (!t) return;
           anBusy = true;
-          function fin() { anBusy = false; setTimeout(anSchedule, 600); }
-          function go() { try { analyze(t).then(fin, fin); } catch (e) { fin(); } }
+          function fin() { anBusy = false; anLater(600); }
+          function go() {
+            if (anBlocked()) { anBusy = false; anLater(4000); return; }
+            try { analyze(t).then(fin, fin); } catch (e) { fin(); }
+          }
           if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 5000 }); else setTimeout(go, 1200);
         }
 
@@ -3757,11 +3844,17 @@
         audio.addEventListener("loadstart", function () { silHead = null; silDone = null; });
         audio.addEventListener("loadedmetadata", silStartNow);
         audio.addEventListener("play", silStartNow);
+        var silPrevT = -1;
         audio.addEventListener("timeupdate", function () {
-          var t = curTrack();
+          var t = curTrack(), ct = audio.currentTime, prevT = silPrevT;
+          silPrevT = ct;
           if (!skipSil || !t || !t.rec || audio.paused) return;
+          // only during natural playback: not within 2 s of a seek, and only when time advanced a little since the last tick
+          if (Date.now() - lastSeekAt < 2000 || dragging || audio.seeking) return;
+          if (!(prevT >= 0) || ct < prevT || ct - prevT >= 1.5) return;
           var e = Number(t.rec.silEnd), d = audio.duration;
-          if (!(e > 0) || !isFinite(d) || d - e < 1 || audio.currentTime < e || silDone === audio.src + "|" + Math.floor(e)) return;
+          if (!(e > 0) || !isFinite(d) || e < d - 20 || e > d) return;
+          if (d - e < 1 || ct < e || silDone === audio.src + "|" + Math.floor(e)) return;
           silDone = audio.src + "|" + Math.floor(e);
           if (state.repeat === "one") { silDone = null; silHead = null; audio.currentTime = Number(t.rec.silStart) || 0; }
           else next(false);
@@ -5100,7 +5193,8 @@
             row.addEventListener("click", function (e) {
               if (moved) { e.preventDefault(); moved = false; return; }
               ensureCtx();
-              load(k, true);
+              var tj = tracks.indexOf(byId(t.id) || t);
+              if (tj >= 0) load(tj, true);
             });
             row.addEventListener("keydown", function (e) { if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); unRemove(t, li); } });
             ul.appendChild(li);
