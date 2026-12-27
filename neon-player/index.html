@@ -950,6 +950,23 @@
               "linear-gradient(135deg, hsl(" + a + " 70% 28%), hsl(" + b + " 70% 22%))"
           };
         }
+        /* display cleanup: strip site/watermark and bitrate tags */
+        var TLD = "(?:ir|com|net|org|me|info|co|io|music)";
+        function cleanTitle(s) {
+          var o = s == null ? "" : String(s), r = o;
+          r = r.replace(/_+/g, " ");
+          r = r.replace(new RegExp("[\\(\\[\\{][^\\)\\]\\}]*\\.\\s*" + TLD + "\\b[^\\)\\]\\}]*[\\)\\]\\}]", "gi"), " ");
+          r = r.replace(new RegExp("[~@\\-–|_]*\\s*(?:https?:\\/\\/)?(?:www\\.)?[a-z0-9-]+\\." + TLD + "\\b", "gi"), " ");
+          r = r.replace(/[~@][A-Za-z0-9._-]+/g, " ");
+          r = r.replace(/[\(\[]\s*\d{2,3}\s*(?:kbps|k)?\s*[\)\]]/gi, " ");
+          r = r.replace(/\b\d{2,3}\s*kbps\b/gi, " ");
+          r = r.replace(/([^\s\d\-–])\s*[-–]\s*(?:320|256|192|160|128|96|64)\b/g, "$1");
+          r = r.replace(/\s[-–]?\s*(?:320|256|192|128)\s*$/, " ");
+          r = r.replace(/[\(\[\{]\s*[\)\]\}]/g, " ");
+          r = r.replace(/\s+/g, " ").replace(/^[\s\-–~|_.]+|[\s\-–~|_.]+$/g, "").trim();
+          return r || o.trim() || o;
+        }
+        function cleanArtist(s) { return s ? cleanTitle(s) : ""; }
         function titleFrom(file) {
           return file.name.replace(/\.[^.]+$/, "").replace(/[_]+/g, " ").trim() || file.name;
         }
@@ -1128,7 +1145,7 @@
           if (!changed) return;
           clearTimeout(listT);
           listT = setTimeout(function () { renderList(); markCurrent(); }, 60);
-          if (tracks[idx] === t) { showArt(t, false); $("title").textContent = t.title; updateEmpty(); setMeta(t); }
+          if (tracks[idx] === t) { showArt(t, false); $("title").textContent = cleanTitle(t.title); updateEmpty(); setMeta(t); }
         }
         function showArt(t, fade) {
           var art = $("art"), glow = $("artGlow"), ai = $("artImg"), gi = $("glowImg");
@@ -1344,7 +1361,7 @@
           app.classList.toggle("is-empty", !tracks.length);
           $("count").textContent = fa(tracks.length) + " آهنگ";
           var ct = tracks[idx];
-          $("sub").textContent = ct && ct.artist ? (ct.album ? ct.artist + " — " + ct.album : ct.artist) : tracks.length ? fa((idx + 1) + " از " + tracks.length) : "—";
+          $("sub").textContent = ct && ct.artist ? (ct.album ? cleanArtist(ct.artist) + " — " + cleanArtist(ct.album) : cleanArtist(ct.artist)) : tracks.length ? fa((idx + 1) + " از " + tracks.length) : "—";
         }
 
         function load(i, autoplay) {
@@ -1357,7 +1374,7 @@
           if ("preservesPitch" in audio) audio.preservesPitch = true;
           // start playback right away (also in background); UI and cover follow
           if (autoplay) play();
-          $("title").textContent = t.title;
+          $("title").textContent = cleanTitle(t.title);
           showArt(t, true);
           document.documentElement.style.setProperty("--hue", t.art.hue);
           syncLike();
@@ -1406,7 +1423,7 @@
           if (idx < 0 || !tracks[idx] || !audio.getAttribute("src")) return;
           var bad = tracks[idx];
           if (audio.src !== bad.url) return;
-          toast("این فایل پخش نمیشه: " + bad.title, "alert");
+          toast("این فایل پخش نمیشه: " + cleanTitle(bad.title), "alert");
           failStreak++;
           if (failStreak >= tracks.length) { failStreak = 0; pause(); return; }
           var i = nextIndex(true);
@@ -1544,7 +1561,7 @@
             var nm = document.createElement("span");
             nm.className = "x-row__name";
             nm.dir = "auto";
-            nm.textContent = t.title;
+            nm.textContent = cleanTitle(t.title);
             line.appendChild(nm);
             if (t.liked) {
               var hs = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1558,7 +1575,7 @@
             }
             var st = document.createElement("span");
             st.className = "x-row__subt";
-            st.textContent = (artistToo && t.artist ? t.artist : "آهنگ " + fa(i + 1)) + (t.liked ? " · علاقه‌مندی" : "");
+            st.textContent = (artistToo && t.artist ? cleanArtist(t.artist) : "آهنگ " + fa(i + 1)) + (t.liked ? " · علاقه‌مندی" : "");
             tx.append(line, st);
             var du = document.createElement("span");
             du.className = "x-row__dur";
@@ -1570,7 +1587,7 @@
             var more = document.createElement("button");
             more.type = "button";
             more.className = "x-btn x-row__more";
-            more.setAttribute("aria-label", "گزینه‌های " + t.title);
+            more.setAttribute("aria-label", "گزینه‌های " + cleanTitle(t.title));
             more.setAttribute("aria-haspopup", "menu");
             more.setAttribute("aria-expanded", "false");
             more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
@@ -1706,8 +1723,8 @@
           if (!mp) return;
           mp.hidden = !t;
           if (!t) return;
-          $("mpTitle").textContent = t.title;
-          $("mpArtist").textContent = t.artist || "";
+          $("mpTitle").textContent = cleanTitle(t.title);
+          $("mpArtist").textContent = cleanArtist(t.artist);
           $("mpCover").style.background = t.cover ? 'center / cover no-repeat url("' + t.cover + '")' : t.art.bg;
           var playing = !audio.paused;
           $("mpIcon").innerHTML = playing
@@ -1752,7 +1769,7 @@
           renderList();
           markCurrent();
           updateEmpty();
-          toast("بعدی پخش می‌شه: " + t.title);
+          toast("بعدی پخش می‌شه: " + cleanTitle(t.title));
         }
         function openLib(push) {
           lib.hidden = false;
@@ -2130,11 +2147,89 @@
             return [{ src: t.artURL, sizes: "512x512", type: "image/png" }];
           } catch (e) { return []; }
         }
+        /* branded lock-screen artwork, cached per track id (+ cover) */
+        var brandCache = {};
+        function rrect(x, X, Y, W, H, R) {
+          x.beginPath();
+          x.moveTo(X + R, Y); x.lineTo(X + W - R, Y); x.quadraticCurveTo(X + W, Y, X + W, Y + R);
+          x.lineTo(X + W, Y + H - R); x.quadraticCurveTo(X + W, Y + H, X + W - R, Y + H);
+          x.lineTo(X + R, Y + H); x.quadraticCurveTo(X, Y + H, X, Y + H - R);
+          x.lineTo(X, Y + R); x.quadraticCurveTo(X, Y, X + R, Y);
+          x.closePath();
+        }
+        function loadImg(src) {
+          return new Promise(function (res, rej) {
+            var im = document.createElement("img");
+            im.onload = function () { res(im); };
+            im.onerror = rej;
+            im.src = src;
+            if (im.decode) im.decode().then(function () { res(im); }, function () {});
+          });
+        }
+        function brandedArt(t) {
+          var key = t.id + "|" + (t.cover || "");
+          if (brandCache[key]) return brandCache[key];
+          var src = t.cover;
+          if (!src) { var a = artworkFor(t); src = a[0] && a[0].src; }
+          if (!src) return Promise.reject(new Error("no art"));
+          var font = document.fonts && document.fonts.load ? document.fonts.load("bold 20px Vazirmatn").catch(function () {}) : Promise.resolve();
+          var p = Promise.all([loadImg(src), font]).then(function (r) {
+            var im = r[0], S = 512, B = 440, O = (S - B) / 2, R = 40;
+            var c = document.createElement("canvas"); c.width = c.height = S;
+            var x = c.getContext("2d");
+            x.fillStyle = "#090A12"; x.fillRect(0, 0, S, S);
+            var g = x.createLinearGradient(O, O, O + B, O + B);
+            g.addColorStop(0, "#27DCEB"); g.addColorStop(0.5, "#8A65F5"); g.addColorStop(1, "#E34DCA");
+            /* glowing neon border */
+            x.save();
+            x.shadowColor = "#8A65F5"; x.shadowBlur = 24;
+            x.lineWidth = 6; x.strokeStyle = g;
+            rrect(x, O - 3, O - 3, B + 6, B + 6, R + 3); x.stroke();
+            x.restore();
+            /* cover, object-fit: cover */
+            x.save();
+            rrect(x, O, O, B, B, R); x.clip();
+            var iw = im.naturalWidth || im.width || B, ih = im.naturalHeight || im.height || B;
+            var sc = Math.max(B / iw, B / ih), dw = iw * sc, dh = ih * sc;
+            x.drawImage(im, O + (B - dw) / 2, O + (B - dh) / 2, dw, dh);
+            x.restore();
+            /* pill */
+            x.font = "bold 20px Vazirmatn, system-ui, sans-serif";
+            x.textBaseline = "middle";
+            var label = "NEON PLAYER", tw = x.measureText(label).width, ph = 36, pw = tw + 28, px = O + 18, py = O + B - 18 - ph;
+            x.fillStyle = "rgba(9,10,18,.7)"; rrect(x, px, py, pw, ph, ph / 2); x.fill();
+            x.fillStyle = "#fff"; x.fillText(label, px + 14, py + ph / 2 + 1);
+            var big = c.toDataURL("image/png");
+            var s = document.createElement("canvas"); s.width = s.height = 256;
+            var sx = s.getContext("2d"); sx.imageSmoothingQuality = "high"; sx.drawImage(c, 0, 0, 256, 256);
+            return [
+              { src: big, sizes: "512x512", type: "image/png" },
+              { src: s.toDataURL("image/png"), sizes: "256x256", type: "image/png" }
+            ];
+          });
+          brandCache[key] = p;
+          p.catch(function () { delete brandCache[key]; });
+          return p;
+        }
+        function metaFor(t, art) {
+          return new MediaMetadata({
+            title: cleanTitle(t.title),
+            artist: cleanArtist(t.artist) || "Neon Player",
+            album: cleanArtist(t.album) || "Neon Player",
+            artwork: art
+          });
+        }
         function setMeta(t) {
           if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
-          try {
-            navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist || "Neon Player", album: t.album || "لیست پخش من", artwork: artworkFor(t) });
-          } catch (e) {}
+          var key = t.id + "|" + (t.cover || "");
+          try { navigator.mediaSession.metadata = metaFor(t, t.brandKey === key && t.brandArt ? t.brandArt : artworkFor(t)); } catch (e) {}
+          if (t.brandKey === key && t.brandArt) return;
+          brandedArt(t).then(function (art) {
+            t.brandKey = key; t.brandArt = art;
+            if (tracks[idx] === t && (t.id + "|" + (t.cover || "")) === key) {
+              try { navigator.mediaSession.metadata = metaFor(t, art); } catch (e) {}
+            }
+          }).catch(function () {});
         }
         function setPosition() {
           if (!("mediaSession" in navigator) || !navigator.mediaSession.setPositionState) return;
@@ -2157,6 +2252,8 @@
             }
           };
           Object.keys(handlers).forEach(function (k) { try { ms.setActionHandler(k, handlers[k]); } catch (e) {} });
+          /* no 10s skips on iOS: show previous/next track instead */
+          ["seekbackward", "seekforward"].forEach(function (k) { try { ms.setActionHandler(k, null); } catch (e) {} });
         }
 
         /* ---------- persistence: volume, last track and position ---------- */
