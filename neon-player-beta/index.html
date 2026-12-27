@@ -629,6 +629,17 @@
       .x-car__row::-webkit-scrollbar { display: none; }
       .x-car .x-pcard { flex: none; width: 112px; scroll-snap-align: start; }
       .x-car .x-mosaic { border-radius: 16px; }
+      .x-bpm { display: inline-block; margin-inline-start: 6px; padding: 0 6px; border-radius: 999px; font-size: 12px; line-height: 18px; color: var(--x-cyan); background: rgb(39 220 235 / 0.12); vertical-align: 1px; }
+      .x-mixes { min-width: 0; }
+      .x-mix { flex: none; width: 148px; position: relative; scroll-snap-align: start; border-radius: 20px; background: var(--g); box-shadow: 0 10px 24px rgb(0 0 0 / 0.35); -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+      .x-mix__main { display: grid; gap: 4px; width: 100%; padding: 10px 10px 12px; border: 0; background: transparent; color: #fff; font-family: inherit; text-align: start; cursor: pointer; border-radius: 20px; min-width: 0; }
+      .x-mix__main:focus-visible { outline: 2px solid var(--x-cyan); outline-offset: 3px; }
+      .x-mix .x-mosaic { border-radius: 14px; margin-bottom: 4px; box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); }
+      .x-mix b { font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-mix small { display: flex; align-items: center; gap: 4px; font-size: 12px; color: rgb(255 255 255 / 0.85); overflow: hidden; white-space: nowrap; }
+      .x-mix small svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+      .x-mix__more { position: absolute; top: 4px; inset-inline-end: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
+      .x-mix__more svg { width: 20px; height: 20px; padding: 4px; box-sizing: content-box; border-radius: 50%; background: rgb(0 0 0 / 0.35); }
       .x-psh { position: fixed; inset: 0; z-index: 70; display: grid; align-items: end; }
       .x-psh[hidden] { display: none; }
       .x-psh__scrim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); }
@@ -1198,6 +1209,10 @@
               <button class="x-btn" type="button" data-s="1">1×</button>
               <button class="x-btn" type="button" data-s="1.25">1.25×</button>
               <button class="x-btn" type="button" data-s="1.5">1.5×</button>
+            </div>
+            <div class="x-fxrow">
+              <span id="skipSilL">حذف سکوت ابتدا و انتها<small>از اولین صدا شروع کن، سکوت آخر رو رد کن</small></span>
+              <button class="x-sw" id="skipSil" type="button" role="switch" aria-checked="false" aria-labelledby="skipSilL" dir="ltr"></button>
             </div>
           </div>
           <div class="x-sec">
@@ -2101,6 +2116,7 @@
               var tr = { id: id, title: t, url: URL.createObjectURL(f), art: artFor(seed), seed: seed, liked: false, order: id, rec: rec };
               tracks.push(tr);
               try { db.put(rec); } catch (err) {}
+              try { anFirst.push(id); } catch (err) {}
               try {
                 var info = await Promise.race([readTags(f), new Promise(function (r) { setTimeout(function () { r(null); }, 5000); })]);
                 if (info) applyTags(tr, info, true);
@@ -2356,7 +2372,17 @@
         syncModes();
 
         /* ---------- playlist ---------- */
-        var list = $("list"), search = $("search"), sortAZ = false;
+        var list = $("list"), search = $("search"), sortAZ = false, sortMode = 0;
+        function anVal(t, k) { var v = t.rec && Number(t.rec[k]); return v > 0 ? v : -1; }
+        function bpmChip(st, t) {
+          var b = t.rec && Number(t.rec.bpm);
+          if (!(b > 0) || st.querySelector(".x-bpm")) return;
+          var c = document.createElement("span");
+          c.className = "x-bpm";
+          c.dir = "ltr";
+          c.textContent = fa(Math.round(b)) + " BPM";
+          st.appendChild(c);
+        }
         function renderList() {
           closeMenu();
           var q = search.value.trim().toLowerCase();
@@ -2364,7 +2390,9 @@
           list.innerHTML = "";
           var shown = 0;
           var view = tracks.slice();
-          if (sortAZ) view.sort(function (a, b) { return a.title.localeCompare(b.title, "fa"); });
+          if (sortMode === 1) view.sort(function (a, b) { return a.title.localeCompare(b.title, "fa"); });
+          else if (sortMode === 2) view.sort(function (a, b) { return anVal(b, "energy") - anVal(a, "energy"); });
+          else if (sortMode === 3) view.sort(function (a, b) { return anVal(b, "bpm") - anVal(a, "bpm"); });
           function fill(box, q, artistToo, likedOnly, only) {
           var shown = 0;
           (only || view).forEach(function (t) {
@@ -2408,6 +2436,7 @@
             var st = document.createElement("span");
             st.className = "x-row__subt";
             st.textContent = (artistToo && t.artist ? cleanArtist(t.artist) : "آهنگ " + fa(i + 1)) + (t.liked ? " · علاقه‌مندی" : "");
+            bpmChip(st, t);
             tx.append(line, st);
             var du = document.createElement("span");
             du.className = "x-row__dur";
@@ -2638,10 +2667,13 @@
         search.addEventListener("input", renderList);
         $("searchClear").addEventListener("click", function () { search.value = ""; renderList(); search.focus(); });
         $("sortBtn").addEventListener("click", function () {
-          sortAZ = !sortAZ;
+          sortMode = (sortMode + 1) % 4;
+          sortAZ = sortMode > 0;
+          var SN = ["ترتیب اصلی", "الفبایی", "انرژی", "BPM"];
           $("sortBtn").classList.toggle("is-on", sortAZ);
           $("sortBtn").setAttribute("aria-pressed", String(sortAZ));
-          $("sortBtn").setAttribute("aria-label", sortAZ ? "ترتیب اصلی" : "مرتب‌سازی الفبایی");
+          $("sortBtn").setAttribute("aria-label", "مرتب‌سازی: " + SN[sortMode] + " (بعدی: " + SN[(sortMode + 1) % 4] + ")");
+          toast("مرتب‌سازی: " + SN[sortMode]);
           renderList();
           markCurrent();
         });
@@ -2772,7 +2804,196 @@
           b.addEventListener("click", onClick);
           return b;
         }
+        /* ---------- smart mixes ---------- */
+        function daySeed(extra) {
+          var d = new Date(), s = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate() + (extra || 0) * 7919;
+          return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+        }
+        function seededShuffle(arr, extra) {
+          var r = daySeed(extra), a = arr.slice();
+          for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(r() * (k + 1)), x = a[k]; a[k] = a[j]; a[j] = x; }
+          return a;
+        }
+        function vibe(t) {
+          var r = t.rec || {}, e = Number(r.energy), b = Number(r.bpm);
+          e = e > 0 ? e : 0.5;
+          b = b > 0 ? Math.max(0, Math.min(1, (b - 70) / 110)) : 0.5;
+          return e * 0.6 + b * 0.4;
+        }
+        var SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+        var MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+        function buildMixes() {
+          var all = tracks.filter(function (t) { return t && t.rec; });
+          if (!all.length) return [];
+          var pc = function (t) { return Number(t.rec.playCount) || 0; };
+          var fav = all.filter(function (t) { return t.liked || pc(t) > 0; })
+            .sort(function (a, b) { return (b.liked ? 1 : 0) - (a.liked ? 1 : 0) || pc(b) - pc(a); }).slice(0, 25);
+          var old = all.slice().sort(function (a, b) {
+            var pa = pc(a) > 0 ? 0 : 1, pb = pc(b) > 0 ? 0 : 1;
+            return pa - pb || (Number(a.rec.lastPlayed) || 0) - (Number(b.rec.lastPlayed) || 0);
+          }).slice(0, 20);
+          var fresh = all.slice().sort(function (a, b) { return (Number(b.id) || 0) - (Number(a.id) || 0); }).slice(0, 20);
+          var hi = all.filter(function (t) { return Number(t.rec.bpm) > 0; }).sort(function (a, b) { return vibe(b) - vibe(a); }).slice(0, 20);
+          var h = new Date().getHours(), tg, sub, ic;
+          if (h >= 6 && h < 11) { tg = 1; sub = "صبح بخیر · پرانرژی"; ic = SUN; }
+          else if (h >= 11 && h < 18) { tg = 0.55; sub = "عصر · متعادل"; ic = SUN; }
+          else if (h >= 18 && h < 23) { tg = 0.35; sub = "شب · آروم‌تر"; ic = MOON; }
+          else { tg = 0; sub = "نیمه‌شب · آروم"; ic = MOON; }
+          var now = all.slice().sort(function (a, b) { return Math.abs(vibe(a) - tg) - Math.abs(vibe(b) - tg); }).slice(0, 20);
+          return [
+            { key: "fav", name: "مورد علاقه‌ها", trs: seededShuffle(fav, 1), g: "linear-gradient(150deg, #e34dca, #8a65f5)" },
+            { key: "old", name: "مدتیه نشنیدی", trs: seededShuffle(old, 2), g: "linear-gradient(150deg, #f59e3b, #e34d6f)" },
+            { key: "new", name: "تازه‌ها", trs: fresh, g: "linear-gradient(150deg, #27dceb, #3b6ef5)" },
+            { key: "hot", name: "پرانرژی", trs: seededShuffle(hi, 4), g: "linear-gradient(150deg, #ff5a5f, #f5b83b)" },
+            { key: "now", name: "میکس الان", trs: seededShuffle(now, 5 + h), g: tg >= 0.5 ? "linear-gradient(150deg, #f5c33b, #27dceb)" : "linear-gradient(150deg, #3b2f8f, #8a65f5)", sub: sub, ic: ic }
+          ].filter(function (m) { return m.trs.length; });
+        }
+        function mixSheet(m) {
+          openSheet(m.name, function (b) {
+            b.appendChild(sheetItem("پخش", function () { closeSheet(); playGroup(m.trs); }));
+            b.appendChild(sheetItem("ذخیره به‌عنوان پلی‌لیست", function () {
+              askName("ذخیره به‌عنوان پلی‌لیست", m.name, "ذخیره", function (n) {
+                pls.push({ id: "pl" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, trackIds: m.trs.map(function (t) { return t.id; }), created: Date.now() });
+                savePls();
+                renderList(); markCurrent();
+                toast("پلی‌لیست «" + n + "» ذخیره شد.", "check");
+              });
+            }));
+          });
+        }
+        function renderMixes() {
+          if (libTab !== "songs" || libFilter === "liked") return null;
+          var ms = buildMixes();
+          if (!ms.length) return null;
+          var sec = el("section", "x-car x-mixes");
+          sec.appendChild(el("h3", null, "میکس‌های امروز"));
+          var row = el("div", "x-car__row");
+          ms.forEach(function (m) {
+            var c = el("div", "x-mix");
+            c.style.setProperty("--g", m.g);
+            var b = el("button", "x-mix__main");
+            b.type = "button";
+            var sm = el("small");
+            if (m.ic) { sm.innerHTML = m.ic; }
+            sm.appendChild(document.createTextNode((m.sub ? m.sub + " · " : "") + fa(m.trs.length) + " آهنگ"));
+            b.append(mosaic(m.trs), el("b", null, m.name), sm);
+            var lp = null, fired = false, sx = 0, sy = 0;
+            b.addEventListener("pointerdown", function (e) {
+              fired = false; sx = e.clientX; sy = e.clientY;
+              clearTimeout(lp);
+              lp = setTimeout(function () { fired = true; if (navigator.vibrate) try { navigator.vibrate(12); } catch (x) {} mixSheet(m); }, 550);
+            });
+            b.addEventListener("pointermove", function (e) { if (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8) clearTimeout(lp); });
+            ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(lp); }); });
+            b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+            b.addEventListener("click", function () { if (fired) { fired = false; return; } playGroup(m.trs); });
+            var mo = el("button", "x-mix__more");
+            mo.type = "button";
+            mo.setAttribute("aria-label", "گزینه‌های " + m.name);
+            mo.innerHTML = DOTS;
+            mo.addEventListener("click", function () { mixSheet(m); });
+            c.append(b, mo);
+            row.appendChild(c);
+          });
+          sec.appendChild(row);
+          return sec;
+        }
+
+        /* ---------- BPM / energy / silence analysis ---------- */
+        var anBusy = false, anFirst = [];
+        function anNeed(t) { return t && t.rec && t.rec.blob && t.rec.bpm == null; }
+        function anDecode(blob) {
+          return blob.arrayBuffer().then(function (ab) {
+            return new Promise(function (res, rej) {
+              var C = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+              if (!C) return rej(new Error("no ctx"));
+              var c = new C(1, 22050, 22050);
+              var p = c.decodeAudioData(ab, res, rej);
+              if (p && p.then) p.then(res, rej);
+            });
+          });
+        }
+        function anMono(buf, maxS) {
+          var n = Math.min(buf.length, Math.floor(maxS * buf.sampleRate)), out = new Float32Array(n), ch = buf.numberOfChannels;
+          for (var c = 0; c < ch; c++) { var d = buf.getChannelData(c); for (var k = 0; k < n; k++) out[k] += d[k] / ch; }
+          return out;
+        }
+        function anTail(buf) {
+          var th = 0.00316, ch = buf.numberOfChannels;
+          for (var k = buf.length - 1; k >= 0; k--) for (var c = 0; c < ch; c++) if (Math.abs(buf.getChannelData(c)[k]) > th) return k / buf.sampleRate;
+          return 0;
+        }
+        function anBpm(x, sr) {
+          var a = 1 - Math.exp(-2 * Math.PI * 150 / sr), y = 0, hop = 256, nf = Math.floor(x.length / hop), env = new Float32Array(nf);
+          for (var f = 0; f < nf; f++) { var m = 0; for (var k = f * hop, e = k + hop; k < e; k++) { y += a * (x[k] - y); var v = y < 0 ? -y : y; if (v > m) m = v; } env[f] = m; }
+          var on = new Float32Array(nf), mean = 0, sd = 0;
+          for (f = 1; f < nf; f++) { on[f] = Math.max(0, env[f] - env[f - 1]); mean += on[f]; }
+          mean /= nf || 1;
+          for (f = 0; f < nf; f++) sd += (on[f] - mean) * (on[f] - mean);
+          sd = Math.sqrt(sd / (nf || 1));
+          var fps = sr / hop, gap = Math.round(fps * 0.22), peaks = [], last = -1e9, thr = mean + sd * 0.8;
+          for (f = 2; f < nf - 2; f++) {
+            if (on[f] > thr && on[f] >= on[f - 1] && on[f] >= on[f + 1] && on[f] >= on[f - 2] && on[f] >= on[f + 2] && f - last >= gap) { peaks.push(f); last = f; }
+          }
+          if (peaks.length < 8) return 0;
+          var hist = {};
+          for (var i = 0; i < peaks.length; i++) for (var j = i + 1; j < Math.min(peaks.length, i + 10); j++) {
+            var bpm = 60 * fps / (peaks[j] - peaks[i]);
+            while (bpm < 70) bpm *= 2;
+            while (bpm > 180) bpm /= 2;
+            var r = Math.round(bpm);
+            hist[r] = (hist[r] || 0) + 1;
+          }
+          var best = 0, bs = 0;
+          Object.keys(hist).forEach(function (k) { var s = hist[k] + 0.5 * ((hist[+k - 1] || 0) + (hist[+k + 1] || 0)); if (s > bs) { bs = s; best = +k; } });
+          return best;
+        }
+        function analyze(t) {
+          var r = t.rec, blob = r.blob, size = blob.size || 0;
+          function fail() { r.bpm = 0; try { db.put(r); } catch (e) {} }
+          if (!size || size > 40 * 1024 * 1024) { fail(); return Promise.resolve(); }
+          var dur = isFinite(t.dur) && t.dur > 0 ? t.dur : 0;
+          var cut = dur ? Math.min(size, Math.ceil(size * Math.min(1, 92 / dur)) + 65536) : Math.min(size, 6 * 1024 * 1024);
+          var whole = cut >= size;
+          var head = whole ? blob : blob.slice(0, cut, blob.type);
+          return anDecode(head).catch(function () { whole = true; return anDecode(blob); }).then(function (buf) {
+            var sr = buf.sampleRate, x = anMono(buf, 90), sum = 0, th = 0.00316, s0 = 0;
+            for (var k = 0; k < x.length; k++) sum += x[k] * x[k];
+            for (k = 0; k < x.length; k++) if (Math.abs(x[k]) > th) { s0 = k / sr; break; }
+            var rms = Math.sqrt(sum / (x.length || 1)), lv = 20 * Math.log10(rms || 1e-9);
+            r.energy = Math.round(Math.max(0.01, Math.min(1, (lv + 26) / 20)) * 100) / 100;
+            r.bpm = anBpm(x, sr);
+            r.silStart = s0 > 0.3 ? Math.round((s0 - 0.05) * 100) / 100 : 0;
+            var D = dur || (whole ? buf.duration : 0);
+            if (whole) { r.silEnd = Math.round((anTail(buf) + 0.3) * 100) / 100; buf = x = null; return; }
+            buf = x = null;
+            if (!dur) { r.silEnd = null; return; }
+            var tb = Math.min(size, Math.ceil(size * 21 / dur) + 32768);
+            return anDecode(blob.slice(size - tb, size, blob.type)).then(function (eb) {
+              var last = anTail(eb);
+              r.silEnd = last > 0 ? Math.round((D - eb.duration + last + 0.3) * 100) / 100 : null;
+            }, function () { r.silEnd = null; });
+          }).then(function () {
+            if (r.silEnd != null && !(r.silEnd > r.silStart + 5)) r.silEnd = null;
+            if (r.bpm == null) r.bpm = 0;
+            try { db.put(r); } catch (e) {}
+            Array.prototype.forEach.call(document.querySelectorAll('.x-row[data-id="' + t.id + '"] .x-row__subt'), function (st) { bpmChip(st, t); });
+          }, fail);
+        }
+        function anSchedule() {
+          if (anBusy) return;
+          var t = null;
+          while (anFirst.length && !t) { var c = byId(anFirst.shift()); if (anNeed(c)) t = c; }
+          if (!t) for (var k = 0; k < tracks.length; k++) if (anNeed(tracks[k])) { t = tracks[k]; break; }
+          if (!t) return;
+          anBusy = true;
+          function fin() { anBusy = false; setTimeout(anSchedule, 600); }
+          function go() { try { analyze(t).then(fin, fin); } catch (e) { fin(); } }
+          if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 5000 }); else setTimeout(go, 1200);
+        }
+
         function renderCars() {
+          try { setTimeout(anSchedule, 2500); } catch (e) {}
           var box = $("libCars");
           if (!box) return;
           box.innerHTML = "";
@@ -2781,6 +3002,7 @@
           var recent = played.slice().sort(function (a, b) { return b.rec.lastPlayed - a.rec.lastPlayed; }).slice(0, 10);
           var top = tracks.filter(function (t) { return t.rec && t.rec.playCount > 0; }).sort(function (a, b) { return b.rec.playCount - a.rec.playCount; }).slice(0, 10);
           var wrap = el("div", "x-cars");
+          try { var mx = renderMixes(); if (mx) wrap.appendChild(mx); } catch (e) {}
           [["اخیراً پخش شده", recent, false], ["بیشترین پخش", top, true]].forEach(function (c) {
             if (!c[1].length) return;
             var sec = el("section", "x-car");
@@ -3431,6 +3653,30 @@
         audio.addEventListener("timeupdate", function () { if (!audio.paused) saveResume(false); });
         audio.addEventListener("pause", function () { saveResume(true); });
         audio.addEventListener("ended", function () { var t = curTrack(); if (t && t.rec && t.rec.resumePos) { t.rec.resumePos = 0; try { db.put(t.rec); } catch (e) {} } });
+        /* skip leading / trailing silence */
+        var skipSil = !!store.get("skipSil", false), silDone = null, silHead = null;
+        swUI("skipSil", skipSil);
+        $("skipSil").addEventListener("click", function () { skipSil = !skipSil; store.set("skipSil", skipSil); swUI("skipSil", skipSil); });
+        function silStartNow() {
+          var t = curTrack();
+          if (!skipSil || !t || !t.rec || silHead === t.url) return;
+          silHead = t.url;
+          var s = Number(t.rec.silStart);
+          if (s > 0.3 && audio.currentTime < 0.5) { try { audio.currentTime = s; } catch (e) {} }
+        }
+        audio.addEventListener("emptied", function () { silHead = null; silDone = null; });
+        audio.addEventListener("loadstart", function () { silHead = null; silDone = null; });
+        audio.addEventListener("loadedmetadata", silStartNow);
+        audio.addEventListener("play", silStartNow);
+        audio.addEventListener("timeupdate", function () {
+          var t = curTrack();
+          if (!skipSil || !t || !t.rec || audio.paused) return;
+          var e = Number(t.rec.silEnd), d = audio.duration;
+          if (!(e > 0) || !isFinite(d) || d - e < 1 || audio.currentTime < e || silDone === audio.src + "|" + Math.floor(e)) return;
+          silDone = audio.src + "|" + Math.floor(e);
+          if (state.repeat === "one") { silDone = null; silHead = null; audio.currentTime = Number(t.rec.silStart) || 0; }
+          else next(false);
+        });
         /* runs from load(), before playback starts */
         function fxOnTrack(t, autoplay) {
           if (fxSlow) slowRate();
