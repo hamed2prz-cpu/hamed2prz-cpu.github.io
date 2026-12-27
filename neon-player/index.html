@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Neon Player" />
-    <meta name="theme-color" content="#05050b" />
+    <meta name="theme-color" content="#090a12" />
     <link
       rel="manifest"
       href="data:application/manifest+json,%7B%22name%22%3A%22Neon%20Player%22%2C%22short_name%22%3A%22Neon%20Player%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2305050b%22%2C%22theme_color%22%3A%22%2305050b%22%2C%22orientation%22%3A%22portrait%22%7D"
@@ -26,14 +26,15 @@
       :root {
         color-scheme: dark;
         --sans: Vazirmatn, -apple-system, system-ui, sans-serif;
-        --x-bg: #06060b;
-        --x-cyan: #22d3ee;
-        --x-violet: #8b5cf6;
-        --x-mag: #ec4899;
-        --x-text: #f5f5f7;
-        --x-muted: rgb(245 245 247 / 0.6);
-        --x-fill: #15151a;
-        --x-surface: #101015;
+        --x-bg: #090a12;
+        --x-cyan: #27dceb;
+        --x-violet: #8a65f5;
+        --x-mag: #e34dca;
+        --x-text: #f7f6fc;
+        --x-muted: #a3a3b8;
+        --x-fill: #121321;
+        --x-surface: #121321;
+        --x-elev: #1a1b2b;
         --x-hi: inset 0 1px 0 rgb(255 255 255 / 0.06);
         --x-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
         --x-grad: linear-gradient(90deg, var(--x-cyan), var(--x-mag));
@@ -41,9 +42,11 @@
         --hue: 260;
       }
       html, body, button, input, select, textarea { font-family: Vazirmatn, -apple-system, system-ui, sans-serif; }
-      html { background-color: #06060b; }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { overflow-x: hidden; width: 100%; }
+      html { background-color: var(--x-bg); }
       body {
-        background-color: #06060b;
+        background-color: var(--x-bg);
         color: var(--x-text);
         -webkit-tap-highlight-color: transparent;
         -webkit-user-select: none;
@@ -52,7 +55,8 @@
       body::before {
         content: "";
         position: fixed;
-        inset: -20%;
+        inset: 0;
+        overflow: hidden;
         z-index: -1;
         pointer-events: none;
         background: radial-gradient(40% 35% at 30% 20%, hsl(var(--hue) 90% 55% / 0.22), transparent 70%),
@@ -70,11 +74,12 @@
         margin: 0 auto;
         width: 100%;
         box-sizing: border-box;
-        padding: env(safe-area-inset-top) max(env(safe-area-inset-right), 0px) env(safe-area-inset-bottom) max(env(safe-area-inset-left), 0px);
+        padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
+        overflow-x: clip;
         min-height: calc(100vh - 52px);
         min-height: calc(100dvh - 52px);
         display: grid;
-        grid-template-rows: auto 28px 1fr auto;
+        grid-template-rows: auto 28px 1fr auto auto;
         gap: 8px;
       }
       .x-app.is-empty .x-now { display: none; }
@@ -104,10 +109,14 @@
       .x-s { fill: none !important; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
       /* top bar */
-      .x-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; min-height: 56px; }
-      .x-heading { text-align: center; display: grid; gap: 2px; }
-      .x-kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; color: var(--x-muted); direction: ltr; }
-      .x-brand { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+      .x-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; min-width: 0; }
+      .x-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .x-logo { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--x-surface); display: grid; place-items: center; box-shadow: var(--x-hi), 0 0 16px rgb(39 220 235 / 0.18); }
+      .x-logo svg { width: 22px; height: 22px; }
+      .x-brand { margin: 0; min-width: 0; font-size: clamp(16px, 4.4vw, 20px); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0; line-height: 1.2; direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(90deg, var(--x-cyan), var(--x-violet), var(--x-mag)); -webkit-background-clip: text; background-clip: text; color: var(--x-cyan); -webkit-text-fill-color: transparent; padding-inline-end: 2px; }
+      .x-btn.x-addpill { flex: none; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(var(--x-surface), var(--x-surface)) padding-box, linear-gradient(90deg, var(--x-cyan), var(--x-mag)) border-box; box-shadow: 0 0 16px rgb(39 220 235 / 0.25); font-size: 14px; font-weight: 600; color: var(--x-text); white-space: nowrap; }
+      .x-btn.x-addpill svg { width: 18px; height: 18px; }
+      @media (max-width: 400px) { .x-top { gap: 8px; } .x-heading { gap: 8px; } .x-btn.x-addpill { padding: 0 12px; gap: 6px; } }
       .x-glass {
         background-color: var(--x-surface);
         border: 0;
@@ -155,32 +164,49 @@
       .x-now { padding: 0; display: grid; gap: 12px; align-content: center; }
       .x-art-wrap {
         position: relative;
-        width: min(78vw, 320px, max(150px, calc(100vh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
-        width: min(78vw, 320px, max(150px, calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
+        width: min(100%, 360px, max(150px, calc(100vh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
+        width: min(100%, 360px, max(150px, calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
+        max-width: 100%;
         aspect-ratio: 1;
         margin: 0 auto;
+        contain: layout;
       }
       .x-art, .x-art-glow {
         position: absolute;
         inset: 0;
-        border-radius: 28px;
-        background: var(--art, radial-gradient(60% 60% at 25% 25%, #22d3ee, transparent 70%), radial-gradient(60% 60% at 80% 75%, #ec4899, transparent 70%), #8b5cf6);
+        border-radius: 22px;
+        background: var(--art, radial-gradient(60% 60% at 25% 25%, var(--x-cyan), transparent 70%), radial-gradient(60% 60% at 80% 75%, var(--x-mag), transparent 70%), var(--x-violet));
         transition: transform 500ms var(--x-spring), opacity 500ms var(--x-spring);
       }
-      .x-art-glow { filter: blur(40px) saturate(1.3); opacity: 0.55; transform: translateY(18px) scale(0.92); }
+      .x-art-glow { filter: blur(28px) saturate(1.3); opacity: 0.55; transform: translateY(14px) scale(0.86); }
       .x-art {
         display: grid;
         place-items: center;
         overflow: hidden;
-        box-shadow: var(--x-hi), 0 20px 40px rgb(0 0 0 / 0.35);
+        box-shadow: 0 0 24px rgba(39, 220, 235, 0.35), 0 0 48px rgba(227, 77, 202, 0.25);
+      }
+      .x-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1.5px;
+        background: linear-gradient(135deg, var(--x-cyan), var(--x-violet), var(--x-mag));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        pointer-events: none;
       }
       .x-art svg { width: 30%; height: 30%; color: rgb(255 255 255 / 0.3); stroke-width: 1.5; }
       .is-paused .x-art { transform: scale(0.94); }
       .is-paused .x-art-glow { opacity: 0.3; transform: translateY(12px) scale(0.86); }
-      .x-viz { width: 100%; height: 36px; display: block; }
-      .x-meta { display: flex; align-items: center; gap: 8px; min-height: 56px; }
-      .x-meta__text { flex: 1; min-width: 0; }
+      .x-viz { width: min(100%, 360px, max(150px, calc(100vh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))); width: min(100%, 360px, max(150px, calc(100dvh - 500px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))); height: 56px; display: block; margin: 4px auto 0; }
+      .x-meta { display: block; min-height: 56px; text-align: center; }
+      .x-meta__text { min-width: 0; }
+      .x-subrow { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 2px; min-width: 0; color: #a3a3b8; }
+      .x-subrow > svg { flex: none; width: 16px; height: 16px; color: #a3a3b8; }
       .x-title {
+        text-align: center;
         margin: 0;
         font-size: 22px;
         font-weight: 700;
@@ -189,13 +215,16 @@
         text-overflow: ellipsis;
         white-space: nowrap;
       }
-      .x-sub { margin: 2px 0 0; font-size: 15px; font-weight: 500; color: var(--x-muted); font-variant-numeric: tabular-nums; }
-      .x-like { flex: none; width: 44px; height: 44px; padding: 0; background: transparent; box-shadow: none; color: var(--x-muted); }
-      .x-like svg { width: 24px; height: 24px; }
+      .x-sub { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 500; color: #a3a3b8; font-variant-numeric: tabular-nums; }
+      .x-like { flex: none; width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #a3a3b8; position: relative; }
+      .x-like::after { content: ""; position: absolute; inset: -6px; }
+      .x-like svg { width: 20px; height: 20px; }
       .x-like[aria-pressed="true"] { color: var(--x-mag); }
       .x-like[aria-pressed="true"] svg { fill: var(--x-mag) !important; }
       .x-seek { display: grid; gap: 0; direction: ltr; }
-      .x-times { display: flex; justify-content: space-between; font-size: 12px; color: rgb(245 245 247 / 0.55); font-variant-numeric: tabular-nums; direction: ltr; margin-top: -8px; }
+      .x-seek { width: 100%; }
+      .x-seek.is-nodur { opacity: 0.5; }
+      .x-times { display: flex; justify-content: space-between; font-size: 14px; color: #a3a3b8; font-variant-numeric: tabular-nums; direction: ltr; margin-top: -8px; }
       .x-range {
         -webkit-appearance: none;
         appearance: none;
@@ -210,54 +239,50 @@
       }
       .x-range:focus { outline: none; }
       .x-range::-webkit-slider-runnable-track {
-        height: 4px;
-        border-radius: 2px;
-        background: var(--x-grad) 0 / var(--p) 100% no-repeat, rgb(255 255 255 / 0.12);
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #27dceb, #8a65f5) 0 / var(--p) 100% no-repeat, #1a1b2b;
       }
-      .x-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.12); }
-      .x-range::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--x-grad); }
+      .x-range::-moz-range-track { height: 6px; border-radius: 999px; background: #1a1b2b; }
+      .x-range::-moz-range-progress { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #27dceb, #8a65f5); }
       .x-range::-webkit-slider-thumb {
         -webkit-appearance: none;
-        width: 14px;
-        height: 14px;
-        margin-top: -5px;
+        width: 18px;
+        height: 18px;
+        margin-top: -6px;
         border-radius: 50%;
         background: #fff;
-        box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
-        transition: width 180ms var(--x-spring), height 180ms var(--x-spring), margin-top 180ms var(--x-spring);
+        box-shadow: 0 0 12px rgba(39, 220, 235, 0.6);
+        transition: transform 180ms var(--x-spring);
       }
-      .x-range:active::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; }
-      .x-range::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / 0.4); transition: width 180ms var(--x-spring), height 180ms var(--x-spring); }
-      .x-range:active::-moz-range-thumb { width: 20px; height: 20px; }
+      .x-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+      .x-range::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 12px rgba(39, 220, 235, 0.6); transition: transform 180ms var(--x-spring); }
+      .x-range:active::-moz-range-thumb { transform: scale(1.15); }
+      .x-seek.is-nodur .x-range { cursor: default; }
       .x-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgb(34 211 238 / 0.4); }
 
       /* controls */
-      .x-controls { display: grid; grid-template-columns: 1fr 1fr auto 1fr 1fr; align-items: center; justify-items: center; direction: ltr; padding: 0 8px; }
-      .x-ctl { position: relative; padding: 0; width: 56px; height: 56px; border-radius: 50%; background: transparent; box-shadow: none; }
-      .x-ctl--sm svg { width: 22px; height: 22px; }
-      .x-ctl--md svg { width: 30px; height: 30px; }
-      .x-ctl.is-on { background: transparent; color: var(--x-cyan); }
-      .x-ctl.is-on::before {
-        content: "";
-        position: absolute;
-        bottom: 6px;
-        left: 50%;
-        width: 4px;
-        height: 4px;
-        margin-left: -2px;
-        border-radius: 50%;
-        background: var(--x-cyan);
-      }
+      .x-controls { display: flex; justify-content: space-between; align-items: center; width: 100%; direction: ltr; padding: 0; }
+      .x-ctl { flex: none; position: relative; padding: 0; width: 56px; height: 56px; border-radius: 50%; background: #121321; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: none; color: #fff; transition: color 200ms, border-color 200ms, box-shadow 200ms; }
+      .x-ctl svg, .x-ctl--sm svg, .x-ctl--md svg { width: 22px; height: 22px; }
+      .x-ctl.is-on { background: #121321; color: #27dceb; border-color: rgba(39, 220, 235, 0.6); box-shadow: 0 0 14px rgba(39, 220, 235, 0.3); }
       .x-play {
-        width: 76px;
-        height: 76px;
+        flex: none;
+        width: 84px;
+        height: 84px;
         padding: 0;
         border-radius: 50%;
-        color: #fff;
-        background: linear-gradient(135deg, #22d3ee, #8b5cf6 55%, #ec4899);
-        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 -8px 16px rgb(0 0 0 / 0.12), 0 10px 30px rgb(139 92 246 / 0.45), 0 0 40px rgb(236 72 153 / 0.25);
+        color: #0b0b14;
+        background: linear-gradient(135deg, #27dceb, #8a65f5 55%, #e34dca);
+        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 0 30px rgba(139, 101, 245, 0.45);
       }
-      .x-play svg { width: 32px; height: 32px; }
+      .x-play svg { width: 32px; height: 32px; fill: #0b0b14; stroke: #0b0b14; stroke-width: 1.5; stroke-linejoin: round; }
+      @media (max-width: 359px) {
+        .x-ctl { width: 48px; height: 48px; }
+        .x-ctl svg, .x-ctl--sm svg, .x-ctl--md svg { width: 20px; height: 20px; }
+        .x-play { width: 72px; height: 72px; }
+        .x-play svg { width: 28px; height: 28px; }
+      }
       .x-badge[data-one]::after {
         content: "1";
         position: absolute;
@@ -351,82 +376,65 @@
         transition: transform 360ms var(--x-spring), opacity 220ms var(--x-spring);
         pointer-events: none;
       }
-      .x-tabs:not(.is-open) .x-seg-pill { opacity: 0; }
-      .x-tab { position: relative; flex-direction: column; gap: 2px; min-height: 56px; padding: 6px 4px; background: transparent; box-shadow: none; color: var(--x-muted); border-radius: 20px; }
-      .x-tab svg { width: 20px; height: 20px; }
-      .x-tab:active { transform: scale(0.96); }
-      .x-tab.is-active { color: var(--x-text); }
-      .x-tab.is-active svg { color: var(--x-cyan); }
-      .x-seg--sm { background: #15151a; border-radius: 16px; }
-      .x-seg--sm .x-seg-pill { border-radius: 12px; background: linear-gradient(90deg, #0e7490, #7c3aed, #be185d); box-shadow: 0 4px 14px rgb(139 92 246 / 0.35); }
+      .x-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .x-btn.x-tab { position: relative; flex-direction: column; gap: 6px; height: 72px; min-height: 72px; padding: 8px 4px; background: #121321; border: 1px solid rgb(255 255 255 / 0.08); box-shadow: none; color: #f7f6fc; border-radius: 18px; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+      .x-tab svg { width: 22px; height: 22px; fill: none; }
+      .x-tab:active { transform: scale(0.97); }
+      .x-btn.x-tab.is-active { background: #1a1b2b; border-color: transparent; color: var(--x-cyan); box-shadow: 0 0 18px rgb(39 220 235 / 0.18); }
+      .x-tab.is-active::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(90deg, #27dceb, #e34dca);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        pointer-events: none;
+      }
+      .x-panelcard { background: #121321; border-radius: 20px; border: 1px solid rgb(255 255 255 / 0.08); padding: 12px; margin-top: 4px; margin-bottom: calc(env(safe-area-inset-bottom) + 24px); min-width: 0; }
+      .x-seg--sm { background: #1a1b2b; border-radius: 16px; }
+      .x-seg--sm .x-seg-pill { border-radius: 12px; background: linear-gradient(90deg, #27dceb, #e34dca); box-shadow: 0 4px 14px rgb(39 220 235 / 0.22); }
       .x-seg--sm .x-btn { position: relative; background: transparent; box-shadow: none; border-radius: 12px; padding: 0 4px; color: var(--x-muted); font-variant-numeric: tabular-nums; }
       .x-seg--sm .x-btn.is-on { color: #fff; background: transparent; }
 
-      /* bottom sheets */
-      .x-layer { position: fixed; inset: 0; z-index: 40; }
-      .x-layer[hidden] { display: none; }
-      .x-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); opacity: 0; transition: opacity 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-      .x-layer.is-open .x-backdrop { opacity: 1; }
-      .x-sheet {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        margin: 0 auto;
-        max-width: 520px;
-        max-height: 78vh;
-        max-height: 78dvh;
-        display: flex;
-        flex-direction: column;
-        background: #101015;
-        border-radius: 28px 28px 0 0;
-        border-top: 1px solid rgb(255 255 255 / 0.08);
-        box-shadow: 0 -20px 50px rgb(0 0 0 / 0.5);
-        transform: translateY(100%);
-        transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
-        outline: none;
-      }
+      /* inline panels */
+      .x-sheet { outline: none; min-width: 0; }
       .x-sheet[hidden] { display: none; }
-      .x-layer.is-open .x-sheet { transform: translateY(0); }
-      .x-sheet.is-drag { transition: none; }
-      .x-grip { flex: none; padding: 8px 16px 8px; touch-action: none; cursor: grab; }
-      .x-handle { display: block; width: 36px; height: 5px; margin: 0 auto 8px; border-radius: 999px; background: rgb(255 255 255 / 0.22); }
-      .x-sheet__head { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+      .x-sheet__head { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 4px; }
       .x-sheet__title { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
-      .x-sheet__title h2 { font-size: 20px; font-weight: 700; line-height: 1.3; }
-      .x-count { font-size: 13px; color: rgb(245 245 247 / 0.55); font-weight: 500; }
-      .x-textbtn { background: transparent; box-shadow: none; color: var(--x-mag); padding: 0 8px; font-size: 13px; }
+      .x-sheet__title h2 { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0; }
+      .x-count { font-size: 13px; color: #a3a3b8; font-weight: 500; }
+      .x-btn.x-textbtn { background: transparent; box-shadow: none; color: var(--x-mag); padding: 0 6px; min-height: 32px; height: 32px; font-size: 13px; font-weight: 600; }
       .x-textbtn[hidden] { display: none; }
-      .x-close { width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; background: #1e1e23; color: var(--x-muted); position: relative; }
-      .x-close::after { content: ""; position: absolute; inset: -4px; }
-      .x-close svg { width: 18px; height: 18px; }
-      .x-sheet__body {
-        flex: 1;
-        min-height: 0;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        -webkit-overflow-scrolling: touch;
-        padding: 8px 16px calc(env(safe-area-inset-bottom) + 24px);
-        display: grid;
-        gap: 16px;
-        align-content: start;
-      }
+      .x-sheet__body { display: grid; gap: 12px; align-content: start; min-width: 0; }
       .x-sec { display: grid; gap: 10px; }
       .x-sec__h { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: rgb(245 245 247 / 0.55); }
 
       /* playlist */
-      .x-searchbox { position: relative; }
-      .x-searchbox svg { position: absolute; top: 50%; inset-inline-start: 14px; width: 18px; height: 18px; margin-top: -9px; color: rgb(245 245 247 / 0.45); pointer-events: none; }
+      .x-searchrow { display: flex; align-items: center; gap: 8px; }
+      .x-searchbox { position: relative; flex: 1; min-width: 0; }
+      .x-searchbox > svg { position: absolute; top: 50%; inset-inline-start: 14px; width: 18px; height: 18px; margin-top: -9px; color: #a3a3b8; fill: none; pointer-events: none; }
+      .x-btn.x-sclear { position: absolute; top: 50%; inset-inline-end: 4px; width: 36px; height: 36px; min-width: 36px; min-height: 36px; margin-top: -18px; padding: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #a3a3b8; }
+      .x-btn.x-sclear[hidden] { display: none; }
+      .x-sclear svg { width: 16px; height: 16px; fill: none; }
+      .x-search::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+      .x-btn.x-sortbtn { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; background: #1a1b2b; box-shadow: none; color: #f7f6fc; }
+      .x-btn.x-sortbtn.is-on { color: var(--x-cyan); background: #1a1b2b; box-shadow: 0 0 0 1px rgb(39 220 235 / 0.5); }
+      .x-sortbtn svg { width: 20px; height: 20px; fill: none; }
       .x-search {
         width: 100%;
         box-sizing: border-box;
-        min-height: var(--tap);
-        border-radius: 14px;
-        border: 1px solid rgb(255 255 255 / 0.06);
-        background: #15151a;
-        color: inherit;
+        height: 44px;
+        min-height: 44px;
+        border-radius: 999px;
+        border: 0;
+        background: #1a1b2b;
+        color: #f7f6fc;
         padding: 0 16px;
         padding-inline-start: 42px;
+        padding-inline-end: 42px;
         font-size: 16px;
         -webkit-appearance: none;
         appearance: none;
@@ -435,13 +443,15 @@
       }
       .x-search::placeholder { color: rgb(245 245 247 / 0.4); }
       .x-search:focus { outline: none; box-shadow: 0 0 0 2px rgb(34 211 238 / 0.5); }
-      .x-list { list-style: none; margin: 0 -8px; padding: 0; display: grid; gap: 2px; }
-      .x-row { display: flex; align-items: center; gap: 4px; min-height: 64px; border-radius: 16px; padding: 0 8px; transition: background-color 220ms var(--x-spring); }
-      .x-row.is-current { background: #15151a; }
+      .x-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+      .x-row { position: relative; display: flex; align-items: center; gap: 4px; height: 64px; border: 1.5px solid transparent; border-radius: 0; padding: 0 4px; transition: background-color 220ms var(--x-spring); }
+      .x-row + .x-row::before { content: ""; position: absolute; top: -1.5px; left: 8px; right: 8px; border-top: 1px solid rgb(255 255 255 / 0.06); }
+      .x-row.is-current { border-color: #27dceb; border-radius: 14px; background: rgb(39 220 235 / 0.06); }
+      .x-row.is-current::before, .x-row.is-current + .x-row::before { display: none; }
       .x-row__main {
         flex: 1;
         min-width: 0;
-        min-height: 64px;
+        height: 60px;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -452,23 +462,32 @@
         text-align: start;
         cursor: pointer;
       }
-      .x-thumb { position: relative; width: 48px; height: 48px; flex: none; border-radius: 12px; overflow: hidden; }
-      .x-mini { position: absolute; inset: 0; display: none; align-items: flex-end; justify-content: center; gap: 3px; padding-bottom: 14px; box-sizing: border-box; background: rgb(0 0 0 / 0.4); }
+      .x-thumb { position: relative; width: 52px; height: 52px; flex: none; border-radius: 12px; overflow: hidden; }
+      .x-mini { flex: none; display: none; align-items: flex-end; justify-content: center; gap: 3px; width: 40px; height: 18px; }
       .x-row.is-current .x-mini { display: flex; }
-      .x-mini i { width: 3px; height: 18px; border-radius: 2px; background: #fff; transform-origin: bottom; transform: scaleY(0.35); }
+      .x-row.is-current .x-row__dur { display: none; }
+      .x-mini i { width: 3px; height: 18px; border-radius: 2px; background: #27dceb; box-shadow: 0 0 6px rgb(39 220 235 / 0.6); transform-origin: bottom; transform: scaleY(0.35); }
       .is-playing .x-row.is-current .x-mini i { animation: x-bar 900ms ease-in-out infinite alternate; }
       .x-mini i:nth-child(2) { animation-delay: -300ms !important; animation-duration: 700ms !important; }
       .x-mini i:nth-child(3) { animation-delay: -600ms !important; animation-duration: 1100ms !important; }
       @keyframes x-bar { 0% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0.5); } }
       .x-row__text { flex: 1; min-width: 0; display: grid; gap: 2px; }
       .x-row__line { display: flex; align-items: center; gap: 6px; min-width: 0; }
-      .x-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: start; }
-      .x-row.is-current .x-row__name { color: var(--x-cyan); }
+      .x-row__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: start; color: #f7f6fc; }
+      .x-row__subt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #a3a3b8; line-height: 1.4; text-align: start; }
       .x-heart { flex: none; width: 12px; height: 12px; color: var(--x-mag); fill: var(--x-mag); }
-      .x-row__dur { font-size: 12px; color: rgb(245 245 247 / 0.55); font-variant-numeric: tabular-nums; text-align: start; }
-      .x-row__del { background: transparent; box-shadow: none; color: rgb(245 245 247 / 0.35); padding: 0; }
-      .x-row__del:hover { color: var(--x-mag); }
-      .x-row__del svg { width: 20px; height: 20px; }
+      .x-row__dur { flex: none; min-width: 40px; font-size: 13px; color: #a3a3b8; font-variant-numeric: tabular-nums; text-align: center; }
+      .x-btn.x-row__more { flex: none; width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #a3a3b8; position: relative; }
+      .x-row__more::after { content: ""; position: absolute; inset: -4px; }
+      .x-row__more[aria-expanded="true"] { color: #f7f6fc; background: #1a1b2b; }
+      .x-row__more svg { width: 20px; height: 20px; }
+      .x-menu { position: fixed; z-index: 60; min-width: 168px; padding: 6px; border-radius: 14px; background: #1a1b2b; border: 1px solid rgb(255 255 255 / 0.08); box-shadow: 0 14px 36px rgb(0 0 0 / 0.5); display: grid; gap: 2px; }
+      .x-menu[hidden] { display: none; }
+      .x-menu__item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #f7f6fc; font-size: 14px; font-weight: 500; text-align: start; cursor: pointer; font-family: inherit; }
+      .x-menu__item:hover, .x-menu__item:focus-visible { background: rgb(255 255 255 / 0.06); outline: none; }
+      .x-menu__item svg { width: 18px; height: 18px; flex: none; }
+      .x-menu__item[aria-checked="true"] { color: var(--x-mag); }
+      .x-menu__item--del { color: #ff6b8a; }
       .x-none { margin: 0; text-align: center; color: var(--x-muted); font-size: 14px; padding: 24px 8px; display: grid; gap: 6px; justify-items: center; }
       .x-none svg { width: 28px; height: 28px; color: rgb(245 245 247 / 0.35); }
       .x-none[hidden] { display: none; }
@@ -478,11 +497,11 @@
       .x-ask .x-yes { background: var(--x-mag); color: #fff; }
 
       /* equalizer */
-      .x-presets { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; scroll-padding-inline: 16px; }
+      .x-presets { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 2px 12px 4px; scroll-padding-inline: 12px; }
       .x-presets::-webkit-scrollbar { display: none; }
-      .x-btn.x-pchip { flex: none; background: #15151a; border: 1px solid rgb(255 255 255 / 0.08); color: rgb(245 245 247 / 0.75); box-shadow: none; }
-      .x-btn.x-pchip.is-on { background: linear-gradient(90deg, #0e7490, #7c3aed, #be185d); border-color: transparent; color: #fff; box-shadow: 0 6px 18px rgb(139 92 246 / 0.35); }
-      .x-eq { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 8px; padding: 8px 0; border-radius: 20px; background: #15151a; border: 1px solid rgb(255 255 255 / 0.06); }
+      .x-btn.x-pchip { flex: none; background: #1a1b2b; border: 1px solid rgb(255 255 255 / 0.08); color: #a3a3b8; box-shadow: none; }
+      .x-btn.x-pchip.is-on { background: linear-gradient(90deg, #27dceb, #e34dca); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgb(39 220 235 / 0.22); }
+      .x-eq { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 8px; padding: 8px 0; border-radius: 16px; background: #1a1b2b; border: 1px solid rgb(255 255 255 / 0.06); }
       .x-eq__val { text-align: center; font-size: 13px; font-weight: 600; color: var(--x-text); font-variant-numeric: tabular-nums; padding-top: 4px; }
       .x-eq__lab { text-align: center; font-size: 12px; color: rgb(245 245 247 / 0.55); font-variant-numeric: tabular-nums; padding-bottom: 4px; }
       .x-eq__tracks { grid-column: 1 / -1; position: relative; height: 200px; display: grid; grid-template-columns: repeat(5, 1fr); }
@@ -490,7 +509,7 @@
       .x-eq__mid { position: absolute; left: 12px; right: 12px; top: 50%; border-top: 1px dashed rgb(255 255 255 / 0.1); pointer-events: none; }
       .x-vs { position: relative; height: 100%; cursor: pointer; touch-action: none; outline: none; --f: 0.5; }
       .x-vs__track { position: absolute; top: 9px; bottom: 9px; left: 50%; width: 4px; margin-left: -2px; border-radius: 2px; background: rgb(255 255 255 / 0.1); }
-      .x-vs__fill { position: absolute; left: 0; right: 0; border-radius: 2px; background: linear-gradient(180deg, #22d3ee, #8b5cf6 50%, #ec4899); background-size: 100% 200%; }
+      .x-vs__fill { position: absolute; left: 0; right: 0; border-radius: 2px; background: linear-gradient(180deg, #27dceb, #8a65f5 50%, #e34dca); background-size: 100% 200%; }
       .x-vs__thumb {
         position: absolute;
         left: 50%;
@@ -510,7 +529,7 @@
       [dir="ltr"] { direction: ltr; }
       @media (prefers-reduced-motion: reduce) {
         body::before { animation: none; }
-        .x-art, .x-art-glow, .x-btn, .x-seg-pill, .x-sheet, .x-backdrop, .x-toast, .x-vs__thumb, .x-row { transition: none !important; }
+        .x-art, .x-art-glow, .x-btn, .x-seg-pill, .x-toast, .x-vs__thumb, .x-row { transition: none !important; }
         .x-sleepchip { animation: none; }
         .is-playing .x-row.is-current .x-mini i { animation: none; transform: scaleY(0.7); }
       }
@@ -520,13 +539,15 @@
     <div class="page" id="top">
       <div class="x-app is-paused is-empty" id="app">
         <header class="x-top">
-          <span aria-hidden="true"></span>
           <div class="x-heading">
-            <p class="x-kicker">NEON PLAYER</p>
-            <h1 class="x-brand">در حال پخش</h1>
+            <span class="x-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="url(#x-logo-g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="x-logo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27dceb" /><stop offset="1" stop-color="#e34dca" /></linearGradient></defs><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+            </span>
+            <h1 class="x-brand">Neon Player</h1>
           </div>
-          <button class="x-btn x-icon" id="addBtn" type="button" aria-label="افزودن آهنگ">
+          <button class="x-btn x-addpill" id="addBtn" type="button">
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <span>افزودن آهنگ</span>
           </button>
           <input class="x-file" id="file" type="file" accept="audio/*,audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav,audio/flac,audio/ogg,video/mp4,.mp3,.m4a,.mp4,.aac,.wav,.flac,.ogg,.opus,.aif,.aiff,.caf" multiple aria-label="افزودن آهنگ" />
         </header>
@@ -547,15 +568,18 @@
           <div class="x-meta">
             <div class="x-meta__text">
               <p class="x-title" id="title" dir="auto">هنوز آهنگی نیست</p>
-              <p class="x-sub" id="sub">—</p>
+              <div class="x-subrow">
+                <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+                <p class="x-sub" id="sub" dir="auto">—</p>
+                <button class="x-btn x-like" id="like" type="button" aria-label="پسندیدن" aria-pressed="false">
+                  <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg>
+                </button>
+              </div>
             </div>
-            <button class="x-btn x-like" id="like" type="button" aria-label="پسندیدن" aria-pressed="false">
-              <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg>
-            </button>
           </div>
-          <div class="x-seek" dir="ltr">
+          <div class="x-seek is-nodur" id="seekWrap" dir="ltr">
             <input class="x-range" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="موقعیت پخش" />
-            <div class="x-times"><span id="cur">0:00</span><span id="dur">-0:00</span></div>
+            <div class="x-times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
           </div>
           <div class="x-controls" dir="ltr">
             <button class="x-btn x-ctl x-ctl--sm" id="shuffle" type="button" aria-label="پخش تصادفی" aria-pressed="false">
@@ -584,20 +608,20 @@
                 <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
               </filter>
               <linearGradient id="x-ring" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#22d3ee" />
-                <stop offset="1" stop-color="#8b5cf6" />
+                <stop offset="0" stop-color="#27dceb" />
+                <stop offset="1" stop-color="#8a65f5" />
               </linearGradient>
             </defs>
             <g filter="url(#x-glow)" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="92" cy="108" r="64" stroke="url(#x-ring)" stroke-width="3" />
-              <circle cx="92" cy="108" r="48" stroke="#22d3ee" stroke-width="1.5" opacity=".45" />
-              <circle cx="92" cy="108" r="36" stroke="#22d3ee" stroke-width="1.5" opacity=".3" />
-              <path d="M62 78a42 42 0 0 1 30-12" stroke="#22d3ee" stroke-width="2" opacity=".8" />
-              <circle cx="92" cy="108" r="16" stroke="#ec4899" stroke-width="3" />
-              <circle cx="92" cy="108" r="3" fill="#ec4899" />
-              <path d="M148 64V26l28-6v36" stroke="#ec4899" stroke-width="3" />
-              <circle cx="140" cy="64" r="8" stroke="#ec4899" stroke-width="3" />
-              <circle cx="168" cy="56" r="8" stroke="#ec4899" stroke-width="3" />
+              <circle cx="92" cy="108" r="48" stroke="#27dceb" stroke-width="1.5" opacity=".45" />
+              <circle cx="92" cy="108" r="36" stroke="#27dceb" stroke-width="1.5" opacity=".3" />
+              <path d="M62 78a42 42 0 0 1 30-12" stroke="#27dceb" stroke-width="2" opacity=".8" />
+              <circle cx="92" cy="108" r="16" stroke="#e34dca" stroke-width="3" />
+              <circle cx="92" cy="108" r="3" fill="#e34dca" />
+              <path d="M148 64V26l28-6v36" stroke="#e34dca" stroke-width="3" />
+              <circle cx="140" cy="64" r="8" stroke="#e34dca" stroke-width="3" />
+              <circle cx="168" cy="56" r="8" stroke="#e34dca" stroke-width="3" />
             </g>
           </svg>
           <p class="x-empty__lead">کتابخونه‌ات خالیه</p>
@@ -611,44 +635,41 @@
           </p>
         </section>
 
-        <div class="x-glass x-seg x-tabs" id="tabs" role="group" aria-label="بخش‌ها">
-          <span class="x-seg-pill" aria-hidden="true"></span>
-          <button class="x-btn x-tab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="p-list" id="t-list">
+        <div class="x-tabs" id="tabs" role="tablist" aria-label="بخش‌ها">
+          <button class="x-btn x-tab" type="button" role="tab" aria-selected="false" aria-controls="p-list" id="t-list">
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg>لیست پخش
           </button>
-          <button class="x-btn x-tab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="p-eq" id="t-eq">
+          <button class="x-btn x-tab" type="button" role="tab" aria-selected="false" aria-controls="p-eq" id="t-eq">
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" /></svg>اکولایزر
           </button>
-          <button class="x-btn x-tab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="p-more" id="t-more">
+          <button class="x-btn x-tab" type="button" role="tab" aria-selected="false" aria-controls="p-more" id="t-more">
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" /></svg>تایمر و سرعت
           </button>
         </div>
-      </div>
-    </div>
 
-    <div class="x-layer" id="layer" hidden>
-      <div class="x-backdrop" id="backdrop"></div>
-
-      <section class="x-sheet" id="p-list" role="dialog" aria-modal="true" aria-labelledby="h-list" tabindex="-1" hidden>
-        <div class="x-grip">
-          <span class="x-handle" aria-hidden="true"></span>
+        <div class="x-panelcard" id="layer">
+      <section class="x-sheet" id="p-list" role="tabpanel" aria-labelledby="t-list" hidden>
+        <div class="x-sheet__body">
           <div class="x-sheet__head">
             <div class="x-sheet__title"><h2 id="h-list">لیست پخش</h2><span class="x-count" id="count">۰ آهنگ</span></div>
             <button class="x-btn x-textbtn" id="clearAll" type="button" hidden>پاک کردن همه</button>
-            <button class="x-btn x-close" type="button" data-close aria-label="بستن">
-              <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-            </button>
           </div>
-        </div>
-        <div class="x-sheet__body">
           <div class="x-ask" id="clearAsk" role="group" aria-label="تأیید پاک کردن" hidden>
             <p>همه‌ی آهنگ‌ها از لیست و حافظه پاک شوند؟</p>
             <button class="x-btn x-yes" id="clearYes" type="button">بله، پاک کن</button>
             <button class="x-btn" id="clearNo" type="button">انصراف</button>
           </div>
-          <div class="x-searchbox">
-            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
-            <input class="x-search" id="search" type="search" placeholder="جستجو در آهنگ‌ها…" dir="auto" aria-label="جستجو" />
+          <div class="x-searchrow">
+            <div class="x-searchbox">
+              <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+              <input class="x-search" id="search" type="search" placeholder="جستجو در آهنگ‌ها…" dir="auto" aria-label="جستجو" />
+              <button class="x-btn x-sclear" id="searchClear" type="button" aria-label="پاک کردن جستجو" hidden>
+                <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+              </button>
+            </div>
+            <button class="x-btn x-sortbtn" id="sortBtn" type="button" aria-label="مرتب‌سازی الفبایی" aria-pressed="false">
+              <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h4M17 5v14M14 16l3 3 3-3" /></svg>
+            </button>
           </div>
           <ul class="x-list" id="list"></ul>
           <p class="x-none" id="none" hidden>
@@ -658,16 +679,7 @@
         </div>
       </section>
 
-      <section class="x-sheet" id="p-eq" role="dialog" aria-modal="true" aria-labelledby="h-eq" tabindex="-1" hidden>
-        <div class="x-grip">
-          <span class="x-handle" aria-hidden="true"></span>
-          <div class="x-sheet__head">
-            <div class="x-sheet__title"><h2 id="h-eq">اکولایزر</h2></div>
-            <button class="x-btn x-close" type="button" data-close aria-label="بستن">
-              <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-            </button>
-          </div>
-        </div>
+      <section class="x-sheet" id="p-eq" role="tabpanel" aria-labelledby="t-eq" hidden>
         <div class="x-sheet__body">
           <div class="x-presets" id="presets" role="group" aria-label="پیش‌تنظیم‌ها"></div>
           <div class="x-eq" id="bands" dir="ltr">
@@ -676,13 +688,13 @@
               <svg class="x-eq__curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="x-eqg" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="#22d3ee" />
-                    <stop offset=".5" stop-color="#8b5cf6" />
-                    <stop offset="1" stop-color="#ec4899" />
+                    <stop offset="0" stop-color="#27dceb" />
+                    <stop offset=".5" stop-color="#8a65f5" />
+                    <stop offset="1" stop-color="#e34dca" />
                   </linearGradient>
                   <linearGradient id="x-eqa" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#8b5cf6" stop-opacity=".28" />
-                    <stop offset="1" stop-color="#8b5cf6" stop-opacity="0" />
+                    <stop offset="0" stop-color="#8a65f5" stop-opacity=".28" />
+                    <stop offset="1" stop-color="#8a65f5" stop-opacity="0" />
                   </linearGradient>
                 </defs>
                 <path id="eqArea" fill="url(#x-eqa)" d="" />
@@ -693,16 +705,7 @@
         </div>
       </section>
 
-      <section class="x-sheet" id="p-more" role="dialog" aria-modal="true" aria-labelledby="h-more" tabindex="-1" hidden>
-        <div class="x-grip">
-          <span class="x-handle" aria-hidden="true"></span>
-          <div class="x-sheet__head">
-            <div class="x-sheet__title"><h2 id="h-more">تایمر و سرعت</h2></div>
-            <button class="x-btn x-close" type="button" data-close aria-label="بستن">
-              <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-            </button>
-          </div>
-        </div>
+      <section class="x-sheet" id="p-more" role="tabpanel" aria-labelledby="t-more" hidden>
         <div class="x-sheet__body">
           <div class="x-sec">
             <p class="x-sec__h">تایمر خواب</p>
@@ -727,6 +730,19 @@
           </div>
         </div>
       </section>
+        </div>
+      </div>
+    </div>
+    <div class="x-menu" id="rowMenu" role="menu" hidden>
+      <button class="x-menu__item" type="button" role="menuitem" data-act="play">
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8l10-6.4z" /></svg>پخش
+      </button>
+      <button class="x-menu__item" type="button" role="menuitem" data-act="like">
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg><span>علاقه‌مندی</span>
+      </button>
+      <button class="x-menu__item x-menu__item--del" type="button" role="menuitem" data-act="del">
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>حذف
+      </button>
     </div>
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
     <audio id="audio" preload="metadata" playsinline></audio>
@@ -874,30 +890,25 @@
           if (!w) return;
           g.clearRect(0, 0, w, h);
           var r = window.devicePixelRatio || 1;
-          var n = 40, gap = w / n, bw = 3 * r, mid = h / 2, maxH = Math.min(h, 36 * r);
+          var n = 48, gp = 3 * r, bw = Math.max(1 * r, (w - gp * (n - 1)) / n), base = 4 * r;
           var playing = analyser && !audio.paused;
           if (playing) analyser.getByteFrequencyData(freqData);
           var grad = g.createLinearGradient(0, 0, w, 0);
-          grad.addColorStop(0, "#22d3ee");
-          grad.addColorStop(0.5, "#8b5cf6");
-          grad.addColorStop(1, "#ec4899");
-          g.strokeStyle = grad;
-          g.lineWidth = bw;
-          g.lineCap = "round";
-          g.globalAlpha = playing ? 1 : 0.45;
+          grad.addColorStop(0, "#27dceb");
+          grad.addColorStop(0.5, "#8a65f5");
+          grad.addColorStop(1, "#e34dca");
+          g.fillStyle = grad;
+          g.globalAlpha = playing ? 1 : 0.55;
           g.beginPath();
           for (var i = 0; i < n; i++) {
             var v = 0;
-            if (playing) {
-              var k = i < n / 2 ? n / 2 - 1 - i : i - n / 2;
-              v = freqData[Math.min(freqData.length - 1, Math.floor(k * freqData.length * 0.7 / (n / 2)))] / 255;
-            }
-            var bh = Math.max(0, v * (maxH - bw));
-            var x = i * gap + gap / 2;
-            g.moveTo(x, mid - bh / 2);
-            g.lineTo(x, mid + bh / 2 + 0.01);
+            if (playing) v = freqData[Math.min(freqData.length - 1, Math.floor(i * freqData.length * 0.7 / n))] / 255;
+            var bh = Math.max(base, v * h);
+            var x = i * (bw + gp), y = h - bh, rad = Math.min(bw / 2, bh / 2);
+            if (g.roundRect) g.roundRect(x, y, bw, bh, rad);
+            else g.rect(x, y, bw, bh);
           }
-          g.stroke();
+          g.fill();
           g.globalAlpha = 1;
         }
         requestAnimationFrame(draw);
@@ -1072,7 +1083,9 @@
           if (!dragging) seek.value = Math.round(p * 1000);
           seek.style.setProperty("--p", (seek.value / 10) + "%");
           $("cur").textContent = fmt(cur);
-          $("dur").textContent = "-" + fmt((dur || 0) - (cur || 0));
+          var ok = isFinite(dur) && dur > 0;
+          $("dur").textContent = fmt(ok ? dur : 0);
+          $("seekWrap").classList.toggle("is-nodur", !ok);
         }
         audio.addEventListener("timeupdate", function () {
           setSeekUI(audio.currentTime, audio.duration);
@@ -1084,7 +1097,7 @@
           var d = audio.duration || 0;
           seek.style.setProperty("--p", (seek.value / 10) + "%");
           $("cur").textContent = fmt((seek.value / 1000) * d);
-          $("dur").textContent = "-" + fmt(d - (seek.value / 1000) * d);
+
         });
         seek.addEventListener("change", function () {
           var d = audio.duration;
@@ -1113,12 +1126,17 @@
         syncModes();
 
         /* ---------- playlist ---------- */
-        var list = $("list"), search = $("search");
+        var list = $("list"), search = $("search"), sortAZ = false;
         function renderList() {
+          closeMenu();
           var q = search.value.trim().toLowerCase();
+          $("searchClear").hidden = !search.value;
           list.innerHTML = "";
           var shown = 0;
-          tracks.forEach(function (t, i) {
+          var view = tracks.slice();
+          if (sortAZ) view.sort(function (a, b) { return a.title.localeCompare(b.title, "fa"); });
+          view.forEach(function (t) {
+            var i = tracks.indexOf(t);
             if (q && t.title.toLowerCase().indexOf(q) < 0) return;
             shown++;
             var li = document.createElement("li");
@@ -1134,7 +1152,6 @@
             mini.className = "x-mini";
             mini.setAttribute("aria-hidden", "true");
             mini.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
-            th.appendChild(mini);
             var tx = document.createElement("span");
             tx.className = "x-row__text";
             var line = document.createElement("span");
@@ -1154,25 +1171,26 @@
               hs.appendChild(hp);
               line.appendChild(hs);
             }
+            var st = document.createElement("span");
+            st.className = "x-row__subt";
+            st.textContent = "آهنگ " + fa(i + 1) + (t.liked ? " · علاقه‌مندی" : "");
+            tx.append(line, st);
             var du = document.createElement("span");
             du.className = "x-row__dur";
             du.dir = "ltr";
             du.textContent = isFinite(t.dur) ? fmt(t.dur) : "–:––";
-            tx.append(line, du);
-            main.append(th, tx);
+            main.append(th, tx, du, mini);
             probeDur(t);
-            main.addEventListener("click", function () {
-              ensureCtx();
-              var j = tracks.indexOf(t);
-              if (j === idx) toggle(); else load(j, true);
-            });
-            var del = document.createElement("button");
-            del.type = "button";
-            del.className = "x-btn x-row__del";
-            del.setAttribute("aria-label", "حذف " + t.title);
-            del.innerHTML = '<svg class="x-s" viewBox="0 0 24 24" aria-hidden="true">' + ICONS.trash + "</svg>";
-            del.addEventListener("click", function () { removeTrack(t); });
-            li.append(main, del);
+            main.addEventListener("click", function () { playRow(t); });
+            var more = document.createElement("button");
+            more.type = "button";
+            more.className = "x-btn x-row__more";
+            more.setAttribute("aria-label", "گزینه‌های " + t.title);
+            more.setAttribute("aria-haspopup", "menu");
+            more.setAttribute("aria-expanded", "false");
+            more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+            more.addEventListener("click", function (e) { e.stopPropagation(); openMenu(t, more); });
+            li.append(main, more);
             list.appendChild(li);
           });
           $("none").hidden = !(q && tracks.length && !shown);
@@ -1262,6 +1280,70 @@
           if ("mediaSession" in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; }
         }
         search.addEventListener("input", renderList);
+        $("searchClear").addEventListener("click", function () { search.value = ""; renderList(); search.focus(); });
+        $("sortBtn").addEventListener("click", function () {
+          sortAZ = !sortAZ;
+          $("sortBtn").classList.toggle("is-on", sortAZ);
+          $("sortBtn").setAttribute("aria-pressed", String(sortAZ));
+          $("sortBtn").setAttribute("aria-label", sortAZ ? "ترتیب اصلی" : "مرتب‌سازی الفبایی");
+          renderList();
+          markCurrent();
+        });
+        function playRow(t) {
+          ensureCtx();
+          var j = tracks.indexOf(t);
+          if (j < 0) return;
+          if (j === idx) toggle(); else load(j, true);
+        }
+        function toggleLikeTrack(t) {
+          t.liked = !t.liked;
+          if (t.rec) { t.rec.liked = t.liked; try { db.put(t.rec); } catch (e) {} }
+          if (t === tracks[idx]) syncLike();
+          renderList();
+          markCurrent();
+        }
+        /* row ⋮ menu */
+        var menu = $("rowMenu"), menuTrack = null, menuBtn = null;
+        function openMenu(t, btn) {
+          if (menuTrack === t) { closeMenu(); return; }
+          closeMenu();
+          menuTrack = t;
+          menuBtn = btn;
+          btn.setAttribute("aria-expanded", "true");
+          menu.querySelector('[data-act="like"] span').textContent = t.liked ? "حذف از علاقه‌مندی" : "علاقه‌مندی";
+          menu.hidden = false;
+          var r = btn.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
+          var left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.left));
+          var top = r.bottom + 4;
+          if (top + mh > window.innerHeight - 8) top = Math.max(8, r.top - mh - 4);
+          menu.style.left = left + "px";
+          menu.style.top = top + "px";
+          menu.querySelector(".x-menu__item").focus({ preventScroll: true });
+        }
+        function closeMenu() {
+          if (!menu || menu.hidden) return;
+          menu.hidden = true;
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+          menuTrack = null;
+          menuBtn = null;
+        }
+        Array.prototype.forEach.call(menu.querySelectorAll("[data-act]"), function (b) {
+          b.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var t = menuTrack, act = b.dataset.act;
+            closeMenu();
+            if (!t) return;
+            if (act === "play") playRow(t);
+            else if (act === "like") toggleLikeTrack(t);
+            else if (act === "del") removeTrack(t);
+          });
+        });
+        document.addEventListener("pointerdown", function (e) {
+          if (!menu.hidden && !menu.contains(e.target) && !(menuBtn && menuBtn.contains(e.target))) closeMenu();
+        });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { var b = menuBtn; closeMenu(); if (b) b.focus(); } });
+        window.addEventListener("scroll", closeMenu, { passive: true });
+        window.addEventListener("resize", closeMenu);
 
         /* clear all, with an in-page confirm */
         $("clearAll").addEventListener("click", function () {
@@ -1290,98 +1372,31 @@
         renderList();
         updateEmpty();
 
-        /* ---------- bottom sheets ---------- */
-        var tabs = document.querySelectorAll(".x-tab"), layer = $("layer"), openSheet = null, openTab = null, closeT = null;
-        var SHEET_MS = reduce ? 0 : 380;
-        function setTabs(tab) {
-          $("tabs").classList.toggle("is-open", !!tab);
-          Array.prototype.forEach.call(tabs, function (t, ti) {
+        /* ---------- inline panels ---------- */
+        var tabs = document.querySelectorAll(".x-tab");
+        function showPanel(tab) {
+          closeMenu();
+          Array.prototype.forEach.call(tabs, function (t) {
             var on = t === tab;
             t.classList.toggle("is-active", on);
-            t.setAttribute("aria-expanded", String(on));
-            if (on) $("tabs").style.setProperty("--i", ti);
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+            $(t.getAttribute("aria-controls")).hidden = !on;
           });
+          if (tab.id === "t-eq" && typeof drawCurve === "function") drawCurve();
         }
-        function showSheet(tab) {
-          var sh = $(tab.getAttribute("aria-controls"));
-          clearTimeout(closeT);
-          if (openSheet && openSheet !== sh) openSheet.hidden = true;
-          openSheet = sh;
-          openTab = tab;
-          setTabs(tab);
-          layer.hidden = false;
-          sh.hidden = false;
-          sh.style.transform = "";
-          document.documentElement.style.overflow = "hidden";
-          void sh.offsetHeight;
-          requestAnimationFrame(function () {
-            layer.classList.add("is-open");
-            if (sh.id === "p-eq") drawCurve();
-          });
-          var cl = sh.querySelector("[data-close]");
-          if (cl) cl.focus({ preventScroll: true });
-        }
-        function hideSheet() {
-          if (!openSheet) return;
-          var sh = openSheet, tab = openTab;
-          openSheet = null;
-          openTab = null;
-          layer.classList.remove("is-open");
-          setTabs(null);
-          document.documentElement.style.overflow = "";
-          closeT = setTimeout(function () {
-            sh.hidden = true;
-            sh.style.transform = "";
-            sh.classList.remove("is-drag");
-            if (!openSheet) layer.hidden = true;
-          }, SHEET_MS);
-          if (tab) tab.focus({ preventScroll: true });
-        }
-        Array.prototype.forEach.call(tabs, function (tab) {
-          tab.addEventListener("click", function () {
-            if (openTab === tab) hideSheet(); else showSheet(tab);
+        Array.prototype.forEach.call(tabs, function (tab, ti) {
+          tab.addEventListener("click", function () { showPanel(tab); });
+          tab.addEventListener("keydown", function (e) {
+            var d = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0;
+            if (!d) return;
+            e.preventDefault();
+            var nt = tabs[(ti + d + tabs.length) % tabs.length];
+            showPanel(nt);
+            nt.focus();
           });
         });
-        $("backdrop").addEventListener("click", hideSheet);
-        Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
-          b.addEventListener("click", hideSheet);
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && openSheet) { e.preventDefault(); hideSheet(); }
-        });
-        /* swipe the handle or header down to close */
-        Array.prototype.forEach.call(document.querySelectorAll(".x-grip"), function (grip) {
-          var sh = grip.parentNode, y0 = null, dy = 0;
-          grip.addEventListener("touchstart", function (e) {
-            if (e.touches.length !== 1) return;
-            y0 = e.touches[0].clientY;
-            dy = 0;
-          }, { passive: true });
-          grip.addEventListener("touchmove", function (e) {
-            if (y0 == null) return;
-            dy = Math.max(0, e.touches[0].clientY - y0);
-            if (dy > 4) {
-              sh.classList.add("is-drag");
-              sh.style.transform = "translateY(" + dy + "px)";
-            }
-            if (e.cancelable) e.preventDefault();
-          }, { passive: false });
-          function end() {
-            if (y0 == null) return;
-            y0 = null;
-            sh.classList.remove("is-drag");
-            if (dy > 90) {
-              void sh.offsetHeight;
-              sh.style.transform = "";
-              hideSheet();
-            } else {
-              sh.style.transform = "";
-            }
-            dy = 0;
-          }
-          grip.addEventListener("touchend", end);
-          grip.addEventListener("touchcancel", end);
-        });
+        showPanel($("t-list"));
 
         /* ---------- EQ ---------- */
         var PRESETS = [
