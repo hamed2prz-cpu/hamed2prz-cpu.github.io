@@ -804,6 +804,40 @@
       .x-btn.x-night__x { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 14px); inset-inline-end: 16px; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: rgb(255 255 255 / 0.08); border: 0; box-shadow: none; color: #fff; display: grid; place-items: center; transition: filter 1.2s ease; }
       .x-night__x svg { width: 20px; height: 20px; fill: none; }
       @media (prefers-reduced-motion: reduce) { .x-night { transition: none; } }
+
+      /* overflow fixes (iPhone 375–430px) */
+      html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+      .x-app, #lib, #stats, .x-lyr, .x-night { overflow-x: clip; }
+      .x-app { grid-template-columns: minmax(0, 1fr); }
+      .x-app > * { min-width: 0; max-width: 100%; }
+      .x-now { grid-template-columns: minmax(0, 1fr); overflow-x: clip; }
+      .x-now > *, .x-meta, .x-meta__text { min-width: 0; max-width: 100%; }
+      .x-heading, .x-brand { min-width: 0; }
+      .x-brand { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-art-wrap { contain: layout; }
+      .x-ring { position: absolute; inset: -24px; pointer-events: none; }
+      .x-subrow { flex-wrap: nowrap; max-width: 100%; }
+      .x-subrow > .x-sub { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-subrow > button, .x-subrow > svg { flex: none; }
+      #libSongs, #libGroups, #libCars, .x-cars, .x-car, .x-lib__list, .x-lib .x-row { min-width: 0; }
+      .x-cars { grid-template-columns: minmax(0, 1fr); }
+      .x-car h3 { padding-inline: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-car__row { max-width: 100%; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-inline: 4px; scroll-padding-inline: 4px; }
+      .x-car .x-pcard { flex: none; width: 132px; }
+      .x-lib__top { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; }
+      .x-lib__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-lib__round svg[fill="currentColor"] { fill: currentColor; }
+      #libMore { color: #f7f6fc; }
+      #libMore svg { width: 22px; height: 22px; fill: currentColor; }
+      .x-detail { grid-template-columns: minmax(0, 1fr); }
+      .x-detail h3 { max-width: 100%; overflow-wrap: anywhere; }
+      .x-detail__bar { gap: 8px; min-width: 0; margin: 0 0 4px; }
+      .x-btn.x-detail__back { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 0 14px 0 10px; color: #f7f6fc; }
+      .x-detail__back svg { width: 18px; height: 18px; }
+      .x-detail__name { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 15px; font-weight: 600; color: #f7f6fc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-btn.x-nightbtn { touch-action: manipulation; position: relative; z-index: 1; }
+      .x-btn.x-nightbtn svg { pointer-events: none; }
+      .x-night { z-index: 80; }
     </style>
   </head>
   <body>
@@ -1084,7 +1118,7 @@
           </button>
           <h2 class="x-lib__title">کتابخانه من</h2>
           <span class="x-lib__acts">
-            <button class="x-btn x-lib__round" id="libMore" type="button" aria-label="گزینه‌های کتابخانه" aria-haspopup="menu">
+            <button class="x-btn x-lib__round" id="libMore" type="button" aria-label="گزینه‌ها" title="گزینه‌ها" aria-haspopup="menu">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
             </button>
             <button class="x-btn x-lib__round" id="libAdd" type="button" aria-label="افزودن آهنگ">
@@ -2704,12 +2738,14 @@
             trs = grp.tracks; name = grp.name; sub = grp.sub ? grp.sub + " · " : "";
           }
           var bar = el("div", "x-detail__bar");
-          var back = el("button", "x-btn x-lib__round");
+          var back = el("button", "x-btn x-fchip x-detail__back");
           back.type = "button";
           back.setAttribute("aria-label", "بازگشت به فهرست");
           back.innerHTML = '<svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>';
+          back.appendChild(el("span", null, "بازگشت"));
           back.addEventListener("click", function () { libDetail = null; renderList(); markCurrent(); });
-          bar.appendChild(back);
+          var bName = el("p", "x-detail__name", name); bName.dir = "auto";
+          bar.append(back, bName);
           if (p) {
             var opt = el("button", "x-btn x-lib__round");
             opt.type = "button";
@@ -3807,8 +3843,8 @@
             }
           }
           function syncPlay() {
-            var p = audio.paused;
-            $("nightIco").firstChild.setAttribute("d", p ? PLAY : PAUSE);
+            var p = audio.paused, ip = $("nightIco").querySelector("path");
+            if (ip) ip.setAttribute("d", p ? PLAY : PAUSE);
             $("nightPlay").setAttribute("aria-label", p ? "پخش" : "توقف");
           }
           function tick() {
@@ -3830,26 +3866,36 @@
             dimT = setTimeout(function () { nt.classList.add("is-dim"); }, 8000);
             return was;
           }
+          var hideT = null;
           function open() {
+            clearTimeout(hideT);
+            delete nt.dataset.swallow; sid = null;
             nt.hidden = false;
+            nt.removeAttribute("hidden");
+            nt.style.transition = "";
             nt.style.transform = "";
-            render(); syncPlay();
+            try { render(); syncPlay(); } catch (er) { console.warn("night render", er); }
             void nt.offsetWidth;
             nt.classList.remove("is-off");
-            cancelAnimationFrame(raf); tick();
+            nt.classList.add("is-open");
+            cancelAnimationFrame(raf);
+            try { tick(); } catch (er) { console.warn("night tick", er); }
             wake();
-            $("nightClose").focus({ preventScroll: true });
+            try { $("nightClose").focus({ preventScroll: true }); } catch (er) {}
           }
           function close() {
             if (nt.hidden) return;
             cancelAnimationFrame(raf); clearTimeout(dimT);
-            nt.classList.remove("is-dim");
+            nt.classList.remove("is-dim", "is-open");
+            nt.style.transition = "";
             nt.style.transform = "";
             nt.classList.add("is-off");
-            setTimeout(function () { if (nt.classList.contains("is-off")) nt.hidden = true; }, reduce ? 0 : 320);
-            $("nightBtn").focus({ preventScroll: true });
+            clearTimeout(hideT);
+            hideT = setTimeout(function () { if (nt.classList.contains("is-off")) nt.hidden = true; }, reduce ? 0 : 320);
+            try { $("nightBtn").focus({ preventScroll: true }); } catch (er) {}
           }
-          $("nightBtn").addEventListener("click", open);
+          window.xNightOpen = open;
+          $("nightBtn").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); open(); });
           $("nightClose").addEventListener("click", close);
           $("nightPlay").addEventListener("click", function () { toggle(); });
           audio.addEventListener("play", syncPlay);
@@ -4326,6 +4372,31 @@
             b.appendChild(sheetItem("آمار من", openStats));
           });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* fallback: if the main handler didn't bind, still open night mode */
+        document.addEventListener("click", function (e) {
+          var b = e.target && e.target.closest ? e.target.closest("#nightBtn") : null;
+          if (b && typeof window.xNightOpen === "function") window.xNightOpen();
+        });
+        /* dev guard: report anything wider than the viewport */
+        function xOverflowGuard() {
+          var vw = window.innerWidth, sw = document.documentElement.scrollWidth;
+          if (sw <= vw + 1) return;
+          var worst = null, over = 0;
+          Array.prototype.forEach.call(document.querySelectorAll("body *"), function (n) {
+            var r = n.getBoundingClientRect();
+            if (!r.width) return;
+            var o = Math.max(r.right - vw, -r.left);
+            if (o > over) { over = o; worst = n; }
+          });
+          console.warn("[overflow] scrollWidth " + sw + " > " + vw + "; widest offender:", worst, Math.round(over) + "px");
+        }
+        function run() { setTimeout(xOverflowGuard, 600); }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+        window.addEventListener("resize", function () { setTimeout(xOverflowGuard, 300); });
       })();
     </script>
   <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})}</script>
