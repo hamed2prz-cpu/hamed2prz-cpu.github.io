@@ -542,6 +542,51 @@
         .x-sleepchip { animation: none; }
         .is-playing .x-row.is-current .x-mini i { animation: none; transform: scaleY(0.7); }
       }
+      /* library screen */
+      .x-topacts { display: flex; align-items: center; gap: 8px; flex: none; }
+      .x-btn.x-libbtn, .x-btn.x-lib__round { flex: none; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border-radius: 50%; background: #121321; border: 1px solid rgb(255 255 255 / 0.08); box-shadow: none; color: #f7f6fc; display: inline-grid; place-items: center; }
+      .x-libbtn svg, .x-lib__round svg { width: 20px; height: 20px; fill: none; }
+      .x-lib { position: fixed; inset: 0; z-index: 30; background: #090a12; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); transform: translateX(-100%); transition: transform 320ms cubic-bezier(.2, .8, .2, 1); }
+      .x-lib[hidden] { display: none; }
+      .x-lib.is-open { transform: none; }
+      .x-lib > * { max-width: 460px; margin-inline: auto; }
+      .x-lib__top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: calc(env(safe-area-inset-top) + 12px) 0 12px; margin-inline: auto; background: rgb(9 10 18 / 0.85); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+      .x-lib__title { flex: 1; margin: 0; text-align: center; font-size: 18px; font-weight: 700; color: #f7f6fc; }
+      .x-lib__search { margin-top: 4px; margin-bottom: 12px; }
+      .x-lib__search .x-search { height: 48px; border-radius: 999px; background: #121321; border: 1px solid rgb(255 255 255 / 0.08); }
+      .x-lib .x-row { height: 72px; }
+      .x-lib .x-thumb { width: 56px; height: 56px; }
+      .x-lib__empty { display: grid; justify-items: center; gap: 16px; padding: 64px 0; text-align: center; color: #a3a3b8; font-size: 15px; }
+      .x-lib__empty[hidden] { display: none; }
+      .x-btn.x-lib__cta { height: 44px; padding: 0 20px; gap: 8px; border-radius: 999px; border: 0; background-color: #27dceb; background-image: linear-gradient(90deg, var(--x-cyan), var(--x-mag)); color: #090a12; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; }
+      .x-lib__cta svg { width: 18px; height: 18px; fill: none; }
+      .x-lib-lock body { overflow: hidden; }
+      @media (max-width: 400px) { .x-btn.x-addpill { width: 44px; padding: 0; justify-content: center; } .x-addpill span { display: none; } }
+      .x-lib__chips { display: flex; gap: 4px; margin: -8px 0 12px; overflow-x: auto; scrollbar-width: none; }
+      .x-btn.x-fchip { flex: none; height: 44px; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px; background: #121321 padding-box; border: 4px solid transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); color: #a3a3b8; font-size: 14px; font-weight: 600; white-space: nowrap; }
+      .x-btn.x-fchip.is-on { background-color: #27dceb; background-image: linear-gradient(90deg, #27dceb, #e34dca); background-clip: padding-box; box-shadow: none; color: #090a12; }
+      .x-lib__sec { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+      .x-lib__sec h3 { margin: 0; font-size: 17px; font-weight: 700; color: #f7f6fc; }
+      .x-lib__sec p { margin: 2px 0 0; font-size: 13px; color: #a3a3b8; }
+      .x-btn.x-lib__round.is-on { color: #27dceb; border-color: rgb(39 220 235 / 0.6); }
+      .x-lib__list { padding-bottom: 100px; }
+      .x-lib .x-row.is-current { background: #1a1b2b; border-radius: 16px; border: 1px solid rgba(39, 220, 235, 0.6); }
+      .x-lib .x-row.is-current::before, .x-lib .x-row.is-current + .x-row::before { display: none; }
+      .x-lib .x-mini { gap: 3px; }
+      .x-lib .x-mini i { background: linear-gradient(0deg, #e34dca, #27dceb); box-shadow: 0 0 6px rgb(227 77 202 / 0.45); }
+      .x-mini i:nth-child(4) { animation-delay: -150ms !important; animation-duration: 800ms !important; }
+      .x-mp { position: fixed; z-index: 3; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px); max-width: 460px; margin-inline: auto; height: 64px; border-radius: 20px; background: rgba(18, 19, 33, 0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; gap: 8px; padding: 0 10px; overflow: hidden; box-sizing: border-box; }
+      .x-mp[hidden] { display: none; }
+      .x-mp__bar { position: absolute; top: 0; inset-inline-start: 0; height: 2px; width: 0; background: linear-gradient(90deg, #27dceb, #e34dca); pointer-events: none; }
+      .x-mp__body { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: start; cursor: pointer; }
+      .x-mp__cover { flex: none; width: 44px; height: 44px; border-radius: 10px; background-size: cover; background-position: center; }
+      .x-mp__text { min-width: 0; display: grid; gap: 2px; }
+      .x-mp__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; color: #f7f6fc; }
+      .x-mp__artist { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #a3a3b8; }
+      .x-btn.x-mp__play { flex: none; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border-radius: 50%; border: 0; background: linear-gradient(135deg, #27dceb, #e34dca); color: #090a12; box-shadow: none; display: grid; place-items: center; }
+      .x-btn.x-mp__next { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; border: 0; background: transparent; box-shadow: none; color: #f7f6fc; display: grid; place-items: center; }
+      .x-mp__play svg, .x-mp__next svg { width: 20px; height: 20px; fill: currentColor; }
+      @media (prefers-reduced-motion: reduce) { .x-lib { transition: none; } }
     </style>
   </head>
   <body>
@@ -554,10 +599,15 @@
             </span>
             <h1 class="x-brand">Neon Player</h1>
           </div>
-          <button class="x-btn x-addpill" id="addBtn" type="button">
+          <div class="x-topacts">
+          <button class="x-btn x-libbtn" id="libBtn" type="button" aria-label="کتابخانه من" aria-controls="lib">
+            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M8 4v16M12.5 4.5l5.5 15M4 20h16" /></svg>
+          </button>
+          <button class="x-btn x-addpill" id="addBtn" type="button" aria-label="افزودن آهنگ">
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             <span>افزودن آهنگ</span>
           </button>
+          </div>
           <input class="x-file" id="file" type="file" accept="audio/*,audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav,audio/flac,audio/ogg,video/mp4,.mp3,.m4a,.mp4,.aac,.wav,.flac,.ogg,.opus,.aif,.aiff,.caf" multiple aria-label="افزودن آهنگ" />
         </header>
         <div style="display: grid">
@@ -741,10 +791,65 @@
       </section>
         </div>
       </div>
+      <section id="lib" class="x-lib" aria-label="کتابخانه من" hidden>
+        <header class="x-lib__top">
+          <button class="x-btn x-lib__round" id="libBack" type="button" aria-label="بازگشت">
+            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+          <h2 class="x-lib__title">کتابخانه من</h2>
+          <button class="x-btn x-lib__round" id="libAdd" type="button" aria-label="افزودن آهنگ">
+            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </header>
+        <div class="x-searchbox x-lib__search">
+          <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input class="x-search" id="libSearch" type="search" placeholder="دنبال چی می‌گردی…" dir="auto" aria-label="جستجو در کتابخانه" />
+          <button class="x-btn x-sclear" id="libClear" type="button" aria-label="پاک کردن جستجو" hidden>
+            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+          </button>
+        </div>
+        <div class="x-lib__chips" role="group" aria-label="فیلتر">
+          <button class="x-btn x-fchip is-on" id="fAll" type="button" aria-pressed="true">همه (۰)</button>
+          <button class="x-btn x-fchip" id="fLiked" type="button" aria-pressed="false">علاقه‌مندی‌ها (۰)</button>
+        </div>
+        <div class="x-lib__sec">
+          <div>
+            <h3>صف پخش</h3>
+            <p id="libMeta">۰ آهنگ · ۰ دقیقه</p>
+          </div>
+          <button class="x-btn x-lib__round" id="libShuffle" type="button" aria-label="پخش تصادفی">
+            <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
+          </button>
+        </div>
+        <ul class="x-list x-lib__list" id="libList"></ul>
+        <p class="x-none" id="libNone" hidden>چیزی پیدا نشد.</p>
+        <div class="x-lib__empty" id="libEmpty" hidden>
+          <p>هنوز آهنگی اضافه نکردی</p>
+          <button class="x-btn x-lib__cta" id="libEmptyAdd" type="button">
+            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>افزودن آهنگ
+          </button>
+        </div>
+        <div class="x-mp" id="mp" hidden>
+          <span class="x-mp__bar" id="mpBar"></span>
+          <button class="x-mp__body" id="mpBody" type="button" aria-label="بازگشت به پخش‌کننده">
+            <span class="x-mp__cover" id="mpCover"></span>
+            <span class="x-mp__text"><span class="x-mp__title" id="mpTitle" dir="auto"></span><span class="x-mp__artist" id="mpArtist" dir="auto"></span></span>
+          </button>
+          <button class="x-btn x-mp__play" id="mpPlay" type="button" aria-label="پخش">
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="mpIcon"><path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.83 1.02l10.2-6.4a1.2 1.2 0 0 0 0-2.04L9.83 4.58A1.2 1.2 0 0 0 8 5.6z"/></svg>
+          </button>
+          <button class="x-btn x-mp__next" id="mpNext" type="button" aria-label="بعدی">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5.5a1 1 0 0 1 2 0v13a1 1 0 0 1-2 0z" /><path d="M5 6.2v11.6a1 1 0 0 0 1.55.83l8.4-5.8a1 1 0 0 0 0-1.66l-8.4-5.8A1 1 0 0 0 5 6.2z" /></svg>
+          </button>
+        </div>
+      </section>
     </div>
     <div class="x-menu" id="rowMenu" role="menu" hidden>
       <button class="x-menu__item" type="button" role="menuitem" data-act="play">
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8l10-6.4z" /></svg>پخش
+      </button>
+      <button class="x-menu__item" type="button" role="menuitem" data-act="nextup">
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 12h8M4 18h8M17 11v8M13 15h8" /></svg>بعدی پخش شود
       </button>
       <button class="x-menu__item" type="button" role="menuitem" data-act="like">
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg><span>علاقه‌مندی</span>
@@ -1391,6 +1496,7 @@
           r.classList.toggle("is-on", state.repeat !== "off");
           if (state.repeat === "one") r.setAttribute("data-one", ""); else r.removeAttribute("data-one");
           r.setAttribute("aria-label", "تکرار: " + { off: "خاموش", all: "همه", one: "یک آهنگ" }[state.repeat]);
+          libMeta();
         }
         $("shuffle").addEventListener("click", function () { state.shuffle = !state.shuffle; store.set("shuffle", state.shuffle); syncModes(); });
         $("repeat").addEventListener("click", function () {
@@ -1410,9 +1516,12 @@
           var shown = 0;
           var view = tracks.slice();
           if (sortAZ) view.sort(function (a, b) { return a.title.localeCompare(b.title, "fa"); });
+          function fill(box, q, artistToo, likedOnly) {
+          var shown = 0;
           view.forEach(function (t) {
             var i = tracks.indexOf(t);
-            if (q && t.title.toLowerCase().indexOf(q) < 0) return;
+            if (likedOnly && !t.liked) return;
+            if (q && t.title.toLowerCase().indexOf(q) < 0 && !(artistToo && (t.artist || "").toLowerCase().indexOf(q) >= 0)) return;
             shown++;
             var li = document.createElement("li");
             li.className = "x-row" + (i === idx ? " is-current" : "");
@@ -1427,6 +1536,7 @@
             mini.className = "x-mini";
             mini.setAttribute("aria-hidden", "true");
             mini.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
+            if (artistToo) mini.appendChild(document.createElement("i"));
             var tx = document.createElement("span");
             tx.className = "x-row__text";
             var line = document.createElement("span");
@@ -1448,7 +1558,7 @@
             }
             var st = document.createElement("span");
             st.className = "x-row__subt";
-            st.textContent = "آهنگ " + fa(i + 1) + (t.liked ? " · علاقه‌مندی" : "");
+            st.textContent = (artistToo && t.artist ? t.artist : "آهنگ " + fa(i + 1)) + (t.liked ? " · علاقه‌مندی" : "");
             tx.append(line, st);
             var du = document.createElement("span");
             du.className = "x-row__dur";
@@ -1466,8 +1576,12 @@
             more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
             more.addEventListener("click", function (e) { e.stopPropagation(); openMenu(t, more); });
             li.append(main, more);
-            list.appendChild(li);
+            box.appendChild(li);
           });
+          return shown;
+          }
+          shown = fill(list, q, false);
+          renderLib(fill);
           $("none").hidden = !(q && tracks.length && !shown);
           if (!tracks.length) $("clearAsk").hidden = true;
           $("clearAll").hidden = !tracks.length || !$("clearAsk").hidden;
@@ -1507,13 +1621,15 @@
           setTimeout(function () { fin(NaN); }, 8000);
           a.src = t.url;
         }
+        function allRows() { return Array.prototype.slice.call(list.children).concat(Array.prototype.slice.call($("libList").children)); }
         function showDur(t) {
-          Array.prototype.forEach.call(list.children, function (li) {
+          allRows().forEach(function (li) {
             if (li.dataset.id == t.id) {
               var d = li.querySelector(".x-row__dur");
               if (d) d.textContent = isFinite(t.dur) ? fmt(t.dur) : "–:––";
             }
           });
+          libMeta();
         }
         audio.addEventListener("loadedmetadata", function () {
           var t = tracks[idx];
@@ -1521,9 +1637,10 @@
         });
         function markCurrent() {
           var cur = tracks[idx];
-          Array.prototype.forEach.call(list.children, function (li) {
+          allRows().forEach(function (li) {
             li.classList.toggle("is-current", !!cur && li.dataset.id == cur.id);
           });
+          syncMp();
         }
         function removeTrack(t) {
           var j = tracks.indexOf(t);
@@ -1556,6 +1673,113 @@
           setSeekUI(0, 0);
           if ("mediaSession" in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; }
         }
+        /* ---------- library screen ---------- */
+        var lib = $("lib"), libSearch = $("libSearch");
+        function renderLib(fill) {
+          var box = $("libList"), ls = $("libSearch"), q = ls.value.trim().toLowerCase();
+          $("libClear").hidden = !ls.value;
+          box.innerHTML = "";
+          var n = fill(box, q, true, libFilter === "liked");
+          $("libEmpty").hidden = !!tracks.length;
+          $("libNone").hidden = !((q || libFilter === "liked") && tracks.length && !n);
+          var nl = tracks.filter(function (t) { return t.liked; }).length;
+          $("fAll").textContent = "همه (" + fa(tracks.length) + ")";
+          $("fLiked").textContent = "علاقه‌مندی‌ها (" + fa(nl) + ")";
+          $("fAll").classList.toggle("is-on", libFilter !== "liked");
+          $("fLiked").classList.toggle("is-on", libFilter === "liked");
+          $("fAll").setAttribute("aria-pressed", String(libFilter !== "liked"));
+          $("fLiked").setAttribute("aria-pressed", String(libFilter === "liked"));
+          libMeta();
+          syncMp();
+        }
+        var libFilter = "all";
+        function libMeta() {
+          var s = 0;
+          tracks.forEach(function (t) { if (isFinite(t.dur)) s += t.dur; });
+          var el = $("libMeta");
+          if (el) el.textContent = fa(tracks.length) + " آهنگ · " + fa(Math.round(s / 60)) + " دقیقه";
+          var sb = $("libShuffle");
+          if (sb) { sb.classList.toggle("is-on", !!state.shuffle); sb.setAttribute("aria-pressed", String(!!state.shuffle)); }
+        }
+        function syncMp() {
+          var mp = $("mp"), t = tracks[idx];
+          if (!mp) return;
+          mp.hidden = !t;
+          if (!t) return;
+          $("mpTitle").textContent = t.title;
+          $("mpArtist").textContent = t.artist || "";
+          $("mpCover").style.background = t.cover ? 'center / cover no-repeat url("' + t.cover + '")' : t.art.bg;
+          var playing = !audio.paused;
+          $("mpIcon").innerHTML = playing
+            ? '<rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/>'
+            : '<path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.83 1.02l10.2-6.4a1.2 1.2 0 0 0 0-2.04L9.83 4.58A1.2 1.2 0 0 0 8 5.6z"/>';
+          $("mpPlay").setAttribute("aria-label", playing ? "توقف" : "پخش");
+          mpProg();
+        }
+        function mpProg() {
+          var d = audio.duration, b = $("mpBar");
+          if (b) b.style.width = (isFinite(d) && d > 0 ? Math.min(100, audio.currentTime / d * 100) : 0) + "%";
+        }
+        audio.addEventListener("timeupdate", mpProg);
+        audio.addEventListener("play", syncMp);
+        audio.addEventListener("pause", syncMp);
+        $("mpPlay").addEventListener("click", toggle);
+        $("mpNext").addEventListener("click", function () { if (tracks.length) next(true); });
+        $("mpBody").addEventListener("click", function () {
+          if (history.state && history.state.lib) history.back();
+          else { closeLib(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+        });
+        $("fAll").addEventListener("click", function () { libFilter = "all"; renderList(); markCurrent(); });
+        $("fLiked").addEventListener("click", function () { libFilter = "liked"; renderList(); markCurrent(); });
+        $("libShuffle").addEventListener("click", function () {
+          if (!tracks.length) { pick(); return; }
+          state.shuffle = true; store.set("shuffle", true); syncModes(); libMeta();
+          ensureCtx();
+          var r = Math.floor(Math.random() * tracks.length);
+          if (tracks.length > 1) while (r === idx) r = Math.floor(Math.random() * tracks.length);
+          load(r, true);
+        });
+        function playNextUp(t) {
+          var j = tracks.indexOf(t);
+          if (j < 0 || j === idx) return;
+          if (idx < 0) { tracks.splice(j, 1); tracks.unshift(t); }
+          else {
+            tracks.splice(j, 1);
+            if (j < idx) idx--;
+            tracks.splice(idx + 1, 0, t);
+          }
+          tracks.forEach(function (x, k) { x.order = k; if (x.rec) { x.rec.order = k; try { db.put(x.rec); } catch (e) {} } });
+          renderList();
+          markCurrent();
+          updateEmpty();
+          toast("بعدی پخش می‌شه: " + t.title);
+        }
+        function openLib(push) {
+          lib.hidden = false;
+          document.documentElement.classList.add("x-lib-lock");
+          requestAnimationFrame(function () { requestAnimationFrame(function () { lib.classList.add("is-open"); }); });
+          if (push) { try { history.pushState({ lib: 1 }, "", "#library"); } catch (e) {} }
+        }
+        function closeLib() {
+          if (lib.hidden) return;
+          closeMenu();
+          lib.classList.remove("is-open");
+          document.documentElement.classList.remove("x-lib-lock");
+          var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+          setTimeout(function () { if (!lib.classList.contains("is-open")) lib.hidden = true; }, reduce ? 0 : 320);
+          var b = $("libBtn"); if (b) b.focus();
+        }
+        $("libBtn").addEventListener("click", function () { if (lib.hidden) openLib(true); });
+        $("libBack").addEventListener("click", function () {
+          if (history.state && history.state.lib) history.back();
+          else { closeLib(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+        });
+        window.addEventListener("popstate", function () { if (location.hash === "#library") openLib(false); else closeLib(); });
+        $("libAdd").addEventListener("click", pick);
+        $("libEmptyAdd").addEventListener("click", pick);
+        libSearch.addEventListener("input", function () { renderList(); markCurrent(); });
+        $("libClear").addEventListener("click", function () { libSearch.value = ""; renderList(); markCurrent(); libSearch.focus(); });
+        if (location.hash === "#library") openLib(false);
         search.addEventListener("input", renderList);
         $("searchClear").addEventListener("click", function () { search.value = ""; renderList(); search.focus(); });
         $("sortBtn").addEventListener("click", function () {
@@ -1611,6 +1835,7 @@
             closeMenu();
             if (!t) return;
             if (act === "play") playRow(t);
+            else if (act === "nextup") playNextUp(t);
             else if (act === "like") toggleLikeTrack(t);
             else if (act === "del") removeTrack(t);
           });
