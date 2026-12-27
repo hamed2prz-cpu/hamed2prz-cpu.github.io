@@ -1532,6 +1532,19 @@
             all: function () { return run("readonly", function (s) { return s.getAll(); }); },
             get: function (id) { return run("readonly", function (s) { return s.get(id); }); },
             put: function (rec) { return run("readwrite", function (s) { s.put(rec); }); },
+            // merge a few plain fields into the stored record inside one transaction; the stored blob is kept as is, never replaced
+            patch: function (id, fields) {
+              return run("readwrite", function (s) {
+                var g = s.get(id);
+                g.onsuccess = function () {
+                  var cur = g.result;
+                  if (!cur || !cur.blob) return;
+                  Object.keys(fields).forEach(function (k) { if (k !== "blob" && k !== "id") cur[k] = fields[k]; });
+                  s.put(cur);
+                };
+                return null;
+              });
+            },
             del: function (id) { return run("readwrite", function (s) { s["delete"](id); }); },
             clear: function () { return run("readwrite", function (s) { s.clear(); }); }
           };
@@ -2281,24 +2294,18 @@
           $("sub").textContent = ct && ct.artist ? (ct.album ? cleanArtist(ct.artist) + " — " + cleanArtist(ct.album) : cleanArtist(ct.artist)) : tracks.length ? fa((idx + 1) + " از " + tracks.length) : "—";
         }
 
-        var lastSeekAt = 0, loadAt = 0, wantPos = 0, wantPlay = false, errRetry = {};
-        // (re)build a track's object URL from its stored blob; the old one is revoked later, once nothing uses it
-        function freshUrl(t) {
-          if (!t || !t.rec || !t.rec.blob) return;
-          var old = t.url;
-          try { t.url = URL.createObjectURL(t.rec.blob); } catch (e) { return; }
-          if (old && old !== t.url) setTimeout(function () { try { if (audio.src !== old) URL.revokeObjectURL(old); } catch (e) {} }, 60000);
-        }
+        // plain bookkeeping only: nothing here writes to the audio element
+        var lastSeekAt = 0, loadAt = 0;
         function load(i, autoplay) {
           if (!tracks.length) return;
           idx = (i + tracks.length) % tracks.length;
           var t = tracks[idx];
+          if (t.broken) {
+            toast("فایل این آهنگ از حافظه پاک شده؛ دوباره اضافه‌اش کن: " + cleanTitle(t.title), "alert");
+            return;
+          }
           playMark = { t: t, counted: false, seen: false };
-          if (!t.url || t.err) { freshUrl(t); t.err = false; }
-          errRetry[t.id] = 0;
           loadAt = Date.now();
-          wantPos = 0;
-          wantPlay = !!autoplay;
           audio.src = t.url;
           audio.playbackRate = state.speed;
           audio.defaultPlaybackRate = state.speed;
@@ -2323,12 +2330,11 @@
           if (!tracks.length) { pick(); return; }
           if (idx < 0) { load(0, true); return; }
           ensureCtx();
-          wantPlay = true;
           var p = audio.play();
           if (p && p.catch) p.catch(function () {});
           playOut();
         }
-        function pause() { wantPlay = false; audio.pause(); }
+        function pause() { audio.pause(); }
         function toggle() { audio.paused ? play() : pause(); }
 
         var queue = null;
@@ -2363,6 +2369,12 @@
         function next(manual) {
           var i = nextIndex(manual);
           if (i < 0) { pause(); audio.currentTime = 0; return; }
+          // step over tracks whose stored file is gone (marked at startup)
+          for (var g = 0; tracks[i] && tracks[i].broken && g < tracks.length; g++) {
+            var keep = idx; idx = i; i = nextIndex(true); idx = keep;
+            if (i < 0) return;
+          }
+          if (tracks[i] && tracks[i].broken) return;
           load(i, true);
         }
         function prev() {
@@ -2374,44 +2386,30 @@
         }
 
         var failStreak = 0;
-        audio.addEventListener("playing", function () {
-          failStreak = 0;
-          var t = tracks[idx];
-          if (t) setTimeout(function () { if (tracks[idx] === t && !audio.error && !audio.paused) errRetry[t.id] = 0; }, 3000);
-        });
-        audio.addEventListener("seeking", function () { lastSeekAt = Date.now(); wantPos = audio.currentTime; });
+        var lastGoodPos = 0;
+        audio.addEventListener("timeupdate", function () { if (audio.currentTime > 0) lastGoodPos = audio.currentTime; });
+        audio.addEventListener("playing", function () { failStreak = 0; if (idx >= 0 && tracks[idx]) tracks[idx]._retried = false; });
+        // passive: only notes when the user last seeked
         audio.addEventListener("seeked", function () { lastSeekAt = Date.now(); });
         audio.addEventListener("error", function () {
           if (idx < 0 || !tracks[idx] || !audio.getAttribute("src")) return;
           var bad = tracks[idx];
           if (audio.src !== bad.url) return;
-          // first failure on this track (often after a seek, or a revoked blob URL): rebuild the URL and resume where the user wanted
-          if (!errRetry[bad.id] && bad.rec && bad.rec.blob) {
-            errRetry[bad.id] = 1;
-            var pos = wantPos || 0, was = wantPlay;
-            if (!(pos > 0) && isFinite(audio.currentTime)) pos = audio.currentTime || 0;
-            lastSeekAt = Date.now();
-            // prefer the stored copy: on iOS a picked File can go stale, the IndexedDB blob does not
-            db.get(bad.id).then(function (r) { return r; }, function () { return null; }).then(function (r) {
-              if (tracks[idx] !== bad) return;
-              if (r && r.blob && r.blob.size) bad.rec.blob = r.blob;
-              freshUrl(bad);
-              lastSeekAt = Date.now();
-              var onMeta = function () {
-                audio.removeEventListener("loadedmetadata", onMeta);
-                if (tracks[idx] !== bad) return;
-                var d = audio.duration;
-                if (pos > 0) { try { audio.currentTime = isFinite(d) && d > 1 ? Math.min(pos, d - 1) : pos; } catch (e) {} }
-                if (was) play();
-              };
-              audio.addEventListener("loadedmetadata", onMeta);
-              audio.src = bad.url;
-              try { audio.load(); } catch (e) {}
-            });
+          if (!bad._retried && bad.rec && bad.rec.blob) {
+            bad._retried = true;
+            var pos = audio.currentTime || 0, wasPlaying = true;
+            try { URL.revokeObjectURL(bad.url); } catch (e) {}
+            bad.url = URL.createObjectURL(bad.rec.blob);
+            audio.addEventListener("loadedmetadata", function () {
+              if (pos > 0) { try { audio.currentTime = pos; } catch (e) {} }
+            }, { once: true });
+            audio.src = bad.url;
+            if (wasPlaying) play();
             return;
           }
-          bad.err = true;
-          toast("این فایل پخش نمیشه: " + cleanTitle(bad.title), "alert");
+          // TEMP diagnostic: MediaError code (1 aborted, 2 network, 3 decode, 4 source not supported)
+          var code = audio.error && audio.error.code ? " (کد " + fa(audio.error.code) + ")" : "";
+          toast("این فایل پخش نمیشه: " + cleanTitle(bad.title) + code, "alert");
           failStreak++;
           if (failStreak >= tracks.length) { failStreak = 0; pause(); return; }
           var i = nextIndex(true);
@@ -2419,15 +2417,13 @@
         });
 
         audio.addEventListener("ended", function () {
-          // a seek that lands past the real end (VBR duration estimates on iOS) must not skip the track
-          var d = audio.duration;
-          if (Date.now() - lastSeekAt < 2000 && wantPos > 0 && isFinite(d) && wantPos < d - 2) {
-            try { audio.currentTime = Math.max(0, wantPos - 1); } catch (e) {}
+          if (state.repeat === "one") { audio.currentTime = 0; play(); return; }
+          if (isFinite(audio.duration) && audio.currentTime < audio.duration - 3) {
+            try { audio.currentTime = lastGoodPos; } catch (e) {}
             play();
             return;
           }
-          if (state.repeat === "one") { audio.currentTime = 0; play(); }
-          else next(false);
+          next(false);
         });
         audio.addEventListener("play", syncPlay);
         audio.addEventListener("pause", syncPlay);
@@ -2495,12 +2491,7 @@
         seek.addEventListener("change", function () {
           var d = audio.duration;
           lastSeekAt = Date.now();
-          if (isFinite(d) && d > 0) {
-            // never seek onto the very end, which would fire "ended" and skip the track
-            var to = Math.min((seek.value / 1000) * d, Math.max(0, d - 0.75));
-            wantPos = to;
-            audio.currentTime = to;
-          }
+          if (isFinite(d) && d > 0) audio.currentTime = (seek.value / 1000) * d;
           dragging = false;
         });
         ["pointerup", "touchend", "pointercancel"].forEach(function (ev) {
@@ -3147,6 +3138,7 @@
         function anBlocked() { return !audio.paused || Date.now() - loadAt < 10000; }
         function anLater(ms) { if (anWait) return; anWait = setTimeout(function () { anWait = null; anSchedule(); }, ms); }
         function anSchedule() {
+          if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
           if (anBusy) return;
           if (anBlocked()) { anLater(4000); return; }
           var t = null;
