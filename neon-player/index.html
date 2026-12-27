@@ -573,6 +573,50 @@
       .x-lib .x-row.is-current { background: #1a1b2b; border-radius: 16px; border: 1px solid rgba(39, 220, 235, 0.6); }
       .x-lib .x-row.is-current::before, .x-lib .x-row.is-current + .x-row::before { display: none; }
       .x-lib .x-mini { gap: 3px; }
+      .x-libseg { margin: 4px 0 12px; }
+      .x-libseg .x-btn { height: 44px; min-height: 44px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+      .x-groups[hidden] { display: none; }
+      .x-groups { padding-bottom: 100px; }
+      .x-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: linear-gradient(135deg, #27dceb, #8a65f5 55%, #e34dca); }
+      .x-mosaic span { background-size: cover; background-position: center; }
+      .x-mosaic--one span { grid-column: 1 / -1; grid-row: 1 / -1; }
+      .x-mosaic--round { border-radius: 50%; }
+      .x-pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .x-pcard { display: grid; gap: 6px; align-content: start; padding: 0; border: 0; background: transparent; color: #f7f6fc; font-family: inherit; text-align: start; cursor: pointer; min-width: 0; }
+      .x-pcard:focus-visible { outline: 2px solid var(--x-cyan); outline-offset: 4px; border-radius: 18px; }
+      .x-pcard b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-pcard small { font-size: 12px; color: #a3a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-pcard--new .x-mosaic { background: #121321; border: 1.5px dashed rgb(255 255 255 / 0.16); place-items: center; display: grid; grid-template-columns: 1fr; color: var(--x-cyan); }
+      .x-pcard--new .x-mosaic svg { width: 32px; height: 32px; fill: none; }
+      .x-arow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 8px 4px; border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.06); background: transparent; color: #f7f6fc; font-family: inherit; text-align: start; cursor: pointer; }
+      .x-arow .x-mosaic { width: 56px; flex: none; }
+      .x-arow span { display: grid; gap: 2px; min-width: 0; }
+      .x-arow b { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-arow small { font-size: 13px; color: #a3a3b8; }
+      .x-detail { display: grid; justify-items: center; gap: 8px; padding: 8px 0 16px; text-align: center; }
+      .x-detail .x-mosaic { width: min(220px, 60vw); box-shadow: 0 18px 40px rgb(0 0 0 / 0.45); }
+      .x-detail h3 { margin: 8px 0 0; font-size: 20px; font-weight: 700; color: #f7f6fc; }
+      .x-detail p { margin: 0; font-size: 13px; color: #a3a3b8; }
+      .x-detail__acts { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+      .x-detail__bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+      .x-cars { display: grid; gap: 16px; margin-bottom: 16px; }
+      .x-car h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #f7f6fc; }
+      .x-car__row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+      .x-car__row::-webkit-scrollbar { display: none; }
+      .x-car .x-pcard { flex: none; width: 112px; scroll-snap-align: start; }
+      .x-car .x-mosaic { border-radius: 16px; }
+      .x-psh { position: fixed; inset: 0; z-index: 70; display: grid; align-items: end; }
+      .x-psh[hidden] { display: none; }
+      .x-psh__scrim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.55); }
+      .x-psh__card { position: relative; width: 100%; max-width: 460px; margin-inline: auto; max-height: 75vh; overflow-y: auto; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: #121321; border: 1px solid rgb(255 255 255 / 0.08); box-shadow: 0 -14px 36px rgb(0 0 0 / 0.5); color: #f7f6fc; }
+      .x-psh__grab { display: block; width: 36px; height: 4px; margin: 0 auto 8px; border-radius: 4px; background: rgb(255 255 255 / 0.2); }
+      .x-psh__title { margin: 0 0 12px; font-size: 16px; font-weight: 700; text-align: center; }
+      .x-psh__body { display: grid; gap: 4px; }
+      .x-psh__body .x-search { height: 48px; border-radius: 14px; background: #1a1b2b; border: 1px solid rgb(255 255 255 / 0.08); padding-inline: 16px; }
+      .x-psh__row { display: flex; gap: 8px; margin-top: 8px; }
+      .x-psh__row .x-btn { flex: 1; height: 44px; border-radius: 999px; }
+      .x-psh__item .x-psh__chk { margin-inline-start: auto; color: var(--x-cyan); }
+      .x-menu__item[hidden] { display: none; }
       .x-lib .x-mini i { background: linear-gradient(0deg, #e34dca, #27dceb); box-shadow: 0 0 6px rgb(227 77 202 / 0.45); }
       .x-mini i:nth-child(4) { animation-delay: -150ms !important; animation-duration: 800ms !important; }
       .x-mp { position: fixed; z-index: 3; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px); max-width: 460px; margin-inline: auto; height: 64px; border-radius: 20px; background: rgba(18, 19, 33, 0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; gap: 8px; padding: 0 10px; overflow: hidden; box-sizing: border-box; }
@@ -864,6 +908,15 @@
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
           </button>
         </header>
+        <div class="x-seg x-seg--sm x-libseg" id="libSeg" role="tablist" aria-label="بخش‌های کتابخانه" style="--n: 4">
+          <span class="x-seg-pill" aria-hidden="true"></span>
+          <button class="x-btn is-on" type="button" role="tab" data-tab="songs" aria-selected="true">آهنگ‌ها</button>
+          <button class="x-btn" type="button" role="tab" data-tab="pl" aria-selected="false">پلی‌لیست‌ها</button>
+          <button class="x-btn" type="button" role="tab" data-tab="ar" aria-selected="false">خواننده‌ها</button>
+          <button class="x-btn" type="button" role="tab" data-tab="al" aria-selected="false">آلبوم‌ها</button>
+        </div>
+        <div class="x-groups" id="libGroups" hidden></div>
+        <div id="libSongs">
         <div class="x-searchbox x-lib__search">
           <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
           <input class="x-search" id="libSearch" type="search" placeholder="دنبال چی می‌گردی…" dir="auto" aria-label="جستجو در کتابخانه" />
@@ -871,6 +924,7 @@
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
           </button>
         </div>
+        <div id="libCars"></div>
         <div class="x-lib__chips" role="group" aria-label="فیلتر">
           <button class="x-btn x-fchip is-on" id="fAll" type="button" aria-pressed="true">همه (۰)</button>
           <button class="x-btn x-fchip" id="fLiked" type="button" aria-pressed="false">علاقه‌مندی‌ها (۰)</button>
@@ -886,6 +940,7 @@
         </div>
         <ul class="x-list x-lib__list" id="libList"></ul>
         <p class="x-none" id="libNone" hidden>چیزی پیدا نشد.</p>
+        </div>
         <div class="x-lib__empty" id="libEmpty" hidden>
           <p>هنوز آهنگی اضافه نکردی</p>
           <button class="x-btn x-lib__cta" id="libEmptyAdd" type="button">
@@ -920,9 +975,23 @@
       <button class="x-menu__item" type="button" role="menuitem" data-act="lyrics">
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 10h10M4 14h6" /><path d="M18 17V5l3 1" /><circle cx="16" cy="17" r="2" /></svg>افزودن متن آهنگ
       </button>
+      <button class="x-menu__item" type="button" role="menuitem" data-act="addpl">
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 12h12M4 18h7M18 14v7M14.5 17.5h7" /></svg>افزودن به پلی‌لیست
+      </button>
+      <button class="x-menu__item x-menu__item--del" type="button" role="menuitem" data-act="plrm" hidden>
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h12M4 12h12M4 18h7M14 18h7" /></svg>حذف از پلی‌لیست
+      </button>
       <button class="x-menu__item x-menu__item--del" type="button" role="menuitem" data-act="del">
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>حذف
       </button>
+    </div>
+    <div class="x-psh" id="psh" hidden>
+      <div class="x-psh__scrim" id="pshScrim"></div>
+      <div class="x-psh__card" role="dialog" aria-modal="true" aria-labelledby="pshTitle">
+        <span class="x-psh__grab" aria-hidden="true"></span>
+        <h3 class="x-psh__title" id="pshTitle"></h3>
+        <div class="x-psh__body" id="pshBody"></div>
+      </div>
     </div>
     <section class="x-lyr is-off" id="lyr" role="dialog" aria-modal="true" aria-label="متن آهنگ" hidden>
       <div class="x-lyr__bg" id="lyrBg" aria-hidden="true"></div>
@@ -1474,6 +1543,7 @@
           if (!tracks.length) return;
           idx = (i + tracks.length) % tracks.length;
           var t = tracks[idx];
+          playMark = { t: t, counted: false, seen: false };
           audio.src = t.url;
           audio.playbackRate = state.speed;
           audio.defaultPlaybackRate = state.speed;
@@ -1503,9 +1573,27 @@
         function pause() { audio.pause(); }
         function toggle() { audio.paused ? play() : pause(); }
 
+        var queue = null;
+        function qIdx() {
+          if (!queue) return null;
+          var out = [];
+          queue.forEach(function (id) { for (var k = 0; k < tracks.length; k++) if (tracks[k].id === id) { out.push(k); break; } });
+          return out.length ? out : null;
+        }
         function nextIndex(manual) {
           var n = tracks.length;
           if (!n) return -1;
+          var qi = qIdx();
+          if (qi) {
+            var p = qi.indexOf(idx);
+            if (state.shuffle && qi.length > 1) {
+              var rr;
+              do { rr = qi[Math.floor(Math.random() * qi.length)]; } while (rr === idx);
+              return rr;
+            }
+            if (p + 1 < qi.length) return qi[p + 1];
+            return manual || state.repeat === "all" ? qi[0] : -1;
+          }
           if (state.shuffle && n > 1) {
             var r;
             do { r = Math.floor(Math.random() * n); } while (r === idx);
@@ -1522,6 +1610,8 @@
         function prev() {
           if (!tracks.length) return;
           if (audio.currentTime > 3) { audio.currentTime = 0; return; }
+          var qi = qIdx();
+          if (qi) { var p = qi.indexOf(idx); load(qi[p > 0 ? p - 1 : qi.length - 1], true); return; }
           load(idx - 1, true);
         }
 
@@ -1641,9 +1731,9 @@
           var shown = 0;
           var view = tracks.slice();
           if (sortAZ) view.sort(function (a, b) { return a.title.localeCompare(b.title, "fa"); });
-          function fill(box, q, artistToo, likedOnly) {
+          function fill(box, q, artistToo, likedOnly, only) {
           var shown = 0;
-          view.forEach(function (t) {
+          (only || view).forEach(function (t) {
             var i = tracks.indexOf(t);
             if (likedOnly && !t.liked) return;
             if (q && t.title.toLowerCase().indexOf(q) < 0 && !(artistToo && (t.artist || "").toLowerCase().indexOf(q) >= 0)) return;
@@ -1691,7 +1781,7 @@
             du.textContent = isFinite(t.dur) ? fmt(t.dur) : "–:––";
             main.append(th, tx, du, mini);
             probeDur(t);
-            main.addEventListener("click", function () { playRow(t); });
+            main.addEventListener("click", function () { queue = box._queue || null; playRow(t); });
             var more = document.createElement("button");
             more.type = "button";
             more.className = "x-btn x-row__more";
@@ -1707,6 +1797,8 @@
           }
           shown = fill(list, q, false);
           renderLib(fill);
+          rowFill = fill;
+          renderGroups();
           $("none").hidden = !(q && tracks.length && !shown);
           if (!tracks.length) $("clearAsk").hidden = true;
           $("clearAll").hidden = !tracks.length || !$("clearAsk").hidden;
@@ -1746,7 +1838,7 @@
           setTimeout(function () { fin(NaN); }, 8000);
           a.src = t.url;
         }
-        function allRows() { return Array.prototype.slice.call(list.children).concat(Array.prototype.slice.call($("libList").children)); }
+        function allRows() { return Array.prototype.slice.call(document.querySelectorAll("li.x-row")); }
         function showDur(t) {
           allRows().forEach(function (li) {
             if (li.dataset.id == t.id) {
@@ -1862,6 +1954,7 @@
           if (!tracks.length) { pick(); return; }
           state.shuffle = true; store.set("shuffle", true); syncModes(); libMeta();
           ensureCtx();
+          queue = null;
           var r = Math.floor(Math.random() * tracks.length);
           if (tracks.length > 1) while (r === idx) r = Math.floor(Math.random() * tracks.length);
           load(r, true);
@@ -1898,6 +1991,7 @@
         }
         $("libBtn").addEventListener("click", function () { if (lib.hidden) openLib(true); });
         $("libBack").addEventListener("click", function () {
+          if (libDetail) { libDetail = null; renderList(); markCurrent(); return; }
           if (history.state && history.state.lib) history.back();
           else { closeLib(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
         });
@@ -1931,7 +2025,7 @@
           markCurrent();
         }
         /* row ⋮ menu */
-        var menu = $("rowMenu"), menuTrack = null, menuBtn = null;
+        var menu = $("rowMenu"), menuTrack = null, menuBtn = null, menuQueue = null, menuPl = null;
         function openMenu(t, btn) {
           if (menuTrack === t) { closeMenu(); return; }
           closeMenu();
@@ -1939,6 +2033,10 @@
           menuBtn = btn;
           btn.setAttribute("aria-expanded", "true");
           menu.querySelector('[data-act="like"] span').textContent = t.liked ? "حذف از علاقه‌مندی" : "علاقه‌مندی";
+          var ul = btn.closest ? btn.closest("ul") : null;
+          menuQueue = ul && ul._queue ? ul._queue : null;
+          menuPl = ul && ul._pl ? ul._pl : null;
+          menu.querySelector('[data-act="plrm"]').hidden = !menuPl;
           menu.hidden = false;
           var r = btn.getBoundingClientRect(), mw = menu.offsetWidth, mh = menu.offsetHeight;
           var left = Math.max(8, Math.min(window.innerWidth - mw - 8, r.left));
@@ -1961,7 +2059,9 @@
             var t = menuTrack, act = b.dataset.act;
             closeMenu();
             if (!t) return;
-            if (act === "play") playRow(t);
+            if (act === "play") { queue = menuQueue; playRow(t); }
+            else if (act === "addpl") addToPlSheet(t);
+            else if (act === "plrm") plRemove(menuPl, t);
             else if (act === "nextup") playNextUp(t);
             else if (act === "like") toggleLikeTrack(t);
             else if (act === "lyrics") pickLrc(t);
@@ -1974,6 +2074,320 @@
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { var b = menuBtn; closeMenu(); if (b) b.focus(); } });
         window.addEventListener("scroll", closeMenu, { passive: true });
         window.addEventListener("resize", closeMenu);
+
+        /* ---------- playlists, artists, albums, carousels ---------- */
+        var rowFill = null, playMark = null, libTab = "songs", libDetail = null;
+        var pls = store.get("playlists", []);
+        if (!Array.isArray(pls)) pls = [];
+        pls = pls.filter(function (p) { return p && p.id && Array.isArray(p.trackIds); });
+        function savePls() { store.set("playlists", pls); }
+        function byId(id) { for (var k = 0; k < tracks.length; k++) if (tracks[k].id === id) return tracks[k]; return null; }
+        function plTracks(p) { return p.trackIds.map(byId).filter(Boolean); }
+        function plById(id) { for (var k = 0; k < pls.length; k++) if (pls[k].id === id) return pls[k]; return null; }
+        function bgOf(t) { return t.cover ? 'center / cover no-repeat url("' + t.cover + '")' : t.art.bg; }
+        function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+        var DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+        function mosaic(trs, round) {
+          var m = el("span", "x-mosaic" + (round ? " x-mosaic--round" : ""));
+          m.setAttribute("aria-hidden", "true");
+          var seen = [], four = [];
+          trs.forEach(function (t) { var key = t.cover || t.seed || t.id; if (four.length < 4 && seen.indexOf(key) < 0) { seen.push(key); four.push(t); } });
+          if (four.length && four.length < 4) { m.classList.add("x-mosaic--one"); four = [four[0]]; }
+          four.forEach(function (t) { var s = el("span"); s.style.background = bgOf(t); m.appendChild(s); });
+          return m;
+        }
+        function sumText(trs) {
+          var s = 0;
+          trs.forEach(function (t) { if (isFinite(t.dur)) s += t.dur; });
+          return fa(trs.length) + " آهنگ · " + fa(Math.round(s / 60)) + " دقیقه";
+        }
+        function groups(kind) {
+          var map = {}, out = [];
+          tracks.forEach(function (t) {
+            var ar = cleanArtist(t.artist) || "ناشناس", key, name, sub;
+            if (kind === "ar") { key = ar; name = ar; }
+            else { if (!t.album) return; name = cleanArtist(t.album); key = name + "|" + ar; sub = ar; }
+            if (!map[key]) { map[key] = { key: key, name: name, sub: sub, tracks: [] }; out.push(map[key]); }
+            map[key].tracks.push(t);
+          });
+          out.sort(function (a, b) {
+            if (a.name === "ناشناس") return 1;
+            if (b.name === "ناشناس") return -1;
+            return a.name.localeCompare(b.name, "fa");
+          });
+          return out;
+        }
+        function openDetail(type, key) { libDetail = { type: type, key: key }; renderList(); markCurrent(); lib.scrollTop = 0; }
+        function playGroup(trs, shuffle) {
+          if (!trs.length) return;
+          ensureCtx();
+          queue = trs.map(function (t) { return t.id; });
+          var t = trs[0];
+          if (shuffle) {
+            state.shuffle = true; store.set("shuffle", true); syncModes(); libMeta();
+            t = trs[Math.floor(Math.random() * trs.length)];
+          }
+          load(tracks.indexOf(t), true);
+        }
+        function card(trs, name, sub, onClick, round) {
+          var b = el("button", "x-pcard");
+          b.type = "button";
+          var nm = el("b", null, name); nm.dir = "auto";
+          var sm = el("small", null, sub); sm.dir = "auto";
+          b.append(mosaic(trs, round), nm, sm);
+          b.addEventListener("click", onClick);
+          return b;
+        }
+        function renderCars() {
+          var box = $("libCars");
+          if (!box) return;
+          box.innerHTML = "";
+          if (libSearch.value.trim()) return;
+          var played = tracks.filter(function (t) { return t.rec && t.rec.lastPlayed; });
+          var recent = played.slice().sort(function (a, b) { return b.rec.lastPlayed - a.rec.lastPlayed; }).slice(0, 10);
+          var top = tracks.filter(function (t) { return t.rec && t.rec.playCount > 0; }).sort(function (a, b) { return b.rec.playCount - a.rec.playCount; }).slice(0, 10);
+          var wrap = el("div", "x-cars");
+          [["اخیراً پخش شده", recent, false], ["بیشترین پخش", top, true]].forEach(function (c) {
+            if (!c[1].length) return;
+            var sec = el("section", "x-car");
+            sec.appendChild(el("h3", null, c[0]));
+            var row = el("div", "x-car__row");
+            c[1].forEach(function (t) {
+              var sub = c[2] ? fa(t.rec.playCount) + " بار پخش" : (cleanArtist(t.artist) || "ناشناس");
+              row.appendChild(card([t], cleanTitle(t.title), sub, function () { queue = null; playRow(t); }));
+            });
+            sec.appendChild(row);
+            wrap.appendChild(sec);
+          });
+          if (wrap.children.length) box.appendChild(wrap);
+        }
+        function renderGroups() {
+          if (!pls) return;
+          var btns = $("libSeg").querySelectorAll("[data-tab]");
+          Array.prototype.forEach.call(btns, function (b, k) {
+            var on = b.dataset.tab === libTab;
+            b.classList.toggle("is-on", on);
+            b.setAttribute("aria-selected", String(on));
+            if (on) $("libSeg").style.setProperty("--i", k);
+          });
+          $("libSongs").hidden = libTab !== "songs";
+          var g = $("libGroups");
+          g.hidden = libTab === "songs";
+          renderCars();
+          if (libTab === "songs") return;
+          g.innerHTML = "";
+          if (libDetail) { renderDetail(g); return; }
+          if (libTab === "pl") {
+            var grid = el("div", "x-pgrid");
+            var nb = el("button", "x-pcard x-pcard--new");
+            nb.type = "button";
+            var nm = el("span", "x-mosaic");
+            nm.setAttribute("aria-hidden", "true");
+            nm.innerHTML = '<svg class="x-s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>';
+            nb.append(nm, el("b", null, "+ پلی‌لیست جدید"), el("small", null, "یه اسم بذار و آهنگ اضافه کن"));
+            nb.addEventListener("click", function () { newPl(null); });
+            grid.appendChild(nb);
+            pls.forEach(function (p) {
+              var trs = plTracks(p);
+              grid.appendChild(card(trs, p.name, fa(trs.length) + " آهنگ", function () { openDetail("pl", p.id); }));
+            });
+            g.appendChild(grid);
+          } else if (libTab === "ar") {
+            var gs = groups("ar");
+            gs.forEach(function (a) {
+              var b = el("button", "x-arow");
+              b.type = "button";
+              var tx = el("span"), nm2 = el("b", null, a.name);
+              nm2.dir = "auto";
+              tx.append(nm2, el("small", null, fa(a.tracks.length) + " آهنگ"));
+              b.append(mosaic(a.tracks, true), tx);
+              b.addEventListener("click", function () { openDetail("ar", a.key); });
+              g.appendChild(b);
+            });
+            if (!gs.length) g.appendChild(el("p", "x-none", "هنوز آهنگی اضافه نکردی."));
+          } else {
+            var al = groups("al"), ag = el("div", "x-pgrid");
+            al.forEach(function (a) { ag.appendChild(card(a.tracks, a.name, a.sub, function () { openDetail("al", a.key); })); });
+            if (al.length) g.appendChild(ag);
+            else g.appendChild(el("p", "x-none", "آلبومی پیدا نشد؛ آهنگ‌ها برچسب آلبوم ندارن."));
+          }
+        }
+        function renderDetail(g) {
+          var d = libDetail, p = null, trs, name, sub = "";
+          if (d.type === "pl") {
+            p = plById(d.key);
+            if (!p) { libDetail = null; renderGroups(); return; }
+            trs = plTracks(p); name = p.name;
+          } else {
+            var grp = groups(d.type).filter(function (x) { return x.key === d.key; })[0];
+            if (!grp) { libDetail = null; renderGroups(); return; }
+            trs = grp.tracks; name = grp.name; sub = grp.sub ? grp.sub + " · " : "";
+          }
+          var bar = el("div", "x-detail__bar");
+          var back = el("button", "x-btn x-lib__round");
+          back.type = "button";
+          back.setAttribute("aria-label", "بازگشت به فهرست");
+          back.innerHTML = '<svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>';
+          back.addEventListener("click", function () { libDetail = null; renderList(); markCurrent(); });
+          bar.appendChild(back);
+          if (p) {
+            var opt = el("button", "x-btn x-lib__round");
+            opt.type = "button";
+            opt.setAttribute("aria-label", "گزینه‌های پلی‌لیست");
+            opt.innerHTML = DOTS;
+            opt.addEventListener("click", function () { plOptions(p); });
+            bar.appendChild(opt);
+          }
+          var head = el("div", "x-detail");
+          var h = el("h3", null, name); h.dir = "auto";
+          var acts = el("div", "x-detail__acts");
+          var pb = el("button", "x-btn x-lib__cta", "پخش");
+          pb.type = "button";
+          var sb = el("button", "x-btn x-fchip", "شافل");
+          sb.type = "button";
+          pb.disabled = sb.disabled = !trs.length;
+          pb.addEventListener("click", function () { playGroup(trs, false); });
+          sb.addEventListener("click", function () { playGroup(trs, true); });
+          acts.append(pb, sb);
+          head.append(mosaic(trs, d.type === "ar"), h, el("p", null, sub + sumText(trs)), acts);
+          var ul = el("ul", "x-list x-lib__list");
+          ul._queue = trs.map(function (t) { return t.id; });
+          if (p) ul._pl = p;
+          g.append(bar, head, ul);
+          if (rowFill) rowFill(ul, "", true, false, trs);
+          if (!trs.length) g.appendChild(el("p", "x-none", "هنوز آهنگی نداره. از منوی ⋮ هر آهنگ «افزودن به پلی‌لیست» رو بزن."));
+        }
+        Array.prototype.forEach.call($("libSeg").querySelectorAll("[data-tab]"), function (b) {
+          b.addEventListener("click", function () { libTab = b.dataset.tab; libDetail = null; renderList(); markCurrent(); lib.scrollTop = 0; });
+        });
+
+        /* in-page sheet */
+        var psh = $("psh"), pshBody = $("pshBody"), pshRet = null;
+        function openSheet(title, build) {
+          closeMenu();
+          if (psh.hidden) pshRet = document.activeElement;
+          $("pshTitle").textContent = title;
+          pshBody.innerHTML = "";
+          build(pshBody);
+          psh.hidden = false;
+          var f = pshBody.querySelector("input, button");
+          if (f) f.focus({ preventScroll: true });
+        }
+        function closeSheet() {
+          if (psh.hidden) return;
+          psh.hidden = true;
+          if (pshRet && pshRet.focus && document.contains(pshRet)) pshRet.focus({ preventScroll: true });
+        }
+        $("pshScrim").addEventListener("click", closeSheet);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !psh.hidden) closeSheet(); });
+        function sheetItem(label, fn, del) {
+          var b = el("button", "x-menu__item x-psh__item" + (del ? " x-menu__item--del" : ""));
+          b.type = "button";
+          var s = el("span", null, label); s.dir = "auto";
+          b.appendChild(s);
+          b.addEventListener("click", fn);
+          return b;
+        }
+        function sheetRow(cancelFn, okLabel, okFn) {
+          var r = el("div", "x-psh__row");
+          var no = el("button", "x-btn x-fchip", "انصراف"); no.type = "button";
+          var ok = el("button", "x-btn x-lib__cta", okLabel); ok.type = "button";
+          no.addEventListener("click", cancelFn);
+          ok.addEventListener("click", okFn);
+          r.append(no, ok);
+          return r;
+        }
+        function askName(title, init, okLabel, cb) {
+          openSheet(title, function (b) {
+            var inp = el("input", "x-search");
+            inp.type = "text"; inp.dir = "auto"; inp.maxLength = 60; inp.value = init || "";
+            inp.placeholder = "اسم پلی‌لیست";
+            inp.setAttribute("aria-label", "اسم پلی‌لیست");
+            function ok() { var v = inp.value.trim(); if (!v) { inp.focus(); return; } closeSheet(); cb(v); }
+            inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+            b.append(inp, sheetRow(closeSheet, okLabel, ok));
+          });
+        }
+        function newPl(cb) {
+          askName("پلی‌لیست جدید", "", "ساختن", function (n) {
+            var p = { id: "pl" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, trackIds: [], created: Date.now() };
+            pls.push(p);
+            if (cb) cb(p);
+            savePls();
+            renderList(); markCurrent();
+            toast(cb ? "به «" + n + "» اضافه شد." : "پلی‌لیست «" + n + "» ساخته شد.");
+          });
+        }
+        function addToPlSheet(t) {
+          openSheet("افزودن به پلی‌لیست", function (b) {
+            pls.forEach(function (p) {
+              var has = p.trackIds.indexOf(t.id) >= 0;
+              var it = sheetItem(p.name, function () {
+                if (has) p.trackIds = p.trackIds.filter(function (x) { return x !== t.id; });
+                else p.trackIds.push(t.id);
+                savePls();
+                renderList(); markCurrent();
+                toast(has ? "از «" + p.name + "» حذف شد." : "به «" + p.name + "» اضافه شد.");
+                addToPlSheet(t);
+              });
+              it.setAttribute("role", "menuitemcheckbox");
+              it.setAttribute("aria-checked", String(has));
+              var c = el("span", "x-psh__chk", has ? "✓" : "");
+              c.setAttribute("aria-hidden", "true");
+              it.appendChild(c);
+              b.appendChild(it);
+            });
+            b.appendChild(sheetItem("+ پلی‌لیست جدید", function () { newPl(function (p) { p.trackIds.push(t.id); }); }));
+          });
+        }
+        function plRemove(p, t) {
+          if (!p) return;
+          p.trackIds = p.trackIds.filter(function (x) { return x !== t.id; });
+          savePls();
+          renderList(); markCurrent();
+          toast("از «" + p.name + "» حذف شد.");
+        }
+        function plOptions(p) {
+          openSheet(p.name, function (b) {
+            b.appendChild(sheetItem("تغییر نام", function () {
+              askName("تغییر نام", p.name, "ذخیره", function (n) { p.name = n; savePls(); renderList(); markCurrent(); });
+            }));
+            b.appendChild(sheetItem("حذف پلی‌لیست", function () {
+              openSheet("«" + p.name + "» حذف بشه؟", function (c) {
+                c.append(el("p", "fineprint", "آهنگ‌ها از کتابخانه پاک نمی‌شن."), sheetRow(closeSheet, "حذف", function () {
+                  pls = pls.filter(function (x) { return x !== p; });
+                  savePls();
+                  libDetail = null;
+                  closeSheet();
+                  renderList(); markCurrent();
+                  toast("پلی‌لیست حذف شد.", "trash");
+                }));
+              });
+            }, true));
+          });
+        }
+
+        /* play count and last played */
+        audio.addEventListener("playing", function () {
+          var m = playMark;
+          if (!m || m.seen || m.t !== tracks[idx]) return;
+          m.seen = true;
+          if (m.t.rec) { m.t.rec.lastPlayed = Date.now(); try { db.put(m.t.rec); } catch (e) {} }
+          renderCars();
+        });
+        audio.addEventListener("timeupdate", function () {
+          var m = playMark;
+          if (!m || m.counted || m.t !== tracks[idx]) return;
+          var c = audio.currentTime, d = audio.duration;
+          if (m.lastT != null && !audio.paused) { var dt = c - m.lastT; if (dt > 0 && dt < 2) m.acc = (m.acc || 0) + dt; }
+          m.lastT = c;
+          var acc = m.acc || 0;
+          if (acc >= 30 || (isFinite(d) && d > 0 && acc / d >= 0.5)) {
+            m.counted = true;
+            if (m.t.rec) { m.t.rec.playCount = (Number(m.t.rec.playCount) || 0) + 1; m.t.rec.lastPlayed = Date.now(); try { db.put(m.t.rec); } catch (e) {} }
+            renderCars();
+          }
+        });
 
         /* clear all, with an in-page confirm */
         $("clearAll").addEventListener("click", function () {
