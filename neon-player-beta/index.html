@@ -229,6 +229,29 @@
       .x-seek { display: grid; gap: 0; direction: ltr; }
       .x-seek { width: 100%; }
       .x-seek.is-nodur { opacity: 0.5; }
+      .x-seek { position: relative; }
+      .x-ab { position: absolute; left: 0; right: 0; top: 19px; height: 6px; pointer-events: none; z-index: 1; }
+      .x-ab[hidden] { display: none; }
+      .x-ab__seg { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--accent, #27dceb); opacity: 0.35; }
+      .x-ab__m { position: absolute; top: -15px; transform: translateX(-50%); font: 600 10px/1 var(--sans); font-style: normal; color: var(--accent, #27dceb); }
+      .x-ab__m[hidden] { display: none; }
+      .x-airplay { position: relative; pointer-events: auto; width: 22px; height: 20px; padding: 0; border: 0; background: none; color: #a3a3b8; display: inline-flex; align-items: center; justify-content: center; }
+      .x-airplay[hidden] { display: none; }
+      .x-airplay::after { content: ""; position: absolute; inset: -12px; }
+      .x-airplay svg { width: 20px; height: 20px; }
+      .x-airplay.is-on { color: var(--accent, #27dceb); }
+      .x-clip { display: grid; gap: 12px; min-width: 0; }
+      .x-clip__wave { position: relative; height: 96px; border-radius: 12px; background: #121321; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); overflow: hidden; touch-action: none; direction: ltr; }
+      .x-clip__wave canvas { display: block; width: 100%; height: 100%; }
+      .x-clip__sel { position: absolute; top: 0; bottom: 0; background: rgb(39 220 235 / 0.12); box-shadow: inset 0 0 0 1px var(--accent, #27dceb); pointer-events: none; }
+      .x-clip__h { position: absolute; top: 0; bottom: 0; width: 44px; margin-left: -22px; touch-action: none; cursor: ew-resize; display: flex; justify-content: center; }
+      .x-clip__h::before { content: ""; width: 4px; height: 100%; border-radius: 2px; background: var(--accent, #27dceb); }
+      .x-clip__times { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #a3a3b8; font-variant-numeric: tabular-nums; direction: ltr; }
+      .x-clip__len { font-size: 15px; font-weight: 600; }
+      .x-clip__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+      .x-clip__busy { display: flex; align-items: center; gap: 10px; min-height: 96px; justify-content: center; color: #a3a3b8; font-size: 14px; }
+      .x-spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgb(255 255 255 / 0.15); border-top-color: var(--accent, #27dceb); animation: x-spin 0.8s linear infinite; flex: none; }
+      @keyframes x-spin { to { transform: rotate(360deg); } }
       .x-times { display: flex; justify-content: space-between; font-size: 14px; color: #a3a3b8; font-variant-numeric: tabular-nums; direction: ltr; margin-top: 6px; position: relative; pointer-events: none; }
       .x-range {
         -webkit-appearance: none;
@@ -1014,7 +1037,8 @@
           </div>
           <div class="x-seek is-nodur" id="seekWrap" dir="ltr">
             <input class="x-range" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="موقعیت پخش" />
-            <div class="x-times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+            <div class="x-ab" id="abBar" hidden><span class="x-ab__seg" id="abSeg"></span><i class="x-ab__m" id="abA">A</i><i class="x-ab__m" id="abB">B</i></div>
+            <div class="x-times"><span id="cur">0:00</span><button class="x-btn x-airplay" id="airplay" type="button" aria-label="پخش روی دستگاه دیگر" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.3 16.5a8 8 0 1 1 11.4 0"/><path d="M8.8 14a4.5 4.5 0 1 1 6.4 0"/><path d="M12 15.5l4.5 5.5h-9z" fill="currentColor" stroke="none"/></svg></button><span id="dur">0:00</span></div>
           </div>
           <div class="x-controls" dir="ltr">
             <button class="x-btn x-ctl x-ctl--sm" id="shuffle" type="button" aria-label="پخش تصادفی" aria-pressed="false">
@@ -1780,6 +1804,7 @@
             outDest = ctx.createMediaStreamDestination();
             analyser.connect(outDest);
             outEl = new Audio();
+            try { apBind(outEl); } catch (e) {}
             outEl.setAttribute("playsinline", "");
             outEl.setAttribute("webkit-playsinline", "");
             outEl.srcObject = outDest.stream;
@@ -4732,9 +4757,205 @@
             }, "image/png");
           }).catch(function () { storyBusy = false; toast("ساخت تصویر ممکن نشد", "alert"); });
         }
+        /* ---------- AirPlay ---------- */
+        var apBtn = $("airplay"), apOK = !!window.WebKitPlaybackTargetAvailabilityEvent;
+        function apEl() { return outMode === "stream" && outEl ? outEl : audio; }
+        function apBind(m) {
+          if (!apOK || !m || m.__ap) return;
+          m.__ap = true;
+          try { m.setAttribute("x-webkit-airplay", "allow"); } catch (e) {}
+          m.addEventListener("webkitplaybacktargetavailabilitychanged", function (e) { apBtn.hidden = e.availability !== "available"; });
+          m.addEventListener("webkitcurrentplaybacktargetiswirelesschanged", function () {
+            apBtn.classList.toggle("is-on", !!(audio.webkitCurrentPlaybackTargetIsWireless || (outEl && outEl.webkitCurrentPlaybackTargetIsWireless)));
+          });
+        }
+        if (apOK) {
+          apBind(audio);
+          apBtn.addEventListener("click", function () {
+            var m = apEl();
+            try { if (m.webkitShowPlaybackTargetPicker) m.webkitShowPlaybackTargetPicker(); else audio.webkitShowPlaybackTargetPicker(); } catch (e) {}
+          });
+        }
+
+        /* ---------- A–B repeat ---------- */
+        var abA = null, abB = null;
+        function abDraw() {
+          var d = audio.duration, bar = $("abBar");
+          if (abA == null || !(isFinite(d) && d > 0)) { bar.hidden = true; return; }
+          bar.hidden = false;
+          var pa = Math.min(100, abA / d * 100), pb = abB != null ? Math.min(100, abB / d * 100) : pa;
+          $("abA").style.left = pa + "%";
+          $("abB").hidden = abB == null;
+          $("abB").style.left = pb + "%";
+          var s = $("abSeg"); s.style.left = pa + "%"; s.style.width = Math.max(0, pb - pa) + "%";
+        }
+        function abClear() { abA = abB = null; abDraw(); }
+        function abTap() {
+          closeSheet();
+          var c = audio.currentTime || 0;
+          if (abA == null) { abA = c; toast("نقطه A", "check"); }
+          else if (abB == null) {
+            if (c <= abA + 0.5) { toast("نقطه B باید بعد از A باشه", "alert"); return; }
+            abB = c; toast("تکرار از " + fa(fmt(abA)) + " تا " + fa(fmt(abB)), "check");
+            try { audio.currentTime = abA; } catch (e) {}
+          } else { abClear(); toast("تکرار A–B خاموش شد", "check"); }
+          abDraw();
+        }
+        audio.addEventListener("timeupdate", function () {
+          if (abA != null && abB != null && audio.currentTime >= abB) { try { audio.currentTime = abA; } catch (e) {} }
+        });
+        audio.addEventListener("loadstart", abClear);
+        audio.addEventListener("loadedmetadata", abDraw);
+
+        /* ---------- clip cutter ---------- */
+        var clipPv = null, clipCtx = null;
+        function clipStop() { if (clipPv) { try { clipPv.stop(); } catch (e) {} clipPv = null; } }
+        function clipDecode(ab) {
+          var oc = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 44100, 44100);
+          return new Promise(function (res, rej) {
+            var p = oc.decodeAudioData(ab, res, rej);
+            if (p && p.then) p.then(res, rej);
+          });
+        }
+        function clipWav(buf, s, e, fade) {
+          var sr = buf.sampleRate, i0 = Math.floor(s * sr), i1 = Math.min(buf.length, Math.floor(e * sr)), n = Math.max(0, i1 - i0);
+          var L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L;
+          var dv = new DataView(new ArrayBuffer(44 + n * 4));
+          function str(o, t) { for (var k = 0; k < t.length; k++) dv.setUint8(o + k, t.charCodeAt(k)); }
+          str(0, "RIFF"); dv.setUint32(4, 36 + n * 4, true); str(8, "WAVE"); str(12, "fmt ");
+          dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+          dv.setUint32(24, sr, true); dv.setUint32(28, sr * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true);
+          str(36, "data"); dv.setUint32(40, n * 4, true);
+          var fl = fade ? Math.min(Math.floor(0.5 * sr), Math.floor(n / 2)) : 0, o = 44;
+          for (var i = 0; i < n; i++) {
+            var g = 1;
+            if (fl) { if (i < fl) g = i / fl; else if (i >= n - fl) g = (n - 1 - i) / fl; }
+            var l = Math.max(-1, Math.min(1, L[i0 + i] * g)), r = Math.max(-1, Math.min(1, R[i0 + i] * g));
+            dv.setInt16(o, l < 0 ? l * 0x8000 : l * 0x7fff, true);
+            dv.setInt16(o + 2, r < 0 ? r * 0x8000 : r * 0x7fff, true);
+            o += 4;
+          }
+          return new Blob([dv.buffer], { type: "audio/wav" });
+        }
+        function openClip() {
+          var t = curTrack();
+          if (!t) { toast("اول یه آهنگ پخش کن", "alert"); return; }
+          var token = {};
+          openClip.cur = token;
+          openSheet("برش آهنگ", function (b) {
+            var box = el("div", "x-clip"); b.appendChild(box);
+            var busy = el("div", "x-clip__busy"); busy.append(el("span", "x-spin"), el("span", null, "در حال خواندن آهنگ…"));
+            box.appendChild(busy);
+            var src = t.rec && t.rec.blob ? Promise.resolve(t.rec.blob) : fetch(t.url).then(function (r) { return r.blob(); });
+            src.then(function (blob) {
+              if (blob.size > 40 * 1024 * 1024) { var er = new Error("big"); er.big = true; throw er; }
+              return blob.arrayBuffer ? blob.arrayBuffer() : new Response(blob).arrayBuffer();
+            }).then(clipDecode).then(function (buf) {
+              if (openClip.cur !== token || psh.hidden) return;
+              buildClip(box, busy, t, buf);
+            }).catch(function (e) {
+              if (openClip.cur !== token) return;
+              closeSheet();
+              toast(e && e.big ? "فایل بزرگ‌تر از ۴۰ مگابایته" : "خواندن آهنگ ممکن نشد", "alert");
+            });
+          });
+        }
+        function buildClip(box, busy, t, buf) {
+          box.removeChild(busy);
+          var D = buf.duration, s = Math.min(Math.max(0, audio.currentTime || 0), Math.max(0, D - 1)), e = Math.min(D, s + 30), fade = false;
+          if (e - s < 1) { s = 0; e = Math.min(D, 30); }
+          var wave = el("div", "x-clip__wave"), cv = el("canvas"), sel = el("div", "x-clip__sel"), hs = el("div", "x-clip__h"), he = el("div", "x-clip__h");
+          hs.setAttribute("aria-label", "شروع برش"); he.setAttribute("aria-label", "پایان برش");
+          wave.append(cv, sel, hs, he);
+          var times = el("div", "x-clip__times"), ts = el("span"), tl = el("span", "x-clip__len"), te = el("span");
+          times.append(ts, tl, te);
+          var hint = el("p", "fineprint", "برای رینگتون آیفون حداکثر ۳۰ ثانیه");
+          var row = el("div", "x-clip__row");
+          var pv = el("button", "x-btn x-fchip", "پخش برش"); pv.type = "button";
+          var fd = el("button", "x-btn x-fchip", "محو ورود و خروج"); fd.type = "button"; fd.setAttribute("aria-pressed", "false");
+          row.append(pv, fd);
+          var ex = el("button", "x-btn x-lib__cta", "ذخیره برش"); ex.type = "button";
+          box.append(wave, times, hint, row, ex);
+          // peaks
+          var N = 300, L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L, step = Math.max(1, Math.floor(L.length / N)), peaks = [], mx = 0.001;
+          for (var i = 0; i < N; i++) {
+            var m = 0, a0 = i * step, a1 = Math.min(L.length, a0 + step), st = Math.max(1, Math.floor(step / 200));
+            for (var j = a0; j < a1; j += st) { var v = Math.max(Math.abs(L[j]), Math.abs(R[j])); if (v > m) m = v; }
+            peaks.push(m); if (m > mx) mx = m;
+          }
+          function draw() {
+            var w = wave.clientWidth || 300, h = wave.clientHeight || 96, dpr = window.devicePixelRatio || 1;
+            cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+            var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+            var acc = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#27dceb", bw = w / N;
+            for (var k = 0; k < N; k++) {
+              var tt = (k + 0.5) / N * D, ph = Math.max(2, peaks[k] / mx * (h - 16));
+              c.fillStyle = tt >= s && tt <= e ? acc : "rgba(163,163,184,0.45)";
+              c.fillRect(k * bw + bw * 0.15, (h - ph) / 2, Math.max(1, bw * 0.7), ph);
+            }
+          }
+          function ui() {
+            sel.style.left = (s / D * 100) + "%"; sel.style.width = ((e - s) / D * 100) + "%";
+            hs.style.left = (s / D * 100) + "%"; he.style.left = (e / D * 100) + "%";
+            ts.textContent = fa(fmt(s)); te.textContent = fa(fmt(e));
+            tl.textContent = fa(Math.round(e - s)) + " ثانیه";
+            hint.style.color = e - s > 30.5 ? "var(--x-mag, #e34dca)" : "";
+            draw();
+          }
+          function drag(h, isStart) {
+            h.addEventListener("pointerdown", function (ev) {
+              ev.preventDefault(); clipStop();
+              try { h.setPointerCapture(ev.pointerId); } catch (x) {}
+              function mv(e2) {
+                var r = wave.getBoundingClientRect(), tt = Math.max(0, Math.min(1, (e2.clientX - r.left) / r.width)) * D;
+                if (isStart) s = Math.min(tt, e - 1); else e = Math.max(tt, s + 1);
+                s = Math.max(0, s); e = Math.min(D, e); ui();
+              }
+              function up() { h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); }
+              h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+            });
+          }
+          drag(hs, true); drag(he, false);
+          fd.addEventListener("click", function () { fade = !fade; fd.setAttribute("aria-pressed", String(fade)); fd.style.color = fade ? "var(--accent, #27dceb)" : ""; });
+          pv.addEventListener("click", function () {
+            if (clipPv) { clipStop(); pv.textContent = "پخش برش"; return; }
+            try {
+              if (!audio.paused) pause();
+              if (!clipCtx) clipCtx = new (window.AudioContext || window.webkitAudioContext)();
+              if (clipCtx.resume) clipCtx.resume();
+              var n = clipCtx.createBufferSource(), g = clipCtx.createGain(), now = clipCtx.currentTime, len = e - s;
+              n.buffer = buf; n.connect(g); g.connect(clipCtx.destination);
+              if (fade) { var f = Math.min(0.5, len / 2); g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + f); g.gain.setValueAtTime(1, now + len - f); g.gain.linearRampToValueAtTime(0, now + len); }
+              n.onended = function () { if (clipPv === n) { clipPv = null; pv.textContent = "توقف"; pv.textContent = "پخش برش"; } };
+              n.start(0, s, len); clipPv = n; pv.textContent = "توقف";
+            } catch (x) { toast("پخش برش ممکن نشد", "alert"); }
+          });
+          ex.addEventListener("click", function () {
+            if (ex.disabled) return;
+            clipStop(); pv.textContent = "پخش برش";
+            ex.disabled = true; ex.textContent = ""; ex.append(el("span", "x-spin"), el("span", null, "در حال ساخت…"));
+            setTimeout(function () {
+              var blob, name = cleanTitle(t.title).replace(/[\\\/:*?"<>|]/g, " ").trim() + " (برش).wav";
+              try { blob = clipWav(buf, s, e, fade); } catch (x) { blob = null; }
+              ex.disabled = false; ex.textContent = "ذخیره برش";
+              if (!blob) { toast("ساخت فایل ممکن نشد", "alert"); return; }
+              var file = null;
+              try { file = new File([blob], name, { type: "audio/wav" }); } catch (x) {}
+              if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: name }).then(function () { toast("برش ذخیره شد", "check"); })
+                  .catch(function (er) { if (!er || er.name !== "AbortError") { saveBlob(blob, name); toast("برش ذخیره شد", "check"); } });
+              } else { saveBlob(blob, name); toast("برش ذخیره شد", "check"); }
+            }, 30);
+          });
+          requestAnimationFrame(ui);
+        }
+        $("pshScrim").addEventListener("click", clipStop);
+
         $("npMore").addEventListener("click", function () {
           openSheet(tracks[idx] ? cleanTitle(tracks[idx].title) : "گزینه‌ها", function (b) {
             b.appendChild(sheetItem("اشتراک‌گذاری استوری", makeStory));
+            b.appendChild(sheetItem(abA == null ? "تکرار A–B" : abB == null ? "تکرار A–B · تعیین B" : "تکرار A–B · خاموش", abTap));
+            b.appendChild(sheetItem("برش آهنگ", openClip));
             b.appendChild(sheetItem("آمار من", openStats));
           });
         });
