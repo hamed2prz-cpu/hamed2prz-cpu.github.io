@@ -587,6 +587,58 @@
       .x-btn.x-mp__next { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; border: 0; background: transparent; box-shadow: none; color: #f7f6fc; display: grid; place-items: center; }
       .x-mp__play svg, .x-mp__next svg { width: 20px; height: 20px; fill: currentColor; }
       @media (prefers-reduced-motion: reduce) { .x-lib { transition: none; } }
+
+      /* dynamic accent from the cover */
+      @property --accent { syntax: "<color>"; inherits: true; initial-value: #27dceb; }
+      @property --accent-2 { syntax: "<color>"; inherits: true; initial-value: #e34dca; }
+      :root { --accent: #27dceb; --accent-2: #e34dca; transition: --accent 600ms ease, --accent-2 600ms ease; }
+      :root.x-dyn body::before {
+        background: radial-gradient(40% 35% at 30% 20%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+          radial-gradient(45% 40% at 75% 70%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%);
+      }
+      :root.x-dyn .x-play { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, var(--accent-2)) 55%, var(--accent-2)); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 0 30px color-mix(in srgb, var(--accent) 45%, transparent); }
+      :root.x-dyn .x-btn.x-mp__play { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+      :root.x-dyn .x-range::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--accent), var(--accent-2)) 0 / var(--p) 100% no-repeat, #1a1b2b; }
+      :root.x-dyn .x-range::-moz-range-progress { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      :root.x-dyn .x-range::-webkit-slider-thumb { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+      :root.x-dyn .x-art { box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 38%, transparent), 0 0 48px color-mix(in srgb, var(--accent-2) 26%, transparent); }
+      :root.x-dyn .x-art::after { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+      :root.x-dyn .x-btn.x-tab.is-active { color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent); }
+      :root.x-dyn .x-tab.is-active::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      :root.x-dyn .x-btn.x-fchip.is-on { background-color: var(--accent); background-image: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      :root.x-dyn .x-seg--sm .x-seg-pill { background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 22%, transparent); }
+      :root.x-dyn .x-ctl.is-on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+      /* lyrics */
+      .x-btn.x-lyrbtn { flex: none; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border-radius: 50%; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.08); box-shadow: none; color: #f7f6fc; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: grid; place-items: center; }
+      .x-lyrbtn svg { width: 20px; height: 20px; }
+      .x-lyrbtn.has-lyr { color: var(--accent); }
+      .x-lyr { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; overflow: hidden; background: #090a12; color: #f7f6fc; transition: transform 320ms var(--x-spring), opacity 220ms ease; }
+      .x-lyr[hidden] { display: none; }
+      .x-lyr.is-off { transform: translateY(24px); opacity: 0; }
+      .x-lyr__bg { position: absolute; inset: -40px; z-index: 0; background: var(--art, #121321) center / cover; filter: blur(40px) saturate(1.2); }
+      .x-lyr__bg img { width: 100%; height: 100%; object-fit: cover; }
+      .x-lyr::before { content: ""; position: absolute; inset: 0; z-index: 0; background: rgb(9 10 18 / 0.8); }
+      .x-lyr__top { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top) + 12px) 16px 8px; touch-action: none; }
+      .x-lyr__top div { flex: 1; min-width: 0; text-align: center; }
+      .x-lyr__t { margin: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-lyr__a { margin: 0; font-size: 13px; color: #a3a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-lyr__grab { position: absolute; top: calc(env(safe-area-inset-top) + 4px); left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 4px; background: rgb(255 255 255 / 0.2); }
+      .x-btn.x-lyr__x { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.08); box-shadow: none; color: #f7f6fc; display: grid; place-items: center; }
+      .x-lyr__x svg { width: 20px; height: 20px; }
+      .x-lyr__sp { width: 44px; flex: none; }
+      .x-lyr__body { position: relative; z-index: 1; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 24px 20px calc(env(safe-area-inset-bottom) + 50vh); max-width: 640px; width: 100%; margin: 0 auto; }
+      .x-lyr__line { display: block; width: 100%; margin: 0; padding: 10px 4px; border: 0; background: transparent; font-family: inherit; font-size: 22px; font-weight: 700; line-height: 1.5; text-align: center; color: rgb(163 163 184 / 0.5); cursor: pointer; transition: color 300ms ease, transform 300ms var(--x-spring), text-shadow 300ms ease; -webkit-user-select: text; user-select: text; }
+      .x-lyr__line:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+      .x-lyr__line.is-cur { color: #fff; transform: scale(1.05); text-shadow: 0 0 18px color-mix(in srgb, #27dceb 70%, transparent), 0 0 4px rgb(39 220 235 / 0.5); }
+      :root.x-dyn .x-lyr__line.is-cur { text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 4px color-mix(in srgb, var(--accent) 50%, transparent); }
+      .x-lyr__plain { margin: 0; white-space: pre-wrap; font-size: 20px; font-weight: 700; line-height: 1.8; text-align: center; color: #f7f6fc; -webkit-user-select: text; user-select: text; padding-bottom: 0; }
+      .x-lyr__body.is-plain { padding-bottom: calc(env(safe-area-inset-bottom) + 32px); }
+      .x-lyr__empty { position: relative; z-index: 1; flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; }
+      .x-lyr__empty[hidden] { display: none; }
+      .x-lyr__empty p { margin: 0; font-size: 16px; font-weight: 600; color: #a3a3b8; }
+      .x-lyr__empty svg { width: 48px; height: 48px; color: rgb(255 255 255 / 0.25); }
+      @media (prefers-reduced-motion: reduce) { .x-lyr, .x-lyr__line { transition: none; } }
     </style>
   </head>
   <body>
@@ -630,6 +682,9 @@
               <div class="x-subrow">
                 <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
                 <p class="x-sub" id="sub" dir="auto">—</p>
+                <button class="x-btn x-lyrbtn" id="lyrBtn" type="button" aria-label="متن آهنگ" title="متن">
+                  <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 10h10M4 14h6" /><path d="M18 17V5l3 1" /><circle cx="16" cy="17" r="2" /></svg>
+                </button>
                 <button class="x-btn x-like" id="like" type="button" aria-label="پسندیدن" aria-pressed="false">
                   <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg>
                 </button>
@@ -787,6 +842,14 @@
               <button class="x-btn" type="button" data-s="1.5">1.5×</button>
             </div>
           </div>
+          <div class="x-sec">
+            <p class="x-sec__h">رنگ از کاور</p>
+            <div class="x-seg x-seg--sm" id="dynSeg" role="group" aria-label="رنگ از کاور" style="--n: 2">
+              <span class="x-seg-pill" aria-hidden="true"></span>
+              <button class="x-btn" type="button" data-dyn="1">روشن</button>
+              <button class="x-btn" type="button" data-dyn="0">خاموش</button>
+            </div>
+          </div>
         </div>
       </section>
         </div>
@@ -854,10 +917,31 @@
       <button class="x-menu__item" type="button" role="menuitem" data-act="like">
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg><span>علاقه‌مندی</span>
       </button>
+      <button class="x-menu__item" type="button" role="menuitem" data-act="lyrics">
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 10h10M4 14h6" /><path d="M18 17V5l3 1" /><circle cx="16" cy="17" r="2" /></svg>افزودن متن آهنگ
+      </button>
       <button class="x-menu__item x-menu__item--del" type="button" role="menuitem" data-act="del">
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>حذف
       </button>
     </div>
+    <section class="x-lyr is-off" id="lyr" role="dialog" aria-modal="true" aria-label="متن آهنگ" hidden>
+      <div class="x-lyr__bg" id="lyrBg" aria-hidden="true"></div>
+      <div class="x-lyr__top" id="lyrTop">
+        <span class="x-lyr__grab" aria-hidden="true"></span>
+        <button class="x-btn x-lyr__x" id="lyrClose" type="button" aria-label="بستن">
+          <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+        </button>
+        <div><p class="x-lyr__t" id="lyrTitle" dir="auto"></p><p class="x-lyr__a" id="lyrArtist" dir="auto"></p></div>
+        <span class="x-lyr__sp" aria-hidden="true"></span>
+      </div>
+      <div class="x-lyr__body" id="lyrBody" dir="auto"></div>
+      <div class="x-lyr__empty" id="lyrEmpty" hidden>
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 10h10M4 14h6" /><path d="M18 17V5l3 1" /><circle cx="16" cy="17" r="2" /></svg>
+        <p>متنی برای این آهنگ نیست</p>
+        <button class="x-btn x-lib__cta" id="lyrAdd" type="button">افزودن فایل LRC</button>
+      </div>
+    </section>
+    <input class="x-file" id="lrcFile" type="file" accept=".lrc,.txt" aria-label="افزودن متن آهنگ" />
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
     <audio id="audio" preload="metadata" playsinline></audio>
     <script src="hark.js"></script>
@@ -1054,6 +1138,22 @@
                 if (id === "TIT2" || id === "TT2") info.title = info.title || decText(enc, d.subarray(1));
                 else if (id === "TPE1" || id === "TP1") info.artist = info.artist || decText(enc, d.subarray(1));
                 else if (id === "TALB" || id === "TAL") info.album = info.album || decText(enc, d.subarray(1));
+                else if ((id === "USLT" || id === "ULT") && !info.lyricsText && d.length > 4) {
+                  var uw = enc === 1 || enc === 2, ue = nullEnd(d, 4, uw) + (uw ? 2 : 1);
+                  if (ue < d.length) info.lyricsText = decText(enc, d.subarray(ue)).replace(/ \/ /g, "\n");
+                }
+                else if ((id === "SYLT" || id === "SLT") && !info.lyricsSync && d.length > 6) {
+                  var sw = enc === 1 || enc === 2, tsf = d[4], sp = nullEnd(d, 6, sw) + (sw ? 2 : 1), sl = [];
+                  while (sp < d.length) {
+                    var se = nullEnd(d, sp, sw);
+                    if (se + (sw ? 2 : 1) + 4 > d.length) break;
+                    var stx = decText(enc, d.subarray(sp, se));
+                    sp = se + (sw ? 2 : 1);
+                    var stm = be32(d, sp); sp += 4;
+                    if (tsf === 2) sl.push({ t: stm / 1000, text: stx.replace(/^[\r\n]+/, "") });
+                  }
+                  if (sl.length) { sl.sort(function (a, b) { return a.t - b.t; }); info.lyricsSync = sl; }
+                }
                 else if (id === "APIC" || id === "PIC") {
                   var p = 1, mime;
                   if (id === "PIC") { var fmtS = str(d, 1, 3).toUpperCase(); mime = fmtS === "PNG" ? "image/png" : "image/jpeg"; p = 4; }
@@ -1109,6 +1209,7 @@
               } else if (it.type === "\u00a9nam") info.title = dec(payload, "utf-8").trim();
               else if (it.type === "\u00a9ART") info.artist = dec(payload, "utf-8").trim();
               else if (it.type === "\u00a9alb") info.album = dec(payload, "utf-8").trim();
+              else if (it.type === "\u00a9lyr") info.lyricsText = dec(payload, "utf-8").replace(/\r\n?/g, "\n").trim();
             });
             return info;
           });
@@ -1127,6 +1228,10 @@
         function applyTags(t, info, save) {
           if (!info) return;
           var changed = false;
+          if (info.lyricsSync || info.lyricsText) {
+            t.embLyrics = info.lyricsSync ? { synced: info.lyricsSync } : parseLyrics(info.lyricsText);
+            if (tracks[idx] === t) lyrOnTrack();
+          }
           if (info.title && info.title !== t.title) { t.title = info.title; changed = true; }
           if (info.artist) { t.artist = info.artist; changed = true; }
           if (info.album) { t.album = info.album; changed = true; }
@@ -1145,7 +1250,7 @@
           if (!changed) return;
           clearTimeout(listT);
           listT = setTimeout(function () { renderList(); markCurrent(); }, 60);
-          if (tracks[idx] === t) { showArt(t, false); $("title").textContent = cleanTitle(t.title); updateEmpty(); setMeta(t); }
+          if (tracks[idx] === t) { showArt(t, false); $("title").textContent = cleanTitle(t.title); updateEmpty(); setMeta(t); themeFrom(t); lyrOnTrack(); }
         }
         function showArt(t, fade) {
           var art = $("art"), glow = $("artGlow"), ai = $("artImg"), gi = $("glowImg");
@@ -1274,15 +1379,16 @@
           if (!vizH || vizH.length !== n) { vizH = new Float32Array(n); for (var k = 0; k < n; k++) vizH[k] = base; }
           var playing = !!(analyser && freqData && !audio.paused);
           if (playing) analyser.getByteFrequencyData(freqData);
+          var vc = vizColors();
           var grad = g.createLinearGradient(0, 0, w, 0);
-          grad.addColorStop(0, "#27DCEB");
-          grad.addColorStop(0.5, "#8A65F5");
-          grad.addColorStop(1, "#E34DCA");
+          grad.addColorStop(0, vc[0]);
+          grad.addColorStop(0.5, vc[1]);
+          grad.addColorStop(1, vc[2]);
           g.fillStyle = grad;
           vizA += ((playing ? 1 : 0.6) - vizA) * 0.12;
           g.globalAlpha = vizA;
           g.shadowBlur = 12 * r;
-          g.shadowColor = "rgba(139,101,245,.6)";
+          g.shadowColor = vc[3];
           g.beginPath();
           for (var i = 0; i < n; i++) {
             var target = base;
@@ -1377,6 +1483,8 @@
           $("title").textContent = cleanTitle(t.title);
           showArt(t, true);
           document.documentElement.style.setProperty("--hue", t.art.hue);
+          themeFrom(t);
+          lyrOnTrack();
           syncLike();
           setSeekUI(0, 0);
           updateEmpty();
@@ -1686,6 +1794,8 @@
           $("art").classList.remove("has-cover");
           $("artGlow").classList.remove("has-cover");
           document.documentElement.style.removeProperty("--hue");
+          themeFrom(null);
+          lyrOnTrack();
           syncLike();
           setSeekUI(0, 0);
           if ("mediaSession" in navigator) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = "none"; }
@@ -1854,6 +1964,7 @@
             if (act === "play") playRow(t);
             else if (act === "nextup") playNextUp(t);
             else if (act === "like") toggleLikeTrack(t);
+            else if (act === "lyrics") pickLrc(t);
             else if (act === "del") removeTrack(t);
           });
         });
@@ -2323,6 +2434,262 @@
             applyPending();
           }
         }).catch(function () {});
+
+        /* ---------- color from cover ---------- */
+        var root = document.documentElement;
+        var DEF_A = "#27dceb", DEF_B = "#e34dca";
+        var dynOn = store.get("dyn", true) !== false, themeTok = 0;
+        function rgb2hsl(r, g2, b) {
+          r /= 255; g2 /= 255; b /= 255;
+          var mx = Math.max(r, g2, b), mn = Math.min(r, g2, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
+          if (d) {
+            s = d / (1 - Math.abs(2 * l - 1));
+            if (mx === r) h = ((g2 - b) / d) % 6; else if (mx === g2) h = (b - r) / d + 2; else h = (r - g2) / d + 4;
+            h *= 60; if (h < 0) h += 360;
+          }
+          return [h, s, l];
+        }
+        function hsl2rgb(h, s, l) {
+          var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r = 0, g2 = 0, b = 0;
+          if (h < 60) { r = c; g2 = x; } else if (h < 120) { r = x; g2 = c; } else if (h < 180) { g2 = c; b = x; }
+          else if (h < 240) { g2 = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+          return [Math.round((r + m) * 255), Math.round((g2 + m) * 255), Math.round((b + m) * 255)];
+        }
+        function lumOf(c) {
+          var v = c.map(function (u) { u /= 255; return u <= 0.03928 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4); });
+          return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+        }
+        function vivid(h, s, l, readable) {
+          s = Math.max(s, 0.6); l = Math.min(Math.max(l, 0.5), 0.68);
+          var c = hsl2rgb(h % 360, Math.min(1, s), l);
+          while (readable && lumOf(c) < 0.35 && l < 0.88) { l += 0.03; c = hsl2rgb(h % 360, Math.min(1, s), l); }
+          return "rgb(" + c.join(",") + ")";
+        }
+        function extractColors(img) {
+          var c = document.createElement("canvas"); c.width = c.height = 32;
+          var x = c.getContext("2d", { willReadFrequently: true });
+          x.drawImage(img, 0, 0, 32, 32);
+          var px = x.getImageData(0, 0, 32, 32).data, B = [];
+          for (var k = 0; k < 12; k++) B.push({ w: 0, r: 0, g: 0, b: 0 });
+          for (var i = 0; i < px.length; i += 4) {
+            if (px[i + 3] < 128) continue;
+            var hsl = rgb2hsl(px[i], px[i + 1], px[i + 2]);
+            if (hsl[2] < 0.14 || hsl[2] > 0.9 || hsl[1] < 0.25) continue;
+            var w = hsl[1] * (1 - Math.abs(hsl[2] - 0.5)), bk = B[Math.floor(hsl[0] / 30) % 12];
+            bk.w += w; bk.r += px[i] * w; bk.g += px[i + 1] * w; bk.b += px[i + 2] * w;
+          }
+          var order = B.map(function (b, k) { return k; }).sort(function (a, b) { return B[b].w - B[a].w; });
+          var top = B[order[0]];
+          if (!top.w) return null;
+          var h1 = rgb2hsl(top.r / top.w, top.g / top.w, top.b / top.w), sec = null;
+          for (var j = 1; j < 12; j++) {
+            var o = order[j], dist = Math.min(Math.abs(o - order[0]), 12 - Math.abs(o - order[0]));
+            if (B[o].w > top.w * 0.08 && dist >= 2) { sec = B[o]; break; }
+          }
+          var h2 = sec ? rgb2hsl(sec.r / sec.w, sec.g / sec.w, sec.b / sec.w) : [(h1[0] + 50) % 360, h1[1], h1[2]];
+          return [vivid(h1[0], h1[1], h1[2], true), vivid(h2[0], h2[1], h2[2], false)];
+        }
+        function setAccent(a, b) {
+          root.style.setProperty("--accent", a);
+          root.style.setProperty("--accent-2", b);
+        }
+        function themeFrom(t) {
+          var tok = ++themeTok;
+          root.classList.toggle("x-dyn", dynOn && !!t);
+          if (!dynOn || !t) { setAccent(DEF_A, DEF_B); return; }
+          var hue = (t.art && t.art.hue) || 0, fb = [vivid(hue, 0.9, 0.6, true), vivid(hue + 60, 0.9, 0.6, false)];
+          var src = t.cover;
+          if (!src) { var aw = artworkFor(t); src = aw[0] && aw[0].src; }
+          if (!src) { setAccent(fb[0], fb[1]); return; }
+          loadImg(src).then(function (img) {
+            if (tok !== themeTok) return;
+            var res = null;
+            try { res = extractColors(img); } catch (e) {}
+            res = res || fb;
+            setAccent(res[0], res[1]);
+          }).catch(function () { if (tok === themeTok) setAccent(fb[0], fb[1]); });
+        }
+        var vizC = ["#27DCEB", "#8A65F5", "#E34DCA", "rgba(139,101,245,.6)"], vizN = 0;
+        function vizColors() {
+          if (!root.classList.contains("x-dyn")) return ["#27DCEB", "#8A65F5", "#E34DCA", "rgba(139,101,245,.6)"];
+          if (vizN++ % 6 === 0) {
+            var cs = getComputedStyle(root);
+            var pa = (cs.getPropertyValue("--accent").match(/[\d.]+/g) || []).map(Number);
+            var pb = (cs.getPropertyValue("--accent-2").match(/[\d.]+/g) || []).map(Number);
+            if (pa.length >= 3 && pb.length >= 3) {
+              var mid = [0, 1, 2].map(function (k) { return Math.round((pa[k] + pb[k]) / 2); });
+              vizC = ["rgb(" + pa.slice(0, 3).join(",") + ")", "rgb(" + mid.join(",") + ")", "rgb(" + pb.slice(0, 3).join(",") + ")", "rgba(" + mid.join(",") + ",.6)"];
+            }
+          }
+          return vizC;
+        }
+        function setDyn(on) {
+          dynOn = on;
+          store.set("dyn", on);
+          Array.prototype.forEach.call(document.querySelectorAll("#dynSeg .x-btn"), function (b, k) {
+            var sel = (b.dataset.dyn === "1") === on;
+            b.classList.toggle("is-on", sel);
+            b.setAttribute("aria-pressed", String(sel));
+            if (sel) $("dynSeg").style.setProperty("--i", k);
+          });
+          themeFrom(idx >= 0 ? tracks[idx] : null);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("#dynSeg .x-btn"), function (b) {
+          b.addEventListener("click", function () { setDyn(b.dataset.dyn === "1"); });
+        });
+        setDyn(dynOn);
+
+        /* ---------- lyrics ---------- */
+        function parseLyrics(text) {
+          if (!text) return null;
+          text = String(text).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+          var off = 0, om = text.match(/\[offset:\s*([+-]?\d+)\s*\]/i);
+          if (om) off = Number(om[1]) / 1000;
+          var out = [], re = /^\s*((?:\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]\s*)+)(.*)$/;
+          text.split("\n").forEach(function (line) {
+            var mm = line.match(re);
+            if (!mm) return;
+            var txt = mm[2].replace(/<\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?>/g, "").trim();
+            mm[1].replace(/\[(\d{1,3}):(\d{1,2}(?:[.:]\d{1,3})?)\]/g, function (all, mi, se) {
+              out.push({ t: Math.max(0, Number(mi) * 60 + Number(se.replace(":", ".")) - off), text: txt });
+              return all;
+            });
+          });
+          if (out.length) { out.sort(function (a, b) { return a.t - b.t; }); return { synced: out }; }
+          var plain = text.split("\n").filter(function (l) { return !/^\s*\[[a-z#]+:.*\]\s*$/i.test(l); }).join("\n").trim();
+          return plain ? { plain: plain } : null;
+        }
+        function getLyr(t) {
+          if (!t) return null;
+          var txt = t.rec && t.rec.lyricsText;
+          if (txt) {
+            if (t.lyrSrc !== txt) { t.lyrSrc = txt; t.lyrP = parseLyrics(txt); }
+            if (t.lyrP) return t.lyrP;
+          }
+          return t.embLyrics || null;
+        }
+        var lyr = $("lyr"), lyrBody = $("lyrBody"), lyrLines = [], lyrData = null, lyrCur = -1, lyrRaf = 0, lyrUser = 0, lrcTarget = null;
+        function lyrOpen() { return !lyr.hidden && !lyr.classList.contains("is-off"); }
+        function lyrRender() {
+          var t = idx >= 0 ? tracks[idx] : null;
+          lyrData = getLyr(t); lyrCur = -1; lyrLines = [];
+          lyrBody.innerHTML = "";
+          lyrBody.classList.remove("is-plain");
+          $("lyrTitle").textContent = t ? cleanTitle(t.title) : "";
+          $("lyrArtist").textContent = t && t.artist ? cleanArtist(t.artist) : "";
+          var bg = $("lyrBg");
+          bg.innerHTML = "";
+          bg.style.setProperty("--art", t ? t.art.bg : "#121321");
+          if (t && t.cover) { var im = document.createElement("img"); im.alt = ""; im.src = t.cover; bg.appendChild(im); }
+          $("lyrEmpty").hidden = !!lyrData;
+          lyrBody.hidden = !lyrData;
+          if (!lyrData) return;
+          if (lyrData.plain) {
+            var p = document.createElement("p");
+            p.className = "x-lyr__plain"; p.dir = "auto"; p.textContent = lyrData.plain;
+            lyrBody.classList.add("is-plain");
+            lyrBody.appendChild(p);
+          } else {
+            lyrData.synced.forEach(function (ln) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "x-lyr__line"; b.dir = "auto";
+              b.textContent = ln.text || "♪";
+              b.addEventListener("click", function () {
+                pendingPos = null;
+                try { audio.currentTime = ln.t; } catch (e) {}
+                if (audio.paused) play();
+                lyrUser = 0; lyrCur = -2;
+                lyrTick();
+              });
+              lyrBody.appendChild(b);
+              lyrLines.push(b);
+            });
+          }
+          lyrBody.scrollTop = 0;
+          lyrTick();
+        }
+        function lyrTick() {
+          if (!lyrData || !lyrData.synced) return;
+          var L = lyrData.synced, ct = (pendingPos != null ? pendingPos : audio.currentTime || 0) + 0.15, lo = 0, hi = L.length - 1, i = -1;
+          while (lo <= hi) { var md = (lo + hi) >> 1; if (L[md].t <= ct) { i = md; lo = md + 1; } else hi = md - 1; }
+          if (i === lyrCur) return;
+          if (lyrCur >= 0 && lyrLines[lyrCur]) lyrLines[lyrCur].classList.remove("is-cur");
+          lyrCur = i;
+          var el = lyrLines[i];
+          if (el) { el.classList.add("is-cur"); el.setAttribute("aria-current", "true"); }
+          lyrLines.forEach(function (b, k) { if (k !== i) b.removeAttribute("aria-current"); });
+          if (Date.now() - lyrUser < 2500) return;
+          var top = el ? el.offsetTop - lyrBody.clientHeight * 0.3 + el.offsetHeight / 2 : 0;
+          try { lyrBody.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" }); } catch (e) { lyrBody.scrollTop = Math.max(0, top); }
+        }
+        function lyrLoop() { lyrRaf = requestAnimationFrame(lyrLoop); lyrTick(); }
+        function openLyr() {
+          if (!needTracks()) return;
+          lyr.hidden = false;
+          lyr.style.transform = "";
+          lyrRender();
+          void lyr.offsetWidth;
+          lyr.classList.remove("is-off");
+          cancelAnimationFrame(lyrRaf);
+          lyrLoop();
+          $("lyrClose").focus({ preventScroll: true });
+        }
+        function closeLyr() {
+          if (lyr.hidden) return;
+          cancelAnimationFrame(lyrRaf);
+          lyr.style.transform = "";
+          lyr.classList.add("is-off");
+          setTimeout(function () { if (lyr.classList.contains("is-off")) lyr.hidden = true; }, reduce ? 0 : 320);
+          $("lyrBtn").focus({ preventScroll: true });
+        }
+        function lyrOnTrack() {
+          var t = idx >= 0 ? tracks[idx] : null;
+          $("lyrBtn").classList.toggle("has-lyr", !!getLyr(t));
+          if (lyrOpen()) { if (t) lyrRender(); else closeLyr(); }
+        }
+        $("lyrBtn").addEventListener("click", openLyr);
+        $("lyrClose").addEventListener("click", closeLyr);
+        $("lyrAdd").addEventListener("click", function () { if (idx >= 0 && tracks[idx]) pickLrc(tracks[idx]); });
+        ["wheel", "touchmove"].forEach(function (ev) { lyrBody.addEventListener(ev, function () { lyrUser = Date.now(); }, { passive: true }); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lyrOpen()) closeLyr(); });
+        var swY = null, swDy = 0;
+        lyr.addEventListener("touchstart", function (e) {
+          var onTop = $("lyrTop").contains(e.target);
+          swY = onTop || lyrBody.hidden || lyrBody.scrollTop <= 0 ? e.touches[0].clientY : null;
+          swDy = 0;
+        }, { passive: true });
+        lyr.addEventListener("touchmove", function (e) {
+          if (swY == null) return;
+          swDy = e.touches[0].clientY - swY;
+          if (swDy > 0 && (lyrBody.hidden || lyrBody.scrollTop <= 0)) lyr.style.transform = "translateY(" + swDy + "px)";
+          else { swDy = 0; lyr.style.transform = ""; }
+        }, { passive: true });
+        lyr.addEventListener("touchend", function () {
+          if (swY == null) return;
+          swY = null;
+          if (swDy > 100) closeLyr(); else lyr.style.transform = "";
+        });
+        function pickLrc(t) {
+          lrcTarget = t;
+          var f = $("lrcFile");
+          f.value = "";
+          f.click();
+        }
+        $("lrcFile").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0], t = lrcTarget;
+          lrcTarget = null;
+          if (!f || !t) return;
+          readBuf(f).then(function (ab) {
+            var u = new Uint8Array(ab), text = dec(u, "utf-8");
+            if (text.indexOf("\uFFFD") >= 0) { var alt = dec(u, "windows-1256"); if (alt.indexOf("\uFFFD") < 0) text = alt; }
+            if (!parseLyrics(text)) { toast("فایل متن خالی است", "alert"); return; }
+            if (!t.rec) t.rec = { id: t.id };
+            t.rec.lyricsText = text;
+            try { db.put(t.rec); } catch (err) {}
+            toast("متن آهنگ اضافه شد", "check");
+            if (tracks[idx] === t) lyrOnTrack();
+          }).catch(function () { toast("خواندن فایل ممکن نشد", "alert"); });
+        });
 
         /* keyboard: space toggles when not typing */
         document.addEventListener("keydown", function (e) {
