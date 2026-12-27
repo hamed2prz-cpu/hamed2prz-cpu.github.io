@@ -421,6 +421,24 @@
       .x-sec { display: grid; gap: 10px; }
       .x-sec__h { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: rgb(245 245 247 / 0.55); }
 
+      /* effects */
+      .x-fx { display: grid; gap: 2px; border-top: 1px solid rgb(255 255 255 / 0.08); padding-top: 12px; margin-top: 4px; }
+      .x-fx .x-sec__h { margin: 0 0 4px; }
+      .x-fxrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 14px; color: #f5f5f7; }
+      .x-fxrow small { display: block; font-size: 12px; color: #a3a3b8; margin-top: 2px; }
+      .x-fxrow output { font-size: 13px; color: #a3a3b8; font-variant-numeric: tabular-nums; }
+      .x-fxslide { display: grid; padding-bottom: 6px; }
+      .x-fxslide .x-fxrow { min-height: 28px; }
+      .x-sw { -webkit-appearance: none; appearance: none; border: 0; padding: 0; margin: 0; flex: none; width: 48px; height: 44px; background: transparent; cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
+      .x-sw::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; bottom: 9px; border-radius: 999px; background: #1a1b2b; border: 1px solid rgb(255 255 255 / 0.08); transition: background 200ms; }
+      .x-sw::after { content: ""; position: absolute; top: 12px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #a3a3b8; transition: transform 220ms var(--x-spring), background 200ms; }
+      .x-sw[aria-checked="true"]::before { background: linear-gradient(90deg, #27dceb, #e34dca); border-color: transparent; box-shadow: 0 4px 14px rgb(39 220 235 / 0.22); }
+      .x-sw[aria-checked="true"]::after { background: #fff; transform: translateX(22px); }
+      .x-sw:focus-visible { outline: 2px solid #27dceb; outline-offset: 2px; border-radius: 999px; }
+      :root.x-dyn .x-sw[aria-checked="true"]::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .x-fx .x-btn.x-pchip { justify-self: start; margin: 4px 0; }
+      @media (prefers-reduced-motion: reduce) { .x-sw::before, .x-sw::after { transition: none; } }
+
       /* playlist */
       .x-searchrow { display: flex; align-items: center; gap: 8px; }
       .x-searchbox { position: relative; flex: 1; min-width: 0; }
@@ -860,6 +878,30 @@
               </svg>
             </div>
           </div>
+          <div class="x-fx" role="group" aria-label="افکت‌ها">
+            <p class="x-sec__h">افکت‌ها</p>
+            <div class="x-fxrow">
+              <span id="fxNormL">هم‌سطح‌سازی صدا<small>صدای آهنگ‌ها یکدست می‌شه</small></span>
+              <button class="x-sw" id="fxNorm" type="button" role="switch" aria-checked="true" aria-labelledby="fxNormL" dir="ltr"></button>
+            </div>
+            <div class="x-fxslide">
+              <div class="x-fxrow"><label for="fxBass">تقویت باس</label><output id="fxBassV" dir="ltr">0 dB</output></div>
+              <input class="x-range" id="fxBass" type="range" min="0" max="12" step="1" value="0" />
+            </div>
+            <div class="x-fxslide">
+              <div class="x-fxrow"><label for="fxRev">سالن کنسرت</label><output id="fxRevV" dir="ltr">0%</output></div>
+              <input class="x-range" id="fxRev" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+            <div class="x-fxrow">
+              <span id="fx8dL">صدای 8D<small>صدا آروم دور سرت می‌چرخه</small></span>
+              <button class="x-sw" id="fx8d" type="button" role="switch" aria-checked="false" aria-labelledby="fx8dL" dir="ltr"></button>
+            </div>
+            <div class="x-fxrow">
+              <span id="fxTrackEqL">ذخیره EQ برای این آهنگ<small id="fxTrackEqS">وقتی خاموشه، EQ کلی اعمال می‌شه</small></span>
+              <button class="x-sw" id="fxTrackEq" type="button" role="switch" aria-checked="false" aria-labelledby="fxTrackEqL" dir="ltr"></button>
+            </div>
+            <button class="x-btn x-pchip" id="fxSlow" type="button" aria-pressed="false">Slowed + Reverb</button>
+          </div>
         </div>
       </section>
 
@@ -884,6 +926,16 @@
               <button class="x-btn" type="button" data-s="1">1×</button>
               <button class="x-btn" type="button" data-s="1.25">1.25×</button>
               <button class="x-btn" type="button" data-s="1.5">1.5×</button>
+            </div>
+          </div>
+          <div class="x-sec">
+            <p class="x-sec__h">کراس‌فید</p>
+            <div class="x-seg x-seg--sm" id="xfade" role="group" aria-label="کراس‌فید" style="--n: 4">
+              <span class="x-seg-pill" aria-hidden="true"></span>
+              <button class="x-btn" type="button" data-cf="0">خاموش</button>
+              <button class="x-btn" type="button" data-cf="2">۲ ثانیه</button>
+              <button class="x-btn" type="button" data-cf="5">۵ ثانیه</button>
+              <button class="x-btn" type="button" data-cf="8">۸ ثانیه</button>
             </div>
           </div>
           <div class="x-sec">
@@ -1367,6 +1419,7 @@
               freqData = new Uint8Array(analyser.frequencyBinCount);
               var node = src;
               filters.forEach(function (f) { node.connect(f); node = f; });
+              node = buildFx(node);
               node.connect(analyser);
               routeOut();
               try {
@@ -1547,7 +1600,8 @@
           audio.src = t.url;
           audio.playbackRate = state.speed;
           audio.defaultPlaybackRate = state.speed;
-          if ("preservesPitch" in audio) audio.preservesPitch = true;
+          setPitch(true);
+          try { fxOnTrack(t, autoplay); } catch (e) {}
           // start playback right away (also in background); UI and cover follow
           if (autoplay) play();
           $("title").textContent = cleanTitle(t.title);
@@ -2459,7 +2513,7 @@
           if (v === state.eq[i]) return;
           setBand(i, v);
           markPreset();
-          store.set("eq", state.eq);
+          saveEq();
         }
         FREQS.forEach(function (f, i) {
           var out = document.createElement("output");
@@ -2560,8 +2614,8 @@
           b.textContent = p[0];
           b.addEventListener("click", function () {
             p[1].forEach(function (v, i) { setBand(i, v); });
-            store.set("eq", state.eq);
             markPreset();
+            saveEq();
           });
           $("presets").appendChild(b);
           return b;
@@ -2574,7 +2628,8 @@
             presetBtns[k].classList.toggle("is-on", on);
             presetBtns[k].setAttribute("aria-pressed", String(on));
           });
-          store.set("eqPreset", name);
+          if (!trackEqOn()) store.set("eqPreset", name);
+          return name;
         }
         state.eq.forEach(function (v, i) { setBand(i, Math.max(-12, Math.min(12, Math.round(Number(v) || 0)))); });
         markPreset();
@@ -2585,9 +2640,11 @@
           s = Number(s) || 1;
           s = SPEEDS.reduce(function (best, v) { return Math.abs(v - s) < Math.abs(best - s) ? v : best; }, 1);
           state.speed = s;
+          if (fxSlow) slowOff(true);
           $("speedVal").textContent = s + "×";
           audio.playbackRate = s;
           audio.defaultPlaybackRate = s;
+          setPitch(true);
           Array.prototype.forEach.call(document.querySelectorAll("#speedChips .x-btn"), function (b, k) {
             var on = Number(b.dataset.s) === s;
             b.classList.toggle("is-on", on);
@@ -2601,6 +2658,221 @@
           b.addEventListener("click", function () { setSpeed(Number(b.dataset.s)); });
         });
         setSpeed(state.speed);
+
+        /* ---------- effects (inside the graph: EQ → bass → compressor → makeup → dry/wet reverb → 8D panner → master → analyser) ---------- */
+        var fxNorm = store.get("fxNorm", true) !== false;
+        var fxBass = Math.max(0, Math.min(12, Number(store.get("fxBass", 0)) || 0));
+        var fxRev = Math.max(0, Math.min(100, Number(store.get("fxRev", 0)) || 0));
+        var fx8d = !!store.get("fx8d", false);
+        var fxSlow = !!store.get("fxSlow", false);
+        var xfade = Number(store.get("xfade", 0)) || 0;
+        if ([0, 2, 5, 8].indexOf(xfade) < 0) xfade = 0;
+        var globalEq = state.eq.slice();
+        var fxN = {};
+        function setPitch(b) {
+          try { audio.preservesPitch = b; } catch (e) {}
+          try { audio.webkitPreservesPitch = b; } catch (e) {}
+          try { audio.mozPreservesPitch = b; } catch (e) {}
+        }
+        function param(p, v, tc) {
+          if (!p || !ctx) return;
+          try { p.setTargetAtTime(v, ctx.currentTime, tc || 0.03); } catch (e) { try { p.value = v; } catch (x) {} }
+        }
+        function makeIR() {
+          var rate = ctx.sampleRate, len = Math.floor(rate * 2.5), buf = ctx.createBuffer(2, len, rate);
+          for (var ch = 0; ch < 2; ch++) {
+            var d = buf.getChannelData(ch);
+            for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+          }
+          return buf;
+        }
+        function buildFx(input) {
+          try {
+            var n = {};
+            n.bass = ctx.createBiquadFilter();
+            n.bass.type = "lowshelf";
+            n.bass.frequency.value = 90;
+            n.bass.gain.value = fxBass;
+            n.comp = ctx.createDynamicsCompressor();
+            n.makeup = ctx.createGain();
+            n.dry = ctx.createGain();
+            n.wet = ctx.createGain();
+            n.conv = ctx.createConvolver();
+            n.conv.buffer = makeIR();
+            n.sum = ctx.createGain();
+            n.master = ctx.createGain();
+            input.connect(n.bass);
+            n.bass.connect(n.comp);
+            n.comp.connect(n.makeup);
+            n.makeup.connect(n.dry);
+            n.makeup.connect(n.conv);
+            n.conv.connect(n.wet);
+            n.dry.connect(n.sum);
+            n.wet.connect(n.sum);
+            var last = n.sum;
+            if (ctx.createStereoPanner) {
+              try {
+                n.pan = ctx.createStereoPanner();
+                n.osc = ctx.createOscillator();
+                n.osc.type = "sine";
+                n.osc.frequency.value = 1 / 8;
+                n.depth = ctx.createGain();
+                n.depth.gain.value = fx8d ? 0.9 : 0;
+                n.osc.connect(n.depth);
+                n.depth.connect(n.pan.pan);
+                n.osc.start();
+                n.sum.connect(n.pan);
+                last = n.pan;
+              } catch (e) { n.pan = null; }
+            }
+            last.connect(n.master);
+            fxN = n;
+            applyNorm(); applyRev();
+            return n.master;
+          } catch (e) { fxN = {}; return input; }
+        }
+        function applyNorm() {
+          var c = fxN.comp;
+          if (!c) return;
+          if (fxNorm) { param(c.threshold, -24); param(c.knee, 30); param(c.ratio, 4); param(c.attack, 0.003); param(c.release, 0.25); param(fxN.makeup.gain, 1.8); }
+          else { param(c.threshold, 0); param(c.knee, 0); param(c.ratio, 1); param(fxN.makeup.gain, 1); }
+        }
+        function applyRev() {
+          if (!fxN.wet) return;
+          var w = fxRev / 100;
+          param(fxN.wet.gain, w * 0.9);
+          param(fxN.dry.gain, 1 - w * 0.4);
+        }
+        function swUI(id, on) { $(id).setAttribute("aria-checked", String(!!on)); }
+        function rangeUI(id, v, max, txt) { var r = $(id); r.value = v; r.style.setProperty("--p", (v / max) * 100 + "%"); $(id + "V").textContent = txt; }
+        function setBass(v) { fxBass = v; store.set("fxBass", v); rangeUI("fxBass", v, 12, (v > 0 ? "+" : "") + v + " dB"); if (fxN.bass) param(fxN.bass.gain, v); }
+        function setRev(v) { fxRev = v; store.set("fxRev", v); rangeUI("fxRev", v, 100, v + "%"); applyRev(); }
+        $("fxNorm").addEventListener("click", function () { ensureCtx(); fxNorm = !fxNorm; store.set("fxNorm", fxNorm); swUI("fxNorm", fxNorm); applyNorm(); });
+        $("fxBass").addEventListener("input", function () { ensureCtx(); setBass(Number(this.value) || 0); });
+        $("fxRev").addEventListener("input", function () { ensureCtx(); setRev(Number(this.value) || 0); });
+        $("fx8d").addEventListener("click", function () {
+          ensureCtx();
+          fx8d = !fx8d; store.set("fx8d", fx8d); swUI("fx8d", fx8d);
+          if (fxN.depth) param(fxN.depth.gain, fx8d ? 0.9 : 0, 0.3);
+          else if (fx8d && ctx) toast("این مرورگر از صدای 8D پشتیبانی نمی‌کنه.", "alert");
+        });
+        /* slowed + reverb */
+        function slowRate() {
+          setPitch(false);
+          audio.playbackRate = 0.85;
+          audio.defaultPlaybackRate = 0.85;
+          $("speedVal").textContent = "0.85×";
+          Array.prototype.forEach.call(document.querySelectorAll("#speedChips .x-btn"), function (b) { b.classList.remove("is-on"); b.setAttribute("aria-pressed", "false"); });
+        }
+        function slowUI() { $("fxSlow").classList.toggle("is-on", fxSlow); $("fxSlow").setAttribute("aria-pressed", String(fxSlow)); }
+        function slowOn() { fxSlow = true; store.set("fxSlow", true); slowRate(); setRev(35); slowUI(); try { setPosition(); } catch (e) {} }
+        function slowOff(keepRate) {
+          fxSlow = false; store.set("fxSlow", false); setRev(0); slowUI();
+          if (!keepRate) setSpeed(state.speed); else setPitch(true);
+        }
+        $("fxSlow").addEventListener("click", function () { ensureCtx(); if (fxSlow) slowOff(false); else slowOn(); });
+        /* per-track EQ */
+        function curTrack() { return idx >= 0 ? tracks[idx] || null : null; }
+        function trackEqOn() { var t = curTrack(); return !!(t && t.rec && t.rec.eq && Array.isArray(t.rec.eq.bands)); }
+        function saveEq() {
+          var t = curTrack();
+          if (trackEqOn()) { t.rec.eq = { bands: state.eq.slice(), preset: markPreset() }; try { db.put(t.rec); } catch (e) {} }
+          else { globalEq = state.eq.slice(); store.set("eq", state.eq); }
+        }
+        function applyBands(arr) { arr.forEach(function (v, i) { if (i < 5) setBand(i, Math.max(-12, Math.min(12, Math.round(Number(v) || 0)))); }); markPreset(); }
+        function trackEqUI() {
+          var on = trackEqOn();
+          swUI("fxTrackEq", on);
+          $("fxTrackEqS").textContent = on ? "EQ این آهنگ موقع پخش خودکار اعمال می‌شه" : "وقتی خاموشه، EQ کلی اعمال می‌شه";
+        }
+        $("fxTrackEq").addEventListener("click", function () {
+          var t = curTrack();
+          if (!t) { toast("اول یه آهنگ انتخاب کن.", "info"); return; }
+          if (!t.rec) t.rec = { id: t.id };
+          if (trackEqOn()) {
+            delete t.rec.eq;
+            try { db.put(t.rec); } catch (e) {}
+            applyBands(globalEq);
+            toast("EQ کلی برگشت.", "check");
+          } else {
+            t.rec.eq = { bands: state.eq.slice(), preset: markPreset() };
+            try { db.put(t.rec); } catch (e) {}
+            toast("EQ برای این آهنگ ذخیره شد.", "check");
+          }
+          trackEqUI();
+        });
+        /* crossfade: master gain fades out over the last N s, then in over N s on the next track */
+        var cfOut = false, cfIn = false;
+        function masterTo(v, tc, from) {
+          if (!fxN.master || !ctx) return;
+          var g = fxN.master.gain, now = ctx.currentTime;
+          try { g.cancelScheduledValues(now); g.setValueAtTime(from != null ? from : g.value, now); g.setTargetAtTime(v, now, tc); } catch (e) { try { g.value = v; } catch (x) {} }
+        }
+        function xfadeUI() {
+          Array.prototype.forEach.call(document.querySelectorAll("#xfade .x-btn"), function (b, k) {
+            var on = Number(b.dataset.cf) === xfade;
+            b.classList.toggle("is-on", on);
+            b.setAttribute("aria-pressed", String(on));
+            if (on) $("xfade").style.setProperty("--i", k);
+          });
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("#xfade .x-btn"), function (b) {
+          b.addEventListener("click", function () { xfade = Number(b.dataset.cf) || 0; store.set("xfade", xfade); xfadeUI(); });
+        });
+        audio.addEventListener("timeupdate", function () {
+          if (!fxN.master) return;
+          var d = audio.duration, c = audio.currentTime;
+          if (!xfade || state.repeat === "one" || !isFinite(d)) { if (cfOut) { cfOut = false; masterTo(1, 0.05); } return; }
+          if (d < xfade * 2 + 2) return;
+          var left = (d - c) / (audio.playbackRate || 1);
+          if (!cfOut && !audio.paused && left <= xfade) { cfOut = true; masterTo(0, xfade / 4); }
+          else if (cfOut && left > xfade + 0.5) { cfOut = false; masterTo(1, 0.05); }
+        });
+        audio.addEventListener("playing", function () {
+          if (!cfIn) return;
+          cfIn = false;
+          masterTo(1, (xfade || 1) / 4, 0.0001);
+        });
+        /* resume long files */
+        var resT = 0;
+        function saveResume(force) {
+          var t = curTrack(), d = audio.duration, c = audio.currentTime;
+          if (!t || !t.rec || pendingPos != null || audio.src !== t.url || audio.readyState < 1) return;
+          if (!isFinite(d) || d <= 900) return;
+          if (!force && Date.now() - resT < 10000) return;
+          var pos = d - c < 15 ? 0 : c;
+          if (pos > 0 && pos < 5) return;
+          resT = Date.now();
+          t.rec.resumePos = Math.round(pos);
+          try { db.put(t.rec); } catch (e) {}
+        }
+        audio.addEventListener("timeupdate", function () { if (!audio.paused) saveResume(false); });
+        audio.addEventListener("pause", function () { saveResume(true); });
+        audio.addEventListener("ended", function () { var t = curTrack(); if (t && t.rec && t.rec.resumePos) { t.rec.resumePos = 0; try { db.put(t.rec); } catch (e) {} } });
+        /* runs from load(), before playback starts */
+        function fxOnTrack(t, autoplay) {
+          if (fxSlow) slowRate();
+          if (t.rec && t.rec.eq && Array.isArray(t.rec.eq.bands)) applyBands(t.rec.eq.bands);
+          else if (state.eq.some(function (v, i) { return v !== globalEq[i]; })) applyBands(globalEq);
+          trackEqUI();
+          var wasOut = cfOut;
+          cfOut = false;
+          if (wasOut && xfade && fxN.master) { cfIn = true; masterTo(0.0001, 0.01); }
+          else { cfIn = false; if (fxN.master) masterTo(1, 0.02); }
+          var rp = t.rec && Number(t.rec.resumePos);
+          if (rp > 5) {
+            pendingPos = rp;
+            if (autoplay) toast("ادامه از " + fa(fmt(rp)), "music");
+          }
+        }
+        swUI("fxNorm", fxNorm);
+        swUI("fx8d", fx8d);
+        setBass(fxBass);
+        setRev(fxRev);
+        slowUI();
+        if (fxSlow) slowRate();
+        xfadeUI();
+        trackEqUI();
 
         /* ---------- sleep timer ---------- */
         var sleepEnd = 0, sleepTick = null;
