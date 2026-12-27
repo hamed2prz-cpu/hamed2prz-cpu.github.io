@@ -635,6 +635,48 @@
       .x-psh__row .x-btn { flex: 1; height: 44px; border-radius: 999px; }
       .x-psh__item .x-psh__chk { margin-inline-start: auto; color: var(--x-cyan); }
       .x-menu__item[hidden] { display: none; }
+      .x-lib__acts { display: flex; gap: 8px; flex: none; }
+      .x-st-sp { width: 44px; flex: none; }
+      .x-btn.x-npmore { flex: none; width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #a3a3b8; display: grid; place-items: center; }
+      .x-btn.x-npmore svg { width: 18px; height: 18px; }
+      .x-stats { z-index: 35; }
+      .x-st-h { margin: 20px auto 10px; font-size: 16px; font-weight: 600; color: #f7f6fc; }
+      .x-st-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+      .x-st-card { display: grid; gap: 4px; padding: 16px; border-radius: 20px; background: #121321; border: 1px solid rgb(255 255 255 / 0.08); }
+      .x-st-card b { font-size: 20px; font-weight: 600; color: #f7f6fc; }
+      .x-st-card small { font-size: 12px; color: #a3a3b8; }
+      .x-st-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 200px; padding: 16px 12px 12px; border-radius: 20px; background: #121321; border: 1px solid rgb(255 255 255 / 0.08); }
+      .x-st-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+      .x-st-col i { display: block; width: 100%; max-width: 28px; min-height: 4px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--x-cyan), var(--x-mag)); box-shadow: 0 0 12px rgb(39 220 235 / 0.25); transition: height 600ms cubic-bezier(.2, .8, .2, 1); }
+      .x-st-col.is-today i { box-shadow: 0 0 18px var(--x-mag); }
+      .x-st-col small { font-size: 12px; color: #a3a3b8; white-space: nowrap; }
+      .x-st-col.is-today small { color: #f7f6fc; font-weight: 600; }
+      .x-st-col small .s { display: none; }
+      @media (max-width: 440px) { .x-st-col small .f { display: none; } .x-st-col small .s { display: inline; } }
+      .x-st-list { display: grid; gap: 2px; padding: 0; margin: 0; list-style: none; }
+      .x-st-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 6px 4px; border-bottom: 1px solid rgb(255 255 255 / 0.06); }
+      .x-st-row > span:first-child { flex: none; width: 20px; text-align: center; font-size: 14px; font-weight: 600; color: var(--x-cyan); }
+      .x-st-th { flex: none; width: 48px; height: 48px; border-radius: 12px; }
+      .x-st-th--r { border-radius: 50%; }
+      .x-st-row__t { flex: 1; min-width: 0; display: grid; }
+      .x-st-row__t b { font-size: 14px; font-weight: 600; color: #f7f6fc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .x-st-row__t small { font-size: 12px; color: #a3a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .x-st-row em { flex: none; font-style: normal; font-size: 12px; color: #a3a3b8; }
+      .x-st-wrap { position: relative; overflow: hidden; margin-top: 16px; padding: 28px 20px 24px; border-radius: 28px; text-align: center; isolation: isolate; border: 1px solid rgb(255 255 255 / 0.1); }
+      .x-st-wrap__bg { position: absolute; inset: -60px; z-index: -1; filter: blur(40px) brightness(0.5) saturate(1.4); transform: scale(1.1); }
+      .x-st-wrap p { margin: 0; }
+      .x-st-wrap__eye { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--x-cyan); }
+      .x-st-wrap__cov { width: 168px; height: 168px; margin: 16px auto; border-radius: 22px; box-shadow: 0 0 0 2px var(--x-mag), 0 0 36px var(--x-mag); }
+      .x-st-wrap__t { font-size: 24px; font-weight: 700; color: #fff; line-height: 1.3; }
+      .x-st-wrap__a { margin-top: 4px !important; font-size: 14px; color: rgb(255 255 255 / 0.75); }
+      .x-st-wrap__m { margin-top: 12px !important; display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgb(0 0 0 / 0.35); font-size: 13px; color: #fff; }
+      .x-st-empty { margin: 24px auto; text-align: center; color: #a3a3b8; font-size: 14px; }
+      .x-lib .x-thumb { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+      .x-row.is-lift { z-index: 5; background: #1a1b2b; border-radius: 16px; box-shadow: 0 18px 40px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(39 220 235 / 0.55), 0 0 22px rgb(39 220 235 / 0.25); transition: box-shadow 160ms; }
+      .x-row.is-lift::before, .x-row.is-lift + .x-row::before { display: none; }
+      .x-dragging { -webkit-user-select: none; user-select: none; }
+      .x-dragging .x-row:not(.is-lift) { transition: transform 200ms cubic-bezier(.2, .8, .2, 1); }
+      .x-row.is-drop { transition: transform 180ms cubic-bezier(.2, .8, .2, 1), box-shadow 180ms; }
       .x-lib .x-mini i { background: linear-gradient(0deg, #e34dca, #27dceb); box-shadow: 0 0 6px rgb(227 77 202 / 0.45); }
       .x-mini i:nth-child(4) { animation-delay: -150ms !important; animation-duration: 800ms !important; }
       .x-mp { position: fixed; z-index: 3; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px); max-width: 460px; margin-inline: auto; height: 64px; border-radius: 20px; background: rgba(18, 19, 33, 0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; gap: 8px; padding: 0 10px; overflow: hidden; box-sizing: border-box; }
@@ -808,6 +850,9 @@
                 </button>
                 <button class="x-btn x-like" id="like" type="button" aria-label="پسندیدن" aria-pressed="false">
                   <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" /></svg>
+                </button>
+                <button class="x-btn x-npmore" id="npMore" type="button" aria-label="گزینه‌های آهنگ" aria-haspopup="menu">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
                 </button>
               </div>
             </div>
@@ -1014,6 +1059,14 @@
               <button class="x-btn" type="button" data-dyn="0">خاموش</button>
             </div>
           </div>
+          <div class="x-sec">
+            <p class="x-sec__h">آمار و پشتیبان</p>
+            <div class="x-chiprow">
+              <button class="x-btn x-fchip" id="moreStats" type="button">آمار من</button>
+              <button class="x-btn x-fchip" id="moreBak" type="button">پشتیبان‌گیری</button>
+              <button class="x-btn x-fchip" id="moreRes" type="button">بازیابی پشتیبان</button>
+            </div>
+          </div>
         </div>
       </section>
         </div>
@@ -1024,9 +1077,14 @@
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
           </button>
           <h2 class="x-lib__title">کتابخانه من</h2>
-          <button class="x-btn x-lib__round" id="libAdd" type="button" aria-label="افزودن آهنگ">
-            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-          </button>
+          <span class="x-lib__acts">
+            <button class="x-btn x-lib__round" id="libMore" type="button" aria-label="گزینه‌های کتابخانه" aria-haspopup="menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+            </button>
+            <button class="x-btn x-lib__round" id="libAdd" type="button" aria-label="افزودن آهنگ">
+              <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+          </span>
         </header>
         <div class="x-seg x-seg--sm x-libseg" id="libSeg" role="tablist" aria-label="بخش‌های کتابخانه" style="--n: 4">
           <span class="x-seg-pill" aria-hidden="true"></span>
@@ -1147,6 +1205,17 @@
         </button>
       </div>
     </section>
+    <section id="stats" class="x-lib x-stats" aria-label="آمار من" hidden>
+      <header class="x-lib__top">
+        <button class="x-btn x-lib__round" id="statsBack" type="button" aria-label="بازگشت">
+          <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+        <h2 class="x-lib__title">آمار من</h2>
+        <span class="x-st-sp" aria-hidden="true"></span>
+      </header>
+      <div id="statsBody"></div>
+    </section>
+    <input class="x-file" id="bakFile" type="file" accept=".json,application/json" aria-label="بازیابی پشتیبان" />
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
     <audio id="audio" preload="metadata" playsinline></audio>
     <script src="hark.js"></script>
@@ -3775,6 +3844,411 @@
         /* keyboard: space toggles when not typing */
         document.addEventListener("keydown", function (e) {
           if (e.code === "Space" && e.target === document.body) { e.preventDefault(); toggle(); }
+        });
+
+        /* ---------- listening stats ---------- */
+        var stats = store.get("stats", null);
+        if (!stats || typeof stats !== "object") stats = {};
+        if (!stats.days || typeof stats.days !== "object") stats.days = {};
+        if (!stats.tracks || typeof stats.tracks !== "object") stats.tracks = {};
+        function dayKey(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+        var statDirty = 0;
+        function saveStats() { if (statDirty) { statDirty = 0; store.set("stats", stats); } }
+        setInterval(function () {
+          var t = tracks[idx];
+          if (!t || audio.paused || audio.seeking || audio.readyState < 3) return;
+          var k = dayKey(new Date());
+          stats.days[k] = (Number(stats.days[k]) || 0) + 1;
+          stats.tracks[t.id] = (Number(stats.tracks[t.id]) || 0) + 1;
+          if (++statDirty >= 5) saveStats();
+          if (!$("stats").hidden && statDirty === 1) renderStats();
+        }, 1000);
+        window.addEventListener("pagehide", saveStats);
+        document.addEventListener("visibilitychange", function () { if (document.hidden) saveStats(); });
+        function dur(s) {
+          s = Math.round(Number(s) || 0);
+          var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+          if (!h && !m) return s > 0 ? "کمتر از ۱ دقیقه" : "۰ دقیقه";
+          return (h ? fa(h) + " ساعت" + (m ? " و " : "") : "") + (m ? fa(m) + " دقیقه" : "");
+        }
+        var DAYS = [["شنبه", "ش"], ["یکشنبه", "ی"], ["دوشنبه", "د"], ["سه‌شنبه", "س"], ["چهارشنبه", "چ"], ["پنجشنبه", "پ"], ["جمعه", "ج"]];
+        function statRow(n, bg, round, title, sub, time) {
+          var li = el("li", "x-st-row");
+          var th = el("span", "x-st-th" + (round ? " x-st-th--r" : ""));
+          th.style.background = bg;
+          var tx = el("span", "x-st-row__t"), b = el("b", null, title), s = el("small", null, sub);
+          b.dir = s.dir = "auto";
+          tx.append(b, s);
+          li.append(el("span", null, fa(n)), th, tx, el("em", null, time));
+          return li;
+        }
+        function renderStats() {
+          var box = $("statsBody");
+          box.innerHTML = "";
+          var now = new Date(), off = (now.getDay() + 1) % 7, week = [], wk = 0, all = 0;
+          for (var i = 0; i < 7; i++) {
+            var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - off + i);
+            var v = Number(stats.days[dayKey(d)]) || 0;
+            week.push(v); wk += v;
+          }
+          Object.keys(stats.days).forEach(function (k) { all += Number(stats.days[k]) || 0; });
+          var cards = el("div", "x-st-cards");
+          [[wk, "این هفته"], [all, "از اول تا حالا"]].forEach(function (c) {
+            var d2 = el("div", "x-st-card");
+            d2.append(el("b", null, dur(c[0])), el("small", null, c[1]));
+            cards.appendChild(d2);
+          });
+          box.appendChild(cards);
+          box.appendChild(el("h3", "x-st-h", "۷ روز این هفته"));
+          var ch = el("div", "x-st-chart"), mx = Math.max.apply(null, week.concat([1]));
+          ch.setAttribute("role", "img");
+          ch.setAttribute("aria-label", DAYS.map(function (n, k) { return n[0] + " " + dur(week[k]); }).join("، "));
+          week.forEach(function (v, k) {
+            var col = el("div", "x-st-col" + (k === off ? " is-today" : ""));
+            var bar = el("i");
+            bar.style.height = "0%";
+            bar.title = DAYS[k][0] + ": " + dur(v);
+            var lb = el("small");
+            lb.append(el("span", "f", DAYS[k][0]), el("span", "s", DAYS[k][1]));
+            col.append(bar, lb);
+            ch.appendChild(col);
+            requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.height = "calc(" + (v / mx * 100) + "% - 24px)"; }); });
+          });
+          box.appendChild(ch);
+          var top = Object.keys(stats.tracks).map(function (id) { return { t: byId(Number(id)) || byId(id), s: Number(stats.tracks[id]) || 0 }; })
+            .filter(function (x) { return x.t && x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+          if (!top.length) { box.appendChild(el("p", "x-st-empty", "هنوز چیزی گوش ندادی. یه آهنگ پخش کن تا آمارت ساخته بشه.")); return; }
+          var w = top[0].t, wr = el("div", "x-st-wrap"), wb = el("div", "x-st-wrap__bg"), wc = el("div", "x-st-wrap__cov");
+          wb.style.background = bgOf(w); wc.style.background = bgOf(w);
+          var wt = el("p", "x-st-wrap__t", cleanTitle(w.title)), wa = el("p", "x-st-wrap__a", cleanArtist(w.artist) || "ناشناس");
+          wt.dir = wa.dir = "auto";
+          wr.append(wb, el("p", "x-st-wrap__eye", "آهنگ سال تو"), wc, wt, wa, el("p", "x-st-wrap__m", dur(top[0].s) + " گوش دادی" + (w.rec && w.rec.playCount ? " · " + fa(w.rec.playCount) + " بار" : "")));
+          box.appendChild(wr);
+          box.appendChild(el("h3", "x-st-h", "۵ آهنگ برتر"));
+          var ul = el("ol", "x-st-list");
+          top.slice(0, 5).forEach(function (x, k) { ul.appendChild(statRow(k + 1, bgOf(x.t), false, cleanTitle(x.t.title), cleanArtist(x.t.artist) || "ناشناس", dur(x.s))); });
+          box.appendChild(ul);
+          var am = {}, al = [];
+          top.forEach(function (x) {
+            var a = cleanArtist(x.t.artist) || "ناشناس";
+            if (!am[a]) { am[a] = { n: a, s: 0, t: x.t, c: 0 }; al.push(am[a]); }
+            am[a].s += x.s; am[a].c++;
+          });
+          al.sort(function (a, b) { return b.s - a.s; });
+          box.appendChild(el("h3", "x-st-h", "۳ خواننده برتر"));
+          var ua = el("ol", "x-st-list");
+          al.slice(0, 3).forEach(function (a, k) { ua.appendChild(statRow(k + 1, bgOf(a.t), true, a.n, fa(a.c) + " آهنگ", dur(a.s))); });
+          box.appendChild(ua);
+        }
+        var statsEl = $("stats"), statsRet = null;
+        function openStats() {
+          closeSheet(); closeMenu();
+          saveStats();
+          statsRet = document.activeElement;
+          renderStats();
+          statsEl.hidden = false;
+          statsEl.scrollTop = 0;
+          document.documentElement.classList.add("x-lib-lock");
+          requestAnimationFrame(function () { requestAnimationFrame(function () { statsEl.classList.add("is-open"); }); });
+          $("statsBack").focus({ preventScroll: true });
+        }
+        function closeStats() {
+          if (statsEl.hidden) return;
+          statsEl.classList.remove("is-open");
+          setTimeout(function () {
+            statsEl.hidden = true;
+            if (lib.hidden) document.documentElement.classList.remove("x-lib-lock");
+            if (statsRet && statsRet.focus && document.contains(statsRet)) statsRet.focus({ preventScroll: true });
+          }, 320);
+        }
+        $("statsBack").addEventListener("click", closeStats);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !statsEl.hidden && psh.hidden) closeStats(); });
+        $("moreStats").addEventListener("click", openStats);
+
+        /* ---------- backup ---------- */
+        function tKey(t) { var r = t.rec || {}; return (r.fileName || t.title) + "|" + (r.blob && r.blob.size != null ? r.blob.size : ""); }
+        function doBackup() {
+          closeSheet();
+          saveStats();
+          var idKey = {};
+          tracks.forEach(function (t) { idKey[t.id] = tKey(t); });
+          var settings = {};
+          try {
+            for (var i = 0; i < localStorage.length; i++) {
+              var k = localStorage.key(i);
+              if (k && k.indexOf("neon-") === 0 && ["neon-playlists", "neon-stats", "neon-last"].indexOf(k) < 0) settings[k.slice(5)] = localStorage.getItem(k);
+            }
+          } catch (e) {}
+          var st = { days: stats.days, tracks: {} };
+          Object.keys(stats.tracks).forEach(function (id) { if (idKey[id]) st.tracks[idKey[id]] = stats.tracks[id]; });
+          var data = {
+            app: "neon-player", version: 1, created: new Date().toISOString(),
+            tracks: tracks.map(function (t, k) {
+              var r = t.rec || {};
+              return { key: tKey(t), title: t.title, liked: !!t.liked, order: k, playCount: Number(r.playCount) || 0, lastPlayed: r.lastPlayed || null, eq: r.eq || null, lyricsText: r.lyricsText || null };
+            }),
+            playlists: pls.map(function (p) { return { id: p.id, name: p.name, keys: p.trackIds.map(function (id) { return idKey[id]; }).filter(Boolean) }; }),
+            stats: st,
+            settings: settings
+          };
+          var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+          saveBlob(blob, "neon-player-backup.json");
+          toast("فایل پشتیبان دانلود شد", "check");
+        }
+        function saveBlob(blob, name) {
+          var u = URL.createObjectURL(blob), a = document.createElement("a");
+          a.href = u; a.download = name; a.rel = "noopener"; a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 4000);
+        }
+        function pickRestore() { closeSheet(); $("bakFile").click(); }
+        $("bakFile").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!f) return;
+          f.text().then(function (txt) {
+            var d = JSON.parse(txt);
+            if (!d || d.app !== "neon-player" || !Array.isArray(d.tracks)) throw new Error("bad");
+            var map = {}, n = 0;
+            tracks.forEach(function (t) { map[tKey(t)] = t; });
+            d.tracks.forEach(function (b) {
+              var t = b && map[b.key];
+              if (!t) return;
+              if (!t.rec) t.rec = { id: t.id };
+              t.liked = t.rec.liked = !!b.liked;
+              if (b.playCount) t.rec.playCount = Math.max(Number(t.rec.playCount) || 0, Number(b.playCount) || 0);
+              if (b.lastPlayed) t.rec.lastPlayed = b.lastPlayed;
+              if (b.eq && Array.isArray(b.eq.bands)) t.rec.eq = b.eq;
+              if (b.lyricsText) t.rec.lyricsText = b.lyricsText;
+              if (typeof b.order === "number") t._bo = b.order;
+              try { db.put(t.rec); } catch (x) {}
+              n++;
+            });
+            if (n) {
+              var cur = tracks[idx];
+              tracks.sort(function (a, b) { return (a._bo == null ? 1e9 : a._bo) - (b._bo == null ? 1e9 : b._bo); });
+              tracks.forEach(function (x, k) { delete x._bo; x.order = k; if (x.rec) { x.rec.order = k; try { db.put(x.rec); } catch (er) {} } });
+              if (cur) idx = tracks.indexOf(cur);
+            }
+            (d.playlists || []).forEach(function (p) {
+              if (!p || !p.name || !Array.isArray(p.keys)) return;
+              var ids = p.keys.map(function (k) { return map[k] && map[k].id; }).filter(Boolean);
+              var ex = (p.id && plById(p.id)) || pls.filter(function (x) { return x.name === p.name; })[0];
+              if (ex) ex.trackIds = ids;
+              else pls.push({ id: p.id || "pl" + Date.now() + Math.random().toString(36).slice(2, 6), name: String(p.name).slice(0, 60), trackIds: ids });
+              n++;
+            });
+            savePls();
+            if (d.stats) {
+              if (d.stats.days) Object.keys(d.stats.days).forEach(function (k) { stats.days[k] = Math.max(Number(stats.days[k]) || 0, Number(d.stats.days[k]) || 0); });
+              if (d.stats.tracks) Object.keys(d.stats.tracks).forEach(function (k) { var t = map[k]; if (t) stats.tracks[t.id] = Math.max(Number(stats.tracks[t.id]) || 0, Number(d.stats.tracks[k]) || 0); });
+              statDirty = 1; saveStats();
+            }
+            if (d.settings && typeof d.settings === "object") {
+              Object.keys(d.settings).forEach(function (k) { try { if (typeof d.settings[k] === "string") localStorage.setItem("neon-" + k, d.settings[k]); } catch (x) {} });
+            }
+            renderList(); markCurrent(); updateEmpty();
+            try { syncLike(); } catch (x) {}
+            toast("بازیابی شد: " + fa(n) + " مورد", "check");
+          }).catch(function () { toast("فایل پشتیبان معتبر نیست", "alert"); });
+        });
+        $("moreBak").addEventListener("click", doBackup);
+        $("moreRes").addEventListener("click", pickRestore);
+        $("libMore").addEventListener("click", function () {
+          openSheet("کتابخانه", function (b) {
+            b.appendChild(sheetItem("آمار من", openStats));
+            b.appendChild(sheetItem("پشتیبان‌گیری", doBackup));
+            b.appendChild(sheetItem("بازیابی پشتیبان", pickRestore));
+          });
+        });
+
+        /* ---------- drag to reorder ---------- */
+        (function () {
+          var press = null, drag = null, blockClick = 0;
+          function canDrag(ul) {
+            if (!ul) return false;
+            if (ul.id === "libList") return !libSearch.value.trim() && libFilter !== "liked" && !sortAZ;
+            return !!ul._pl;
+          }
+          lib.addEventListener("pointerdown", function (e) {
+            if (e.button > 0 || drag) return;
+            var th = e.target.closest && e.target.closest(".x-thumb");
+            var li = th && th.closest("li.x-row"), ul = li && li.parentNode;
+            if (!li || !canDrag(ul)) return;
+            press = { li: li, ul: ul, x: e.clientX, y: e.clientY, id: e.pointerId };
+            press.t = setTimeout(function () { lift(e.clientY); }, 350);
+          });
+          function cancelPress() { if (press) { clearTimeout(press.t); press = null; } }
+          function lift(y) {
+            if (!press) return;
+            var rows = Array.prototype.slice.call(press.ul.children).filter(function (x) { return x.classList.contains("x-row"); });
+            var from = rows.indexOf(press.li);
+            if (from < 0) { press = null; return; }
+            drag = { li: press.li, ul: press.ul, rows: rows, from: from, to: from, y0: y, h: press.li.getBoundingClientRect().height + 2 };
+            press = null;
+            drag.ul.classList.add("x-dragging");
+            drag.li.classList.add("is-lift");
+            drag.li.style.transform = "scale(1.03)";
+            try { if (navigator.vibrate) navigator.vibrate(12); } catch (x) {}
+            closeMenu();
+          }
+          window.addEventListener("pointermove", function (e) {
+            if (press) {
+              if (Math.abs(e.clientX - press.x) > 8 || Math.abs(e.clientY - press.y) > 8) cancelPress();
+              return;
+            }
+            if (!drag) return;
+            var dy = e.clientY - drag.y0;
+            var to = Math.max(0, Math.min(drag.rows.length - 1, drag.from + Math.round(dy / drag.h)));
+            if (to !== drag.to) { drag.to = to; try { if (navigator.vibrate) navigator.vibrate(5); } catch (x) {} }
+            drag.li.style.transform = "translateY(" + dy + "px) scale(1.03)";
+            drag.rows.forEach(function (r, k) {
+              if (r === drag.li) return;
+              var s = 0;
+              if (drag.from < to && k > drag.from && k <= to) s = -drag.h;
+              else if (drag.from > to && k >= to && k < drag.from) s = drag.h;
+              r.style.transform = s ? "translateY(" + s + "px)" : "";
+            });
+          });
+          document.addEventListener("touchmove", function (e) { if (drag) e.preventDefault(); }, { passive: false });
+          function drop(cancel) {
+            cancelPress();
+            if (!drag) return;
+            var d = drag;
+            drag = null;
+            blockClick = Date.now();
+            var to = cancel ? d.from : d.to;
+            d.li.classList.add("is-drop");
+            d.li.style.transform = "translateY(" + ((to - d.from) * d.h) + "px)";
+            setTimeout(function () {
+              d.ul.classList.remove("x-dragging");
+              d.rows.forEach(function (r) { r.style.transform = ""; r.classList.remove("is-lift", "is-drop"); });
+              if (to === d.from) return;
+              var ids = d.rows.map(function (r) { return r.dataset.id; });
+              var moved = ids.splice(d.from, 1)[0];
+              ids.splice(to, 0, moved);
+              if (d.ul._pl) {
+                var p = d.ul._pl, shown = ids.map(Number), rest = p.trackIds.filter(function (id) { return shown.indexOf(Number(id)) < 0; });
+                p.trackIds = shown.concat(rest);
+                savePls();
+                if (queue && d.ul._queue) queue = p.trackIds.slice();
+              } else {
+                var cur = tracks[idx], t = byId(Number(moved)), j = tracks.indexOf(t);
+                if (!t || j < 0) return;
+                var after = to < ids.length - 1 ? byId(Number(ids[to + 1])) : null;
+                tracks.splice(j, 1);
+                var at = after ? tracks.indexOf(after) : tracks.length;
+                tracks.splice(at < 0 ? tracks.length : at, 0, t);
+                if (cur) idx = tracks.indexOf(cur);
+                tracks.forEach(function (x, k) { x.order = k; if (x.rec) { x.rec.order = k; try { db.put(x.rec); } catch (er) {} } });
+              }
+              renderList(); markCurrent();
+              toast("ترتیب ذخیره شد", "check");
+            }, 190);
+          }
+          window.addEventListener("pointerup", function () { drop(false); });
+          window.addEventListener("pointercancel", function () { if (drag) drop(false); else cancelPress(); });
+          lib.addEventListener("click", function (e) { if (Date.now() - blockClick < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
+          lib.addEventListener("contextmenu", function (e) { if (drag || press) e.preventDefault(); });
+          lib.addEventListener("scroll", function () { cancelPress(); }, { passive: true });
+        })();
+
+        /* ---------- story card ---------- */
+        function cssVar(n, d) { var v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || d; }
+        function loadImg(src) {
+          return new Promise(function (res) {
+            if (!src) return res(null);
+            var im = new Image();
+            im.onload = function () { res(im); };
+            im.onerror = function () { res(null); };
+            im.src = src;
+          });
+        }
+        function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+        function wrapLines(c, text, maxW, maxL) {
+          var words = text.split(/\s+/), lines = [], line = "";
+          words.forEach(function (w) {
+            var tst = line ? line + " " + w : w;
+            if (c.measureText(tst).width > maxW && line) { lines.push(line); line = w; } else line = tst;
+          });
+          if (line) lines.push(line);
+          if (lines.length > maxL) { lines = lines.slice(0, maxL); lines[maxL - 1] = lines[maxL - 1].replace(/\s*\S*$/, "") + "…"; }
+          return lines;
+        }
+        var storyBusy = false;
+        function makeStory() {
+          closeSheet();
+          var t = tracks[idx];
+          if (!t) { toast("اول یه آهنگ پخش کن", "alert"); return; }
+          if (storyBusy) return;
+          storyBusy = true;
+          var bars = [];
+          if (analyser && freqData) { try { analyser.getByteFrequencyData(freqData); } catch (e) {} for (var i = 0; i < 56; i++) bars.push((freqData[Math.floor(i * freqData.length * 0.7 / 56)] || 0) / 255); }
+          if (!bars.some(function (v) { return v > 0.05; })) { var hs = hash(t.seed || t.title); bars = []; for (var j = 0; j < 56; j++) bars.push(0.25 + 0.6 * Math.abs(Math.sin(hs * 0.001 + j * 0.55) * Math.cos(j * 0.21))); }
+          var fonts = document.fonts ? Promise.all([document.fonts.load('700 64px Vazirmatn', t.title), document.fonts.load('400 40px Vazirmatn', t.artist || "a")]).then(function () { return document.fonts.ready; }).catch(function () {}) : Promise.resolve();
+          Promise.all([fonts, loadImg(t.cover)]).then(function (r) {
+            var im = r[1], W = 1080, H = 1920, cv2 = document.createElement("canvas");
+            cv2.width = W; cv2.height = H;
+            var c = cv2.getContext("2d"), c1 = cssVar("--x-cyan", "#27dceb"), c2 = cssVar("--x-mag", "#e34dca");
+            function fallback(cx, x, y, w, h) { var g = cx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, c1); g.addColorStop(1, c2); cx.fillStyle = g; cx.fillRect(x, y, w, h); }
+            function cover(cx, x, y, w, h) {
+              if (!im) return fallback(cx, x, y, w, h);
+              var s = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+              cx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+            }
+            var sm = document.createElement("canvas"); sm.width = 27; sm.height = 48;
+            cover(sm.getContext("2d"), 0, 0, 27, 48);
+            c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
+            c.drawImage(sm, -40, -40, W + 80, H + 80);
+            c.fillStyle = "rgba(6,7,14,0.58)"; c.fillRect(0, 0, W, H);
+            var vg = c.createLinearGradient(0, 0, 0, H);
+            vg.addColorStop(0, "rgba(6,7,14,0.35)"); vg.addColorStop(0.5, "rgba(6,7,14,0)"); vg.addColorStop(1, "rgba(6,7,14,0.7)");
+            c.fillStyle = vg; c.fillRect(0, 0, W, H);
+            var S = 760, X = (W - S) / 2, Y = 250, ag = c.createLinearGradient(X, Y, X + S, Y + S);
+            ag.addColorStop(0, c1); ag.addColorStop(1, c2);
+            c.save(); c.shadowColor = c2; c.shadowBlur = 90; rr(c, X, Y, S, S, 56); c.fillStyle = "#090a12"; c.fill(); c.restore();
+            c.save(); rr(c, X, Y, S, S, 56); c.clip(); cover(c, X, Y, S, S); c.restore();
+            c.save(); c.shadowColor = c1; c.shadowBlur = 40; c.lineWidth = 8; c.strokeStyle = ag; rr(c, X - 4, Y - 4, S + 8, S + 8, 60); c.stroke(); c.restore();
+            var title = cleanTitle(t.title) || "آهنگ", artist = cleanArtist(t.artist) || "";
+            c.direction = /[\u0590-\u08FF\uFB1D-\uFEFC]/.test(title) ? "rtl" : "ltr";
+            c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = "#fff";
+            c.font = "700 64px Vazirmatn, system-ui, sans-serif";
+            var ty = Y + S + 130, lines = wrapLines(c, title, 900, 3);
+            lines.forEach(function (l, k) { c.fillText(l, W / 2, ty + k * 84); });
+            ty += (lines.length - 1) * 84;
+            if (artist) {
+              c.direction = /[\u0590-\u08FF\uFB1D-\uFEFC]/.test(artist) ? "rtl" : "ltr";
+              c.font = "400 40px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "rgba(255,255,255,0.75)";
+              c.fillText(wrapLines(c, artist, 880, 1)[0], W / 2, ty + 70);
+              ty += 70;
+            }
+            var bw = 10, gap = 6, n = bars.length, tw = n * bw + (n - 1) * gap, bx = (W - tw) / 2, by = Math.max(ty + 170, 1600), bh = 150;
+            var bg = c.createLinearGradient(bx, 0, bx + tw, 0); bg.addColorStop(0, c1); bg.addColorStop(1, c2);
+            c.save(); c.fillStyle = bg; c.shadowColor = c1; c.shadowBlur = 24;
+            bars.forEach(function (v, k) { var h = Math.max(10, v * bh); rr(c, bx + k * (bw + gap), by - h / 2, bw, h, 5); c.fill(); });
+            c.restore();
+            c.direction = "ltr"; c.font = "600 30px Vazirmatn, system-ui, sans-serif";
+            try { c.letterSpacing = "10px"; } catch (e) {}
+            var wg = c.createLinearGradient(W / 2 - 160, 0, W / 2 + 160, 0); wg.addColorStop(0, c1); wg.addColorStop(1, c2);
+            c.fillStyle = wg; c.fillText("NEON PLAYER", W / 2, H - 90);
+            cv2.toBlob(function (blob) {
+              storyBusy = false;
+              if (!blob) { toast("ساخت تصویر ممکن نشد", "alert"); return; }
+              var file = null;
+              try { file = new File([blob], "neon-story.png", { type: "image/png" }); } catch (e) {}
+              if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: title }).then(function () { toast("استوری به اشتراک گذاشته شد", "check"); })
+                  .catch(function (e) { if (!e || e.name !== "AbortError") { saveBlob(blob, "neon-story.png"); toast("تصویر استوری ذخیره شد", "check"); } });
+              } else { saveBlob(blob, "neon-story.png"); toast("تصویر استوری ذخیره شد", "check"); }
+            }, "image/png");
+          }).catch(function () { storyBusy = false; toast("ساخت تصویر ممکن نشد", "alert"); });
+        }
+        $("npMore").addEventListener("click", function () {
+          openSheet(tracks[idx] ? cleanTitle(tracks[idx].title) : "گزینه‌ها", function (b) {
+            b.appendChild(sheetItem("اشتراک‌گذاری استوری", makeStory));
+            b.appendChild(sheetItem("آمار من", openStats));
+          });
         });
       })();
     </script>
