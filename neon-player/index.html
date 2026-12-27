@@ -113,7 +113,7 @@
       .x-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
       .x-logo { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--x-surface); display: grid; place-items: center; box-shadow: var(--x-hi), 0 0 16px rgb(39 220 235 / 0.18); }
       .x-logo svg { width: 22px; height: 22px; }
-      .x-brand { margin: 0; min-width: 0; font-size: clamp(16px, 4.4vw, 20px); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0; line-height: 1.2; direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(90deg, var(--x-cyan), var(--x-violet), var(--x-mag)); -webkit-background-clip: text; background-clip: text; color: var(--x-cyan); -webkit-text-fill-color: transparent; padding-inline-end: 2px; }
+      .x-brand { margin: 0; min-width: 0; font-size: clamp(14px, 3.9vw, 18px); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0; line-height: 1.2; direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(90deg, var(--x-cyan), var(--x-violet), var(--x-mag)); -webkit-background-clip: text; background-clip: text; color: var(--x-cyan); -webkit-text-fill-color: transparent; padding-inline-end: 2px; }
       .x-btn.x-addpill { flex: none; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid transparent; background: linear-gradient(var(--x-surface), var(--x-surface)) padding-box, linear-gradient(90deg, var(--x-cyan), var(--x-mag)) border-box; box-shadow: 0 0 16px rgb(39 220 235 / 0.25); font-size: 14px; font-weight: 600; color: var(--x-text); white-space: nowrap; }
       .x-btn.x-addpill svg { width: 18px; height: 18px; }
       @media (max-width: 400px) { .x-top { gap: 8px; } .x-heading { gap: 8px; } .x-btn.x-addpill { padding: 0 12px; gap: 6px; } }
@@ -561,7 +561,7 @@
         .is-playing .x-row.is-current .x-mini i { animation: none; transform: scaleY(0.7); }
       }
       /* library screen */
-      .x-topacts { display: flex; align-items: center; gap: 8px; flex: none; }
+      .x-topacts { display: flex; align-items: center; gap: 6px; flex: none; }
       .x-btn.x-libbtn, .x-btn.x-lib__round { flex: none; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border-radius: 50%; background: #121321; border: 1px solid rgb(255 255 255 / 0.08); box-shadow: none; color: #f7f6fc; display: inline-grid; place-items: center; }
       .x-libbtn svg, .x-lib__round svg { width: 20px; height: 20px; fill: none; }
       .x-lib { position: fixed; inset: 0; z-index: 30; background: #090a12; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); transform: translateX(-100%); transition: transform 320ms cubic-bezier(.2, .8, .2, 1); }
@@ -701,6 +701,61 @@
       .x-lyr__empty p { margin: 0; font-size: 16px; font-weight: 600; color: #a3a3b8; }
       .x-lyr__empty svg { width: 48px; height: 48px; color: rgb(255 255 255 / 0.25); }
       @media (prefers-reduced-motion: reduce) { .x-lyr, .x-lyr__line { transition: none; } }
+
+      /* gestures, ring visualizer, heart burst */
+      .x-art-wrap { touch-action: pan-y; }
+      .x-art-wrap > .x-art { cursor: grab; }
+      .x-ring { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); pointer-events: none; z-index: 0; display: none; }
+      .x-art-glow { z-index: 0; }
+      .x-art { z-index: 1; }
+      .x-app.is-ring .x-ring { display: block; }
+      .x-viz { cursor: pointer; }
+      .x-heart { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
+      .x-heart svg { width: 38%; height: 38%; fill: var(--x-mag); stroke: none; filter: drop-shadow(0 0 18px var(--x-mag)) drop-shadow(0 0 40px color-mix(in srgb, var(--x-mag) 60%, transparent)); animation: x-heart 760ms var(--x-spring) forwards; }
+      .x-heart.is-off svg { fill: rgb(255 255 255 / 0.85); filter: drop-shadow(0 0 14px rgb(255 255 255 / 0.5)); }
+      @keyframes x-heart { 0% { transform: scale(0.2); opacity: 0; } 25% { transform: scale(1.15); opacity: 1; } 45% { transform: scale(0.95); opacity: 1; } 100% { transform: scale(1.35); opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .x-heart svg { animation-duration: 1ms; } }
+
+      /* themes (data-x-theme; data-theme stays Hark's light/dark) */
+      .x-chiprow { display: flex; flex-wrap: wrap; gap: 4px; }
+      :root[data-x-theme="cyber"] { --x-bg: #0a0a0f; --x-cyan: #fcee0a; --x-violet: #7ef5c8; --x-mag: #00f0ff; --x-surface: #13131b; --x-fill: #13131b; --x-elev: #1c1c26; }
+      :root[data-x-theme="lav"] { --x-bg: #0e0b16; --x-cyan: #b8a1ff; --x-violet: #d6a0e6; --x-mag: #ff9ec7; --x-surface: #181425; --x-fill: #181425; --x-elev: #221c33; --x-muted: #b0a8c4; }
+      :root[data-x-theme="velvet"] { --x-bg: #050506; --x-cyan: #e8e8ee; --x-violet: #b9b9c4; --x-mag: #8e8e9a; --x-surface: #0e0e10; --x-fill: #0e0e10; --x-elev: #161619; --x-muted: #9c9ca6; }
+      :root[data-x-theme] .x-btn.x-libbtn, :root[data-x-theme] .x-btn.x-lib__round, :root[data-x-theme] .x-panelcard, :root[data-x-theme] .x-btn.x-fchip:not(.is-on), :root[data-x-theme] .x-lyr { background-color: var(--x-surface); }
+      :root[data-x-theme] .x-btn.x-addpill { background: linear-gradient(var(--x-surface), var(--x-surface)) padding-box, linear-gradient(90deg, var(--accent), var(--accent-2)) border-box; box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 25%, transparent); }
+      :root[data-x-theme] .x-btn.is-on:not(.x-fchip) { color: var(--accent); background-color: color-mix(in srgb, var(--accent) 12%, var(--x-surface)); }
+      :root[data-x-theme] .x-btn:focus-visible { outline-color: var(--accent); }
+      :root[data-x-theme] .x-toast svg { color: var(--accent); }
+      :root[data-x-theme] body::before { background: radial-gradient(40% 35% at 30% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), radial-gradient(45% 40% at 75% 70%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%); }
+      :root[data-x-theme="velvet"] body::before { display: none; }
+      :root[data-x-theme="velvet"] .x-art, :root[data-x-theme="velvet"] .x-play, :root[data-x-theme="velvet"] .x-btn.x-addpill, :root[data-x-theme="velvet"] .x-btn.is-on, :root[data-x-theme="velvet"] .x-btn.x-tab.is-active, :root[data-x-theme="velvet"] .x-ctl.is-on, :root[data-x-theme="velvet"] .x-logo { box-shadow: none !important; }
+      :root[data-x-theme="velvet"] .x-art-glow { display: none; }
+      :root[data-x-theme="velvet"] .x-lyr__line.is-cur, :root[data-x-theme="velvet"] .x-brand { text-shadow: none !important; }
+
+      /* night mode */
+      .x-btn.x-nightbtn { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border-radius: 50%; background: var(--x-surface); border: 1px solid rgb(255 255 255 / 0.08); box-shadow: none; color: var(--x-text); display: inline-grid; place-items: center; }
+      .x-nightbtn svg { width: 20px; height: 20px; fill: none; }
+      .x-night { position: fixed; inset: 0; z-index: 75; overflow: hidden; background: #000; color: #f7f6fc; display: grid; place-items: center; touch-action: none; opacity: 1; transition: opacity 320ms ease, transform 320ms var(--x-spring); }
+      .x-night[hidden] { display: none; }
+      .x-night.is-off { opacity: 0; transform: translateY(40px); }
+      .x-night__bg { position: absolute; inset: -60px; background: var(--art, #121321) center / cover; filter: blur(48px) saturate(1.2); }
+      .x-night__bg img { width: 100%; height: 100%; object-fit: cover; }
+      .x-night__bg::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.85); }
+      .x-night__in { position: relative; z-index: 1; display: grid; justify-items: center; gap: 14px; width: min(88vw, 520px); text-align: center; transition: filter 1.2s ease; }
+      .x-night.is-dim .x-night__in, .x-night.is-dim .x-night__x { filter: brightness(0.4); }
+      .x-night__art { position: relative; width: min(60vw, 52vh); aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: var(--art, #121321); box-shadow: 0 20px 60px rgb(0 0 0 / 0.6); }
+      .x-night__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .x-night__t { margin: 8px 0 0; font-size: 22px; font-weight: 700; line-height: 1.3; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-night__a { margin: 0; font-size: 15px; color: #a3a3b8; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-night__l { margin: 0; min-height: 1.5em; font-size: 17px; font-weight: 600; color: var(--accent); line-height: 1.5; }
+      .x-night__l:empty { display: none; }
+      .x-night__bar { width: 100%; height: 2px; border-radius: 2px; background: rgb(255 255 255 / 0.14); overflow: hidden; margin-top: 4px; }
+      .x-night__bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+      .x-btn.x-night__play { width: 84px; height: 84px; border-radius: 50%; padding: 0; margin-top: 8px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.16); color: #fff; display: grid; place-items: center; box-shadow: none; }
+      .x-night__play svg { width: 34px; height: 34px; fill: currentColor; stroke: none; }
+      .x-btn.x-night__x { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top) + 14px); inset-inline-end: 16px; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: rgb(255 255 255 / 0.08); border: 0; box-shadow: none; color: #fff; display: grid; place-items: center; transition: filter 1.2s ease; }
+      .x-night__x svg { width: 20px; height: 20px; fill: none; }
+      @media (prefers-reduced-motion: reduce) { .x-night { transition: none; } }
     </style>
   </head>
   <body>
@@ -714,6 +769,9 @@
             <h1 class="x-brand">Neon Player</h1>
           </div>
           <div class="x-topacts">
+          <button class="x-btn x-nightbtn" id="nightBtn" type="button" aria-label="حالت شب" title="حالت شب">
+            <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+          </button>
           <button class="x-btn x-libbtn" id="libBtn" type="button" aria-label="کتابخانه من" aria-controls="lib">
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M8 4v16M12.5 4.5l5.5 15M4 20h16" /></svg>
           </button>
@@ -731,13 +789,14 @@
         </div>
 
         <section class="x-now" aria-label="در حال پخش">
-          <div class="x-art-wrap">
+          <div class="x-art-wrap" id="artWrap">
+            <canvas class="x-ring" id="vizRing" aria-hidden="true"></canvas>
             <div class="x-art-glow" id="artGlow" aria-hidden="true"></div>
             <div class="x-art" id="art">
               <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
             </div>
           </div>
-          <canvas class="x-viz" id="viz" aria-hidden="true"></canvas>
+          <canvas class="x-viz" id="viz" role="button" tabindex="0" aria-label="تغییر سبک نمایشگر صدا"></canvas>
           <div class="x-meta">
             <div class="x-meta__text">
               <p class="x-title" id="title" dir="auto">هنوز آهنگی نیست</p>
@@ -919,6 +978,15 @@
             <p class="x-status" id="sleepStatus" aria-live="polite"></p>
           </div>
           <div class="x-sec">
+            <p class="x-sec__h">تم</p>
+            <div class="x-chiprow" id="themeChips" role="group" aria-label="تم">
+              <button class="x-btn x-fchip" type="button" data-th="neon">نئون</button>
+              <button class="x-btn x-fchip" type="button" data-th="cyber">سایبرپانک</button>
+              <button class="x-btn x-fchip" type="button" data-th="lav">بنفش ملایم</button>
+              <button class="x-btn x-fchip" type="button" data-th="velvet">مشکی مخملی</button>
+            </div>
+          </div>
+          <div class="x-sec">
             <p class="x-sec__h">سرعت پخش <span id="speedVal" dir="ltr">1×</span></p>
             <div class="x-seg x-seg--sm" id="speedChips" dir="ltr" role="group" aria-label="سرعت پخش" style="--n: 4">
               <span class="x-seg-pill" aria-hidden="true"></span>
@@ -1063,6 +1131,22 @@
       </div>
     </section>
     <input class="x-file" id="lrcFile" type="file" accept=".lrc,.txt" aria-label="افزودن متن آهنگ" />
+    <section class="x-night is-off" id="night" role="dialog" aria-modal="true" aria-label="حالت شب" hidden>
+      <div class="x-night__bg" id="nightBg" aria-hidden="true"></div>
+      <button class="x-btn x-night__x" id="nightClose" type="button" aria-label="بستن حالت شب">
+        <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+      </button>
+      <div class="x-night__in">
+        <div class="x-night__art" id="nightArt"></div>
+        <p class="x-night__t" id="nightTitle" dir="auto"></p>
+        <p class="x-night__a" id="nightArtist" dir="auto"></p>
+        <p class="x-night__l" id="nightLyr" dir="auto" aria-live="off"></p>
+        <div class="x-night__bar" dir="ltr" aria-hidden="true"><span id="nightBar"></span></div>
+        <button class="x-btn x-night__play" id="nightPlay" type="button" aria-label="پخش">
+          <svg viewBox="0 0 24 24" aria-hidden="true" id="nightIco"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+      </div>
+    </section>
     <div class="x-toast" id="toast" role="status" aria-live="polite"></div>
     <audio id="audio" preload="metadata" playsinline></audio>
     <script src="hark.js"></script>
@@ -1511,26 +1595,224 @@
           g.globalAlpha = vizA;
           g.shadowBlur = 12 * r;
           g.shadowColor = vc[3];
-          g.beginPath();
-          for (var i = 0; i < n; i++) {
-            var target = base;
-            if (playing) {
-              var bin = Math.floor(Math.pow(i / n, 1.6) * freqData.length * 0.8);
-              var v = freqData[Math.min(freqData.length - 1, bin)] / 255;
-              target = Math.max(base, v * (h - top));
+          if (playing) beatCheck();
+          if (vizStyle === 0) {
+            g.beginPath();
+            for (var i = 0; i < n; i++) {
+              var target = base;
+              if (playing) {
+                var bin = Math.floor(Math.pow(i / n, 1.6) * freqData.length * 0.8);
+                var v = freqData[Math.min(freqData.length - 1, bin)] / 255;
+                target = Math.max(base, v * (h - top));
+              }
+              var cur = vizH[i];
+              cur += (target - cur) * (target > cur ? 0.5 : 0.12);
+              vizH[i] = cur;
+              var bh = Math.max(base, cur);
+              var x = i * (bw + gp), y = h - bh, rad = Math.min(bw / 2, bh / 2);
+              if (g.roundRect) g.roundRect(x, y, bw, bh, rad);
+              else g.rect(x, y, bw, bh);
             }
-            var cur = vizH[i];
-            cur += (target - cur) * (target > cur ? 0.5 : 0.12);
-            vizH[i] = cur;
-            var bh = Math.max(base, cur);
-            var x = i * (bw + gp), y = h - bh, rad = Math.min(bw / 2, bh / 2);
-            if (g.roundRect) g.roundRect(x, y, bw, bh, rad);
-            else g.rect(x, y, bw, bh);
+            g.fill();
+          } else if (vizStyle === 1) {
+            drawWave(w, h, r, playing);
+          } else {
+            g.shadowBlur = 0;
+            g.globalAlpha = 0.18;
+            g.fillRect(0, h / 2 - 0.5 * r, w, 1 * r);
+            drawRing(playing, vc);
           }
-          g.fill();
           g.shadowBlur = 0;
           g.globalAlpha = 1;
         }
+
+        /* visualizer styles: bars, wave, ring */
+        var VIZ_NAMES = ["میله‌ای", "موج", "دایره‌ای"];
+        var vizStyle = Number(store.get("vizStyle", 0)) || 0;
+        if (vizStyle < 0 || vizStyle > 2) vizStyle = 0;
+        var timeData = null, waveA = null, ringH = null;
+        var ring = $("vizRing"), rg = ring.getContext("2d");
+        function applyVizStyle() { $("app").classList.toggle("is-ring", vizStyle === 2); }
+        applyVizStyle();
+        function cycleViz() {
+          vizStyle = (vizStyle + 1) % 3;
+          store.set("vizStyle", vizStyle);
+          applyVizStyle();
+          toast("نمایشگر: " + VIZ_NAMES[vizStyle], "music");
+        }
+        cv.addEventListener("click", cycleViz);
+        cv.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cycleViz(); } });
+        function drawWave(w, h, r, playing) {
+          var N = 64, mid = h / 2, amp = h / 2 - 3 * r;
+          if (!waveA) waveA = new Float32Array(N);
+          if (playing) {
+            if (!timeData || timeData.length !== analyser.fftSize) timeData = new Uint8Array(analyser.fftSize);
+            analyser.getByteTimeDomainData(timeData);
+          }
+          var step = timeData ? timeData.length / N : 0;
+          for (var i = 0; i < N; i++) {
+            var tv = 0;
+            if (playing && timeData) {
+              var mx = 0, s0 = Math.floor(i * step), s1 = Math.floor((i + 1) * step);
+              for (var s = s0; s < s1; s++) { var d = Math.abs(timeData[s] - 128); if (d > mx) mx = d; }
+              tv = Math.min(1, (mx / 128) * 1.6);
+            }
+            var edge = Math.sin(Math.PI * (i + 0.5) / N);
+            tv = tv * edge;
+            waveA[i] += (tv - waveA[i]) * (tv > waveA[i] ? 0.45 : 0.1);
+          }
+          var minA = 1.5 * r;
+          function pt(i, sign) { return [(i / (N - 1)) * w, mid + sign * Math.max(minA, waveA[i] * amp)]; }
+          g.beginPath();
+          var p0 = pt(0, -1);
+          g.moveTo(0, mid);
+          g.lineTo(p0[0], p0[1]);
+          for (var k = 1; k < N; k++) {
+            var a = pt(k - 1, -1), b = pt(k, -1);
+            g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+          }
+          g.lineTo(w, mid);
+          for (var j = N - 1; j > 0; j--) {
+            var c = pt(j, 1), e2 = pt(j - 1, 1);
+            g.quadraticCurveTo(c[0], c[1], (c[0] + e2[0]) / 2, (c[1] + e2[1]) / 2);
+          }
+          g.closePath();
+          var ga = g.globalAlpha;
+          g.globalAlpha = ga * 0.55;
+          g.fill();
+          g.globalAlpha = ga;
+          g.lineWidth = 1.5 * r;
+          g.strokeStyle = g.fillStyle;
+          g.stroke();
+        }
+        function drawRing(playing, vc) {
+          var r = window.devicePixelRatio || 1;
+          var cw = ring.clientWidth, chh = ring.clientHeight;
+          if (!cw) return;
+          if (Math.abs(ring.width - Math.round(cw * r)) > 1 || Math.abs(ring.height - Math.round(chh * r)) > 1) { ring.width = Math.round(cw * r); ring.height = Math.round(chh * r); }
+          var W = ring.width, H = ring.height, cx = W / 2, cy = H / 2, half = (W - 48 * r) / 2, maxL = 21 * r, N = 96;
+          rg.clearRect(0, 0, W, H);
+          if (!ringH || ringH.length !== N) ringH = new Float32Array(N);
+          var grad = rg.createLinearGradient(0, 0, W, H);
+          grad.addColorStop(0, vc[0]); grad.addColorStop(0.5, vc[1]); grad.addColorStop(1, vc[2]);
+          rg.strokeStyle = grad;
+          rg.lineWidth = 2 * r;
+          rg.lineCap = "round";
+          rg.globalAlpha = vizA;
+          rg.shadowBlur = $("app").classList.contains("is-paused") || document.documentElement.getAttribute("data-x-theme") === "velvet" ? 0 : 8 * r;
+          rg.shadowColor = vc[3];
+          rg.beginPath();
+          for (var i = 0; i < N; i++) {
+            var tv = 0;
+            if (playing) {
+              var fi = i < N / 2 ? i : N - 1 - i;
+              var bin = Math.floor(Math.pow(fi / (N / 2), 1.5) * freqData.length * 0.75);
+              tv = freqData[Math.min(freqData.length - 1, bin)] / 255;
+            }
+            ringH[i] += (tv - ringH[i]) * (tv > ringH[i] ? 0.5 : 0.12);
+            var ang = (i / N) * Math.PI * 2 - Math.PI / 2, ca = Math.cos(ang), sa = Math.sin(ang);
+            var d = half / Math.max(Math.abs(ca), Math.abs(sa));
+            var corner = half * 1.4142 - 22 * r * 0.4142 * 1.4142;
+            d = Math.min(d, corner) + 3 * r;
+            var L = 2 * r + ringH[i] * maxL;
+            rg.moveTo(cx + ca * d, cy + sa * d);
+            rg.lineTo(cx + ca * (d + L), cy + sa * (d + L));
+          }
+          rg.stroke();
+        }
+
+        /* beat pulse */
+        var beatAvg = 0, beatLast = 0;
+        function beatCheck() {
+          if (reduce || !freqData) return;
+          var e = (freqData[0] + freqData[1] + freqData[2] + freqData[3]) / (4 * 255);
+          var now = performance.now();
+          if (!beatAvg) beatAvg = e;
+          var hit = e > beatAvg * 1.35 && e > 0.5 && now - beatLast > 120;
+          beatAvg = beatAvg * 0.94 + e * 0.06;
+          if (!hit) return;
+          beatLast = now;
+          var wrap = $("artWrap"), gl = $("artGlow");
+          if (wrap.animate && !swipeBusy) {
+            try {
+              wrap.animate([{ transform: "scale(1)" }, { transform: "scale(1.025)" }, { transform: "scale(1)" }], { duration: 180, easing: "ease-out" });
+              gl.animate([{ opacity: 0.55, transform: "translateY(14px) scale(0.86)" }, { opacity: 0.95, transform: "translateY(12px) scale(0.98)" }, { opacity: 0.55, transform: "translateY(14px) scale(0.86)" }], { duration: 180, easing: "ease-out" });
+            } catch (er) {}
+          }
+        }
+
+        /* artwork gestures: swipe for next/prev, double-tap to like */
+        var swipeBusy = false;
+        (function () {
+          var wrap = $("artWrap"), art = $("art"), gl = $("artGlow");
+          var sx = 0, sy = 0, st = 0, pid = null, drag = false, lastTap = 0;
+          function setX(x, o) {
+            art.style.transform = x ? "translateX(" + x + "px)" : "";
+            gl.style.transform = x ? "translateY(14px) translateX(" + x + "px) scale(0.86)" : "";
+            art.style.opacity = o == null ? "" : o;
+          }
+          wrap.addEventListener("pointerdown", function (e) {
+            if (swipeBusy || (e.pointerType === "mouse" && e.button !== 0)) return;
+            pid = e.pointerId; sx = e.clientX; sy = e.clientY; st = Date.now(); drag = false;
+          });
+          wrap.addEventListener("pointermove", function (e) {
+            if (e.pointerId !== pid) return;
+            var dx = e.clientX - sx, dy = e.clientY - sy;
+            if (!drag && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+              drag = true;
+              try { wrap.setPointerCapture(pid); } catch (er) {}
+              art.style.transition = "none"; gl.style.transition = "none";
+            }
+            if (drag) setX(dx * 0.9, String(Math.max(0.4, 1 - Math.abs(dx) / 500)));
+          });
+          function end(e, cancel) {
+            if (e.pointerId !== pid) return;
+            pid = null;
+            var dx = e.clientX - sx, dy = e.clientY - sy;
+            if (drag) {
+              drag = false;
+              if (!cancel && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && tracks.length > 1) slide(dx < 0 ? 1 : -1);
+              else { art.style.transition = ""; gl.style.transition = ""; setX(0); }
+              return;
+            }
+            if (cancel || Math.abs(dx) > 10 || Math.abs(dy) > 10 || Date.now() - st > 350) return;
+            var now = Date.now();
+            if (now - lastTap < 320) { lastTap = 0; dblLike(); } else lastTap = now;
+          }
+          wrap.addEventListener("pointerup", function (e) { end(e, false); });
+          wrap.addEventListener("pointercancel", function (e) { end(e, true); });
+          wrap.addEventListener("dblclick", function (e) { e.preventDefault(); });
+          function slide(dir) {
+            swipeBusy = true;
+            var W = wrap.clientWidth || 300, out = dir > 0 ? -1 : 1, dur = reduce ? 0 : 200;
+            art.style.transition = gl.style.transition = "transform " + dur + "ms ease-in, opacity " + dur + "ms ease-in";
+            setX(out * W * 1.2, "0");
+            setTimeout(function () {
+              if (dir > 0) next(true); else { if (audio.currentTime > 3) { try { audio.currentTime = 0; } catch (er) {} } prev(); }
+              art.style.transition = gl.style.transition = "none";
+              setX(-out * W * 0.8, "0");
+              void art.offsetWidth;
+              requestAnimationFrame(function () {
+                art.style.transition = gl.style.transition = "transform " + (reduce ? 0 : 280) + "ms var(--x-spring), opacity " + (reduce ? 0 : 280) + "ms ease";
+                setX(0, "1");
+                setTimeout(function () { art.style.transition = gl.style.transition = ""; art.style.opacity = ""; swipeBusy = false; }, reduce ? 0 : 300);
+              });
+            }, dur);
+          }
+          function dblLike() {
+            var t = tracks[idx];
+            if (!t) { needTracks(); return; }
+            $("like").click();
+            var h = document.createElement("div");
+            h.className = "x-heart" + (t.liked ? "" : " is-off");
+            h.setAttribute("aria-hidden", "true");
+            var ns = "http://www.w3.org/2000/svg", sv = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+            sv.setAttribute("viewBox", "0 0 24 24");
+            p.setAttribute("d", "M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.9 1.3-1.8 2.8-2.9 4.8-2.9 3.5 0 5.7 3.3 4.5 6.6-1.8 4.8-9.3 9.4-9.3 9.4z");
+            sv.appendChild(p); h.appendChild(sv); wrap.appendChild(h);
+            setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 820);
+          }
+        })();
         requestAnimationFrame(draw);
 
         /* ---------- tracks ---------- */
@@ -3123,7 +3405,7 @@
 
         /* ---------- color from cover ---------- */
         var root = document.documentElement;
-        var DEF_A = "#27dceb", DEF_B = "#e34dca";
+        var DEF_A = "#27dceb", DEF_B = "#e34dca"; /* replaced by the chosen theme */
         var dynOn = store.get("dyn", true) !== false, themeTok = 0;
         function rgb2hsl(r, g2, b) {
           r /= 255; g2 /= 255; b /= 255;
@@ -3179,9 +3461,30 @@
           root.style.setProperty("--accent", a);
           root.style.setProperty("--accent-2", b);
         }
+        var THEMES = { neon: ["#27dceb", "#e34dca", "#090a12"], cyber: ["#fcee0a", "#00f0ff", "#0a0a0f"], lav: ["#b8a1ff", "#ff9ec7", "#0e0b16"], velvet: ["#e8e8ee", "#9a9aa6", "#050506"] };
+        var xTheme = store.get("xTheme", "neon");
+        if (!THEMES[xTheme]) xTheme = "neon";
+        function setXTheme(th, silent) {
+          xTheme = th;
+          store.set("xTheme", th);
+          if (th === "neon") root.removeAttribute("data-x-theme"); else root.setAttribute("data-x-theme", th);
+          DEF_A = THEMES[th][0]; DEF_B = THEMES[th][1];
+          var mt = document.querySelector('meta[name="theme-color"]');
+          if (mt) mt.setAttribute("content", THEMES[th][2]);
+          Array.prototype.forEach.call(document.querySelectorAll("#themeChips .x-btn"), function (b) {
+            var on = b.dataset.th === th;
+            b.classList.toggle("is-on", on);
+            b.setAttribute("aria-pressed", String(on));
+          });
+          if (!silent) themeFrom(idx >= 0 ? tracks[idx] : null);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("#themeChips .x-btn"), function (b) {
+          b.addEventListener("click", function () { setXTheme(b.dataset.th); });
+        });
+        setXTheme(xTheme, true);
         function themeFrom(t) {
           var tok = ++themeTok;
-          root.classList.toggle("x-dyn", dynOn && !!t);
+          root.classList.toggle("x-dyn", (dynOn && !!t) || xTheme !== "neon");
           if (!dynOn || !t) { setAccent(DEF_A, DEF_B); return; }
           var hue = (t.art && t.art.hue) || 0, fb = [vivid(hue, 0.9, 0.6, true), vivid(hue + 60, 0.9, 0.6, false)];
           var src = t.cover;
@@ -3338,6 +3641,98 @@
         $("lyrAdd").addEventListener("click", function () { if (idx >= 0 && tracks[idx]) pickLrc(tracks[idx]); });
         ["wheel", "touchmove"].forEach(function (ev) { lyrBody.addEventListener(ev, function () { lyrUser = Date.now(); }, { passive: true }); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lyrOpen()) closeLyr(); });
+
+        /* ---------- night mode ---------- */
+        (function () {
+          var nt = $("night"), raf = 0, dimT = null, shownIdx = -2, sy = 0, sx = 0, sid = null, lyrI = -2;
+          var PLAY = "M8 5v14l11-7z", PAUSE = "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z";
+          function isOpen() { return !nt.hidden && !nt.classList.contains("is-off"); }
+          function render() {
+            var t = idx >= 0 ? tracks[idx] : null;
+            shownIdx = idx; lyrI = -2;
+            $("nightTitle").textContent = t ? cleanTitle(t.title) : "هنوز آهنگی نیست";
+            $("nightArtist").textContent = t && t.artist ? cleanArtist(t.artist) : "";
+            $("nightLyr").textContent = "";
+            var bg = $("nightBg"), a = $("nightArt");
+            bg.innerHTML = ""; a.innerHTML = "";
+            var aBg = t ? t.art.bg : "#121321";
+            bg.style.setProperty("--art", aBg); a.style.setProperty("--art", aBg);
+            if (t && t.cover) {
+              var i1 = document.createElement("img"); i1.alt = ""; i1.src = t.cover; bg.appendChild(i1);
+              var i2 = document.createElement("img"); i2.alt = ""; i2.src = t.cover; a.appendChild(i2);
+            }
+          }
+          function syncPlay() {
+            var p = audio.paused;
+            $("nightIco").firstChild.setAttribute("d", p ? PLAY : PAUSE);
+            $("nightPlay").setAttribute("aria-label", p ? "پخش" : "توقف");
+          }
+          function tick() {
+            raf = requestAnimationFrame(tick);
+            if (idx !== shownIdx) render();
+            var d = audio.duration, c = audio.currentTime || 0;
+            $("nightBar").style.width = d && isFinite(d) ? Math.min(100, (c / d) * 100) + "%" : "0%";
+            var L = getLyr(idx >= 0 ? tracks[idx] : null);
+            if (L && L.synced) {
+              var S = L.synced, i = -1, ct = c + 0.15;
+              for (var k = 0; k < S.length; k++) { if (S[k].t <= ct) i = k; else break; }
+              if (i !== lyrI) { lyrI = i; $("nightLyr").textContent = i >= 0 ? S[i].text || "♪" : ""; }
+            } else if (lyrI !== -3) { lyrI = -3; $("nightLyr").textContent = ""; }
+          }
+          function wake() {
+            var was = nt.classList.contains("is-dim");
+            nt.classList.remove("is-dim");
+            clearTimeout(dimT);
+            dimT = setTimeout(function () { nt.classList.add("is-dim"); }, 8000);
+            return was;
+          }
+          function open() {
+            nt.hidden = false;
+            nt.style.transform = "";
+            render(); syncPlay();
+            void nt.offsetWidth;
+            nt.classList.remove("is-off");
+            cancelAnimationFrame(raf); tick();
+            wake();
+            $("nightClose").focus({ preventScroll: true });
+          }
+          function close() {
+            if (nt.hidden) return;
+            cancelAnimationFrame(raf); clearTimeout(dimT);
+            nt.classList.remove("is-dim");
+            nt.style.transform = "";
+            nt.classList.add("is-off");
+            setTimeout(function () { if (nt.classList.contains("is-off")) nt.hidden = true; }, reduce ? 0 : 320);
+            $("nightBtn").focus({ preventScroll: true });
+          }
+          $("nightBtn").addEventListener("click", open);
+          $("nightClose").addEventListener("click", close);
+          $("nightPlay").addEventListener("click", function () { toggle(); });
+          audio.addEventListener("play", syncPlay);
+          audio.addEventListener("pause", syncPlay);
+          nt.addEventListener("click", function (e) { if (nt.dataset.swallow) { e.stopPropagation(); e.preventDefault(); delete nt.dataset.swallow; } }, true);
+          nt.addEventListener("pointerdown", function (e) {
+            if (wake()) nt.dataset.swallow = "1"; else delete nt.dataset.swallow;
+            sid = e.pointerId; sx = e.clientX; sy = e.clientY;
+          });
+          nt.addEventListener("pointermove", function (e) {
+            if (e.pointerId !== sid) return;
+            var dy = e.clientY - sy;
+            if (dy > 0 && dy > Math.abs(e.clientX - sx)) { nt.style.transition = "none"; nt.style.transform = "translateY(" + dy * 0.6 + "px)"; }
+          });
+          function up(e) {
+            if (e.pointerId !== sid) return;
+            sid = null;
+            var dy = e.clientY - sy;
+            nt.style.transition = "";
+            if (dy > 90 && dy > Math.abs(e.clientX - sx) * 1.5) close();
+            else nt.style.transform = "";
+          }
+          nt.addEventListener("pointerup", up);
+          nt.addEventListener("pointercancel", up);
+          nt.addEventListener("keydown", function () { wake(); });
+          document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) close(); });
+        })();
         var swY = null, swDy = 0;
         lyr.addEventListener("touchstart", function (e) {
           var onTop = $("lyrTop").contains(e.target);
