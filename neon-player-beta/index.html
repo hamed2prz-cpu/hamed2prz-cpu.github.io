@@ -955,6 +955,44 @@
         :root.x-tilt .x-app .x-spec { display: none; }
         .x-tonearm__g { transition: none; }
       }
+      /* up next */
+      .x-un { margin-top: 14px; min-width: 0; }
+      .x-un[hidden] { display: none; }
+      .x-un__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+      .x-un__head h2 { margin: 0; font-size: 17px; font-weight: 700; color: #f7f6fc; }
+      .x-btn.x-un__all { min-height: 44px; padding: 0 12px; background: transparent; box-shadow: none; color: var(--accent, #27dceb); font-size: 14px; font-weight: 600; }
+      .x-un__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+      .x-un__li { position: relative; overflow: hidden; border-radius: 14px; background: #ff3b5c; max-height: 80px; transition: max-height 240ms ease, opacity 240ms ease, margin 240ms ease; touch-action: pan-y; }
+      .x-un__li.is-gone { max-height: 0; opacity: 0; margin-top: -4px; }
+      .x-un__del { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; color: #fff; font-size: 14px; font-weight: 700; pointer-events: none; }
+      .x-un__row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 6px 8px; border: 0; border-radius: 14px; background: #121321; color: inherit; text-align: start; cursor: pointer; font: inherit; box-sizing: border-box; }
+      .x-un__row.is-back { transition: transform 200ms ease; }
+      .x-un__th { width: 48px; height: 48px; flex: none; border-radius: 10px; }
+      .x-un__tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
+      .x-un__tx b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; color: #f7f6fc; }
+      .x-un__tx small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #a3a3b8; }
+      .x-un__d { flex: none; font-size: 13px; color: #a3a3b8; font-variant-numeric: tabular-nums; }
+      /* voice search */
+      .x-btn.x-mic { position: absolute; top: 50%; inset-inline-end: 2px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin-top: -22px; padding: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #a3a3b8; }
+      .x-btn.x-mic[hidden] { display: none; }
+      .x-mic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+      .x-btn.x-mic.is-on { color: var(--accent, #27dceb); animation: x-micp 1.1s ease-in-out infinite; }
+      @keyframes x-micp { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent, #27dceb) 55%, transparent); } 50% { box-shadow: 0 0 0 10px transparent; } }
+      .x-has-mic .x-btn.x-sclear { inset-inline-end: 48px; }
+      .x-has-mic .x-search { padding-inline-end: 88px; }
+      /* coach marks */
+      .x-coach { position: fixed; inset: 0; z-index: 80; }
+      .x-coach[hidden] { display: none; }
+      .x-coach__spot { position: fixed; border-radius: 24px; box-shadow: 0 0 0 9999px rgb(4 5 10 / 0.78), 0 0 24px color-mix(in srgb, var(--accent, #27dceb) 60%, transparent); transition: all 320ms cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+      .x-coach__card { position: fixed; left: 16px; right: 16px; max-width: 380px; margin-inline: auto; padding: 16px; border-radius: 20px; background: rgb(26 27 43 / 0.72); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 0 14px 36px rgb(0 0 0 / 0.5); color: #f7f6fc; transition: top 320ms cubic-bezier(.2, .8, .2, 1); box-sizing: border-box; }
+      .x-coach__card p { margin: 0 0 12px; font-size: 15px; line-height: 1.7; }
+      .x-coach__card .x-coach__step { font-size: 12px; color: #a3a3b8; margin-bottom: 4px; }
+      .x-coach__row { display: flex; gap: 8px; justify-content: flex-end; }
+      .x-coach__row .x-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 600; }
+      .x-btn.x-coach__skip { background: transparent; box-shadow: none; color: #a3a3b8; }
+      .x-btn.x-coach__next { background: linear-gradient(90deg, var(--accent, #27dceb), var(--accent-2, #e34dca)); color: #07080f; }
+      .x-st-mwrap { margin: 16px 0 4px; }
+      @media (prefers-reduced-motion: reduce) { .x-coach__spot, .x-coach__card, .x-un__li { transition: none; } .x-btn.x-mic.is-on { animation: none; } }
     </style>
   </head>
   <body>
@@ -1105,6 +1143,14 @@
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" /></svg>تایمر و سرعت
           </button>
         </div>
+
+        <section class="x-un" id="upNext" aria-labelledby="unH" hidden>
+          <div class="x-un__head">
+            <h2 id="unH">بعدی‌ها</h2>
+            <button class="x-btn x-un__all" id="unAll" type="button">همه</button>
+          </div>
+          <ul class="x-un__list" id="unList"></ul>
+        </section>
 
         <div class="x-panelcard" id="layer">
       <section class="x-sheet" id="p-list" role="tabpanel" aria-labelledby="t-list" hidden>
@@ -1299,6 +1345,9 @@
           <button class="x-btn x-sclear" id="libClear" type="button" aria-label="پاک کردن جستجو" hidden>
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
           </button>
+          <button class="x-btn x-mic" id="libMic" type="button" aria-label="جستجوی صوتی" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+          </button>
         </div>
         <div class="x-sync"><button class="x-btn x-fchip x-sync__btn" id="libSync" type="button"><svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3" /><path d="M18 3v4h-4M6 21v-4h4" /></svg><span>همگام‌سازی با پوشه</span></button></div>
         <div id="libCars"></div>
@@ -1361,6 +1410,17 @@
       <button class="x-menu__item x-menu__item--del" type="button" role="menuitem" data-act="del">
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>حذف
       </button>
+    </div>
+    <div class="x-coach" id="coach" role="dialog" aria-modal="true" aria-labelledby="coachTxt" hidden>
+      <div class="x-coach__spot" id="coachSpot" aria-hidden="true"></div>
+      <div class="x-coach__card" id="coachCard">
+        <p class="x-coach__step" id="coachStep"></p>
+        <p id="coachTxt"></p>
+        <div class="x-coach__row">
+          <button class="x-btn x-coach__skip" id="coachSkip" type="button">رد کردن</button>
+          <button class="x-btn x-coach__next" id="coachNext" type="button">بعدی</button>
+        </div>
+      </div>
     </div>
     <div class="x-psh" id="psh" hidden>
       <div class="x-psh__scrim" id="pshScrim"></div>
@@ -2235,6 +2295,7 @@
           updateEmpty();
           markCurrent();
           setMeta(t);
+          try { coachMaybe(); } catch (e) {}
         }
 
         function play() {
@@ -2387,6 +2448,7 @@
           if (state.repeat === "one") r.setAttribute("data-one", ""); else r.removeAttribute("data-one");
           r.setAttribute("aria-label", "تکرار: " + { off: "خاموش", all: "همه", one: "یک آهنگ" }[state.repeat]);
           libMeta();
+          try { upNext(); } catch (e) {}
         }
         $("shuffle").addEventListener("click", function () { state.shuffle = !state.shuffle; store.set("shuffle", state.shuffle); syncModes(); });
         $("repeat").addEventListener("click", function () {
@@ -2546,6 +2608,7 @@
             li.classList.toggle("is-current", !!cur && li.dataset.id == cur.id);
           });
           syncMp();
+          try { upNext(); } catch (e) {}
         }
         function removeTrack(t) {
           var j = tracks.indexOf(t);
@@ -3232,6 +3295,7 @@
         }
         function plOptions(p) {
           openSheet(p.name, function (b) {
+            b.appendChild(sheetItem("اشتراک‌گذاری پلی‌لیست", function () { sharePlaylist(p); }));
             b.appendChild(sheetItem("تغییر نام", function () {
               askName("تغییر نام", p.name, "ذخیره", function (n) { p.name = n; savePls(); renderList(); markCurrent(); });
             }));
@@ -4372,6 +4436,10 @@
           var k = dayKey(new Date());
           stats.days[k] = (Number(stats.days[k]) || 0) + 1;
           stats.tracks[t.id] = (Number(stats.tracks[t.id]) || 0) + 1;
+          var mk = k.slice(0, 7);
+          if (!stats.months || typeof stats.months !== "object") stats.months = {};
+          if (!stats.months[mk]) stats.months[mk] = {};
+          stats.months[mk][t.id] = (Number(stats.months[mk][t.id]) || 0) + 1;
           if (++statDirty >= 5) saveStats();
           if (!$("stats").hidden && statDirty === 1) renderStats();
         }, 1000);
@@ -4411,6 +4479,11 @@
             cards.appendChild(d2);
           });
           box.appendChild(cards);
+          var mwb = el("div", "x-st-mwrap"), mbt = el("button", "x-btn x-fchip", "خلاصه این ماه");
+          mbt.type = "button";
+          mbt.addEventListener("click", makeWrapped);
+          mwb.appendChild(mbt);
+          box.appendChild(mwb);
           box.appendChild(el("h3", "x-st-h", "۷ روز این هفته"));
           var ch = el("div", "x-st-chart"), mx = Math.max.apply(null, week.concat([1]));
           ch.setAttribute("role", "img");
@@ -4573,6 +4646,7 @@
             b.appendChild(sheetItem("آمار من", openStats));
             b.appendChild(sheetItem("پشتیبان‌گیری", doBackup));
             b.appendChild(sheetItem("بازیابی پشتیبان", pickRestore));
+            b.appendChild(sheetItem("نمایش دوباره راهنما", function () { closeSheet(); closeLib(); setTimeout(function () { coachStart(true); }, 380); }));
           });
         });
 
@@ -4959,6 +5033,357 @@
             b.appendChild(sheetItem("آمار من", openStats));
           });
         });
+
+        /* ---------- up next ---------- */
+        function upNextIdx() {
+          if (idx < 0 || !tracks.length) return [];
+          var list = qIdx() || tracks.map(function (t, k) { return k; });
+          var p = list.indexOf(idx), out = [];
+          for (var s = 1; out.length < 5 && s <= list.length; s++) {
+            var j = p + s;
+            if (j >= list.length) { if (state.repeat !== "all") break; j %= list.length; }
+            if (list[j] !== idx && out.indexOf(list[j]) < 0) out.push(list[j]);
+          }
+          return out;
+        }
+        function unRemove(t, li) {
+          if (!queue) queue = tracks.map(function (x) { return x.id; });
+          queue = queue.filter(function (id) { return id !== t.id; });
+          li.style.maxHeight = li.offsetHeight + "px";
+          requestAnimationFrame(function () { li.classList.add("is-gone"); li.style.maxHeight = ""; });
+          setTimeout(upNext, 260);
+          toast("از صف حذف شد: " + cleanTitle(t.title), "check");
+        }
+        function upNext() {
+          var sec = $("upNext"), ul = $("unList");
+          if (!sec || !ul) return;
+          var ids = upNextIdx();
+          ul.innerHTML = "";
+          sec.hidden = !ids.length;
+          ids.forEach(function (k) {
+            var t = tracks[k], li = el("li", "x-un__li"), del = el("span", "x-un__del");
+            del.setAttribute("aria-hidden", "true");
+            del.append(el("span", null, "حذف"), el("span", null, "حذف"));
+            var row = el("button", "x-un__row");
+            row.type = "button";
+            var th = el("span", "x-un__th"); th.style.background = bgOf(t); th.setAttribute("aria-hidden", "true");
+            var tx = el("span", "x-un__tx"), b = el("b", null, cleanTitle(t.title)), sm = el("small", null, cleanArtist(t.artist) || "ناشناس");
+            b.dir = sm.dir = "auto";
+            tx.append(b, sm);
+            row.append(th, tx, el("span", "x-un__d", isFinite(t.dur) ? fmt(t.dur) : "–:––"));
+            row.setAttribute("aria-label", cleanTitle(t.title) + "، پخش");
+            li.append(del, row);
+            var x0 = 0, y0 = 0, dx = 0, drag = false, down = false, moved = false;
+            row.addEventListener("pointerdown", function (e) { down = true; drag = false; moved = false; dx = 0; x0 = e.clientX; y0 = e.clientY; row.classList.remove("is-back"); });
+            row.addEventListener("pointermove", function (e) {
+              if (!down) return;
+              var mx = e.clientX - x0, my = e.clientY - y0;
+              if (!drag) {
+                if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { down = false; return; }
+                if (Math.abs(mx) > 10) { drag = true; moved = true; try { row.setPointerCapture(e.pointerId); } catch (x) {} }
+              }
+              if (drag) { dx = mx; row.style.transform = "translateX(" + dx + "px)"; }
+            });
+            function up() {
+              if (!down) return;
+              down = false;
+              if (!drag) return;
+              drag = false;
+              if (Math.abs(dx) > 80) {
+                row.classList.add("is-back");
+                row.style.transform = "translateX(" + (dx > 0 ? 110 : -110) + "%)";
+                unRemove(t, li);
+              } else { row.classList.add("is-back"); row.style.transform = ""; }
+            }
+            row.addEventListener("pointerup", up);
+            row.addEventListener("pointercancel", function () { down = drag = false; row.classList.add("is-back"); row.style.transform = ""; });
+            row.addEventListener("click", function (e) {
+              if (moved) { e.preventDefault(); moved = false; return; }
+              ensureCtx();
+              load(k, true);
+            });
+            row.addEventListener("keydown", function (e) { if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); unRemove(t, li); } });
+            ul.appendChild(li);
+          });
+        }
+        $("unAll").addEventListener("click", function () {
+          showPanel($("t-list"));
+          var pl = $("layer");
+          if (pl) pl.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        });
+        $("shuffle").addEventListener("click", function () { setTimeout(upNext, 0); });
+        upNext();
+
+        /* ---------- voice search ---------- */
+        (function () {
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = $("libMic");
+          if (!SR || !mic) return;
+          mic.hidden = false;
+          mic.parentNode.classList.add("x-has-mic");
+          var rec = null;
+          function off(r) { if (r && r !== rec) return; rec = null; mic.classList.remove("is-on"); mic.setAttribute("aria-pressed", "false"); }
+          mic.addEventListener("click", function () {
+            if (rec) { try { rec.stop(); } catch (e) { off(); } return; }
+            var r;
+            try { r = new SR(); } catch (e) { return; }
+            rec = r;
+            r.lang = "fa-IR"; r.interimResults = true; r.continuous = false;
+            r.onresult = function (e) {
+              var s = "";
+              for (var i = 0; i < e.results.length; i++) s += e.results[i][0].transcript;
+              libSearch.value = s;
+              libSearch.dispatchEvent(new Event("input"));
+            };
+            r.onerror = function (e) { if (e.error === "not-allowed" || e.error === "service-not-allowed") toast("دسترسی میکروفون داده نشد", "alert"); };
+            r.onend = function () { off(r); };
+            try { r.start(); mic.classList.add("is-on"); mic.setAttribute("aria-pressed", "true"); } catch (e) { off(r); }
+          });
+        })();
+
+        /* ---------- coach marks ---------- */
+        var COACH = [
+          ["artWrap", "برای آهنگ بعدی/قبلی بکش، دوبار بزن برای لایک", "50%"],
+          ["viz", "بزن تا سبک ویژوالایزر عوض بشه", "18px"],
+          ["npMore", "متن آهنگ، برش، تکرار A–B و استوری اینجاست", "999px"],
+          ["t-more", "تم، گرامافون، افکت‌ها و تایمر خواب", "20px"]
+        ];
+        var coachEl = $("coach"), coachI = 0, coachSteps = [], coachPend = false, coachRet = null;
+        function coachMaybe() {
+          if (coachPend || store.get("coach", 0)) return;
+          coachPend = true;
+          setTimeout(function () { coachStart(false); }, 900);
+        }
+        function visible(e) { var r = e && e.getBoundingClientRect(); return !!(r && r.width > 4 && r.height > 4 && !e.closest("[hidden]")); }
+        function coachStart(force) {
+          if (!coachEl.hidden) return;
+          if (!force && store.get("coach", 0)) { coachPend = false; return; }
+          if (!$("lib").hidden || !$("stats").hidden || !psh.hidden) { if (!force) { coachPend = false; return; } }
+          coachSteps = COACH.filter(function (s) { return visible($(s[0])); });
+          if (!coachSteps.length) { coachPend = false; if (force) toast("اول یه آهنگ اضافه کن", "alert"); return; }
+          store.set("coach", 1);
+          coachRet = document.activeElement;
+          coachI = 0;
+          coachEl.hidden = false;
+          coachShow();
+          $("coachNext").focus({ preventScroll: true });
+        }
+        function coachPlace() {
+          var s = coachSteps[coachI], tg = s && $(s[0]);
+          if (!tg) return;
+          var r = tg.getBoundingClientRect(), pad = 8, sp = $("coachSpot"), cd = $("coachCard");
+          sp.style.left = r.left - pad + "px"; sp.style.top = r.top - pad + "px";
+          sp.style.width = r.width + pad * 2 + "px"; sp.style.height = r.height + pad * 2 + "px";
+          sp.style.borderRadius = s[2];
+          var ch = cd.offsetHeight || 150, vh = innerHeight, top;
+          if (r.top + r.height / 2 < vh / 2) top = r.bottom + pad + 16; else top = r.top - pad - 16 - ch;
+          top = Math.max(12, Math.min(vh - ch - 12, top));
+          cd.style.top = top + "px";
+        }
+        function coachShow() {
+          var s = coachSteps[coachI];
+          $("coachStep").textContent = fa(coachI + 1) + " از " + fa(coachSteps.length);
+          $("coachTxt").textContent = s[1];
+          $("coachNext").textContent = coachI === coachSteps.length - 1 ? "فهمیدم" : "بعدی";
+          try { $(s[0]).scrollIntoView({ block: "center", behavior: "auto" }); } catch (e) {}
+          requestAnimationFrame(coachPlace);
+        }
+        function coachEnd() {
+          if (coachEl.hidden) return;
+          coachEl.hidden = true;
+          coachPend = false;
+          if (coachRet && coachRet.focus && document.contains(coachRet)) coachRet.focus({ preventScroll: true });
+        }
+        $("coachNext").addEventListener("click", function () { if (++coachI >= coachSteps.length) coachEnd(); else coachShow(); });
+        $("coachSkip").addEventListener("click", coachEnd);
+        coachEl.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !coachEl.hidden) coachEnd(); });
+        window.addEventListener("resize", function () { if (!coachEl.hidden) coachPlace(); });
+        if (tracks.length && idx >= 0) coachMaybe();
+
+        /* ---------- share cards ---------- */
+        var isRtl = function (s) { return /[\u0590-\u08FF\uFB1D-\uFEFC]/.test(s); };
+        function fitLine(c, s, maxW) {
+          if (c.measureText(s).width <= maxW) return s;
+          while (s.length > 1 && c.measureText(s + "…").width > maxW) s = s.slice(0, -1);
+          return s.trim() + "…";
+        }
+        function coverDraw(c, im, x, y, w, h, t, c1, c2) {
+          if (im) {
+            var s = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * s, ih = im.naturalHeight * s;
+            c.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+            return;
+          }
+          var g = c.createLinearGradient(x, y, x + w, y + h), hue = t && t.art && isFinite(t.art.hue) ? t.art.hue : null;
+          g.addColorStop(0, hue != null ? "hsl(" + hue + " 80% 55%)" : c1);
+          g.addColorStop(1, hue != null ? "hsl(" + ((hue + 60) % 360) + " 75% 35%)" : c2);
+          c.fillStyle = g; c.fillRect(x, y, w, h);
+        }
+        function shareCanvas(cv, name, title, okMsg, done) {
+          cv.toBlob(function (blob) {
+            done();
+            if (!blob) { toast("ساخت تصویر ممکن نشد", "alert"); return; }
+            var file = null;
+            try { file = new File([blob], name, { type: "image/png" }); } catch (e) {}
+            if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: title }).then(function () { toast(okMsg, "check"); })
+                .catch(function (e) { if (!e || e.name !== "AbortError") { saveBlob(blob, name); toast("تصویر ذخیره شد", "check"); } });
+            } else { saveBlob(blob, name); toast("تصویر ذخیره شد", "check"); }
+          }, "image/png");
+        }
+        function fontsFor(list) {
+          if (!document.fonts || !document.fonts.load) return Promise.resolve();
+          return Promise.all(list.map(function (f) { return document.fonts.load(f[0], f[1] || "a").catch(function () {}); }))
+            .then(function () { return document.fonts.ready; }).catch(function () {});
+        }
+        function wordmark(c, W, y, c1, c2) {
+          c.direction = "ltr"; c.textAlign = "center"; c.font = "600 30px Vazirmatn, system-ui, sans-serif";
+          try { c.letterSpacing = "10px"; } catch (e) {}
+          var wg = c.createLinearGradient(W / 2 - 160, 0, W / 2 + 160, 0); wg.addColorStop(0, c1); wg.addColorStop(1, c2);
+          c.fillStyle = wg; c.fillText("NEON PLAYER", W / 2, y);
+          try { c.letterSpacing = "0px"; } catch (e) {}
+        }
+        var cardBusy = false;
+        function sharePlaylist(p) {
+          closeSheet();
+          var trs = p.trackIds.map(byId).filter(Boolean);
+          if (!trs.length) { toast("این پلی‌لیست خالیه", "alert"); return; }
+          if (cardBusy) return;
+          cardBusy = true;
+          toast("در حال ساخت کارت…", "music");
+          var four = [], seen = [];
+          trs.forEach(function (t) { var key = t.cover || t.seed || t.id; if (four.length < 4 && seen.indexOf(key) < 0) { seen.push(key); four.push(t); } });
+          if (four.length < 4) four = [four[0]];
+          var names = trs.slice(0, 8).map(function (t) { return cleanTitle(t.title) || "آهنگ"; });
+          var fonts = fontsFor([["700 72px Vazirmatn", p.name], ["400 40px Vazirmatn", "آهنگ دقیقه"], ["500 38px Vazirmatn", names.join(" ")]]);
+          Promise.all([fonts, Promise.all(four.map(function (t) { return loadImg(t.cover); }))]).then(function (r) {
+            var ims = r[1], W = 1080, H = 1920, cv = document.createElement("canvas");
+            cv.width = W; cv.height = H;
+            var c = cv.getContext("2d"), c1 = cssVar("--accent", "#27dceb"), c2 = cssVar("--accent-2", "#e34dca");
+            function mos(cx, x, y, S) {
+              if (four.length === 1) return coverDraw(cx, ims[0], x, y, S, S, four[0], c1, c2);
+              var h = S / 2;
+              four.forEach(function (t, k) { coverDraw(cx, ims[k], x + (k % 2) * h, y + Math.floor(k / 2) * h, h, h, t, c1, c2); });
+            }
+            var sm = document.createElement("canvas"); sm.width = 27; sm.height = 48;
+            var sx = sm.getContext("2d"); mos(sx, -10, 0, 48);
+            c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
+            c.drawImage(sm, -40, -40, W + 80, H + 80);
+            c.fillStyle = "rgba(6,7,14,0.62)"; c.fillRect(0, 0, W, H);
+            var vg = c.createLinearGradient(0, 0, 0, H);
+            vg.addColorStop(0, "rgba(6,7,14,0.3)"); vg.addColorStop(0.55, "rgba(6,7,14,0.1)"); vg.addColorStop(1, "rgba(6,7,14,0.8)");
+            c.fillStyle = vg; c.fillRect(0, 0, W, H);
+            var S = 720, X = (W - S) / 2, Y = 170, ag = c.createLinearGradient(X, Y, X + S, Y + S);
+            ag.addColorStop(0, c1); ag.addColorStop(1, c2);
+            c.save(); c.shadowColor = c2; c.shadowBlur = 80; rr(c, X, Y, S, S, 48); c.fillStyle = "#090a12"; c.fill(); c.restore();
+            c.save(); rr(c, X, Y, S, S, 48); c.clip(); mos(c, X, Y, S); c.restore();
+            c.save(); c.shadowColor = c1; c.shadowBlur = 40; c.lineWidth = 8; c.strokeStyle = ag; rr(c, X - 4, Y - 4, S + 8, S + 8, 52); c.stroke(); c.restore();
+            c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = "#fff";
+            c.direction = isRtl(p.name) ? "rtl" : "ltr";
+            c.font = "700 72px Vazirmatn, system-ui, sans-serif";
+            var ty = Y + S + 130, ln = wrapLines(c, p.name, 920, 2);
+            ln.forEach(function (l, k) { c.fillText(l, W / 2, ty + k * 90); });
+            ty += (ln.length - 1) * 90 + 66;
+            c.direction = "rtl"; c.font = "400 40px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "rgba(255,255,255,0.72)";
+            c.fillText(sumText(trs), W / 2, ty);
+            ty += 100;
+            c.font = "500 38px Vazirmatn, system-ui, sans-serif";
+            var step = 64, maxY = H - 170;
+            names.forEach(function (n, k) {
+              var y = ty + k * step;
+              if (y > maxY) return;
+              var rtl = isRtl(n), num = fa(k + 1) + ".";
+              c.direction = "rtl"; c.textAlign = rtl ? "right" : "left";
+              c.fillStyle = c1;
+              var nx = rtl ? W - 140 : 140;
+              c.direction = rtl ? "rtl" : "ltr";
+              c.fillText(num, nx, y);
+              var nw = c.measureText(num + "  ").width;
+              c.fillStyle = "#fff";
+              c.fillText(fitLine(c, n, W - 280 - nw), rtl ? nx - nw : nx + nw, y);
+            });
+            wordmark(c, W, H - 80, c1, c2);
+            shareCanvas(cv, "neon-playlist.png", p.name, "پلی‌لیست به اشتراک گذاشته شد", function () { cardBusy = false; });
+          }).catch(function () { cardBusy = false; toast("ساخت تصویر ممکن نشد", "alert"); });
+        }
+
+        function makeWrapped() {
+          if (cardBusy) return;
+          saveStats();
+          var now = new Date(), mk = dayKey(now).slice(0, 7), secs = 0;
+          Object.keys(stats.days).forEach(function (k) { if (k.indexOf(mk) === 0) secs += Number(stats.days[k]) || 0; });
+          if (!secs) { toast("این ماه هنوز چیزی گوش ندادی", "alert"); return; }
+          var src = stats.months && stats.months[mk] && Object.keys(stats.months[mk]).length ? stats.months[mk] : stats.tracks;
+          var top = Object.keys(src).map(function (id) { return { t: byId(Number(id)) || byId(id), s: Number(src[id]) || 0 }; })
+            .filter(function (x) { return x.t && x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+          var am = {}, al = [];
+          top.forEach(function (x) { var a = cleanArtist(x.t.artist) || "ناشناس"; if (!am[a]) { am[a] = { n: a, s: 0 }; al.push(am[a]); } am[a].s += x.s; });
+          al.sort(function (a, b) { return b.s - a.s; });
+          var weeks = [0, 0, 0, 0];
+          for (var i = 0; i < 28; i++) {
+            var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+            weeks[3 - Math.floor(i / 7)] += Number(stats.days[dayKey(d)]) || 0;
+          }
+          var month = "";
+          try { month = new Intl.DateTimeFormat("fa-IR", { month: "long" }).format(now); } catch (e) { month = "این ماه"; }
+          var hours = fa((secs / 3600).toFixed(1)).replace(".", "٫");
+          var w = top[0] && top[0].t, wt = w ? cleanTitle(w.title) || "آهنگ" : "", wa = w ? cleanArtist(w.artist) || "ناشناس" : "";
+          cardBusy = true;
+          toast("در حال ساخت خلاصه…", "music");
+          var fonts = fontsFor([["700 92px Vazirmatn", month], ["700 150px Vazirmatn", hours], ["700 54px Vazirmatn", wt], ["400 36px Vazirmatn", wa + al.map(function (a) { return a.n; }).join(" ")]]);
+          Promise.all([fonts, loadImg(w && w.cover)]).then(function (r) {
+            var im = r[1], W = 1080, H = 1920, cv = document.createElement("canvas");
+            cv.width = W; cv.height = H;
+            var c = cv.getContext("2d"), c1 = cssVar("--accent", "#27dceb"), c2 = cssVar("--accent-2", "#e34dca");
+            var sm = document.createElement("canvas"); sm.width = 27; sm.height = 48;
+            coverDraw(sm.getContext("2d"), im, 0, 0, 27, 48, w, c1, c2);
+            c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high";
+            c.drawImage(sm, -40, -40, W + 80, H + 80);
+            c.fillStyle = "rgba(6,7,14,0.72)"; c.fillRect(0, 0, W, H);
+            var g1 = c.createRadialGradient(120, 160, 0, 120, 160, 760); g1.addColorStop(0, c1); g1.addColorStop(1, "rgba(0,0,0,0)");
+            c.globalAlpha = 0.35; c.fillStyle = g1; c.fillRect(0, 0, W, H);
+            var g2 = c.createRadialGradient(W - 100, H - 260, 0, W - 100, H - 260, 900); g2.addColorStop(0, c2); g2.addColorStop(1, "rgba(0,0,0,0)");
+            c.fillStyle = g2; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
+            var ag = c.createLinearGradient(240, 0, W - 240, 0); ag.addColorStop(0, c1); ag.addColorStop(1, c2);
+            c.textAlign = "center"; c.textBaseline = "alphabetic"; c.direction = "rtl";
+            c.font = "500 34px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "rgba(255,255,255,0.7)";
+            c.fillText("خلاصه ماه تو", W / 2, 130);
+            c.font = "700 92px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "#fff";
+            c.fillText(month, W / 2, 235);
+            c.save(); c.font = "700 150px Vazirmatn, system-ui, sans-serif"; c.fillStyle = ag; c.shadowColor = c1; c.shadowBlur = 30;
+            c.fillText(hours, W / 2, 405); c.restore();
+            c.font = "400 36px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "rgba(255,255,255,0.75)";
+            c.fillText("ساعت گوش دادی", W / 2, 462);
+            if (w) {
+              var S = 440, X = (W - S) / 2, Y = 530;
+              c.save(); c.shadowColor = c2; c.shadowBlur = 70; rr(c, X, Y, S, S, 40); c.fillStyle = "#090a12"; c.fill(); c.restore();
+              c.save(); rr(c, X, Y, S, S, 40); c.clip(); coverDraw(c, im, X, Y, S, S, w, c1, c2); c.restore();
+              c.save(); c.lineWidth = 6; c.strokeStyle = ag; c.shadowColor = c1; c.shadowBlur = 30; rr(c, X - 3, Y - 3, S + 6, S + 6, 43); c.stroke(); c.restore();
+              c.font = "500 30px Vazirmatn, system-ui, sans-serif"; c.fillStyle = c1; c.direction = "rtl";
+              c.fillText("آهنگ برتر", W / 2, Y + S + 60);
+              c.font = "700 54px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "#fff"; c.direction = isRtl(wt) ? "rtl" : "ltr";
+              c.fillText(fitLine(c, wt, 920), W / 2, Y + S + 128);
+              c.font = "400 36px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "rgba(255,255,255,0.72)"; c.direction = isRtl(wa) ? "rtl" : "ltr";
+              c.fillText(fitLine(c, wa, 880), W / 2, Y + S + 180);
+            }
+            c.direction = "rtl"; c.font = "500 30px Vazirmatn, system-ui, sans-serif"; c.fillStyle = c1;
+            c.fillText(al.length ? "خواننده‌های برتر" : "", W / 2, 1255);
+            c.font = "600 40px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "#fff";
+            al.slice(0, 3).forEach(function (a, k) { c.direction = "rtl"; c.fillText(fitLine(c, fa(k + 1) + ". " + a.n, 860), W / 2, 1318 + k * 60); });
+            c.direction = "rtl"; c.font = "700 44px Vazirmatn, system-ui, sans-serif"; c.fillStyle = ag;
+            c.fillText(fa(top.length) + " آهنگ مختلف", W / 2, 1530);
+            var mx = Math.max.apply(null, weeks.concat([1])), bw = 120, gap = 56, tw = 4 * bw + 3 * gap, bx = (W - tw) / 2, base = 1765, bh = 150;
+            var bg = c.createLinearGradient(0, base - bh, 0, base); bg.addColorStop(0, c2); bg.addColorStop(1, c1);
+            weeks.forEach(function (v, k) {
+              var h = Math.max(8, v / mx * bh), x = bx + (3 - k) * (bw + gap);
+              c.save(); c.fillStyle = k === 3 ? bg : "rgba(255,255,255,0.22)"; if (k === 3) { c.shadowColor = c1; c.shadowBlur = 24; }
+              rr(c, x, base - h, bw, h, 14); c.fill(); c.restore();
+              c.font = "400 26px Vazirmatn, system-ui, sans-serif"; c.fillStyle = "rgba(255,255,255,0.6)"; c.direction = "rtl";
+              c.fillText("هفته " + fa(k + 1), x + bw / 2, base + 40);
+            });
+            wordmark(c, W, H - 60, c1, c2);
+            shareCanvas(cv, "neon-wrapped.png", "خلاصه " + month, "خلاصه به اشتراک گذاشته شد", function () { cardBusy = false; });
+          }).catch(function () { cardBusy = false; toast("ساخت تصویر ممکن نشد", "alert"); });
+        }
       })();
     </script>
     <script>
