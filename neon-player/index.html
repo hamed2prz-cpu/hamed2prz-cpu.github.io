@@ -580,6 +580,12 @@
       .x-lib__cta svg { width: 18px; height: 18px; fill: none; }
       .x-lib-lock body { overflow: hidden; }
       @media (max-width: 400px) { .x-btn.x-addpill { width: 44px; padding: 0; justify-content: center; } .x-addpill span { display: none; } }
+      .x-sync { display: flex; margin: -8px 0 12px; }
+      .x-btn.x-sync__btn { display: inline-flex; align-items: center; gap: 8px; }
+      .x-sync__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .x-synchint { margin: 0; font-size: 14px; line-height: 1.7; color: #d4d4e0; }
+      .x-syncchk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: #a3a3b8; cursor: pointer; }
+      .x-syncchk input { width: 18px; height: 18px; accent-color: #22d3ee; }
       .x-lib__chips { display: flex; gap: 4px; margin: -8px 0 12px; overflow-x: auto; scrollbar-width: none; }
       .x-btn.x-fchip { flex: none; height: 44px; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px; background: #121321 padding-box; border: 4px solid transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); color: #a3a3b8; font-size: 14px; font-weight: 600; white-space: nowrap; }
       .x-btn.x-fchip.is-on { background-color: #27dceb; background-image: linear-gradient(90deg, #27dceb, #e34dca); background-clip: padding-box; box-shadow: none; color: #090a12; }
@@ -1102,6 +1108,7 @@
             <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
           </button>
         </div>
+        <div class="x-sync"><button class="x-btn x-fchip x-sync__btn" id="libSync" type="button"><svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3" /><path d="M18 3v4h-4M6 21v-4h4" /></svg><span>همگام‌سازی با پوشه</span></button></div>
         <div id="libCars"></div>
         <div class="x-lib__chips" role="group" aria-label="فیلتر">
           <button class="x-btn x-fchip is-on" id="fAll" type="button" aria-pressed="true">همه (۰)</button>
@@ -1911,30 +1918,98 @@
         }
         $("addBtn").addEventListener("click", pick);
         document.querySelector("[data-pick]").addEventListener("click", pick);
+        var importing = false;
+        function waitTick() { return new Promise(function (r) { setTimeout(r, 0); }); }
+        async function addFiles(files) {
+          if (!files.length) return;
+          if (importing) { toast("یه افزودن دیگه در جریانه…", "info"); return; }
+          importing = true;
+          var first = tracks.length, dup = 0, bad = 0, seen = new Set();
+          tracks.forEach(function (t) {
+            var r = t.rec || {}, sz = r.blob && r.blob.size != null ? r.blob.size : r.size;
+            if (sz == null) return;
+            if (r.fileName) seen.add(r.fileName + "|" + sz);
+            if (r.name) seen.add(r.name + "|" + sz);
+          });
+          var total = files.length, many = total > 3;
+          try {
+            for (var i = 0; i < total; i++) {
+              var f = files[i];
+              if (many) toast("در حال افزودن… " + fa(i + 1) + " از " + fa(total), "music");
+              var ty = f.type || "";
+              var ok = /^(audio|video)/i.test(ty) || /\.(mp3|m4a|mp4|aac|wav|flac|ogg|opus|aif|aiff|caf)$/i.test(f.name) || (!ty && total === 1);
+              if (!ok) { bad++; if (total === 1) toast("این فایل پخش نمیشه: " + f.name, "alert"); continue; }
+              var key = f.name + "|" + f.size;
+              if (seen.has(key)) { dup++; continue; }
+              seen.add(key);
+              var t = titleFrom(f), seed = t + f.size, id = ++uid;
+              var rec = { id: id, name: t, fileName: f.name, type: ty, blob: f, seed: seed, liked: false, order: id };
+              var tr = { id: id, title: t, url: URL.createObjectURL(f), art: artFor(seed), seed: seed, liked: false, order: id, rec: rec };
+              tracks.push(tr);
+              try { db.put(rec); } catch (err) {}
+              try {
+                var info = await Promise.race([readTags(f), new Promise(function (r) { setTimeout(function () { r(null); }, 5000); })]);
+                if (info) applyTags(tr, info, true);
+              } catch (err) {}
+              if (idx < 0 && tracks.length === first + 1) { renderList(); load(first, true); }
+              await waitTick();
+            }
+          } finally { importing = false; }
+          var added = tracks.length - first;
+          if (added) askPersist();
+          if (added) toast(fa(added) + " آهنگ جدید اضافه شد" + (dup ? " · " + fa(dup) + " تکراری رد شد" : ""), "check");
+          else if (!(total === 1 && bad)) toast("آهنگ جدیدی پیدا نشد", "info");
+          renderList();
+          if (idx < 0 && added) load(first, true);
+          else updateEmpty();
+        }
         $("file").addEventListener("change", function (e) {
           var files = Array.prototype.slice.call(e.target.files || []);
-          var first = tracks.length;
-          files.forEach(function (f) {
-            var ty = f.type || "";
-            var ok = !ty || /^(audio|video)/i.test(ty) || /\.(mp3|m4a|mp4|aac|wav|flac|ogg|opus|aif|aiff|caf)$/i.test(f.name);
-            if (!ok) { toast("این فایل پخش نمیشه: " + f.name, "alert"); return; }
-            var t = titleFrom(f), seed = t + f.size, id = ++uid;
-            var rec = { id: id, name: t, fileName: f.name, type: ty, blob: f, seed: seed, liked: false, order: id };
-            var tr = { id: id, title: t, url: URL.createObjectURL(f), art: artFor(seed), seed: seed, liked: false, order: id, rec: rec };
-            tracks.push(tr);
-            try { db.put(rec); } catch (err) {}
-            readTags(f).then(function (info) { applyTags(tr, info, true); });
-          });
-          if (tracks.length > first) {
-            askPersist();
-            var added = tracks.length - first;
-            toast(fa(added) + " آهنگ اضافه شد", "check");
-          }
           e.target.value = "";
-          renderList();
-          if (idx < 0 && tracks.length > first) load(first, true);
-          else updateEmpty();
+          addFiles(files);
         });
+
+        /* sync from a folder: only new songs are added */
+        var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var dirOK = !isIOS && "webkitdirectory" in document.createElement("input");
+        var syncIn = document.createElement("input");
+        syncIn.type = "file"; syncIn.multiple = true; syncIn.className = "x-file";
+        syncIn.accept = $("file").accept;
+        syncIn.setAttribute("aria-label", "همگام‌سازی با پوشه");
+        if (dirOK) syncIn.webkitdirectory = true;
+        document.body.appendChild(syncIn);
+        syncIn.addEventListener("change", function () {
+          var files = Array.prototype.slice.call(syncIn.files || []);
+          syncIn.value = "";
+          if (!files.length && dirOK) {
+            dirOK = false; syncIn.webkitdirectory = false;
+            toast("فایل‌ها رو مستقیم انتخاب کن…", "music");
+            try { $("file").click(); } catch (e) {}
+            return;
+          }
+          addFiles(files);
+        });
+        function openSyncPicker() {
+          ensureCtx();
+          try { syncIn.click(); } catch (e) { try { $("file").click(); } catch (x) {} }
+        }
+        function startSync() {
+          if (store.get("syncHintOff", false)) { closeSheet(); openSyncPicker(); return; }
+          openSheet("همگام‌سازی", function (b) {
+            var p = el("p", "x-synchint", "همه آهنگ‌هات رو توی یک پوشه در Files بذار، بعد اینجا روی Select (انتخاب) و Select All بزن. فقط آهنگ‌های جدید اضافه میشن.");
+            var lb = el("label", "x-syncchk");
+            var cb = document.createElement("input"); cb.type = "checkbox";
+            lb.append(cb, el("span", null, "دیگه نشون نده"));
+            var ok = el("button", "x-btn x-lib__cta", "باشه"); ok.type = "button";
+            ok.addEventListener("click", function () {
+              if (cb.checked) store.set("syncHintOff", true);
+              closeSheet();
+              openSyncPicker();
+            });
+            b.append(p, lb, ok);
+          });
+        }
+        $("libSync").addEventListener("click", startSync);
 
         function updateEmpty() {
           app.classList.toggle("is-empty", !tracks.length);
@@ -4057,6 +4132,7 @@
         $("moreRes").addEventListener("click", pickRestore);
         $("libMore").addEventListener("click", function () {
           openSheet("کتابخانه", function (b) {
+            b.appendChild(sheetItem("همگام‌سازی", startSync));
             b.appendChild(sheetItem("آمار من", openStats));
             b.appendChild(sheetItem("پشتیبان‌گیری", doBackup));
             b.appendChild(sheetItem("بازیابی پشتیبان", pickRestore));
