@@ -1072,13 +1072,62 @@
               var node = src;
               filters.forEach(function (f) { node.connect(f); node = f; });
               node.connect(analyser);
-              analyser.connect(ctx.destination);
+              routeOut();
+              try {
+                ctx.onstatechange = function () {
+                  if ((ctx.state === "suspended" || ctx.state === "interrupted") && !audio.paused) {
+                    keepAlive();
+                    playOut();
+                  }
+                };
+              } catch (e) {}
             } catch (e) { ctx = null; }
           }
-          if (ctx && ctx.state !== "running") ctx.resume().catch(function () {});
+          keepAlive();
+          if (ctx && outEl && !audio.paused) playOut();
         }
-        document.addEventListener("visibilitychange", function () {
-          if (!document.hidden && ctx && !audio.paused) ctx.resume().catch(function () {});
+        /* Background playback on iOS: the graph exits through a MediaStream into a
+           second, hidden <audio>, which iOS keeps playing when the page is hidden.
+           Falls back to ctx.destination if that path is unavailable or refused. */
+        var outDest = null, outEl = null, outMode = "none";
+        function toDestination() {
+          try { if (outDest) analyser.disconnect(outDest); } catch (e) {}
+          try { analyser.connect(ctx.destination); } catch (e) {}
+          try { if (outEl) { outEl.pause(); outEl.srcObject = null; } } catch (e) {}
+          outEl = null; outDest = null; outMode = "destination";
+        }
+        function routeOut() {
+          try {
+            if (!ctx.createMediaStreamDestination) throw 0;
+            outDest = ctx.createMediaStreamDestination();
+            analyser.connect(outDest);
+            outEl = new Audio();
+            outEl.setAttribute("playsinline", "");
+            outEl.setAttribute("webkit-playsinline", "");
+            outEl.srcObject = outDest.stream;
+            outEl.autoplay = true;
+            outMode = "stream";
+            var p = outEl.play();
+            if (p && p.catch) p.catch(function () { if (outMode === "stream") toDestination(); });
+          } catch (e) { toDestination(); }
+        }
+        function playOut() {
+          if (!outEl) return;
+          try { var p = outEl.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+        }
+        function keepAlive() {
+          try { if (ctx && ctx.state !== "running") ctx.resume().catch(function () {}); } catch (e) {}
+        }
+        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+        function wake() { if (!audio.paused) { keepAlive(); playOut(); } }
+        document.addEventListener("visibilitychange", wake);
+        window.addEventListener("pagehide", wake);
+        window.addEventListener("pageshow", wake);
+        audio.addEventListener("play", function () { keepAlive(); playOut(); });
+        audio.addEventListener("pause", function () {
+          // on track end, keep the output stream alive so auto-advance plays in background
+          if (audio.ended) return;
+          try { if (outEl) outEl.pause(); } catch (e) {}
         });
 
         /* ---------- visualizer ---------- */
@@ -1201,6 +1250,8 @@
           audio.playbackRate = state.speed;
           audio.defaultPlaybackRate = state.speed;
           if ("preservesPitch" in audio) audio.preservesPitch = true;
+          // start playback right away (also in background); UI and cover follow
+          if (autoplay) play();
           $("title").textContent = t.title;
           showArt(t, true);
           document.documentElement.style.setProperty("--hue", t.art.hue);
@@ -1209,7 +1260,6 @@
           updateEmpty();
           markCurrent();
           setMeta(t);
-          if (autoplay) play();
         }
 
         function play() {
@@ -1218,6 +1268,7 @@
           ensureCtx();
           var p = audio.play();
           if (p && p.catch) p.catch(function () {});
+          playOut();
         }
         function pause() { audio.pause(); }
         function toggle() { audio.paused ? play() : pause(); }
@@ -1309,9 +1360,11 @@
           $("dur").textContent = fmt(ok ? dur : 0);
           $("seekWrap").classList.toggle("is-nodur", !ok);
         }
+        var lastPosT = 0;
         audio.addEventListener("timeupdate", function () {
           setSeekUI(audio.currentTime, audio.duration);
-          setPosition();
+          var now = Date.now();
+          if (now - lastPosT >= 1000) { lastPosT = now; setPosition(); }
         });
         audio.addEventListener("loadedmetadata", function () { setSeekUI(audio.currentTime, audio.duration); setPosition(); });
         seek.addEventListener("input", function () {
