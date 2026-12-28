@@ -17,7 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;background:#12081f;overflow:hidden;font-family:Vazirmatn,Tahoma,sans-serif;color:#fff;touch-action:manipulation}
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#2a1446;box-shadow:0 0 60px #000}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .ov{position:absolute;inset:0;pointer-events:none}
 .ov>*{pointer-events:auto}
 .hidden{display:none!important}
@@ -80,6 +80,11 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 .timer{width:calc(var(--u)*110);height:calc(var(--u)*12);border-radius:99px;background:rgba(0,0,0,.5);border:2px solid #ffd25a;overflow:hidden}
 .timer i{display:block;height:100%;background:linear-gradient(90deg,#ffd25a,#ff7b00);width:100%;transition:width .1s linear}
 #speedBtn{background:rgba(20,8,40,.75);border:2px solid #6fd0ff;border-radius:99px;padding:calc(var(--u)*3) calc(var(--u)*12);font-weight:900;font-size:calc(var(--u)*13)}
+#arrangeBox{position:absolute;left:0;right:0;top:calc(50% - var(--u)*40);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*8);pointer-events:none}
+#arrangeBox .hint{font-size:calc(var(--u)*13);font-weight:700;color:#ffe9b0;text-shadow:0 2px 3px #000;background:rgba(20,8,40,.7);padding:2px calc(var(--u)*12);border-radius:99px}
+#arrangeBox .row2{display:flex;gap:calc(var(--u)*8);pointer-events:auto}
+#arrangeBox .btn{font-size:calc(var(--u)*15);padding:calc(var(--u)*8) calc(var(--u)*16)}
+#goBtn{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--u)*19)!important}
 /* DRAFT */
 #draft{display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 #draft .hint{font-size:calc(var(--u)*13);font-weight:700;color:#ffe9b0;text-shadow:0 2px 3px #000;margin-bottom:calc(var(--u)*6);background:rgba(20,8,40,.6);padding:2px calc(var(--u)*12);border-radius:99px}
@@ -144,6 +149,10 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
     <div class="timer" id="timerBox"><i id="timerFill"></i></div>
     <div class="pill" id="pickPill">۱/۳</div>
     <button id="speedBtn" class="hidden">سرعت ×۱</button>
+  </div>
+  <div id="arrangeBox" class="hidden">
+    <div class="hint">نیروهات رو بکش و جای‌شون رو عوض کن</div>
+    <div class="row2"><button class="btn ghost" id="autoBtn">🔄 چینش خودکار</button><button class="btn" id="goBtn">⚔️ نبرد!</button></div>
   </div>
 
   <div id="draft" class="ov hidden">
@@ -405,7 +414,7 @@ function choose(i){
     layoutArmies(false);
     choosing=false;
     G.pickIdx++;
-    if(G.pickIdx<G.picksThis)nextPick();else{$('#draft').classList.add('hidden');setTimeout(()=>{if(G===g)startBattle()},700)}
+    if(G.pickIdx<G.picksThis)nextPick();else{$('#draft').classList.add('hidden');startArrange()}
   },380);
 }
 
@@ -438,33 +447,76 @@ function botChoose(offer,S=G.op,O=G.me,noise=G.diff.noise){
 /* ---------- UNITS / FORMATION ---------- */
 let uid=0;
 function lvlMul(l){return 1+.4*(l-1)}
-function spawnUnits(side,team,fresh){
-  const list=[];
+const COLS=8,ROWS=4,SLOT_DX=33,SLOT_DY=29;
+function slotPos(team,sl){const c=sl%COLS,r=Math.floor(sl/COLS);return{x:180+(c-(COLS-1)/2)*SLOT_DX+(r%2?6:0),y:team?226-r*SLOT_DY:454+r*SLOT_DY}}
+const PREF_ROW={0:0,1:0,2:2,3:3,4:3};
+const COL_CENTER=[3,4,2,5,1,6,0,7],COL_EDGE=[0,7,1,6,2,5,3,4];
+function assignSlots(side){
+  side.slot=side.slot||{};const ids=new Set();
   const keys=Object.keys(side.army).sort((a,b)=>UNITS[a].order-UNITS[b].order);
-  for(const k of keys){const a=side.army[k],u=UNITS[k];
-    for(let i=0;i<a.count;i++){const m=lvlMul(a.lvl)*(team&&G?G.diff.mul:1);
-      list.push({id:++uid,key:k,u,team,lvl:a.lvl,maxHp:u.hp*m,hp:u.hp*m,dmg:u.dmg*m,shield:0,x:180,y:team?160:480,
+  for(const k of keys)for(let i=0;i<side.army[k].count;i++)ids.add(k+'#'+i);
+  for(const id in side.slot)if(!ids.has(id))delete side.slot[id];
+  const used=new Set(Object.values(side.slot));
+  for(const id of ids){if(side.slot[id]!==undefined)continue;const u=UNITS[id.split('#')[0]];
+    const pr=PREF_ROW[u.order]??1;const rows=[pr,pr+1,pr-1,pr+2,pr-2,pr+3,pr-3].filter(r=>r>=0&&r<ROWS);
+    const cols=u.order===1?COL_EDGE:COL_CENTER;let done=false;
+    for(const r of rows){for(const c of cols){const sl=r*COLS+c;if(!used.has(sl)){side.slot[id]=sl;used.add(sl);done=true;break}}if(done)break}}
+}
+function autoSlots(side){side.slot={};assignSlots(side)}
+function spawnUnits(side,team,fresh){
+  assignSlots(side);const list=[];
+  for(const k in side.army){const a=side.army[k],u=UNITS[k];
+    for(let i=0;i<a.count;i++){const m=lvlMul(a.lvl)*(team&&G?G.diff.mul:1);const sid=k+'#'+i;const P=slotPos(team,side.slot[sid]);
+      if(u.size>60)P.y+=team?-5:5;
+      list.push({id:++uid,sid,key:k,u,team,lvl:a.lvl,maxHp:u.hp*m,hp:u.hp*m,dmg:u.dmg*m,shield:0,x:P.x,y:P.y,hx:P.x,hy:P.y,
         cd:rnd(.1,.6),alive:true,flying:!!u.flying,r:u.size*.28,target:null,retarget:0,face:team?1:-1,
         anim:rnd(0,6),atkAnim:0,hitAnim:0,grow:1,poison:0,poisonT:0,charged:false,abil:rnd(.5,1.5),deadT:0});
     }}
-  // rows of 8
-  const perRow=8,dy=28;
-  list.forEach((p,i)=>{const row=Math.floor(i/perRow),inRow=Math.min(perRow,list.length-row*perRow),col=i%perRow;
-    const sp=Math.min(34,260/Math.max(1,inRow));p.x=180+(col-(inRow-1)/2)*sp+(row%2?sp/4:0);
-    p.y=team? (228-row*dy):(452+row*dy);
-    if(p.u.size>60)p.y+=team?-6:6;
-    p.hx=p.x;p.hy=p.y;});
   return list;
 }
 function layoutArmies(full){
-  const old=new Map(units.map(u=>[u.team+':'+u.key+':'+u.idx,u]));
-  const a=spawnUnits(G.me,0,false),b=spawnUnits(G.op,1,false);
-  const all=[...a,...b];const cnt={};
-  all.forEach(u=>{const k=u.team+':'+u.key;u.idx=cnt[k]=(cnt[k]||0)+1;const o=old.get(u.team+':'+u.key+':'+u.idx);
-    if(o&&!full){u.x=o.x;u.y=o.y;u.grow=1}else{u.grow=0;if(!full)puff(u.hx,u.hy,u.team?'#ff7070':'#7fc4ff',8)}});
+  const old=new Map(units.map(u=>[u.team+':'+u.sid,u]));
+  const all=[...spawnUnits(G.me,0,false),...spawnUnits(G.op,1,false)];
+  all.forEach(u=>{const o=old.get(u.team+':'+u.sid);
+    if(o&&!full){u.x=o.x;u.y=o.y;u.rx=o.rx;u.ry=o.ry;u.grow=1}else{u.grow=0;if(!full)puff(u.hx,u.hy,u.team?'#ff7070':'#7fc4ff',8)}});
   units=all;
 }
-
+function relayoutMine(){
+  for(const u of units){if(u.team!==0)continue;const P=slotPos(0,G.me.slot[u.sid]);if(u.u.size>60)P.y+=5;u.hx=P.x;u.hy=P.y}
+}
+/* ---------- ARRANGE (drag formation) ---------- */
+const ARRANGE_TIME=20;let drag=null;
+function canArrange(){return G&&(G.phase==='draft'||G.phase==='arrange')&&$('#modal').classList.contains('hidden')}
+function toWorld(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/SC,y:(e.clientY-r.top)/SC-OY}}
+cv.addEventListener('pointerdown',e=>{
+  if(!canArrange())return;const p=toWorld(e);let best=null,bd=26;
+  for(const u of units){if(u.team!==0||!u.alive)continue;const d=Math.hypot(u.x-p.x,(u.y-(u.flying?30:14))-p.y);if(d<bd){bd=d;best=u}}
+  if(!best)return;drag={u:best,ox:best.x-p.x,oy:best.y-p.y};best.drag=true;cv.setPointerCapture(e.pointerId);SFX.card();e.preventDefault();
+});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=toWorld(e);drag.u.hx=drag.u.x=p.x+drag.ox;drag.u.hy=drag.u.y=p.y+drag.oy;drag.hover=nearestSlot(drag.u.x,drag.u.y)});
+function nearestSlot(x,y){let b=-1,bd=1e9;for(let sl=0;sl<COLS*ROWS;sl++){const P=slotPos(0,sl);const d=Math.hypot(P.x-x,P.y-y);if(d<bd){bd=d;b=sl}}return b}
+function endDrag(){
+  if(!drag)return;const u=drag.u;u.drag=false;const sl=nearestSlot(u.x,u.y);const S=G&&G.me.slot;
+  if(S){const prev=S[u.sid];const other=Object.keys(S).find(id=>S[id]===sl&&id!==u.sid);if(other)S[other]=prev;S[u.sid]=sl;relayoutMine();SFX.pick()}
+  drag=null;
+}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+function startArrange(){
+  G.phase='arrange';G.timer=ARRANGE_TIME;
+  $('#pickPill').textContent='آرایش';$('#arrangeBox').classList.remove('hidden');
+  $('#timerBox').classList.remove('hidden');
+}
+function finishArrange(){if(!G||G.phase!=='arrange')return;endDrag();$('#arrangeBox').classList.add('hidden');const g=G;G.phase='pre';setTimeout(()=>{if(G===g)startBattle()},300)}
+function drawSlots(){
+  if(!G||(G.phase!=='arrange'&&G.phase!=='draft'))return;
+  const used=new Set(Object.values(G.me.slot||{}));
+  for(let sl=0;sl<COLS*ROWS;sl++){const P=slotPos(0,sl);const hov=drag&&drag.hover===sl;
+    ctx.fillStyle=hov?'rgba(255,220,90,.45)':used.has(sl)?'rgba(80,150,255,.10)':'rgba(255,255,255,.10)';
+    ctx.strokeStyle=hov?'rgba(255,220,90,.95)':'rgba(255,255,255,'+(G.phase==='arrange'?.35:.15)+')';ctx.lineWidth=1;
+    ctx.beginPath();ctx.ellipse(P.x,P.y,13,6,0,0,7);ctx.fill();ctx.stroke()}
+  if(G.phase==='arrange'){ctx.font='700 9px Vazirmatn,Tahoma';ctx.textAlign='left';ctx.fillStyle='rgba(255,255,255,.85)';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2;
+    [['جلو',0],['عقب',ROWS-1]].forEach(([t,r])=>{const P=slotPos(0,r*COLS);ctx.strokeText(t,22,P.y+3);ctx.fillText(t,22,P.y+3)})}
+}
 /* ---------- BATTLE ---------- */
 function startBattle(){
   G.phase='battle';battleT=0;projs=[];meteors=[];
@@ -653,7 +705,7 @@ function endMatch(won){
 }
 function toMenu(){
   G=null;units=[];projs=[];parts=[];texts=[];
-  ['#hud','#bar','#quitBtn','#draft'].forEach(s=>$(s).classList.add('hidden'));
+  ['#hud','#bar','#quitBtn','#draft','#arrangeBox'].forEach(s=>$(s).classList.add('hidden'));
   $('#menu').classList.remove('hidden');refreshMenu();
 }
 
@@ -720,6 +772,7 @@ function render(now){
   ctx.setTransform(SC*DPR,0,0,SC*DPR,0,OY*SC*DPR);
   ctx.save();if(shake>0)ctx.translate(rnd(-shake,shake),rnd(-shake,shake));
   drawBG();
+  drawSlots();
   // ground units first (sorted by y), then flying
   const sorted=units.slice().sort((a,b)=>(a.flying-b.flying)||a.y-b.y);
   for(const u of sorted)drawUnit(u,now);
@@ -747,15 +800,16 @@ function loop(now){
       $('#timerFill').style.width=Math.max(0,G.timer/PICK_TIME*100)+'%';
       if(G.timer<=0)choose(Math.floor(Math.random()*G.offer.length));
     }
+    if(G&&G.phase==='arrange'&&$('#modal').classList.contains('hidden')){G.timer-=dt;$('#timerFill').style.width=Math.max(0,G.timer/ARRANGE_TIME*100)+'%';if(G.timer<=0)finishArrange()}
     if(G&&G.phase==='battle'){let t=dt*speed;while(t>0){const s=Math.min(t,1/60);updateBattle(s);t-=s;if(G.phase!=='battle')break}}
-    else for(const u of units){u.anim+=dt;if(!u.alive)u.deadT-=dt;else if(G&&G.phase==='draft'){const k=Math.min(1,dt*6);u.x+=(u.hx-u.x)*k;u.y+=(u.hy-u.y)*k}}
+    else for(const u of units){u.anim+=dt;if(!u.alive)u.deadT-=dt;else if(G&&(G.phase==='draft'||G.phase==='arrange')&&!u.drag){const k=Math.min(1,dt*6);u.x+=(u.hx-u.x)*k;u.y+=(u.hy-u.y)*k}}
     for(const u of units)if(u.grow<1)u.grow=Math.min(1,u.grow+dt*4);
     const fdt=dt*(G&&G.phase==='battle'?speed:1);
     for(const p of parts){p.life-=fdt;if(!p.ring){p.x+=p.vx*fdt;p.y+=p.vy*fdt;p.vy+=(p.g||0)*fdt}}
     parts=parts.filter(p=>p.life>0);if(parts.length>600)parts.splice(0,parts.length-600);
     for(const t of texts){t.life-=fdt;t.y-=28*fdt}texts=texts.filter(t=>t.life>0);
     shake=Math.max(0,shake-dt*25);shakeBudget=Math.max(0,shakeBudget-dt*6);
-    for(const u of units){if(u.rx===undefined){u.rx=u.x;u.ry=u.y}const k=Math.min(1,dt*14);u.rx+=(u.x-u.rx)*k;u.ry+=(u.y-u.ry)*k}
+    for(const u of units){if(u.rx===undefined||u.drag){u.rx=u.x;u.ry=u.y}const k=Math.min(1,dt*14);u.rx+=(u.x-u.rx)*k;u.ry+=(u.y-u.ry)*k}
   }
   render(now);requestAnimationFrame(loop);
 }
@@ -789,6 +843,7 @@ function showHelp(after){
   <li>هر دور از بین ۳ کارت یکی رو برمی‌داری تا ارتشت بزرگ‌تر بشه. حریف هم همزمان انتخاب می‌کنه.</li>
   <li>کارت تکراری = <b>ارتقا ★</b>: نیروهات قوی‌تر و بیشتر می‌شن (تا ★★★).</li>
   <li>بعد از انتخاب‌ها، نبرد خودکار شروع می‌شه. هر کی ببازه یه ❤️ از دست می‌ده؛ ۴ قلب داری.</li>
+  <li>بعد از انتخاب کارت‌ها، نیروهات رو بکش و بچین: تانک‌ها جلو، تیراندازها عقب، رخش و گرگ‌ها کناره‌ها برای دور زدن. حین انتخاب کارت هم می‌شه جابه‌جا کرد.</li>
   <li>🪽 پرنده‌ها رو فقط تیرانداز و جادوگر و 🎯 ها می‌زنن. شمشیرزن‌ها دستشون بهشون نمی‌رسه!</li>
   <li>رخش اول می‌ره سراغ تیراندازها، آرش پرنده‌ها رو له می‌کنه، موبد آتش غول‌ها رو.</li>
   <li>هر مرحله رو ببری، کاراکترهای تازه باز می‌شن. ۱۰ مرحله داره و بعدش نبرد بی‌پایان.</li>
@@ -808,6 +863,8 @@ function showColl(){
   h+='</div><div class="row"><button class="btn" id="okColl">بستن</button></div>';
   showModal(h);$('#okColl').onclick=hideModal;
 }
+$('#autoBtn').onclick=()=>{if(!G)return;autoSlots(G.me);relayoutMine();SFX.pick()};
+$('#goBtn').onclick=()=>finishArrange();
 $('#mapBtn').onclick=()=>{audioInit();showMap()};
 $('#playBtn').onclick=()=>{audioInit();if(!save.tut)showHelp(startMatch);else startMatch()};
 $('#helpBtn').onclick=()=>{audioInit();showHelp()};
