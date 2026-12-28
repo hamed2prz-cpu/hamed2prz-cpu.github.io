@@ -1545,7 +1545,7 @@
           return {
             all: function () { return run("readonly", function (s) { return s.getAll(); }); },
             get: function (id) { return run("readonly", function (s) { return s.get(id); }); },
-            put: function (rec) { return run("readwrite", function (s) { s.put(rec); }); },
+            put: function (rec) { if (typeof window.__putGate === "function" && window.__putGate(rec)) return Promise.resolve(); return run("readwrite", function (s) { s.put(rec); }); },
             // merge a few plain fields into the stored record inside one transaction; the stored blob is kept as is, never replaced
             patch: function (id, fields) {
               return run("readwrite", function (s) {
@@ -2326,6 +2326,57 @@
 
         // plain bookkeeping only: nothing here writes to the audio element
         var lastSeekAt = 0, loadAt = 0;
+        /* play from an in-memory copy: iOS can drop the IndexedDB / picker file behind a blob URL mid-song
+           (e.g. when the record is written again), which stopped songs after a few seconds. Writes to the
+           playing record wait until the copy is in memory. */
+        var memCur = null, putHold = {};
+        window.__putGate = function (rec) {
+          if (rec && rec.id != null && Object.prototype.hasOwnProperty.call(putHold, rec.id)) { putHold[rec.id] = rec; return true; }
+          return false;
+        };
+        function readAB(b) { return b.arrayBuffer ? b.arrayBuffer() : new Response(b).arrayBuffer(); }
+        function memSwap(t) {
+          if (!t || t.memOk || t.memBusy || !t.rec || !t.rec.blob) return;
+          var id = t.id;
+          t.memBusy = true;
+          if (!Object.prototype.hasOwnProperty.call(putHold, id)) putHold[id] = null;
+          Promise.resolve(t.rec.blob).then(readAB).then(function (ab) {
+            if (!ab || !ab.byteLength) throw 0;
+            return ab;
+          }).catch(function () {
+            return db.get(id).then(function (r) {
+              if (!r || !r.blob || !r.blob.size) throw 0;
+              t.rec.blob = r.blob;
+              return readAB(r.blob);
+            });
+          }).then(function (ab) {
+            if (!ab || !ab.byteLength) throw 0;
+            var nu = URL.createObjectURL(new Blob([ab], { type: mimeFor(recName(t.rec), t.rec.type || (t.rec.blob && t.rec.blob.type)) }));
+            ab = null;
+            if (memCur && memCur !== t && tracks[idx] !== memCur) {
+              try { URL.revokeObjectURL(memCur.url); } catch (e) {}
+              memCur.url = ""; memCur.memOk = false;
+            }
+            memCur = t;
+            var old = t.url;
+            t.url = nu;
+            t.memOk = true;
+            if (tracks[idx] === t && old && audio.src === old) {
+              var pos = audio.currentTime || 0, wasPlay = !audio.paused;
+              audio.addEventListener("loadedmetadata", function () {
+                if (pos > 0 && pendingPos == null) { try { audio.currentTime = pos; } catch (e) {} }
+              }, { once: true });
+              audio.src = nu;
+              if (wasPlay) { var q = audio.play(); if (q && q.catch) q.catch(function () {}); }
+            }
+            if (old && old !== nu) setTimeout(function () { try { URL.revokeObjectURL(old); } catch (e) {} }, 1500);
+          }).catch(function () {}).then(function () {
+            t.memBusy = false;
+            var r = putHold[id];
+            delete putHold[id];
+            if (r) { try { db.put(r); } catch (e) {} }
+          });
+        }
         function load(i, autoplay) {
           if (!tracks.length) return;
           idx = (i + tracks.length) % tracks.length;
@@ -2338,6 +2389,7 @@
           loadAt = Date.now();
           if (!t.url && t.rec && t.rec.blob) t.url = playUrl(t.rec.blob, recName(t.rec));
           audio.src = t.url;
+          try { memSwap(t); } catch (e) {}
           audio.playbackRate = state.speed;
           audio.defaultPlaybackRate = state.speed;
           setPitch(true);
@@ -2451,13 +2503,14 @@
               if (n >= 0 && n !== idx) load(n, true);
             };
             var p;
-            try { p = bad.rec.blob.arrayBuffer(); } catch (e) { p = Promise.reject(e); }
+            try { p = readAB(bad.rec.blob); } catch (e) { p = Promise.reject(e); }
+            p = p.then(function (ab) { if (!ab || !ab.byteLength) throw 0; return ab; }).catch(function () { return db.get(bad.id).then(function (r) { if (!r || !r.blob || !r.blob.size) throw 0; bad.rec.blob = r.blob; return readAB(r.blob); }); });
             p.then(function (ab) {
               if (!ab || !ab.byteLength) { gone(); return; }
               if (tracks[idx] !== bad) return;
               var nu = URL.createObjectURL(new Blob([ab], { type: mimeFor(recName(bad.rec), bad.rec.blob.type) }));
               try { URL.revokeObjectURL(bad.url); } catch (e) {}
-              bad.url = nu;
+              bad.url = nu; bad.memOk = true; memCur = bad;
               audio.addEventListener("loadedmetadata", function () {
                 if (pos2 > 0) { try { audio.currentTime = pos2; } catch (e) {} }
               }, { once: true });
