@@ -633,8 +633,8 @@
       .x-pcard:focus-visible { outline: 2px solid var(--x-cyan); outline-offset: 4px; border-radius: 18px; }
       .x-pcard b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .x-pcard small { font-size: 12px; color: #a3a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .x-pcard--new .x-mosaic { background: #121321; border: 1.5px dashed rgb(255 255 255 / 0.16); place-items: center; display: grid; grid-template-columns: 1fr; color: var(--x-cyan); }
-      .x-pcard--new .x-mosaic svg { width: 32px; height: 32px; fill: none; }
+      .x-pcard--new .x-mosaic { background: #121321; border: 1.5px dashed rgb(255 255 255 / 0.16); place-items: center; display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; place-content: center; color: var(--x-cyan); }
+      .x-pcard--new .x-mosaic svg { width: 64px; height: 64px; fill: none; stroke-width: 2.2; margin: auto; }
       .x-arow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 8px 4px; border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.06); background: transparent; color: #f7f6fc; font-family: inherit; text-align: start; cursor: pointer; }
       .x-arow .x-mosaic { width: 56px; flex: none; }
       .x-arow span { display: grid; gap: 2px; min-width: 0; }
@@ -782,6 +782,11 @@
       .x-lyr__empty[hidden] { display: none; }
       .x-lyr__empty p { margin: 0; font-size: 16px; font-weight: 600; color: #a3a3b8; }
       .x-lyr__empty svg { width: 48px; height: 48px; color: rgb(255 255 255 / 0.25); }
+      .x-btn.x-lyr__alt { height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #a3a3b8; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+      .x-btn.x-lib__cta[disabled] { opacity: 0.6; }
+      .x-lyr__src { position: absolute; z-index: 2; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 12px; border-radius: 999px; background: rgb(9 10 18 / 0.6); border: 1px solid rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 12px; color: #a3a3b8; white-space: nowrap; }
+      .x-lyr__src[hidden] { display: none; }
+      .x-btn.x-lyr__drop { height: 28px; min-height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.1); box-shadow: none; color: #f7f6fc; font-size: 12px; font-weight: 600; }
       @media (prefers-reduced-motion: reduce) { .x-lyr, .x-lyr__line { transition: none; } }
 
       /* gestures, ring visualizer, heart burst */
@@ -1000,6 +1005,53 @@
       .x-btn.x-coach__next { background: linear-gradient(90deg, var(--accent, #27dceb), var(--accent-2, #e34dca)); color: #07080f; }
       .x-st-mwrap { margin: 16px 0 4px; }
       @media (prefers-reduced-motion: reduce) { .x-coach__spot, .x-coach__card, .x-un__li { transition: none; } .x-btn.x-mic.is-on { animation: none; } }
+
+      /* ---------- visual upgrades ---------- */
+      @property --x-dom { syntax: "<color>"; inherits: false; initial-value: #8a65f5; }
+      .x-now { position: relative; isolation: isolate; }
+      .x-npbg { position: absolute; top: -48px; bottom: -8px; left: 0; right: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+      .x-domglow { position: absolute; left: 50%; top: 0; width: 640px; height: 560px; margin-left: -320px; --x-dom: #8a65f5; background: radial-gradient(closest-side, color-mix(in srgb, var(--x-dom) 40%, transparent), color-mix(in srgb, var(--x-dom) 12%, transparent) 55%, transparent); transition: --x-dom 900ms ease; }
+      .x-streaks {
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(118deg, transparent 21%, rgb(39 220 235 / 0.07) 21.4%, transparent 22.2%),
+          linear-gradient(118deg, transparent 46%, rgb(227 77 202 / 0.06) 46.3%, transparent 47%),
+          linear-gradient(118deg, transparent 69%, rgb(39 220 235 / 0.05) 69.2%, transparent 69.8%),
+          linear-gradient(118deg, transparent 83%, rgb(227 77 202 / 0.05) 83.3%, transparent 84.2%);
+      }
+      .x-waves { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 200px; display: block; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+      :root.x-nofx .x-waves, :root.x-nofx .x-streaks, :root.x-nofx .x-pring { display: none; }
+
+      /* waveform seek: the range input stays on top for touch; the canvas draws the bars */
+      .x-wave { position: absolute; left: 0; top: 0; width: 100%; height: 44px; display: block; pointer-events: none; }
+      #seek { position: relative; z-index: 1; }
+      #seek::-webkit-slider-runnable-track { background: transparent; }
+      #seek::-moz-range-track, #seek::-moz-range-progress { background: transparent; }
+
+      /* time capsule */
+      .x-times { justify-content: center; align-items: center; margin-top: 12px; }
+      .x-tcap { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--x-elev); border: 1px solid rgb(255 255 255 / 0.08); box-sizing: border-box; font-size: 13px; font-weight: 600; color: #a3a3b8; }
+      .x-tcap #cur { color: #f7f6fc; }
+      .x-tcap__sep { opacity: 0.5; }
+      .x-times .x-airplay { position: absolute; right: 0; top: 50%; margin-top: -10px; }
+
+      /* pulsing ring on the play button */
+      .x-play { position: relative; }
+      .x-pring { position: absolute; inset: -8px; border-radius: 50%; padding: 1.5px; background: linear-gradient(135deg, var(--x-cyan), var(--x-violet), var(--x-mag)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0.4; pointer-events: none; will-change: transform, opacity; }
+
+      /* cover reflection */
+      .x-art.has-cover { -webkit-box-reflect: below 8px linear-gradient(transparent 75%, rgb(255 255 255 / 0.2)); }
+
+      /* glass mini player with a waveform progress line */
+      .x-mp { background: rgb(18 19 33 / 0.55); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgb(255 255 255 / 0.14); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 10px 30px rgb(0 0 0 / 0.45), 0 0 24px rgb(138 101 245 / 0.22); }
+      .x-mp::before, .x-mp__bar {
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6'%3E%3Cpath d='M0 2h2v2h-2zM3 1h2v4h-2zM6 0h2v6h-2zM9 1.5h2v3h-2zM12 .5h2v5h-2zM15 2h2v2h-2zM18 1h2v4h-2zM21 0h2v6h-2zM24 .5h2v5h-2zM27 1.5h2v3h-2zM30 2h2v2h-2zM33 .5h2v5h-2zM36 0h2v6h-2zM39 1h2v4h-2zM42 1.5h2v3h-2zM45 .5h2v5h-2z'/%3E%3C/svg%3E") right center / 48px 6px repeat-x;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6'%3E%3Cpath d='M0 2h2v2h-2zM3 1h2v4h-2zM6 0h2v6h-2zM9 1.5h2v3h-2zM12 .5h2v5h-2zM15 2h2v2h-2zM18 1h2v4h-2zM21 0h2v6h-2zM24 .5h2v5h-2zM27 1.5h2v3h-2zM30 2h2v2h-2zM33 .5h2v5h-2zM36 0h2v6h-2zM39 1h2v4h-2zM42 1.5h2v3h-2zM45 .5h2v5h-2z'/%3E%3C/svg%3E") right center / 48px 6px repeat-x;
+      }
+      .x-mp::before { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 6px; background: rgb(163 163 184 / 0.22); pointer-events: none; }
+      .x-mp__bar { top: auto; bottom: 3px; height: 6px; background: linear-gradient(90deg, #27dceb, #8a65f5, #e34dca); }
+
+      @media (prefers-reduced-motion: reduce) { .x-domglow { transition: none; } }
     </style>
   </head>
   <body>
@@ -1051,6 +1103,11 @@
         </div>
 
         <section class="x-now" aria-label="در حال پخش">
+          <div class="x-npbg" aria-hidden="true">
+            <div class="x-domglow" id="domGlow"></div>
+            <div class="x-streaks"></div>
+            <canvas class="x-waves" id="npWaves"></canvas>
+          </div>
           <div class="x-art-wrap" id="artWrap">
             <canvas class="x-ring" id="vizRing" aria-hidden="true"></canvas>
             <div class="x-art-glow" id="artGlow" aria-hidden="true"></div>
@@ -1081,9 +1138,10 @@
             </div>
           </div>
           <div class="x-seek is-nodur" id="seekWrap" dir="ltr">
+            <canvas class="x-wave" id="seekWave" aria-hidden="true"></canvas>
             <input class="x-range" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="موقعیت پخش" />
             <div class="x-ab" id="abBar" hidden><span class="x-ab__seg" id="abSeg"></span><i class="x-ab__m" id="abA">A</i><i class="x-ab__m" id="abB">B</i></div>
-            <div class="x-times"><span id="cur">0:00</span><button class="x-btn x-airplay" id="airplay" type="button" aria-label="پخش روی دستگاه دیگر" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.3 16.5a8 8 0 1 1 11.4 0"/><path d="M8.8 14a4.5 4.5 0 1 1 6.4 0"/><path d="M12 15.5l4.5 5.5h-9z" fill="currentColor" stroke="none"/></svg></button><span id="dur">0:00</span></div>
+            <div class="x-times"><span class="x-tcap"><span id="cur">0:00</span><span class="x-tcap__sep" aria-hidden="true">/</span><span id="dur">0:00</span></span><button class="x-btn x-airplay" id="airplay" type="button" aria-label="پخش روی دستگاه دیگر" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.3 16.5a8 8 0 1 1 11.4 0"/><path d="M8.8 14a4.5 4.5 0 1 1 6.4 0"/><path d="M12 15.5l4.5 5.5h-9z" fill="currentColor" stroke="none"/></svg></button></div>
           </div>
           <div class="x-controls" dir="ltr">
             <button class="x-btn x-ctl x-ctl--sm" id="shuffle" type="button" aria-label="پخش تصادفی" aria-pressed="false">
@@ -1093,6 +1151,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5a1 1 0 0 1 2 0v13a1 1 0 0 1-2 0z" /><path d="M19 6.2v11.6a1 1 0 0 1-1.55.83l-8.4-5.8a1 1 0 0 1 0-1.66l8.4-5.8A1 1 0 0 1 19 6.2z" /></svg>
             </button>
             <button class="x-btn x-play" id="play" type="button" aria-label="پخش">
+              <span class="x-pring" id="playRing" aria-hidden="true"></span>
               <svg viewBox="0 0 24 24" id="playIcon" aria-hidden="true"><path d="M8 5.6v12.8a1.2 1.2 0 0 0 1.83 1.02l10.2-6.4a1.2 1.2 0 0 0 0-2.04L9.83 4.58A1.2 1.2 0 0 0 8 5.6z" /></svg>
             </button>
             <button class="x-btn x-ctl x-ctl--md" id="next" type="button" aria-label="بعدی">
@@ -1277,6 +1336,17 @@
               <span id="lookTiltL">افکت سه‌بعدی<small>کاور با کج کردن گوشی جابه‌جا می‌شه</small></span>
               <button class="x-sw" id="lookTilt" type="button" role="switch" aria-checked="false" aria-labelledby="lookTiltL" dir="ltr"></button>
             </div>
+            <div class="x-fxrow">
+              <span id="lookFxL">افکت‌های بصری<small>موج‌های نئونی، حلقه‌ی دکمه پخش و خط‌های پس‌زمینه؛ برای صرفه‌جویی باتری خاموشش کن</small></span>
+              <button class="x-sw" id="lookFx" type="button" role="switch" aria-checked="true" aria-labelledby="lookFxL" dir="ltr"></button>
+            </div>
+          </div>
+          <div class="x-sec">
+            <p class="x-sec__h">متن آهنگ</p>
+            <div class="x-fxrow">
+              <span id="lrcAutoL">متن خودکار از اینترنت<small>اگه آهنگ متن نداشت، از LRCLIB پیداش می‌کنه و برای بعد ذخیره می‌شه</small></span>
+              <button class="x-sw" id="lrcAuto" type="button" role="switch" aria-checked="true" aria-labelledby="lrcAutoL" dir="ltr"></button>
+            </div>
           </div>
           <div class="x-sec">
             <p class="x-sec__h">سرعت پخش <span id="speedVal" dir="ltr">1×</span></p>
@@ -1450,9 +1520,11 @@
       <div class="x-lyr__body" id="lyrBody" dir="auto"></div>
       <div class="x-lyr__empty" id="lyrEmpty" hidden>
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 10h10M4 14h6" /><path d="M18 17V5l3 1" /><circle cx="16" cy="17" r="2" /></svg>
-        <p>متنی برای این آهنگ نیست</p>
-        <button class="x-btn x-lib__cta" id="lyrAdd" type="button">افزودن فایل LRC</button>
+        <p id="lyrEmptyMsg">متنی برای این آهنگ نیست</p>
+        <button class="x-btn x-lib__cta" id="lyrFind" type="button">جستجوی متن در اینترنت</button>
+        <button class="x-btn x-lyr__alt" id="lyrAdd" type="button">افزودن فایل LRC</button>
       </div>
+      <div class="x-lyr__src" id="lyrSrc" hidden><span>متن از LRCLIB</span><button class="x-btn x-lyr__drop" id="lyrDrop" type="button">اشتباهه؟ حذف</button></div>
     </section>
     <input class="x-file" id="lrcFile" type="file" accept=".lrc,.txt" aria-label="افزودن متن آهنگ" />
     <section class="x-night is-off" id="night" role="dialog" aria-modal="true" aria-label="حالت شب" hidden>
@@ -1532,6 +1604,19 @@
             all: function () { return run("readonly", function (s) { return s.getAll(); }); },
             get: function (id) { return run("readonly", function (s) { return s.get(id); }); },
             put: function (rec) { return run("readwrite", function (s) { s.put(rec); }); },
+            // merge a few plain fields into the stored record inside one transaction; the stored blob is kept as is, never replaced
+            patch: function (id, fields) {
+              return run("readwrite", function (s) {
+                var g = s.get(id);
+                g.onsuccess = function () {
+                  var cur = g.result;
+                  if (!cur || !cur.blob) return;
+                  Object.keys(fields).forEach(function (k) { if (k !== "blob" && k !== "id") cur[k] = fields[k]; });
+                  s.put(cur);
+                };
+                return null;
+              });
+            },
             del: function (id) { return run("readwrite", function (s) { s["delete"](id); }); },
             clear: function () { return run("readwrite", function (s) { s.clear(); }); }
           };
@@ -1546,6 +1631,22 @@
             }
           } catch (e) {}
         }
+        document.addEventListener("pointerdown", function () {
+          if (persistAsked) return;
+          persistAsked = true;
+          try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
+        }, { once: true, capture: true });
+        var MIME_EXT = { mp3: "audio/mpeg", m4a: "audio/mp4", mp4: "audio/mp4", m4b: "audio/mp4", aac: "audio/aac", wav: "audio/wav", flac: "audio/flac", ogg: "audio/ogg", oga: "audio/ogg", opus: "audio/ogg", aif: "audio/aiff", aiff: "audio/aiff", caf: "audio/x-caf" };
+        function mimeFor(name, type) {
+          type = String(type || "");
+          if (/^(audio|video)\//i.test(type) && !/octet-stream/i.test(type)) return type;
+          var m = /\.([a-z0-9]+)$/i.exec(String(name || ""));
+          return (m && MIME_EXT[m[1].toLowerCase()]) || "audio/mpeg";
+        }
+        function playUrl(blob, name) {
+          return URL.createObjectURL(new Blob([blob], { type: mimeFor(name, blob && blob.type) }));
+        }
+        function recName(r) { return (r && (r.fileName || r.name)) || ""; }
         var state = {
           shuffle: !!store.get("shuffle", false),
           repeat: store.get("repeat", "off"),
@@ -1819,6 +1920,7 @@
         var FREQS = [60, 230, 910, 3600, 14000];
         var ctx = null, analyser = null, filters = [], freqData = null;
         window.xNeonAnalyser = function () { return analyser; };
+        window.xNeonTrack = function () { var t = idx >= 0 ? tracks[idx] : null; return t ? { id: String(t.id) } : null; };
         function ensureCtx() {
           var AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
@@ -2205,8 +2307,8 @@
               if (seen.has(key)) { dup++; continue; }
               seen.add(key);
               var t = titleFrom(f), seed = t + f.size, id = ++uid;
-              var rec = { id: id, name: t, fileName: f.name, type: ty, blob: f, seed: seed, liked: false, order: id };
-              var tr = { id: id, title: t, url: URL.createObjectURL(f), art: artFor(seed), seed: seed, liked: false, order: id, rec: rec };
+              var rec = { id: id, name: t, fileName: f.name, type: mimeFor(f.name, f.type), blob: f, seed: seed, liked: false, order: id };
+              var tr = { id: id, title: t, url: playUrl(f, f.name), art: artFor(seed), seed: seed, liked: false, order: id, rec: rec };
               tracks.push(tr);
               try { db.put(rec); } catch (err) {}
               try { anFirst.push(id); } catch (err) {}
@@ -2281,24 +2383,19 @@
           $("sub").textContent = ct && ct.artist ? (ct.album ? cleanArtist(ct.artist) + " — " + cleanArtist(ct.album) : cleanArtist(ct.artist)) : tracks.length ? fa((idx + 1) + " از " + tracks.length) : "—";
         }
 
-        var lastSeekAt = 0, loadAt = 0, wantPos = 0, wantPlay = false, errRetry = {};
-        // (re)build a track's object URL from its stored blob; the old one is revoked later, once nothing uses it
-        function freshUrl(t) {
-          if (!t || !t.rec || !t.rec.blob) return;
-          var old = t.url;
-          try { t.url = URL.createObjectURL(t.rec.blob); } catch (e) { return; }
-          if (old && old !== t.url) setTimeout(function () { try { if (audio.src !== old) URL.revokeObjectURL(old); } catch (e) {} }, 60000);
-        }
+        // plain bookkeeping only: nothing here writes to the audio element
+        var lastSeekAt = 0, loadAt = 0;
         function load(i, autoplay) {
           if (!tracks.length) return;
           idx = (i + tracks.length) % tracks.length;
           var t = tracks[idx];
+          if (t.broken) {
+            toast("فایل این آهنگ از حافظه پاک شده؛ دوباره اضافه‌اش کن: " + cleanTitle(t.title), "alert");
+            return;
+          }
           playMark = { t: t, counted: false, seen: false };
-          if (!t.url || t.err) { freshUrl(t); t.err = false; }
-          errRetry[t.id] = 0;
           loadAt = Date.now();
-          wantPos = 0;
-          wantPlay = !!autoplay;
+          if (!t.url && t.rec && t.rec.blob) t.url = playUrl(t.rec.blob, recName(t.rec));
           audio.src = t.url;
           audio.playbackRate = state.speed;
           audio.defaultPlaybackRate = state.speed;
@@ -2323,12 +2420,11 @@
           if (!tracks.length) { pick(); return; }
           if (idx < 0) { load(0, true); return; }
           ensureCtx();
-          wantPlay = true;
           var p = audio.play();
           if (p && p.catch) p.catch(function () {});
           playOut();
         }
-        function pause() { wantPlay = false; audio.pause(); }
+        function pause() { audio.pause(); }
         function toggle() { audio.paused ? play() : pause(); }
 
         var queue = null;
@@ -2363,6 +2459,12 @@
         function next(manual) {
           var i = nextIndex(manual);
           if (i < 0) { pause(); audio.currentTime = 0; return; }
+          // step over tracks whose stored file is gone (marked at startup)
+          for (var g = 0; tracks[i] && tracks[i].broken && g < tracks.length; g++) {
+            var keep = idx; idx = i; i = nextIndex(true); idx = keep;
+            if (i < 0) return;
+          }
+          if (tracks[i] && tracks[i].broken) return;
           load(i, true);
         }
         function prev() {
@@ -2374,44 +2476,58 @@
         }
 
         var failStreak = 0;
-        audio.addEventListener("playing", function () {
-          failStreak = 0;
-          var t = tracks[idx];
-          if (t) setTimeout(function () { if (tracks[idx] === t && !audio.error && !audio.paused) errRetry[t.id] = 0; }, 3000);
-        });
-        audio.addEventListener("seeking", function () { lastSeekAt = Date.now(); wantPos = audio.currentTime; });
+        var lastGoodPos = 0;
+        audio.addEventListener("timeupdate", function () { if (audio.currentTime > 0) lastGoodPos = audio.currentTime; });
+        audio.addEventListener("playing", function () { failStreak = 0; if (idx >= 0 && tracks[idx]) { tracks[idx]._retried = false; tracks[idx]._retry2 = false; } });
+        // passive: only notes when the user last seeked
         audio.addEventListener("seeked", function () { lastSeekAt = Date.now(); });
         audio.addEventListener("error", function () {
           if (idx < 0 || !tracks[idx] || !audio.getAttribute("src")) return;
           var bad = tracks[idx];
           if (audio.src !== bad.url) return;
-          // first failure on this track (often after a seek, or a revoked blob URL): rebuild the URL and resume where the user wanted
-          if (!errRetry[bad.id] && bad.rec && bad.rec.blob) {
-            errRetry[bad.id] = 1;
-            var pos = wantPos || 0, was = wantPlay;
-            if (!(pos > 0) && isFinite(audio.currentTime)) pos = audio.currentTime || 0;
-            lastSeekAt = Date.now();
-            // prefer the stored copy: on iOS a picked File can go stale, the IndexedDB blob does not
-            db.get(bad.id).then(function (r) { return r; }, function () { return null; }).then(function (r) {
-              if (tracks[idx] !== bad) return;
-              if (r && r.blob && r.blob.size) bad.rec.blob = r.blob;
-              freshUrl(bad);
-              lastSeekAt = Date.now();
-              var onMeta = function () {
-                audio.removeEventListener("loadedmetadata", onMeta);
-                if (tracks[idx] !== bad) return;
-                var d = audio.duration;
-                if (pos > 0) { try { audio.currentTime = isFinite(d) && d > 1 ? Math.min(pos, d - 1) : pos; } catch (e) {} }
-                if (was) play();
-              };
-              audio.addEventListener("loadedmetadata", onMeta);
-              audio.src = bad.url;
-              try { audio.load(); } catch (e) {}
-            });
+          if (!bad._retried && bad.rec && bad.rec.blob) {
+            bad._retried = true;
+            var pos = audio.currentTime || 0, wasPlaying = true;
+            try { URL.revokeObjectURL(bad.url); } catch (e) {}
+            bad.url = playUrl(bad.rec.blob, recName(bad.rec));
+            audio.addEventListener("loadedmetadata", function () {
+              if (pos > 0) { try { audio.currentTime = pos; } catch (e) {} }
+            }, { once: true });
+            audio.src = bad.url;
+            if (wasPlaying) play();
             return;
           }
-          bad.err = true;
-          toast("این فایل پخش نمیشه: " + cleanTitle(bad.title), "alert");
+          if (!bad._retry2 && bad.rec && bad.rec.blob) {
+            bad._retry2 = true;
+            var pos2 = audio.currentTime || lastGoodPos || 0;
+            var gone = function () {
+              bad.broken = true;
+              toast("فایل این آهنگ از حافظه آیفون پاک شده؛ دوباره اضافه‌اش کن", "alert");
+              if (tracks[idx] !== bad) return;
+              failStreak++;
+              if (failStreak >= tracks.length) { failStreak = 0; pause(); return; }
+              var n = nextIndex(true);
+              if (n >= 0 && n !== idx) load(n, true);
+            };
+            var p;
+            try { p = bad.rec.blob.arrayBuffer(); } catch (e) { p = Promise.reject(e); }
+            p.then(function (ab) {
+              if (!ab || !ab.byteLength) { gone(); return; }
+              if (tracks[idx] !== bad) return;
+              var nu = URL.createObjectURL(new Blob([ab], { type: mimeFor(recName(bad.rec), bad.rec.blob.type) }));
+              try { URL.revokeObjectURL(bad.url); } catch (e) {}
+              bad.url = nu;
+              audio.addEventListener("loadedmetadata", function () {
+                if (pos2 > 0) { try { audio.currentTime = pos2; } catch (e) {} }
+              }, { once: true });
+              audio.src = bad.url;
+              play();
+            }, gone);
+            return;
+          }
+          // TEMP diagnostic: MediaError code (1 aborted, 2 network, 3 decode, 4 source not supported)
+          var code = audio.error && audio.error.code ? " (کد " + fa(audio.error.code) + ")" : "";
+          toast("این فایل پخش نمیشه: " + cleanTitle(bad.title) + code, "alert");
           failStreak++;
           if (failStreak >= tracks.length) { failStreak = 0; pause(); return; }
           var i = nextIndex(true);
@@ -2419,15 +2535,13 @@
         });
 
         audio.addEventListener("ended", function () {
-          // a seek that lands past the real end (VBR duration estimates on iOS) must not skip the track
-          var d = audio.duration;
-          if (Date.now() - lastSeekAt < 2000 && wantPos > 0 && isFinite(d) && wantPos < d - 2) {
-            try { audio.currentTime = Math.max(0, wantPos - 1); } catch (e) {}
+          if (state.repeat === "one") { audio.currentTime = 0; play(); return; }
+          if (isFinite(audio.duration) && audio.currentTime < audio.duration - 3) {
+            try { audio.currentTime = lastGoodPos; } catch (e) {}
             play();
             return;
           }
-          if (state.repeat === "one") { audio.currentTime = 0; play(); }
-          else next(false);
+          next(false);
         });
         audio.addEventListener("play", syncPlay);
         audio.addEventListener("pause", syncPlay);
@@ -2495,12 +2609,7 @@
         seek.addEventListener("change", function () {
           var d = audio.duration;
           lastSeekAt = Date.now();
-          if (isFinite(d) && d > 0) {
-            // never seek onto the very end, which would fire "ended" and skip the track
-            var to = Math.min((seek.value / 1000) * d, Math.max(0, d - 0.75));
-            wantPos = to;
-            audio.currentTime = to;
-          }
+          if (isFinite(d) && d > 0) audio.currentTime = (seek.value / 1000) * d;
           dragging = false;
         });
         ["pointerup", "touchend", "pointercancel"].forEach(function (ev) {
@@ -2640,12 +2749,13 @@
           var t = durQueue.shift();
           if (tracks.indexOf(t) < 0) { nextProbe(); return; }
           durBusy = true;
-          var a = document.createElement("audio"), done = false;
+          var a = document.createElement("audio"), done = false, pu = "";
           function fin(d) {
             if (done) return;
             done = true;
             if (t.dur == null) t.dur = d;
             try { a.removeAttribute("src"); a.load(); } catch (e) {}
+            if (pu) { try { URL.revokeObjectURL(pu); } catch (e) {} pu = ""; }
             durBusy = false;
             showDur(t);
             nextProbe();
@@ -2654,7 +2764,10 @@
           a.addEventListener("loadedmetadata", function () { fin(a.duration); });
           a.addEventListener("error", function () { fin(NaN); });
           setTimeout(function () { fin(NaN); }, 8000);
-          a.src = t.url;
+          if (t.rec && t.rec.blob) {
+            try { pu = playUrl(t.rec.blob, recName(t.rec)); } catch (e) { pu = ""; }
+          }
+          a.src = pu || t.url;
         }
         function allRows() { return Array.prototype.slice.call(document.querySelectorAll("li.x-row")); }
         function showDur(t) {
@@ -3147,6 +3260,7 @@
         function anBlocked() { return !audio.paused || Date.now() - loadAt < 10000; }
         function anLater(ms) { if (anWait) return; anWait = setTimeout(function () { anWait = null; anSchedule(); }, ms); }
         function anSchedule() {
+          if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return;
           if (anBusy) return;
           if (anBlocked()) { anLater(4000); return; }
           var t = null;
@@ -4104,7 +4218,7 @@
               if (!r || !r.blob) return;
               var title = r.title || r.name || (r.fileName || "").replace(/\.[^.]+$/, "") || "آهنگ";
               var seed = r.seed || title;
-              var rt = { id: r.id, title: title, artist: r.artist || "", album: r.album || "", url: URL.createObjectURL(r.blob), art: artFor(seed), seed: seed, liked: !!r.liked, order: r.order, rec: r };
+              var rt = { id: r.id, title: title, artist: r.artist || "", album: r.album || "", url: playUrl(r.blob, r.fileName || r.name), art: artFor(seed), seed: seed, liked: !!r.liked, order: r.order, rec: r };
               restored.push(rt);
               readTags(r.blob).then(function (info) { applyTags(rt, info, !r.title && !r.artist && !!info); });
               uid = Math.max(uid, Number(r.id) || 0);
@@ -4279,7 +4393,7 @@
         function getLyr(t) {
           if (!t) return null;
           var txt = t.rec && t.rec.lyricsText;
-          if (txt) {
+          if (txt && !(t.rec.lyrFrom === "lrclib" && t.embLyrics)) {
             if (t.lyrSrc !== txt) { t.lyrSrc = txt; t.lyrP = parseLyrics(txt); }
             if (t.lyrP) return t.lyrP;
           }
@@ -4300,6 +4414,8 @@
           if (t && t.cover) { var im = document.createElement("img"); im.alt = ""; im.src = t.cover; bg.appendChild(im); }
           $("lyrEmpty").hidden = !!lyrData;
           lyrBody.hidden = !lyrData;
+          $("lyrSrc").hidden = !(lyrData && t && t.rec && t.rec.lyrFrom === "lrclib" && lyrData === t.lyrP);
+          lrcStatus();
           if (!lyrData) return;
           if (lyrData.plain) {
             var p = document.createElement("p");
@@ -4359,8 +4475,132 @@
           setTimeout(function () { if (lyr.classList.contains("is-off")) lyr.hidden = true; }, reduce ? 0 : 320);
           $("lyrBtn").focus({ preventScroll: true });
         }
+        /* ---------- auto lyrics from LRCLIB (free, no key) ---------- */
+        var LRC_API = "https://lrclib.net/api/", lrcAuto = store.get("lrcAuto", true) !== false, lrcTimer = null, lrcBusy = {}, lrcTried = {};
+        function lrcNorm(s) {
+          s = String(s || "").toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[\u064B-\u065F\u0670\u200c\u200d]/g, "");
+          s = s.replace(/[\(\[\{][^\)\]\}]*[\)\]\}]/g, " ").replace(/\s(?:feat|ft|featuring)\.?\s.*$/, " ");
+          try { return s.replace(/[^\p{L}\p{N}]+/gu, " ").trim(); } catch (e) { return s.replace(/[\s.,'"!?\-–_&]+/g, " ").trim(); }
+        }
+        function lrcInfo(t) {
+          var title = cleanTitle(t.title || ""), artist = cleanArtist(t.artist || "");
+          title = title.replace(/^\s*\d{1,3}\s*[.\-–)]\s*/, "");
+          if (!artist) { var m = title.match(/^(.+?)\s+[-–—]\s+(.+)$/); if (m) { artist = m[1].trim(); title = m[2].trim(); } }
+          title = title.replace(/[\(\[][^\)\]]*(?:official|video|audio|lyric|clip|\bhd\b|\bhq\b|موزیک|ویدیو|ویدئو)[^\)\]]*[\)\]]/gi, " ").replace(/\s+/g, " ").trim();
+          var d = isFinite(t.dur) && t.dur > 0 ? t.dur : (tracks[idx] === t && isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0);
+          return { title: title, artist: artist, album: t.album ? cleanTitle(t.album) : "", dur: d, key: lrcNorm(artist) + "|" + lrcNorm(title) };
+        }
+        var lrcHdr = true;
+        function lrcFetch(path, plain) {
+          var ctl = typeof AbortController !== "undefined" ? new AbortController() : null, timedOut = false;
+          var tm = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 9000);
+          var o = {};
+          if (lrcHdr && !plain) o.headers = { "Lrclib-Client": "NeonPlayer (https://hamed2prz-cpu.github.io/neon-player/)" };
+          if (ctl) o.signal = ctl.signal;
+          return fetch(LRC_API + path, o).then(function (r) {
+            clearTimeout(tm);
+            if (r.status === 404) return null;
+            if (!r.ok) throw new Error("lrclib " + r.status);
+            return r.json();
+          }, function (e) {
+            clearTimeout(tm);
+            // header blocked (CORS preflight)? retry once as a simple request
+            if (o.headers && !timedOut && navigator.onLine !== false) { lrcHdr = false; return lrcFetch(path, true); }
+            throw e;
+          });
+        }
+        function lrcHas(r) { return !!(r && (r.syncedLyrics || r.plainLyrics || r.instrumental)); }
+        function lrcPick(list, q) {
+          var nt = lrcNorm(q.title), na = lrcNorm(q.artist), best = null, bs = -1;
+          (Array.isArray(list) ? list : []).forEach(function (r) {
+            if (!lrcHas(r)) return;
+            var rt = lrcNorm(r.trackName || r.name), ra = lrcNorm(r.artistName), sc = 0;
+            if (rt === nt) sc += 4; else if (rt && nt && (rt.indexOf(nt) >= 0 || nt.indexOf(rt) >= 0)) sc += 2; else return;
+            if (na) { if (ra === na) sc += 3; else if (ra && (ra.indexOf(na) >= 0 || na.indexOf(ra) >= 0)) sc += 1.5; else sc -= 3; }
+            if (q.dur && r.duration) { if (Math.abs(r.duration - q.dur) > 2) return; sc += 3; }
+            if (r.syncedLyrics) sc += 1;
+            if (sc > bs) { bs = sc; best = r; }
+          });
+          return bs >= 5 ? best : null;
+        }
+        function lrcFind(q) {
+          var E = encodeURIComponent, p = Promise.resolve(null);
+          if (q.artist) {
+            p = lrcFetch("get?artist_name=" + E(q.artist) + "&track_name=" + E(q.title) + (q.album ? "&album_name=" + E(q.album) : "") + (q.dur ? "&duration=" + Math.round(q.dur) : ""))
+              .then(function (r) { return lrcHas(r) ? r : null; });
+          }
+          return p.then(function (r) {
+            if (r || !q.artist) return r;
+            return lrcFetch("search?track_name=" + E(q.title) + "&artist_name=" + E(q.artist)).then(function (l) { return lrcPick(l, q); });
+          }).then(function (r) {
+            if (r) return r;
+            return lrcFetch("search?q=" + E((q.artist ? q.artist + " " : "") + q.title)).then(function (l) { return lrcPick(l, q); });
+          });
+        }
+        function lrcMiss(k, v) {
+          var m = store.get("lrcMiss", {}) || {};
+          if (v === undefined) { var ts = m[k]; return !!ts && Date.now() - ts < 3 * 864e5; }
+          if (v) m[k] = v === "never" ? Date.now() + 3650 * 864e5 : Date.now(); else delete m[k];
+          var ks = Object.keys(m);
+          if (ks.length > 400) ks.sort(function (a, b) { return m[a] - m[b]; }).slice(0, ks.length - 400).forEach(function (x) { delete m[x]; });
+          store.set("lrcMiss", m);
+        }
+        function lrcApply(t, r) {
+          var txt = r.syncedLyrics || r.plainLyrics || (r.instrumental ? "[00:00.00]♪ بی‌کلام ♪" : "");
+          if (!txt || !parseLyrics(txt)) return false;
+          if (!t.rec) t.rec = { id: t.id };
+          t.rec.lyricsText = txt;
+          t.rec.lyrFrom = "lrclib";
+          try { db.put(t.rec); } catch (e) {}
+          if (tracks[idx] === t) lyrOnTrack();
+          return true;
+        }
+        function lrcStatus() {
+          var t = idx >= 0 ? tracks[idx] : null, busy = !!(t && lrcBusy[t.id]), b = $("lyrFind");
+          if (!b) return;
+          b.disabled = busy;
+          b.textContent = busy ? "در حال جستجو…" : "جستجوی متن در اینترنت";
+          $("lyrEmptyMsg").textContent = busy ? "دنبال متن این آهنگ می‌گردم…" : "متنی برای این آهنگ نیست";
+        }
+        function lrcRun(t, manual) {
+          if (!t || lrcBusy[t.id]) return;
+          var q = lrcInfo(t);
+          if (!q.title) { if (manual) toast("اسم آهنگ معلوم نیست", "alert"); return; }
+          if (!manual && (lrcTried[t.id] || lrcMiss(q.key) || navigator.onLine === false)) return;
+          lrcTried[t.id] = 1; lrcBusy[t.id] = 1; lrcStatus();
+          lrcFind(q).then(function (r) {
+            if (!manual && getLyr(t)) return;
+            if (r && lrcApply(t, r)) { lrcMiss(q.key, false); if (manual) toast("متن آهنگ پیدا شد", "check"); }
+            else { lrcMiss(q.key, true); if (manual) toast("متنی برای این آهنگ پیدا نشد", "alert"); }
+          }).catch(function () {
+            delete lrcTried[t.id];
+            if (manual) toast("به اینترنت وصل نشد؛ دوباره امتحان کن", "alert");
+          }).then(function () { delete lrcBusy[t.id]; lrcStatus(); });
+        }
+        function lrcSchedule(t) {
+          clearTimeout(lrcTimer);
+          if (!t || !lrcAuto || getLyr(t)) return;
+          lrcTimer = setTimeout(function () { if (idx >= 0 && tracks[idx] === t && !getLyr(t)) lrcRun(t, false); }, 2500);
+        }
+        swUI("lrcAuto", lrcAuto);
+        $("lrcAuto").addEventListener("click", function () {
+          lrcAuto = !lrcAuto; store.set("lrcAuto", lrcAuto); swUI("lrcAuto", lrcAuto);
+          if (lrcAuto) lrcSchedule(idx >= 0 ? tracks[idx] : null); else clearTimeout(lrcTimer);
+        });
+        $("lyrFind").addEventListener("click", function () { if (idx >= 0 && tracks[idx]) lrcRun(tracks[idx], true); });
+        $("lyrDrop").addEventListener("click", function () {
+          var t = idx >= 0 ? tracks[idx] : null;
+          if (!t || !t.rec || t.rec.lyrFrom !== "lrclib") return;
+          lrcMiss(lrcInfo(t).key, "never");
+          t.rec.lyricsText = null; delete t.rec.lyrFrom; t.lyrSrc = null; t.lyrP = null;
+          try { db.put(t.rec); } catch (e) {}
+          lyrOnTrack();
+          toast("متن حذف شد", "trash");
+        });
+        window.addEventListener("online", function () { if (lrcAuto && idx >= 0) lrcSchedule(tracks[idx]); });
         function lyrOnTrack() {
           var t = idx >= 0 ? tracks[idx] : null;
+          if (typeof lrcSchedule === "function" && lrcTimer !== undefined) lrcSchedule(t);
           $("lyrBtn").classList.toggle("has-lyr", !!getLyr(t));
           if (lyrOpen()) { if (t) lyrRender(); else closeLyr(); }
         }
@@ -4504,6 +4744,7 @@
             if (!parseLyrics(text)) { toast("فایل متن خالی است", "alert"); return; }
             if (!t.rec) t.rec = { id: t.id };
             t.rec.lyricsText = text;
+            delete t.rec.lyrFrom;
             try { db.put(t.rec); } catch (err) {}
             toast("متن آهنگ اضافه شد", "check");
             if (tracks[idx] === t) lyrOnTrack();
@@ -4663,7 +4904,7 @@
             app: "neon-player", version: 1, created: new Date().toISOString(),
             tracks: tracks.map(function (t, k) {
               var r = t.rec || {};
-              return { key: tKey(t), title: t.title, liked: !!t.liked, order: k, playCount: Number(r.playCount) || 0, lastPlayed: r.lastPlayed || null, eq: r.eq || null, lyricsText: r.lyricsText || null };
+              return { key: tKey(t), title: t.title, liked: !!t.liked, order: k, playCount: Number(r.playCount) || 0, lastPlayed: r.lastPlayed || null, eq: r.eq || null, lyricsText: r.lyricsText || null, lyrFrom: r.lyrFrom || null };
             }),
             playlists: pls.map(function (p) { return { id: p.id, name: p.name, keys: p.trackIds.map(function (id) { return idKey[id]; }).filter(Boolean) }; }),
             stats: st,
@@ -4698,7 +4939,7 @@
               if (b.playCount) t.rec.playCount = Math.max(Number(t.rec.playCount) || 0, Number(b.playCount) || 0);
               if (b.lastPlayed) t.rec.lastPlayed = b.lastPlayed;
               if (b.eq && Array.isArray(b.eq.bands)) t.rec.eq = b.eq;
-              if (b.lyricsText) t.rec.lyricsText = b.lyricsText;
+              if (b.lyricsText) { t.rec.lyricsText = b.lyricsText; if (b.lyrFrom) t.rec.lyrFrom = b.lyrFrom; else delete t.rec.lyrFrom; }
               if (typeof b.order === "number") t._bo = b.order;
               try { db.put(t.rec); } catch (x) {}
               n++;
@@ -5747,6 +5988,264 @@
             D.requestPermission().then(function () { done(); }, function () { done(); });
           } else done();
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        /* ---------- visual upgrades: waveform seek, neon waves, play ring, cover glow ---------- */
+        var $ = function (id) { return document.getElementById(id); };
+        var root = document.documentElement, audio = $("audio"), app = $("app"), art = $("art");
+        var seek = $("seek"), seekWrap = $("seekWrap"), sc = $("seekWave"), sg = sc && sc.getContext ? sc.getContext("2d") : null;
+        var wc = $("npWaves"), wg = wc && wc.getContext ? wc.getContext("2d") : null;
+        var ringEl = $("playRing"), domEl = $("domGlow");
+        var overlays = ["lib", "stats", "lyr", "night"].map($).filter(Boolean);
+        var mq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+        function reduce() { return mq.matches; }
+        function get(k, d) { try { var v = localStorage.getItem("neon-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+        function set(k, v) { try { localStorage.setItem("neon-" + k, JSON.stringify(v)); } catch (e) {} }
+        function playing() { return !!audio && !audio.paused; }
+        var fxOn = get("look-fx", true) !== false;
+
+        /* palette, read from the theme tokens at most once a second */
+        var pal = ["#27dceb", "#8a65f5", "#e34dca"], palT = 0;
+        function colors() {
+          var now = Date.now();
+          if (now - palT > 1000) {
+            palT = now;
+            var cs = getComputedStyle(root);
+            pal = [cs.getPropertyValue("--x-cyan").trim() || "#27dceb", cs.getPropertyValue("--x-violet").trim() || "#8a65f5", cs.getPropertyValue("--x-mag").trim() || "#e34dca"];
+          }
+          return pal;
+        }
+        function dpr() { return Math.min(2, window.devicePixelRatio || 1); }
+        function fit(cv) {
+          var r = dpr(), w = Math.round(cv.clientWidth * r), h = Math.round(cv.clientHeight * r);
+          if (!w || !h) return false;
+          if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; return "resized"; }
+          return true;
+        }
+
+        /* ===== 1. waveform seek bar: a fixed pseudo-random shape seeded from the track id ===== */
+        var curId = null, shape = null, lastPx = -1, lastW = 0;
+        function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+        function rng(a) { return function () { a = (a + 0x6d2b79f5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+        function makeShape(id) {
+          var r = rng(hash(id || "neon")), N = 96, raw = [], out = new Float32Array(N), i;
+          for (i = 0; i < N; i++) raw.push(r());
+          var f1 = 1 + r() * 3, p1 = r() * 6.28, f2 = 4 + r() * 5, p2 = r() * 6.28;
+          for (i = 0; i < N; i++) {
+            var v = ((raw[i - 1] != null ? raw[i - 1] : raw[i]) + 2 * raw[i] + (raw[i + 1] != null ? raw[i + 1] : raw[i])) / 4;
+            var x = i / (N - 1);
+            var env = 0.55 + 0.45 * Math.pow(Math.sin(Math.PI * x), 0.6);
+            var sec = 0.72 + 0.28 * Math.sin(x * Math.PI * 2 * f1 + p1);
+            var ripple = 0.85 + 0.15 * Math.sin(x * Math.PI * 2 * f2 + p2);
+            out[i] = Math.max(0.14, Math.min(1, v * env * sec * ripple * 1.45 + 0.08));
+          }
+          return out;
+        }
+        function drawSeek(force) {
+          if (!sg) return;
+          var ok = fit(sc);
+          if (!ok) return;
+          if (ok === "resized") force = true;
+          var r = dpr(), W = sc.width, H = sc.height, cw = W / r;
+          var p = seekWrap.classList.contains("is-nodur") ? 0 : Math.max(0, Math.min(1, (Number(seek.value) || 0) / 1000));
+          var px = Math.round((9 + p * Math.max(0, cw - 18)) * r);
+          if (!force && px === lastPx && W === lastW) return;
+          lastPx = px; lastW = W;
+          if (!shape) shape = makeShape(curId || "");
+          var bw = 2 * r, gap = 2 * r, n = Math.max(8, Math.floor((W + gap) / (bw + gap))), off = (W - (n * bw + (n - 1) * gap)) / 2;
+          var mid = H / 2, maxH = Math.min(H - 8 * r, 28 * r), minH = 3 * r, N = shape.length;
+          var c = colors(), grad = sg.createLinearGradient(0, 0, W, 0);
+          grad.addColorStop(0, c[0]); grad.addColorStop(0.5, c[1]); grad.addColorStop(1, c[2]);
+          sg.clearRect(0, 0, W, H);
+          var played = new Path2D(), rest = new Path2D();
+          for (var j = 0; j < n; j++) {
+            var f = n > 1 ? (j / (n - 1)) * (N - 1) : 0, k = Math.floor(f), t = f - k;
+            var a = shape[k] + ((shape[Math.min(N - 1, k + 1)] - shape[k]) * t);
+            var bh = Math.max(minH, a * maxH), x = off + j * (bw + gap), y = mid - bh / 2;
+            var path = x + bw / 2 <= px ? played : rest;
+            if (path.roundRect) path.roundRect(x, y, bw, bh, bw / 2); else path.rect(x, y, bw, bh);
+          }
+          sg.globalAlpha = 1;
+          sg.fillStyle = grad;
+          sg.fill(played);
+          sg.fillStyle = "rgba(163,163,184,0.28)";
+          sg.fill(rest);
+        }
+        seek.addEventListener("input", function () { drawSeek(false); });
+        seek.addEventListener("change", function () { drawSeek(false); });
+        ["timeupdate", "seeked", "loadedmetadata", "durationchange", "emptied"].forEach(function (ev) { audio.addEventListener(ev, function () { drawSeek(false); }); });
+
+        /* ===== 5. dominant color from the cover, cached per track ===== */
+        var domCache = {}, sCv = null, DEF = "#8a65f5";
+        function toHsl(r, g, b) {
+          r /= 255; g /= 255; b /= 255;
+          var mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+          if (d) {
+            s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+            h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+            h *= 60;
+          }
+          return [h, s, l];
+        }
+        function dominant(img) {
+          if (!sCv) { sCv = document.createElement("canvas"); sCv.width = sCv.height = 24; }
+          var x = sCv.getContext("2d", { willReadFrequently: true });
+          x.clearRect(0, 0, 24, 24);
+          x.drawImage(img, 0, 0, 24, 24);
+          var d = x.getImageData(0, 0, 24, 24).data, B = 18, bins = [], i;
+          for (i = 0; i < B; i++) bins.push({ w: 0, r: 0, g: 0, b: 0 });
+          for (i = 0; i < d.length; i += 4) {
+            if (d[i + 3] < 128) continue;
+            var hsl = toHsl(d[i], d[i + 1], d[i + 2]), sat = hsl[1], lig = hsl[2];
+            if (lig < 0.12 || lig > 0.92 || sat < 0.18) continue;
+            var w = sat * sat * (1 - Math.abs(lig - 0.5)), bn = bins[Math.floor(hsl[0] / 360 * B) % B];
+            bn.w += w; bn.r += d[i] * w; bn.g += d[i + 1] * w; bn.b += d[i + 2] * w;
+          }
+          var best = bins[0];
+          for (i = 1; i < B; i++) if (bins[i].w > best.w) best = bins[i];
+          if (best.w < 0.5) return DEF;
+          var o = toHsl(best.r / best.w, best.g / best.w, best.b / best.w);
+          return "hsl(" + Math.round(o[0]) + " " + Math.round(Math.max(0.5, o[1]) * 100) + "% " + Math.round(Math.max(0.5, Math.min(0.62, o[2])) * 100) + "%)";
+        }
+        var colTok = 0;
+        function applyDom(col) { if (domEl) domEl.style.setProperty("--x-dom", col); }
+        function updateDom() {
+          var tok = ++colTok, img = $("artImg");
+          var src = img && art.classList.contains("has-cover") ? img.getAttribute("src") || "" : "";
+          if (!src) { applyDom(DEF); return; }
+          var key = (curId || "") + "|" + src;
+          if (domCache[key]) { applyDom(domCache[key]); return; }
+          function go() {
+            if (tok !== colTok) return;
+            var col = DEF;
+            try { col = dominant(img); } catch (e) { col = DEF; }
+            domCache[key] = col;
+            applyDom(col);
+          }
+          if (img.complete && img.naturalWidth) go();
+          else { img.addEventListener("load", go, { once: true }); img.addEventListener("error", function () { if (tok === colTok) applyDom(DEF); }, { once: true }); }
+        }
+
+        /* track change: new waveform shape and cover color */
+        function checkTrack() {
+          var t = window.xNeonTrack ? window.xNeonTrack() : null, id = t ? t.id : "";
+          if (id !== curId) { curId = id; shape = makeShape(id); drawSeek(true); }
+          updateDom();
+        }
+        if (window.MutationObserver) new MutationObserver(checkTrack).observe(art, { attributes: true, attributeFilter: ["class", "src"], subtree: true, childList: true });
+        ["loadstart", "loadedmetadata"].forEach(function (ev) { audio.addEventListener(ev, checkTrack); });
+
+        /* ===== 2 + 3. neon waves and play ring: one loop, only while playing and visible ===== */
+        var raf = 0, lv = 0, bs = 0, buf = null, wSec = 0, lastT = 0, frameN = 0;
+        function npVisible() {
+          if (app.classList.contains("is-empty")) return false;
+          for (var i = 0; i < overlays.length; i++) {
+            var o = overlays[i];
+            if (!o.hidden && (o.classList.contains("is-open") || !o.classList.contains("x-lib"))) return false;
+          }
+          return true;
+        }
+        function active() { return fxOn && !reduce() && !document.hidden && playing() && npVisible(); }
+        function levels() {
+          var an = window.xNeonAnalyser && window.xNeonAnalyser(), L = 0, Bv = 0;
+          if (an && playing()) {
+            if (!buf || buf.length !== an.frequencyBinCount) buf = new Uint8Array(an.frequencyBinCount);
+            an.getByteFrequencyData(buf);
+            var s = 0, n = Math.min(48, buf.length), i;
+            for (i = 0; i < n; i++) s += buf[i];
+            L = s / (n * 255);
+            s = 0; for (i = 1; i < 7; i++) s += buf[i] || 0;
+            Bv = s / (6 * 255);
+          }
+          lv += (L - lv) * 0.12;
+          bs += (Bv - bs) * (Bv > bs ? 0.45 : 0.15);
+        }
+        function drawWaves(level) {
+          if (!wg) return;
+          if (!fit(wc)) return;
+          var r = dpr(), W = wc.width, H = wc.height, c = colors();
+          var grad = wg.createLinearGradient(0, 0, W, 0);
+          grad.addColorStop(0, c[0]); grad.addColorStop(0.5, c[1]); grad.addColorStop(1, c[2]);
+          wg.clearRect(0, 0, W, H);
+          wg.strokeStyle = grad;
+          wg.lineWidth = 1.5 * r;
+          wg.lineJoin = "round";
+          var step = 6 * r, swell = 1 + level * 2.4;
+          for (var k = 0; k < 4; k++) {
+            var base = H * (0.42 + k * 0.13), amp = H * (0.05 + k * 0.018) * swell;
+            var fq = ((1.1 + k * 0.4) * Math.PI * 2) / W, sp = 0.22 + k * 0.09, ph = k * 1.7;
+            wg.globalAlpha = Math.min(0.55, 0.26 - k * 0.04 + level * 0.25);
+            wg.beginPath();
+            for (var x = 0; x <= W + step; x += step) {
+              var y = base + Math.sin(x * fq + wSec * sp + ph) * amp + Math.sin(x * fq * 0.5 - wSec * sp * 0.7 + k) * amp * 0.4;
+              if (x === 0) wg.moveTo(x, y); else wg.lineTo(x, y);
+            }
+            wg.stroke();
+          }
+          wg.globalAlpha = 1;
+        }
+        function ringAt(b) {
+          if (!ringEl) return;
+          if (b == null) { ringEl.style.transform = ""; ringEl.style.opacity = ""; return; }
+          ringEl.style.transform = "scale(" + (1 + b * 0.14).toFixed(3) + ")";
+          ringEl.style.opacity = (0.45 + b * 0.55).toFixed(3);
+        }
+        function settle() {
+          lv = 0; bs = 0; lastT = 0;
+          ringAt(null);
+          if (fxOn && npVisible()) drawWaves(0);
+        }
+        function loop(t) {
+          raf = 0;
+          if (!active()) { settle(); return; }
+          var dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0;
+          lastT = t;
+          wSec += dt;
+          levels();
+          ringAt(bs);
+          if ((frameN++ & 1) === 0) drawWaves(lv);
+          raf = requestAnimationFrame(loop);
+        }
+        function kick() {
+          if (raf) return;
+          if (active()) { lastT = 0; raf = requestAnimationFrame(loop); } else settle();
+        }
+        ["play", "playing", "pause", "ended"].forEach(function (ev) { audio.addEventListener(ev, function () { setTimeout(kick, 0); }); });
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) { drawSeek(true); kick(); } });
+        if (window.MutationObserver) {
+          var mo = new MutationObserver(function () { kick(); drawSeek(true); });
+          overlays.forEach(function (o) { mo.observe(o, { attributes: true, attributeFilter: ["hidden", "class"] }); });
+          mo.observe(app, { attributes: true, attributeFilter: ["class"] });
+        }
+        if (mq.addEventListener) mq.addEventListener("change", kick);
+        var rsT = 0;
+        function onResize() { clearTimeout(rsT); rsT = setTimeout(function () { drawSeek(true); if (!raf) settle(); }, 120); }
+        window.addEventListener("resize", onResize);
+        if (window.ResizeObserver) { var ro = new ResizeObserver(onResize); ro.observe(seekWrap); if (wc) ro.observe(wc); }
+
+        /* ===== the switch: waves, ring and streaks off for battery ===== */
+        function setFx(on) {
+          fxOn = on;
+          root.classList.toggle("x-nofx", !on);
+          if (!on) { if (raf) { cancelAnimationFrame(raf); raf = 0; } ringAt(null); }
+          else kick();
+        }
+        var sw = $("lookFx");
+        if (sw) {
+          sw.setAttribute("aria-checked", String(fxOn));
+          sw.addEventListener("click", function () {
+            var on = sw.getAttribute("aria-checked") !== "true";
+            sw.setAttribute("aria-checked", String(on));
+            set("look-fx", on);
+            setFx(on);
+          });
+        }
+        setFx(fxOn);
+        checkTrack();
+        drawSeek(true);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawSeek(true); settle(); kick(); });
       })();
     </script>
   <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){})}</script>
