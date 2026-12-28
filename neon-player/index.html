@@ -782,6 +782,11 @@
       .x-lyr__empty[hidden] { display: none; }
       .x-lyr__empty p { margin: 0; font-size: 16px; font-weight: 600; color: #a3a3b8; }
       .x-lyr__empty svg { width: 48px; height: 48px; color: rgb(255 255 255 / 0.25); }
+      .x-btn.x-lyr__alt { height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; box-shadow: none; color: #a3a3b8; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+      .x-btn.x-lib__cta[disabled] { opacity: 0.6; }
+      .x-lyr__src { position: absolute; z-index: 2; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 12px); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 12px; border-radius: 999px; background: rgb(9 10 18 / 0.6); border: 1px solid rgb(255 255 255 / 0.08); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: 12px; color: #a3a3b8; white-space: nowrap; }
+      .x-lyr__src[hidden] { display: none; }
+      .x-btn.x-lyr__drop { height: 28px; min-height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: rgb(255 255 255 / 0.1); box-shadow: none; color: #f7f6fc; font-size: 12px; font-weight: 600; }
       @media (prefers-reduced-motion: reduce) { .x-lyr, .x-lyr__line { transition: none; } }
 
       /* gestures, ring visualizer, heart burst */
@@ -1279,6 +1284,13 @@
             </div>
           </div>
           <div class="x-sec">
+            <p class="x-sec__h">متن آهنگ</p>
+            <div class="x-fxrow">
+              <span id="lrcAutoL">متن خودکار از اینترنت<small>اگه آهنگ متن نداشت، از LRCLIB پیداش می‌کنه و برای بعد ذخیره می‌شه</small></span>
+              <button class="x-sw" id="lrcAuto" type="button" role="switch" aria-checked="true" aria-labelledby="lrcAutoL" dir="ltr"></button>
+            </div>
+          </div>
+          <div class="x-sec">
             <p class="x-sec__h">سرعت پخش <span id="speedVal" dir="ltr">1×</span></p>
             <div class="x-seg x-seg--sm" id="speedChips" dir="ltr" role="group" aria-label="سرعت پخش" style="--n: 4">
               <span class="x-seg-pill" aria-hidden="true"></span>
@@ -1450,9 +1462,11 @@
       <div class="x-lyr__body" id="lyrBody" dir="auto"></div>
       <div class="x-lyr__empty" id="lyrEmpty" hidden>
         <svg class="x-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 10h10M4 14h6" /><path d="M18 17V5l3 1" /><circle cx="16" cy="17" r="2" /></svg>
-        <p>متنی برای این آهنگ نیست</p>
-        <button class="x-btn x-lib__cta" id="lyrAdd" type="button">افزودن فایل LRC</button>
+        <p id="lyrEmptyMsg">متنی برای این آهنگ نیست</p>
+        <button class="x-btn x-lib__cta" id="lyrFind" type="button">جستجوی متن در اینترنت</button>
+        <button class="x-btn x-lyr__alt" id="lyrAdd" type="button">افزودن فایل LRC</button>
       </div>
+      <div class="x-lyr__src" id="lyrSrc" hidden><span>متن از LRCLIB</span><button class="x-btn x-lyr__drop" id="lyrDrop" type="button">اشتباهه؟ حذف</button></div>
     </section>
     <input class="x-file" id="lrcFile" type="file" accept=".lrc,.txt" aria-label="افزودن متن آهنگ" />
     <section class="x-night is-off" id="night" role="dialog" aria-modal="true" aria-label="حالت شب" hidden>
@@ -4320,7 +4334,7 @@
         function getLyr(t) {
           if (!t) return null;
           var txt = t.rec && t.rec.lyricsText;
-          if (txt) {
+          if (txt && !(t.rec.lyrFrom === "lrclib" && t.embLyrics)) {
             if (t.lyrSrc !== txt) { t.lyrSrc = txt; t.lyrP = parseLyrics(txt); }
             if (t.lyrP) return t.lyrP;
           }
@@ -4341,6 +4355,8 @@
           if (t && t.cover) { var im = document.createElement("img"); im.alt = ""; im.src = t.cover; bg.appendChild(im); }
           $("lyrEmpty").hidden = !!lyrData;
           lyrBody.hidden = !lyrData;
+          $("lyrSrc").hidden = !(lyrData && t && t.rec && t.rec.lyrFrom === "lrclib" && lyrData === t.lyrP);
+          lrcStatus();
           if (!lyrData) return;
           if (lyrData.plain) {
             var p = document.createElement("p");
@@ -4400,8 +4416,132 @@
           setTimeout(function () { if (lyr.classList.contains("is-off")) lyr.hidden = true; }, reduce ? 0 : 320);
           $("lyrBtn").focus({ preventScroll: true });
         }
+        /* ---------- auto lyrics from LRCLIB (free, no key) ---------- */
+        var LRC_API = "https://lrclib.net/api/", lrcAuto = store.get("lrcAuto", true) !== false, lrcTimer = null, lrcBusy = {}, lrcTried = {};
+        function lrcNorm(s) {
+          s = String(s || "").toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[\u064B-\u065F\u0670\u200c\u200d]/g, "");
+          s = s.replace(/[\(\[\{][^\)\]\}]*[\)\]\}]/g, " ").replace(/\s(?:feat|ft|featuring)\.?\s.*$/, " ");
+          try { return s.replace(/[^\p{L}\p{N}]+/gu, " ").trim(); } catch (e) { return s.replace(/[\s.,'"!?\-–_&]+/g, " ").trim(); }
+        }
+        function lrcInfo(t) {
+          var title = cleanTitle(t.title || ""), artist = cleanArtist(t.artist || "");
+          title = title.replace(/^\s*\d{1,3}\s*[.\-–)]\s*/, "");
+          if (!artist) { var m = title.match(/^(.+?)\s+[-–—]\s+(.+)$/); if (m) { artist = m[1].trim(); title = m[2].trim(); } }
+          title = title.replace(/[\(\[][^\)\]]*(?:official|video|audio|lyric|clip|\bhd\b|\bhq\b|موزیک|ویدیو|ویدئو)[^\)\]]*[\)\]]/gi, " ").replace(/\s+/g, " ").trim();
+          var d = isFinite(t.dur) && t.dur > 0 ? t.dur : (tracks[idx] === t && isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0);
+          return { title: title, artist: artist, album: t.album ? cleanTitle(t.album) : "", dur: d, key: lrcNorm(artist) + "|" + lrcNorm(title) };
+        }
+        var lrcHdr = true;
+        function lrcFetch(path, plain) {
+          var ctl = typeof AbortController !== "undefined" ? new AbortController() : null, timedOut = false;
+          var tm = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 9000);
+          var o = {};
+          if (lrcHdr && !plain) o.headers = { "Lrclib-Client": "NeonPlayer (https://hamed2prz-cpu.github.io/neon-player/)" };
+          if (ctl) o.signal = ctl.signal;
+          return fetch(LRC_API + path, o).then(function (r) {
+            clearTimeout(tm);
+            if (r.status === 404) return null;
+            if (!r.ok) throw new Error("lrclib " + r.status);
+            return r.json();
+          }, function (e) {
+            clearTimeout(tm);
+            // header blocked (CORS preflight)? retry once as a simple request
+            if (o.headers && !timedOut && navigator.onLine !== false) { lrcHdr = false; return lrcFetch(path, true); }
+            throw e;
+          });
+        }
+        function lrcHas(r) { return !!(r && (r.syncedLyrics || r.plainLyrics || r.instrumental)); }
+        function lrcPick(list, q) {
+          var nt = lrcNorm(q.title), na = lrcNorm(q.artist), best = null, bs = -1;
+          (Array.isArray(list) ? list : []).forEach(function (r) {
+            if (!lrcHas(r)) return;
+            var rt = lrcNorm(r.trackName || r.name), ra = lrcNorm(r.artistName), sc = 0;
+            if (rt === nt) sc += 4; else if (rt && nt && (rt.indexOf(nt) >= 0 || nt.indexOf(rt) >= 0)) sc += 2; else return;
+            if (na) { if (ra === na) sc += 3; else if (ra && (ra.indexOf(na) >= 0 || na.indexOf(ra) >= 0)) sc += 1.5; else sc -= 3; }
+            if (q.dur && r.duration) { if (Math.abs(r.duration - q.dur) > 2) return; sc += 3; }
+            if (r.syncedLyrics) sc += 1;
+            if (sc > bs) { bs = sc; best = r; }
+          });
+          return bs >= 5 ? best : null;
+        }
+        function lrcFind(q) {
+          var E = encodeURIComponent, p = Promise.resolve(null);
+          if (q.artist) {
+            p = lrcFetch("get?artist_name=" + E(q.artist) + "&track_name=" + E(q.title) + (q.album ? "&album_name=" + E(q.album) : "") + (q.dur ? "&duration=" + Math.round(q.dur) : ""))
+              .then(function (r) { return lrcHas(r) ? r : null; });
+          }
+          return p.then(function (r) {
+            if (r || !q.artist) return r;
+            return lrcFetch("search?track_name=" + E(q.title) + "&artist_name=" + E(q.artist)).then(function (l) { return lrcPick(l, q); });
+          }).then(function (r) {
+            if (r) return r;
+            return lrcFetch("search?q=" + E((q.artist ? q.artist + " " : "") + q.title)).then(function (l) { return lrcPick(l, q); });
+          });
+        }
+        function lrcMiss(k, v) {
+          var m = store.get("lrcMiss", {}) || {};
+          if (v === undefined) { var ts = m[k]; return !!ts && Date.now() - ts < 3 * 864e5; }
+          if (v) m[k] = v === "never" ? Date.now() + 3650 * 864e5 : Date.now(); else delete m[k];
+          var ks = Object.keys(m);
+          if (ks.length > 400) ks.sort(function (a, b) { return m[a] - m[b]; }).slice(0, ks.length - 400).forEach(function (x) { delete m[x]; });
+          store.set("lrcMiss", m);
+        }
+        function lrcApply(t, r) {
+          var txt = r.syncedLyrics || r.plainLyrics || (r.instrumental ? "[00:00.00]♪ بی‌کلام ♪" : "");
+          if (!txt || !parseLyrics(txt)) return false;
+          if (!t.rec) t.rec = { id: t.id };
+          t.rec.lyricsText = txt;
+          t.rec.lyrFrom = "lrclib";
+          try { db.put(t.rec); } catch (e) {}
+          if (tracks[idx] === t) lyrOnTrack();
+          return true;
+        }
+        function lrcStatus() {
+          var t = idx >= 0 ? tracks[idx] : null, busy = !!(t && lrcBusy[t.id]), b = $("lyrFind");
+          if (!b) return;
+          b.disabled = busy;
+          b.textContent = busy ? "در حال جستجو…" : "جستجوی متن در اینترنت";
+          $("lyrEmptyMsg").textContent = busy ? "دنبال متن این آهنگ می‌گردم…" : "متنی برای این آهنگ نیست";
+        }
+        function lrcRun(t, manual) {
+          if (!t || lrcBusy[t.id]) return;
+          var q = lrcInfo(t);
+          if (!q.title) { if (manual) toast("اسم آهنگ معلوم نیست", "alert"); return; }
+          if (!manual && (lrcTried[t.id] || lrcMiss(q.key) || navigator.onLine === false)) return;
+          lrcTried[t.id] = 1; lrcBusy[t.id] = 1; lrcStatus();
+          lrcFind(q).then(function (r) {
+            if (!manual && getLyr(t)) return;
+            if (r && lrcApply(t, r)) { lrcMiss(q.key, false); if (manual) toast("متن آهنگ پیدا شد", "check"); }
+            else { lrcMiss(q.key, true); if (manual) toast("متنی برای این آهنگ پیدا نشد", "alert"); }
+          }).catch(function () {
+            delete lrcTried[t.id];
+            if (manual) toast("به اینترنت وصل نشد؛ دوباره امتحان کن", "alert");
+          }).then(function () { delete lrcBusy[t.id]; lrcStatus(); });
+        }
+        function lrcSchedule(t) {
+          clearTimeout(lrcTimer);
+          if (!t || !lrcAuto || getLyr(t)) return;
+          lrcTimer = setTimeout(function () { if (idx >= 0 && tracks[idx] === t && !getLyr(t)) lrcRun(t, false); }, 2500);
+        }
+        swUI("lrcAuto", lrcAuto);
+        $("lrcAuto").addEventListener("click", function () {
+          lrcAuto = !lrcAuto; store.set("lrcAuto", lrcAuto); swUI("lrcAuto", lrcAuto);
+          if (lrcAuto) lrcSchedule(idx >= 0 ? tracks[idx] : null); else clearTimeout(lrcTimer);
+        });
+        $("lyrFind").addEventListener("click", function () { if (idx >= 0 && tracks[idx]) lrcRun(tracks[idx], true); });
+        $("lyrDrop").addEventListener("click", function () {
+          var t = idx >= 0 ? tracks[idx] : null;
+          if (!t || !t.rec || t.rec.lyrFrom !== "lrclib") return;
+          lrcMiss(lrcInfo(t).key, "never");
+          t.rec.lyricsText = null; delete t.rec.lyrFrom; t.lyrSrc = null; t.lyrP = null;
+          try { db.put(t.rec); } catch (e) {}
+          lyrOnTrack();
+          toast("متن حذف شد", "trash");
+        });
+        window.addEventListener("online", function () { if (lrcAuto && idx >= 0) lrcSchedule(tracks[idx]); });
         function lyrOnTrack() {
           var t = idx >= 0 ? tracks[idx] : null;
+          if (typeof lrcSchedule === "function" && lrcTimer !== undefined) lrcSchedule(t);
           $("lyrBtn").classList.toggle("has-lyr", !!getLyr(t));
           if (lyrOpen()) { if (t) lyrRender(); else closeLyr(); }
         }
@@ -4545,6 +4685,7 @@
             if (!parseLyrics(text)) { toast("فایل متن خالی است", "alert"); return; }
             if (!t.rec) t.rec = { id: t.id };
             t.rec.lyricsText = text;
+            delete t.rec.lyrFrom;
             try { db.put(t.rec); } catch (err) {}
             toast("متن آهنگ اضافه شد", "check");
             if (tracks[idx] === t) lyrOnTrack();
@@ -4704,7 +4845,7 @@
             app: "neon-player", version: 1, created: new Date().toISOString(),
             tracks: tracks.map(function (t, k) {
               var r = t.rec || {};
-              return { key: tKey(t), title: t.title, liked: !!t.liked, order: k, playCount: Number(r.playCount) || 0, lastPlayed: r.lastPlayed || null, eq: r.eq || null, lyricsText: r.lyricsText || null };
+              return { key: tKey(t), title: t.title, liked: !!t.liked, order: k, playCount: Number(r.playCount) || 0, lastPlayed: r.lastPlayed || null, eq: r.eq || null, lyricsText: r.lyricsText || null, lyrFrom: r.lyrFrom || null };
             }),
             playlists: pls.map(function (p) { return { id: p.id, name: p.name, keys: p.trackIds.map(function (id) { return idKey[id]; }).filter(Boolean) }; }),
             stats: st,
@@ -4739,7 +4880,7 @@
               if (b.playCount) t.rec.playCount = Math.max(Number(t.rec.playCount) || 0, Number(b.playCount) || 0);
               if (b.lastPlayed) t.rec.lastPlayed = b.lastPlayed;
               if (b.eq && Array.isArray(b.eq.bands)) t.rec.eq = b.eq;
-              if (b.lyricsText) t.rec.lyricsText = b.lyricsText;
+              if (b.lyricsText) { t.rec.lyricsText = b.lyricsText; if (b.lyrFrom) t.rec.lyrFrom = b.lyrFrom; else delete t.rec.lyrFrom; }
               if (typeof b.order === "number") t._bo = b.order;
               try { db.put(t.rec); } catch (x) {}
               n++;
