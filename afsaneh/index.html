@@ -31,8 +31,8 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 #menu{background:url(img/menu.webp) center/cover;display:flex;flex-direction:column;align-items:center}
 #menu .shade{position:absolute;inset:0;background:linear-gradient(rgba(20,8,40,.1) 30%,rgba(20,8,40,.85) 70%,#12081f);pointer-events:none}
 #menu>*{position:relative}
-.logo{margin-top:calc(var(--u)*56);text-align:center;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.6))}
-.logo .t1{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*80);font-weight:400;line-height:1.1;background:linear-gradient(#fff6c8,#ffc23d 55%,#d77a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--u)*1.2) #5a2a00;filter:drop-shadow(0 calc(var(--u)*3) 0 #5a2a00)}
+.logo{margin-top:calc(var(--u)*78 + env(safe-area-inset-top));text-align:center;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.6))}
+.logo .t1{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*72);font-weight:400;line-height:1.1;background:linear-gradient(#fff6c8,#ffc23d 55%,#d77a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--u)*1.2) #5a2a00;filter:drop-shadow(0 calc(var(--u)*3) 0 #5a2a00)}
 .logo .t2{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*17);font-weight:400;color:#ffe9b0;letter-spacing:.5px;margin-top:calc(var(--u)*4)}
 .profile{margin-top:auto;display:flex;gap:calc(var(--u)*8);align-items:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,210,90,.35);border-radius:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*14);font-size:calc(var(--u)*13)}
 .profile b{color:#ffd25a;font-size:calc(var(--u)*16)}
