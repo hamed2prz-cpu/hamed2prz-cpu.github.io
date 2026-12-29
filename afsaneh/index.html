@@ -349,11 +349,11 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 #menu.hk .logo .orn{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*6);height:calc(var(--U)*14)}
 #menu.hk .logo .orn i{width:calc(var(--U)*70);height:1px;background:linear-gradient(90deg,transparent,var(--g))}#menu.hk .logo .orn i:last-child{transform:scaleX(-1)}
 #menu.hk .logo .orn span{width:calc(var(--U)*12);height:calc(var(--U)*12);transform:rotate(45deg);border:1px solid var(--g);background:radial-gradient(circle,var(--tqh) 0 30%,var(--tq) 31% 60%,transparent 61%)}
-#menu.hk .logo .t1{margin:calc(var(--U)*-2) 0 0;font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*68);line-height:1.15;background:linear-gradient(#fff3c4 5%,#ffd36b 35%,#d9922a 62%,#8a5418 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--U)*1) rgba(90,50,10,.55);filter:drop-shadow(0 calc(var(--U)*3) 0 #4a2a0c) drop-shadow(0 calc(var(--U)*6) calc(var(--U)*8) rgba(0,0,0,.6))}
-#menu.hk .logo .t2{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*8);margin-top:calc(var(--U)*-4);font-family:Lalezar,Vazirmatn;font-size:calc(var(--U)*17);color:var(--gl);text-shadow:0 1px 3px #000}
-#menu.hk .logo .t2 i{width:calc(var(--U)*44);height:1px;background:linear-gradient(90deg,transparent,var(--g));position:relative}
-#menu.hk .logo .t2 i:after{content:'';position:absolute;left:-3px;top:-3px;width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--g)}
-#menu.hk .logo .t2 i:first-child{transform:scaleX(-1)}
+#menu.hk .logo .t1{margin:calc(var(--U)*-2) 0 0;font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*68);line-height:1.15;background:linear-gradient(#fff3c4 5%,#ffd36b 35%,#d9922a 62%,#8a5418 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 calc(var(--U)*3) 0 #4a2a0c) drop-shadow(0 calc(var(--U)*6) calc(var(--U)*8) rgba(0,0,0,.6))}
+#menu.hk .logo .t2{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*14);margin-top:calc(var(--U)*-4);font-family:Lalezar,Vazirmatn;font-size:calc(var(--U)*17);color:var(--gl);text-shadow:0 1px 3px #000}
+#menu.hk .logo .t2 i{width:calc(var(--U)*50);height:2px;background:linear-gradient(90deg,transparent,var(--gl) 40%,var(--g));box-shadow:0 1px 2px rgba(0,0,0,.6);position:relative}
+#menu.hk .logo .t2 u{flex:none;width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--g);background:#2a1c10;margin:0 calc(var(--U)*-10)}
+#menu.hk .logo .t2 i:first-child{transform:scaleX(-1)}#menu.hk .logo .t2 span{margin:0 calc(var(--U)*4)}
 .hkSpacer{flex:1 1 auto;min-height:calc(var(--U)*40)}
 /* stage card */
 #menu.hk .stageCard{flex:none;margin:0 calc(var(--U)*22);width:auto;height:calc(var(--U)*84);border-radius:calc(var(--U)*16);display:flex;align-items:stretch;overflow:visible;pointer-events:auto;cursor:pointer}
@@ -381,6 +381,15 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 .scTags{position:absolute;bottom:calc(var(--U)*-2);left:0;right:calc(var(--U)*4);display:flex;justify-content:center;gap:3px;z-index:2}
 .scTags .tg{font-size:calc(var(--U)*9);font-weight:700;color:#dffbf8;background:rgba(16,60,66,.85);border:1px solid rgba(134,217,213,.6);border-radius:99px;padding:0 calc(var(--U)*6);line-height:1.6;white-space:nowrap}
 .scTags .tg.boss{background:rgba(110,20,20,.85);border-color:#ff9a7a;color:#ffe3d8}
+/* side ornaments */
+.hkOrn{position:absolute;top:50%;width:calc(var(--U)*22);height:calc(var(--U)*54);transform:translateY(-50%);background:url(img/hk/orn.svg) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7));pointer-events:none;z-index:3}
+.hkOrn.l{left:calc(var(--U)*-19)}.hkOrn.r{right:calc(var(--U)*-19);transform:translateY(-50%) scaleX(-1)}
+#menu.hk .hkMed{top:50%!important;width:calc(var(--U)*26);height:calc(var(--U)*66);transform:translateY(-50%);border:0;border-radius:0;background:url(img/hk/orn.svg) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+#menu.hk .hkMed.next{left:calc(var(--U)*-22)}#menu.hk .hkMed.prev{right:calc(var(--U)*-22);transform:translateY(-50%) scaleX(-1)}
+#menu.hk .hkMed span{display:none}
+#menu.hk .hkMed:disabled{filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+#menu.hk .hkMed:not(:disabled):active{transform:translateY(-50%) scale(.92)}#menu.hk .hkMed.prev:not(:disabled):active{transform:translateY(-50%) scaleX(-1) scale(.92)}
+#menu.hk .hkPow:before,#menu.hk .hkPow:after{display:none}
 /* power card */
 #menu.hk .hkPow{flex:none;margin:calc(var(--U)*10) calc(var(--U)*22) 0;height:calc(var(--U)*54);border-radius:calc(var(--U)*14);display:flex;align-items:center;padding:0;overflow:visible;border-color:rgba(134,217,213,.55);text-align:right}
 #menu.hk .hkPow:before,#menu.hk .hkPow:after{content:'';position:absolute;top:50%;width:calc(var(--U)*14);height:calc(var(--U)*14);transform:translateY(-50%) rotate(45deg);border:1px solid var(--g);background:radial-gradient(circle,var(--tqh) 0 20%,var(--tq) 21% 55%,#1a1424 56%);box-shadow:0 1px 4px #000}
@@ -476,7 +485,7 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
       <button class="hkQi" id="sndBtn" role="menuitem"><img src="img/hk/settings.webp" alt=""><span>صدا: <em id="sndTx">روشن</em></span></button>
       <button class="hkQi" id="profBtn" role="menuitem"><img src="img/hk/legends.webp" alt="">مجموعه‌ی افسانه‌ها</button>
     </div>
-    <div class="logo"><div class="orn" aria-hidden="true"><i></i><span></span><i></i></div><h1 class="t1">هفت‌خوان</h1><div class="t2"><i></i><span>نبرد افسانه‌ها</span><i></i></div></div>
+    <div class="logo"><div class="orn" aria-hidden="true"><i></i><span></span><i></i></div><h1 class="t1">هفت‌خوان</h1><div class="t2"><i></i><u></u><span>نبرد افسانه‌ها</span><u></u><i></i></div></div>
     <div class="hkSpacer"></div>
     <div class="stageCard" id="stageLbl" role="button" tabindex="0" aria-label="مرحله‌ی فعلی، باز کردن نقشه"></div>
     <button class="hkPow" id="cmdPick" aria-label="قدرت فعال، تغییر فرمانده"></button>
@@ -1530,7 +1539,7 @@ function refreshMenu(){
   const li=leagueIdx(),L=LEAGUES[li],N=LEAGUES[li+1];$('#rankName').textContent='لیگ '+L[1];$('#rankName').style.color=L[2];
   const lgP=N?clamp((save.trophies-L[0])/(N[0]-L[0])*100,0,100):100;$('#lgFill').style.width=lgP+'%';$('#lgPct').textContent=fa(Math.floor(lgP))+'٪';$('#pChip').setAttribute('aria-valuenow',Math.floor(lgP));$('#pChip').setAttribute('aria-label','لیگ '+L[1]+(N?`، ${fa(save.trophies)} از ${fa(N[0])} جام تا لیگ ${N[1]}`:''));$('#pChip').title=$('#pChip').getAttribute('aria-label');$('#lgTx').textContent=N?`${fa(save.trophies)} / ${fa(N[0])} تا لیگ ${N[1]}`:'بالاترین لیگ!';
   if(!CMDS[save.cmd]||CMDS[save.cmd].need>save.cleared)save.cmd='kaveh';
-  const CM=CMDS[save.cmd];$('#cmdPick').innerHTML=`<div class="pwTx"><small>قدرت فعال:</small><b>${CM.pow}</b><em>${CM.name}</em></div><div class="pwArt"><img class="fl" src="img/hk/power.webp" alt=""><img class="hr" src="img/${save.cmd}.webp" alt=""><span class="pwChg">تغییر</span></div>`;$('#cmdPick').setAttribute('aria-label','قدرت فعال: '+CM.pow+'، '+CM.name+'. تغییر فرمانده');
+  const CM=CMDS[save.cmd];$('#cmdPick').innerHTML=`<div class="pwTx"><small>قدرت فعال:</small><b>${CM.pow}</b></div><div class="pwArt"><img class="fl" src="img/hk/power.webp" alt=""><img class="hr" src="img/${save.cmd}.webp" alt=""></div><i class="hkOrn l"></i><i class="hkOrn r"></i>`;$('#cmdPick').setAttribute('aria-label','قدرت فعال: '+CM.pow+'، '+CM.name+'. تغییر فرمانده');
   $('#pAvImg').src='img/'+save.cmd+'.webp';$('#pName').textContent=save.name||'پهلوان';
   const qr=qReady();$('#qBadge').textContent=fa(qr);$('#qBadge').classList.toggle('hidden',!qr);
   $('#sndBtn').classList.toggle('off',!save.sound);$('#sndTx').textContent=save.sound?'روشن':'خاموش';
