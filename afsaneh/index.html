@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#1b0d33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="نبرد افسانه‌ها">
-<title>نبرد افسانه‌ها</title>
+<meta name="apple-mobile-web-app-title" content="هفت‌خوان">
+<title>هفت‌خوان · نبرد افسانه‌ها</title>
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" href="icon-192.png?v=2">
@@ -32,7 +32,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 #menu .shade{position:absolute;inset:0;background:linear-gradient(rgba(20,8,40,.1) 30%,rgba(20,8,40,.85) 70%,#12081f);pointer-events:none}
 #menu>*{position:relative}
 .logo{margin-top:calc(var(--u)*56);text-align:center;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.6))}
-.logo .t1{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*62);font-weight:400;line-height:1.1;background:linear-gradient(#fff6c8,#ffc23d 55%,#d77a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--u)*1.2) #5a2a00;filter:drop-shadow(0 calc(var(--u)*3) 0 #5a2a00)}
+.logo .t1{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*80);font-weight:400;line-height:1.1;background:linear-gradient(#fff6c8,#ffc23d 55%,#d77a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--u)*1.2) #5a2a00;filter:drop-shadow(0 calc(var(--u)*3) 0 #5a2a00)}
 .logo .t2{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*17);font-weight:400;color:#ffe9b0;letter-spacing:.5px;margin-top:calc(var(--u)*4)}
 .profile{margin-top:auto;display:flex;gap:calc(var(--u)*8);align-items:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,210,90,.35);border-radius:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*14);font-size:calc(var(--u)*13)}
 .profile b{color:#ffd25a;font-size:calc(var(--u)*16)}
@@ -220,7 +220,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 
   <div id="menu" class="ov">
     <div class="shade"></div>
-    <div class="logo"><div class="t1">نبرد<br>افسانه‌ها</div><div class="t2">ارتش شاهنامه‌ای‌ات رو بساز</div></div>
+    <div class="logo"><div class="t1">هفت‌خوان</div><div class="t2">نبرد افسانه‌ها · ارتش شاهنامه‌ای‌ات رو بساز</div></div>
     <div class="profile"><span>🏆 <b id="trophies">۰</b></span><span id="rankName" class="lgName">لیگ مسی</span><span>🪙 <b id="coins">۰</b></span></div>
     <div class="lgBar"><i id="lgFill"></i><small id="lgTx"></small></div>
     <button class="cmdPick" id="cmdPick"></button>
@@ -1138,7 +1138,7 @@ function netRoom(code,host){netClose();netSt('در حال اتصال…');const 
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(NET!==me)return;
     if(m.t==='hello'){ws.send(JSON.stringify({t:'join',name:save.name||'بازیکن',av:save.cmd||'rostam'}));
       if(host||m.seat===0){netSt(`<div class="bigCode">${code}</div>این کد رو به دوستت بده یا لینک دعوت رو بفرست. منتظرشم…<div class="row"><button class="btn blue" id="invBtn">📨 فرستادن دعوت</button></div>`);
-        const b=$('#invBtn');if(b)b.onclick=()=>{const url=inviteLink(code),txt='بیا نبرد افسانه‌ها! کد اتاق: '+code;if(navigator.share)navigator.share({title:'نبرد افسانه‌ها',text:txt,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(txt+' '+url);netSt(`<div class="bigCode">${code}</div>لینک کپی شد ✅`)}}}
+        const b=$('#invBtn');if(b)b.onclick=()=>{const url=inviteLink(code),txt='بیا هفت‌خوان بازی کنیم! کد اتاق: '+code;if(navigator.share)navigator.share({title:'هفت‌خوان',text:txt,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(txt+' '+url);netSt(`<div class="bigCode">${code}</div>لینک کپی شد ✅`)}}}
       else netSt('وارد اتاق شدی…')}
     else if(m.t==='full')netSt('این اتاق پُره 😕');
     else if(m.t==='start'){NET.seat=m.seat;NET.seed=m.seed>>>0;hideModal();ME=m.seat;FLIP=ME===1;startMatch({online:true,peer:m.peer})}
@@ -1168,10 +1168,10 @@ async function shareResult(){const S=G&&G.share;if(!S)return;
     x.font='bold 30px Vazirmatn, Tahoma';x.fillStyle='#fff';x.fillText(UNITS[k].name,cx,cy+215);
     x.font='bold 30px Vazirmatn, Tahoma';x.fillStyle='#ffd25a';x.fillText('×'+fa(S.army[k].count)+' '+'★'.repeat(S.army[k].lvl),cx,cy+20)});
   x.font='bold 40px Vazirmatn, Tahoma';x.fillStyle='#ffd25a';x.fillText('🏆 '+fa(save.trophies)+' · لیگ '+LEAGUES[leagueIdx()][1],540,1260);
-  x.font='70px Lalezar, Vazirmatn';x.fillStyle='#fff';x.fillText('نبرد افسانه‌ها',540,1180);
+  x.font='70px Lalezar, Vazirmatn';x.fillStyle='#fff';x.fillText('هفت‌خوان',540,1180);
   x.font='28px Vazirmatn, Tahoma';x.fillStyle='#cdbdf0';x.direction='ltr';x.fillText('hamed2prz-cpu.github.io/afsaneh',540,1315);
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));if(!blob)return;const f=new File([blob],'afsaneh.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'نبرد افسانه‌ها',text:S.won?'ببین چه ارتشی ساختم! 🏆':'نبرد افسانه‌ها'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'هفت‌خوان',text:S.won?'ببین چه ارتشی ساختم! 🏆':'نبرد افسانه‌ها'});return}catch(e){if(e&&e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='afsaneh.png';document.body.appendChild(a);a.click();a.remove()}
 
 $('#onlineBtn').onclick=()=>{audioInit();showOnline()};
