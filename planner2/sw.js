@@ -1,4 +1,4 @@
-const C='velora-theme2-v64',CORE=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png','vaz.woff2','pop400.woff2','pop700.woff2'],LAZY=['icon-512.png','icon-maskable-512.png','sfx/tap.mp3','sfx/done.mp3','sfx/end.mp3','sfx/toggle.mp3','sfx/del.mp3','sfx/back.mp3','sfx/err.mp3','sfx/notif.mp3','sfx/nowruz.mp3'];
+const C='velora-theme2-v65',CORE=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png','vaz.woff2','pop400.woff2','pop700.woff2'],LAZY=['icon-512.png','icon-maskable-512.png','sfx/tap.mp3','sfx/done.mp3','sfx/end.mp3','sfx/toggle.mp3','sfx/del.mp3','sfx/back.mp3','sfx/err.mp3','sfx/notif.mp3','sfx/nowruz.mp3'];
 /* v57: cache-first (stale-while-revalidate) so the app opens instantly on slow networks; only core files block install */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'}))).then(()=>{c.addAll(LAZY).catch(()=>{})})).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
