@@ -1,0 +1,180 @@
+{
+ "files": [
+  {
+   "name": "boss",
+   "file": "boss.mp3",
+   "duration": 2.534,
+   "bytes": 20523,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "card",
+   "file": "card.mp3",
+   "duration": 0.418,
+   "bytes": 3595,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "chest",
+   "file": "chest.mp3",
+   "duration": 2.038,
+   "bytes": 16552,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "coin",
+   "file": "coin.mp3",
+   "duration": 1.045,
+   "bytes": 8611,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "death",
+   "file": "death.mp3",
+   "duration": 0.94,
+   "bytes": 7775,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "explode",
+   "file": "explode.mp3",
+   "duration": 2.038,
+   "bytes": 16552,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "fire",
+   "file": "fire.mp3",
+   "duration": 1.123,
+   "bytes": 9238,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "heal",
+   "file": "heal.mp3",
+   "duration": 1.541,
+   "bytes": 12581,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "hit_arrow",
+   "file": "hit_arrow.mp3",
+   "duration": 0.522,
+   "bytes": 4431,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "hit_sword",
+   "file": "hit_sword.mp3",
+   "duration": 0.627,
+   "bytes": 5267,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "horn",
+   "file": "horn.mp3",
+   "duration": 2.038,
+   "bytes": 16552,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "levelup",
+   "file": "levelup.mp3",
+   "duration": 1.332,
+   "bytes": 10909,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "lose",
+   "file": "lose.mp3",
+   "duration": 2.142,
+   "bytes": 17388,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "music_battle",
+   "file": "music_battle.mp3",
+   "duration": 24.581,
+   "bytes": 295332,
+   "loop": true,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "music_menu",
+   "file": "music_menu.mp3",
+   "duration": 26.697,
+   "bytes": 320723,
+   "loop": true,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "pick",
+   "file": "pick.mp3",
+   "duration": 0.313,
+   "bytes": 2759,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "roar",
+   "file": "roar.mp3",
+   "duration": 1.75,
+   "bytes": 14253,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "shield",
+   "file": "shield.mp3",
+   "duration": 1.332,
+   "bytes": 10909,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "vo_fight",
+   "file": "vo_fight.mp3",
+   "duration": 0.993,
+   "bytes": 8193,
+   "loop": false,
+   "source": "elevenlabs tts eleven_v3, voice Adam (pNInz6obpgDQGcFmaJgB)"
+  },
+  {
+   "name": "vo_zahhak",
+   "file": "vo_zahhak.mp3",
+   "duration": 1.933,
+   "bytes": 15716,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  },
+  {
+   "name": "win",
+   "file": "win.mp3",
+   "duration": 2.534,
+   "bytes": 20523,
+   "loop": false,
+   "source": "procedural synth (ElevenLabs quota exhausted)"
+  }
+ ],
+ "missing": [
+  "vo_rostam",
+  "vo_kaveh",
+  "vo_arash",
+  "vo_victory",
+  "vo_defeat",
+  "vo_boss"
+ ]
+}
