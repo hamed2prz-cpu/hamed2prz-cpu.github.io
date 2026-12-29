@@ -1,4 +1,4 @@
-const C='afsane-v6';
+const C='afsane-v7';
 const K=['pahlavan','arash','simorgh','div','zahhak','pari','rakhsh','atash','rostam','azhdaha','kaveh','sohrab','esfandiar','gordafarid','zal','akvan','jamshid','gorg','shir','jadu','fil','manjaniq','homa'];
 const A=['./','index.html','manifest.webmanifest','icon-192.png','fonts/Lalezar.ttf','img/arena.webp','img/menu.webp',...K.map(k=>'img/'+k+'.webp')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});

@@ -168,6 +168,78 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 .plate .inf{font-size:calc(var(--u)*11);font-weight:900}
 .mEmo{font-style:normal;font-size:calc(var(--u)*30);width:calc(var(--u)*44);text-align:center;flex:none}
 #draftHint b{color:#7fd8ff;font-size:1.15em}
+
+/* v7 menu */
+#menu .logo{margin-top:calc(var(--u)*14)}
+#menu .logo .t1{font-size:calc(var(--u)*62)}
+#menu .logo .t2{font-size:calc(var(--u)*14)}
+#menu .shade{background:radial-gradient(120% 70% at 50% 30%,transparent 40%,rgba(10,4,24,.55)),linear-gradient(rgba(20,8,40,.25),rgba(20,8,40,0) 25%,rgba(20,8,40,.15) 45%,rgba(18,8,31,.92) 72%,#12081f)}
+#menu .embers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.embers i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffc94a;box-shadow:0 0 8px 2px #ff9a00;opacity:0;animation:ember 7s linear infinite}
+.embers i:nth-child(1){left:8%;animation-delay:0s}.embers i:nth-child(2){left:20%;animation-delay:1.5s;animation-duration:9s}.embers i:nth-child(3){left:33%;animation-delay:3s}.embers i:nth-child(4){left:47%;animation-delay:.7s;animation-duration:8s}.embers i:nth-child(5){left:58%;animation-delay:4s}.embers i:nth-child(6){left:69%;animation-delay:2.2s;animation-duration:10s}.embers i:nth-child(7){left:80%;animation-delay:5s}.embers i:nth-child(8){left:91%;animation-delay:1s;animation-duration:8.5s}.embers i:nth-child(9){left:40%;animation-delay:6s;width:3px;height:3px}.embers i:nth-child(10){left:74%;animation-delay:3.6s;width:3px;height:3px}
+@keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(30px,-90vh);opacity:0}}
+.ic{width:1em;height:1em;object-fit:contain;display:inline-block;vertical-align:middle;font-style:normal;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.ic.em{width:auto;height:auto;line-height:1}
+.mTop{width:100%;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--u)*8 + var(--sat,0px)) calc(var(--u)*10) 0;gap:calc(var(--u)*6)}
+.pChip{display:flex;align-items:center;gap:calc(var(--u)*7);background:linear-gradient(135deg,rgba(60,24,110,.92),rgba(24,10,52,.92));border:2px solid #d9a536;border-radius:calc(var(--u)*16);padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*5) calc(var(--u)*10);box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2);min-width:0;flex:1;max-width:calc(var(--u)*215)}
+.pAv{width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:calc(var(--u)*12);background:radial-gradient(circle at 50% 35%,#7a4bd6,#2a1060);border:2px solid #ffd25a;box-shadow:0 0 0 2px #6a3a00,0 0 12px rgba(255,200,80,.5);overflow:hidden;flex:none;display:flex;align-items:flex-end;justify-content:center}
+.pAv img{width:115%;height:115%;object-fit:contain;object-position:center bottom}
+.pInfo{min-width:0;flex:1}
+.pInfo>b{display:block;font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--u)*15);color:#fff;text-shadow:0 2px 0 #2a1060;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pLg{display:flex;align-items:center;gap:calc(var(--u)*4);font-size:calc(var(--u)*11);font-weight:900}
+.pLg .gemI{font-size:calc(var(--u)*15)}.pTr{margin-inline-start:auto;display:flex;align-items:center;gap:2px}.pTr b{color:#ffd25a;font-size:calc(var(--u)*13)}.pTr .trI{font-size:calc(var(--u)*14)}
+#menu .lgBar{width:100%;height:calc(var(--u)*9);margin-top:calc(var(--u)*3);border:1px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+#menu .lgBar small{font-size:calc(var(--u)*7)}
+.tRight{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*6)}
+.coinChip{display:flex;align-items:center;gap:calc(var(--u)*4);background:linear-gradient(rgba(40,16,70,.95),rgba(20,8,40,.95));border:2px solid #d9a536;border-radius:99px;padding:calc(var(--u)*2) calc(var(--u)*3) calc(var(--u)*2) calc(var(--u)*10);box-shadow:0 3px 8px rgba(0,0,0,.5);cursor:pointer}
+.coinChip .coinI{font-size:calc(var(--u)*24);margin-inline-start:calc(var(--u)*-14)}
+.coinChip b{color:#ffe27a;font-size:calc(var(--u)*15);font-weight:900;min-width:calc(var(--u)*30);text-align:center}
+.coinChip em{font-style:normal;width:calc(var(--u)*20);height:calc(var(--u)*20);border-radius:50%;background:linear-gradient(#7dff8a,#1f9d3a);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;border:1px solid #fff;font-size:calc(var(--u)*14)}
+.miniRow{display:flex;gap:calc(var(--u)*5)}
+.mini{width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:calc(var(--u)*11);background:linear-gradient(#4b2a8a,#26114f);border:2px solid #b98a2e;box-shadow:0 3px 0 #120628,0 4px 8px rgba(0,0,0,.4);font-size:calc(var(--u)*22);display:flex;align-items:center;justify-content:center;padding:0}
+.mini:active{transform:translateY(2px);box-shadow:0 1px 0 #120628}
+#sndBtn.off .ic{opacity:.35;filter:grayscale(1)}
+.stageCard{margin-top:auto;position:relative;width:calc(var(--u)*330);border-radius:calc(var(--u)*18);background:linear-gradient(rgba(40,16,80,.92),rgba(18,7,38,.96));border:3px solid #d9a536;box-shadow:0 0 0 2px #5a3300,0 8px 24px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,230,160,.25);overflow:hidden;cursor:pointer}
+.scArt{height:calc(var(--u)*86);overflow:hidden;position:relative}
+.scArt img{width:100%;height:100%;object-fit:cover;animation:kenburns2 14s ease-in-out infinite alternate}
+.scArt:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(18,7,38,.96))}
+@keyframes kenburns2{from{transform:scale(1.05) translateX(-2%)}to{transform:scale(1.18) translateX(2%)}}
+.scRib{position:absolute;top:calc(var(--u)*8);right:calc(var(--u)*-4);background:linear-gradient(#ff6a3d,#c4231f);color:#fff;font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*13);padding:calc(var(--u)*1) calc(var(--u)*14) calc(var(--u)*1) calc(var(--u)*12);border-radius:calc(var(--u)*6) 0 0 calc(var(--u)*6);box-shadow:0 3px 6px rgba(0,0,0,.5);border:1px solid #ffb08a}
+.scNav{position:absolute;top:calc(var(--u)*30);width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #ffd25a;color:#ffd25a;font-size:calc(var(--u)*20);font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 3px;z-index:2}
+.scNav.prev{right:calc(var(--u)*8);top:calc(var(--u)*44)}.scNav.next{left:calc(var(--u)*8);top:calc(var(--u)*44)}
+.scNav:disabled{opacity:.25}
+.scBody{display:flex;align-items:center;gap:calc(var(--u)*8);padding:calc(var(--u)*2) calc(var(--u)*10) calc(var(--u)*10);margin-top:calc(var(--u)*-26);position:relative}
+.scOp{width:calc(var(--u)*54);height:calc(var(--u)*54);border-radius:50%;background:radial-gradient(circle at 50% 35%,#c0303a,#4a0c14);border:3px solid #ffd25a;box-shadow:0 0 0 2px #5a3300,0 4px 10px rgba(0,0,0,.6);flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.scOp img{width:92%;height:92%;object-fit:contain}
+.scTx{flex:1;min-width:0;text-align:right}
+.scTx b{display:block;font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--u)*19);color:#ffe9b0;text-shadow:0 2px 0 #3a1500;line-height:1.2}
+.scTx small{display:block;font-size:calc(var(--u)*10);color:#d9c8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scStars{font-size:calc(var(--u)*15);letter-spacing:1px;color:#fff;font-weight:900}.scStars i{font-style:normal;color:rgba(255,255,255,.22);text-shadow:0 1px 0 #000}.scStars i.on{color:#ffd25a;text-shadow:0 0 6px #ff9a00,0 1px 0 #6a3a00}
+.scRew{flex:none;text-align:center;background:rgba(0,0,0,.35);border:1px solid rgba(255,210,90,.35);border-radius:calc(var(--u)*10);padding:calc(var(--u)*3) calc(var(--u)*5)}
+.scRew small{display:block;font-size:calc(var(--u)*8);color:#ffd25a;font-weight:900}
+.scRew div{display:flex;gap:2px}.scRew span img,.scRew span i{width:calc(var(--u)*28);height:calc(var(--u)*28);object-fit:contain;font-style:normal;font-size:calc(var(--u)*20)}
+#menu .playRow{margin:calc(var(--u)*12) 0 calc(var(--u)*10);gap:calc(var(--u)*10);align-items:flex-end}
+.cmdMed{position:relative;width:calc(var(--u)*68);display:flex;flex-direction:column;align-items:center;padding:0;background:none}
+.medRing{width:calc(var(--u)*62);height:calc(var(--u)*62);border-radius:50%;background:radial-gradient(circle at 50% 35%,#4fa8ff,#14306e);border:3px solid #ffd25a;box-shadow:0 0 0 2px #5a3300,0 0 18px rgba(120,200,255,.7);overflow:hidden;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.medRing:before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.55),transparent 30%);animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.medRing img{position:relative;width:105%;height:105%;object-fit:contain;object-position:center bottom}
+.medTag{margin-top:calc(var(--u)*-8);position:relative;background:linear-gradient(#2a7fe0,#174d93);border:2px solid #ffd25a;border-radius:99px;font-size:calc(var(--u)*9);font-weight:900;color:#fff;padding:0 calc(var(--u)*6);white-space:nowrap;display:flex;align-items:center;gap:2px;max-width:calc(var(--u)*86);overflow:hidden}
+.medTag .ic{font-size:calc(var(--u)*12)}
+.playBig{position:relative;overflow:hidden;display:flex;align-items:center;gap:calc(var(--u)*6);font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*32);color:#4a2300;padding:calc(var(--u)*8) calc(var(--u)*26) calc(var(--u)*10);border-radius:calc(var(--u)*18);background:linear-gradient(#fff3a8,#ffd25a 30%,#f29b12 75%,#e07800);border:3px solid #fff2b0;box-shadow:0 0 0 3px #8a4a00,0 calc(var(--u)*6) 0 3px #6a3600,0 calc(var(--u)*12) calc(var(--u)*20) rgba(0,0,0,.55);text-shadow:0 2px 0 rgba(255,255,255,.55);animation:pulse 1.8s infinite}
+.playBig .plI{font-size:calc(var(--u)*34)}
+.playBig .shine{position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.playBig:active,.onBig:active{transform:translateY(4px)}
+.onBig{display:flex;flex-direction:column;align-items:center;width:calc(var(--u)*68);padding:calc(var(--u)*4) 0 calc(var(--u)*6);border-radius:calc(var(--u)*16);background:linear-gradient(#8fe0ff,#2a7fe0 60%,#1a5cb8);border:3px solid #c8f0ff;box-shadow:0 0 0 2px #0c2f66,0 calc(var(--u)*5) 0 2px #0c2f66,0 calc(var(--u)*10) calc(var(--u)*16) rgba(0,0,0,.5);color:#fff;font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*14);text-shadow:0 2px 0 #0c2f66}
+.onBig .onI{font-size:calc(var(--u)*34)}
+.dock{width:100%;display:flex;justify-content:space-around;align-items:flex-end;padding:calc(var(--u)*6) calc(var(--u)*6) calc(var(--u)*8 + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(44,18,86,.96),rgba(18,7,38,.98));border-top:3px solid #d9a536;box-shadow:0 -6px 20px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,230,160,.25);border-radius:calc(var(--u)*22) calc(var(--u)*22) 0 0}
+.dock button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0;background:none;color:#e9dcff;font-weight:900;font-size:calc(var(--u)*10);width:calc(var(--u)*62)}
+.dock button .ic{font-size:calc(var(--u)*40);transition:transform .15s}
+.dock button:active .ic{transform:scale(.88)}
+.dock button.mid{margin-top:calc(var(--u)*-26)}
+.dock button.mid .ic{font-size:calc(var(--u)*50);background:radial-gradient(circle,#7a4bd6,#2a1060 70%);border-radius:50%;border:3px solid #ffd25a;padding:calc(var(--u)*6);width:calc(var(--u)*58);height:calc(var(--u)*58);box-shadow:0 0 0 2px #5a3300,0 0 16px rgba(255,200,80,.5)}
+.dock .badge{top:calc(var(--u)*-2);left:calc(var(--u)*8)}
 /* HUD */
 #hud{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--u)*8 + var(--sat,0px)) calc(var(--u)*8) 0;pointer-events:none}
 .plate{width:calc(var(--u)*150);border-radius:calc(var(--u)*12);padding:calc(var(--u)*4) calc(var(--u)*8);display:flex;flex-direction:column;gap:2px;box-shadow:0 calc(var(--u)*3) 0 rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35)}
@@ -278,22 +350,33 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 
   <div id="menu" class="ov">
     <div class="shade"></div>
-    <div class="logo"><div class="t1">هفت‌خوان</div><div class="t2">نبرد افسانه‌ها · ارتش شاهنامه‌ای‌ات رو بساز</div></div>
-    <div class="profile"><span>🏆 <b id="trophies">۰</b></span><span id="rankName" class="lgName">لیگ مسی</span><span>🪙 <b id="coins">۰</b></span></div>
-    <div class="lgBar"><i id="lgFill"></i><small id="lgTx"></small></div>
-    <button class="cmdPick" id="cmdPick"></button>
-    <div class="stageLbl" id="stageLbl"></div>
-    <div class="playRow"><button class="btn" id="playBtn">نبرد!</button><button class="btn blue" id="onlineBtn">🌐 آنلاین</button></div>
-    <div class="menuRow">
-      <button class="btn ghost" id="modesBtn">🎮 حالت‌ها</button>
-      <button class="btn ghost" id="mapBtn">🗺️ مراحل</button>
-      <button class="btn ghost" id="collBtn">📜 افسانه‌ها</button>
-      <button class="btn ghost" id="questBtn">📋 مأموریت<em id="qBadge" class="badge hidden"></em></button>
-      <button class="btn ghost" id="chestBtn">🎁 صندوقچه</button>
-      <button class="btn ghost" id="topBtn">🏅</button>
-      <button class="btn ghost" id="helpBtn">❔</button>
-      <button class="btn ghost" id="sndBtn">🔊</button>
+    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mTop">
+      <div class="pChip" id="pChip">
+        <div class="pAv"><img id="pAvImg" src="img/kaveh.webp"></div>
+        <div class="pInfo"><b id="pName">پهلوان</b>
+          <div class="pLg"><img class="ic gemI" src="img/ui/gem.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic gemI em&quot;>💎</i>'"><span id="rankName" class="lgName">لیگ مسی</span><span class="pTr"><img class="ic trI" src="img/ui/trophy.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic trI em&quot;>🏆</i>'"><b id="trophies">۰</b></span></div>
+          <div class="lgBar"><i id="lgFill"></i><small id="lgTx"></small></div></div>
+      </div>
+      <div class="tRight">
+        <div class="coinChip" id="coinChip"><img class="ic coinI" src="img/ui/coin.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic coinI em&quot;>🪙</i>'"><b id="coins">۰</b><em>+</em></div>
+        <div class="miniRow"><button class="mini" id="topBtn"><img class="ic" src="img/ui/rank.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🏅</i>'"></button><button class="mini" id="helpBtn"><img class="ic" src="img/ui/help.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>❔</i>'"></button><button class="mini" id="sndBtn"><img class="ic" src="img/ui/sound.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🔊</i>'"></button></div>
+      </div>
     </div>
+    <div class="logo"><div class="t1">هفت‌خوان</div><div class="t2">نبرد افسانه‌ها · ارتش شاهنامه‌ای‌ات رو بساز</div></div>
+    <div class="stageCard" id="stageLbl"></div>
+    <div class="playRow">
+      <button class="cmdMed" id="cmdPick"></button>
+      <button class="playBig" id="playBtn"><span class="shine"></span><img class="ic plI" src="img/ui/play.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic plI em&quot;>⚔️</i>'"><span class="pl">نبرد!</span></button>
+      <button class="onBig" id="onlineBtn"><img class="ic onI" src="img/ui/online.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic onI em&quot;>🌐</i>'"><span>آنلاین</span></button>
+    </div>
+    <nav class="dock">
+      <button id="mapBtn"><img class="ic" src="img/ui/map.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🗺️</i>'"><span>مراحل</span></button>
+      <button id="collBtn"><img class="ic" src="img/ui/legends.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>📜</i>'"><span>افسانه‌ها</span></button>
+      <button id="modesBtn" class="mid"><img class="ic" src="img/ui/modes.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🎮</i>'"><span>حالت‌ها</span></button>
+      <button id="chestBtn"><img class="ic" src="img/ui/chest.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🎁</i>'"><span>صندوقچه</span></button>
+      <button id="questBtn"><img class="ic" src="img/ui/quests.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>📋</i>'"><span>مأموریت</span><em id="qBadge" class="badge hidden"></em></button>
+    </nav>
   </div>
 
   <div id="modal" class="ov hidden"></div>
@@ -1333,12 +1416,21 @@ function refreshMenu(){
   const li=leagueIdx(),L=LEAGUES[li],N=LEAGUES[li+1];$('#rankName').textContent='لیگ '+L[1];$('#rankName').style.color=L[2];
   $('#lgFill').style.width=(N?Math.min(100,(save.trophies-L[0])/(N[0]-L[0])*100):100)+'%';$('#lgTx').textContent=N?`${fa(save.trophies)} / ${fa(N[0])} تا لیگ ${N[1]}`:'بالاترین لیگ!';
   if(!CMDS[save.cmd]||CMDS[save.cmd].need>save.cleared)save.cmd='kaveh';
-  $('#cmdPick').innerHTML=`<img src="img/${save.cmd}.webp"><span>⚡ قدرت: <b>${CMDS[save.cmd].pow}</b> · ${CMDS[save.cmd].name} <small>(عوض کن)</small></span>`;
+  $('#cmdPick').innerHTML=`<div class="medRing"><img src="img/${save.cmd}.webp"></div><span class="medTag"><img class="ic" src="img/ui/power.webp" onerror="this.remove()">${CMDS[save.cmd].pow}</span>`;
+  $('#pAvImg').src='img/'+save.cmd+'.webp';$('#pName').textContent=save.name||'پهلوان';
   const qr=qReady();$('#qBadge').textContent=fa(qr);$('#qBadge').classList.toggle('hidden',!qr);
-  $('#sndBtn').textContent=save.sound?'🔊':'🔇';
+  $('#sndBtn').classList.toggle('off',!save.sound);
   if(save.sel>save.cleared)save.sel=save.cleared;
   const st=stageOf(save.sel);
-  $('#stageLbl').innerHTML=st?`مرحله ${fa(st.idx+1)} از ${fa(STAGES.length)}: ${st.name}<small>حریف: ${st.op} · جایزه: ${st.unlock.map(keyName).join('، ')}</small>`:`نبرد بی‌پایان<small>همه‌ی افسانه‌ها باز شدن · برد پیاپی: ${fa(save.endless||0)}</small>`;
+  const sr=st?save.stars[st.idx]||0:0;
+  $('#stageLbl').innerHTML=st?`<div class="scArt"><img src="img/story/story${st.idx+1}.webp"></div><div class="scRib">خوان ${fa(st.idx+1)} از ${fa(STAGES.length)}</div>
+    <button class="scNav prev" data-d="-1" ${save.sel<=0?'disabled':''}>‹</button><button class="scNav next" data-d="1" ${save.sel>=save.cleared?'disabled':''}>›</button>
+    <div class="scBody"><div class="scOp"><img src="img/${st.av}.webp"></div><div class="scTx"><b>${st.name}</b><small>حریف: ${st.op}${st.boss?' · 👹 غول':''}${STAGE_TERR[st.idx]!=='none'?' · '+TERR[STAGE_TERR[st.idx]].name:''}</small>
+    <div class="scStars">${'<i class="on">★</i>'.repeat(sr)}${'<i>★</i>'.repeat(3-sr)}</div></div>
+    <div class="scRew"><small>جایزه</small><div>${st.unlock.map(k=>`<span>${keyImg(k)}</span>`).join('')}</div></div></div>`
+   :`<div class="scArt"><img src="img/arena.webp"></div><div class="scRib">بی‌پایان</div><button class="scNav prev" data-d="-1">‹</button><div class="scBody"><div class="scOp"><img src="img/azhdaha.webp"></div><div class="scTx"><b>نبرد بی‌پایان</b><small>همه‌ی افسانه‌ها باز شدن</small><div class="scStars">🔥 برد پیاپی: ${fa(save.endless||0)}</div></div></div>`;
+  document.querySelectorAll('.scNav').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=save.sel+(+b.dataset.d);if(n<0||n>Math.min(save.cleared,STAGES.length))return;save.sel=n;persist();SFX.card();refreshMenu()});
+  $('#stageLbl').onclick=()=>{audioInit();showMap()};
 }
 function showMap(){
   let h='<h2>مراحل</h2><div class="stages">';
@@ -1485,6 +1577,8 @@ async function shareResult(){const S=G&&G.share;if(!S)return;
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='afsaneh.png';document.body.appendChild(a);a.click();a.remove()}
 
 $('#onlineBtn').onclick=()=>{audioInit();showOnline()};
+$('#coinChip').onclick=()=>{audioInit();$('#chestBtn').click()};
+$('#pChip').onclick=()=>{audioInit();$('#collBtn').click()};
 $('#questBtn').onclick=()=>{audioInit();showQuests()};
 $('#chestBtn').onclick=()=>{audioInit();showChest()};
 $('#cmdPick').onclick=()=>{audioInit();showCmds()};
