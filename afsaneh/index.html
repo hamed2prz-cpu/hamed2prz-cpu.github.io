@@ -19,6 +19,7 @@ html,body{height:100%;background:#12081f;overflow:hidden;font-family:Vazirmatn,T
 #stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#2a1446;box-shadow:0 0 60px #000}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .ov{position:absolute;inset:0;pointer-events:none}
+#modal{z-index:60}
 .ov>*{pointer-events:auto}
 .hidden{display:none!important}
 /* units: 1u = stage width / 360 */
@@ -76,6 +77,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 .cmdPick{margin-top:calc(var(--u)*8);display:flex;align-items:center;gap:calc(var(--u)*6);background:rgba(0,0,0,.45);border:1px solid rgba(143,208,255,.5);border-radius:99px;padding:calc(var(--u)*3) calc(var(--u)*12) calc(var(--u)*3) calc(var(--u)*4);font-size:calc(var(--u)*11)}
 .cmdPick img{height:calc(var(--u)*26);width:calc(var(--u)*26);object-fit:contain;background:rgba(255,255,255,.1);border-radius:50%}
 .cmdPick b{color:#8fd0ff}
+.cmds{max-height:min(calc(var(--u)*420),60vh);overflow:auto}
 #synBar{position:absolute;left:0;right:0;bottom:calc(var(--u)*44 + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*4);pointer-events:none;padding:0 calc(var(--u)*6)}
 .sy{font-size:calc(var(--u)*10);font-weight:700;background:rgba(20,8,40,.72);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:1px calc(var(--u)*7);color:#cfc2e8}
 .sy.t1{border-color:#ffd25a;color:#ffe9b0;background:rgba(120,70,0,.7)}
@@ -154,6 +156,18 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 .stB{height:calc(var(--u)*7);background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:2px}.stB b{display:block;height:100%;border-radius:99px}
 .stV{font-weight:900;font-size:calc(var(--u)*12);min-width:calc(var(--u)*36);text-align:left}
 .stE{font-size:calc(var(--u)*11);opacity:.6}
+/* v6 mana/modes */
+.card .cost{position:absolute;top:calc(var(--u)*5);left:calc(var(--u)*4);z-index:2;background:linear-gradient(#5fc8ff,#1f6fd6);color:#fff;font-weight:900;font-size:calc(var(--u)*13);padding:0 calc(var(--u)*9);border-radius:99px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);white-space:nowrap}
+.card .tag{top:calc(var(--u)*30)!important}
+.card.poor{filter:grayscale(.75) brightness(.7)}.card.poor .cost{background:linear-gradient(#ff7a7a,#c0303a)}
+.card.nope{animation:nope .35s}@keyframes nope{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shopRow{display:flex;gap:calc(var(--u)*8);margin-top:calc(var(--u)*20);pointer-events:auto}
+.shopRow .btn{font-size:calc(var(--u)*13);padding:calc(var(--u)*7) calc(var(--u)*14)}
+.shopRow .btn:disabled{opacity:.45}
+.plate .mana{font-weight:900;font-size:calc(var(--u)*11);color:#bfe6ff;text-shadow:0 1px 2px #000;margin-inline-start:calc(var(--u)*4)}
+.plate .inf{font-size:calc(var(--u)*11);font-weight:900}
+.mEmo{font-style:normal;font-size:calc(var(--u)*30);width:calc(var(--u)*44);text-align:center;flex:none}
+#draftHint b{color:#7fd8ff;font-size:1.15em}
 /* HUD */
 #hud{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--u)*8 + var(--sat,0px)) calc(var(--u)*8) 0;pointer-events:none}
 .plate{width:calc(var(--u)*150);border-radius:calc(var(--u)*12);padding:calc(var(--u)*4) calc(var(--u)*8);display:flex;flex-direction:column;gap:2px;box-shadow:0 calc(var(--u)*3) 0 rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35)}
@@ -230,9 +244,9 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
   <canvas id="cv"></canvas>
 
   <div id="hud" class="ov hidden">
-    <div class="plate me"><div class="nm"><img id="meAv" src="img/rostam.webp"><span id="meName">تو</span></div><div class="hearts" id="meHearts"></div></div>
+    <div class="plate me"><div class="nm"><img id="meAv" src="img/rostam.webp"><span id="meName">تو</span></div><div class="hearts" id="meHearts"></div><span class="mana" id="meMana"></span></div>
     <div class="vs">VS</div>
-    <div class="plate op"><div class="nm"><img id="opAv" src="img/div.webp"><span id="opName">حریف</span></div><div class="hearts" id="opHearts"></div></div>
+    <div class="plate op"><div class="nm"><img id="opAv" src="img/div.webp"><span id="opName">حریف</span></div><div class="hearts" id="opHearts"></div><span class="mana" id="opMana"></span></div>
   </div>
   <button id="quitBtn" class="hidden" title="خروج">✕</button>
 
@@ -257,6 +271,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
   <div id="draft" class="ov hidden">
     <div class="hint" id="draftHint">یه کارت انتخاب کن</div>
     <div class="cards" id="cards"></div>
+    <div class="shopRow"><button class="btn blue" id="rerollBtn">🔄 کارت‌های تازه · 💧۱</button><button class="btn" id="doneBtn">✅ پایان خرید</button></div>
   </div>
 
   <div id="banner" class="ov"></div>
@@ -270,6 +285,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
     <div class="stageLbl" id="stageLbl"></div>
     <div class="playRow"><button class="btn" id="playBtn">نبرد!</button><button class="btn blue" id="onlineBtn">🌐 آنلاین</button></div>
     <div class="menuRow">
+      <button class="btn ghost" id="modesBtn">🎮 حالت‌ها</button>
       <button class="btn ghost" id="mapBtn">🗺️ مراحل</button>
       <button class="btn ghost" id="collBtn">📜 افسانه‌ها</button>
       <button class="btn ghost" id="questBtn">📋 مأموریت<em id="qBadge" class="badge hidden"></em></button>
@@ -347,6 +363,37 @@ const STAGES=[
 ];
 STAGES[4].boss='akvan';STAGES[4].mul=.86;STAGES[9].boss='div';STAGES[9].mul=.94;
 STAGES.forEach((st,i)=>{st.idx=i;st.win=20+i*4;st.lose=8+i;st.pool=[...BASE_POOL,...STAGES.slice(0,i).flatMap(x=>x.unlock),...st.unlock]});
+const MODES={
+ horde:{emo:'👹',name:'یورش دیوان',desc:'موج پشت موج دیو! با ۳ قلب ببین تا موج چندم دووم میاری. هر ۵ موج یه غول.'},
+ chaos:{emo:'🎲',name:'آشوب',desc:'هر دور یه قانون دیوانه‌وار: غول‌پیکرها، شیشه‌ای‌ها، خون‌آشام‌ها، بارش شهاب…'},
+ legend:{emo:'👑',name:'نبرد پهلوانان',desc:'از اول همه‌ی افسانه‌ها باز. ۳۰ مانای اول، ۱۵ مانا هر دور، فقط ۲ قلب.'},
+ mirror:{emo:'🪞',name:'آینه‌ی جادو',desc:'حریف دقیقاً ارتش خودت رو داره! فقط چینش و قدرت فرمانده برنده رو تعیین می‌کنه.'},
+ daily:{emo:'📅',name:'چالش روزانه',desc:'هر روز یه ترکیب ثابت از نیروها و یه حریف ویژه. برد اول هر روز ۶۰🪙.'}};
+const MUTS={
+ giant:{name:'🗿 غول‌پیکرها',desc:'جون همه دو برابر',hp:2,dmg:1},
+ glass:{name:'🔮 شیشه‌ای',desc:'آسیب دو برابر، جون نصف',hp:.5,dmg:2},
+ swift:{name:'⚡ تندباد',desc:'همه ۶۰٪ سریع‌تر',hp:1,dmg:1,spd:1.6},
+ vamp:{name:'🧛 خون‌آشام',desc:'همه با هر ضربه خون می‌مکن',hp:1.2,dmg:1,steal:.3},
+ rain:{name:'☄️ بارش شهاب',desc:'هر ۳ ثانیه شهاب روی دشمن‌ها می‌باره',hp:1,dmg:1,rain:1}};
+const dayKey=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+function seeded(n){let a=n>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function modeStage(m){const all=[...ALL_POOL()],base={idx:-3,mode:m,name:MODES[m].name,unlock:[],noise:.25,win:0,lose:0,mul:1,cmd:pick(Object.keys(CMDS))};
+  if(m==='horde')return{...base,op:'سپاه اهریمن',av:'div',noShop:true,hearts:3,opHearts:99,mul:.8,pool:all};
+  if(m==='chaos')return{...base,op:'دیو آشوب',av:'akvan',pool:all,mePool:all,mul:1};
+  if(m==='legend')return{...base,op:'افراسیاب',av:'azhdaha',pool:all,mePool:all,legend:true,hearts:2,manaStart:30,manaRule:{win:15,lose:17,draw:16,cap:40,reroll:1},mul:1};
+  if(m==='mirror')return{...base,op:'همزاد تو',av:save.cmd,noShop:true,mirror:true,mul:1};
+  if(m==='daily'){const r=seeded(dayKey());const u=Object.keys(UNITS).filter(k=>UNITS[k].rar!=='l').sort(()=>r()-.5).slice(0,7);const L=Object.keys(UNITS).filter(k=>UNITS[k].rar==='l');u.push(L[Math.floor(r()*L.length)]);const sp=Object.keys(SPELLS).sort(()=>r()-.5).slice(0,2);
+    return{...base,op:'نگهبان روز',av:u[Math.floor(r()*u.length)],pool:[...u,...sp],mePool:[...u,...sp],mul:1+leagueIdx()*.04,cmd:Object.keys(CMDS)[Math.floor(r()*Object.keys(CMDS).length)],terr:['dark','river','wind','fire','snow'][Math.floor(r()*5)]}}
+}
+function waveArmy(w){const keys=['gorg','div','jadu','akvan','zahhak','fil','manjaniq','azhdaha'];const types=Math.min(keys.length,1+Math.floor(w/2));const avail=keys.slice(0,Math.min(keys.length,2+w));
+  const army={};const total=Math.min(MAX_UNITS,4+Math.round(w*2.2));const lvl=Math.min(3,1+Math.floor(w/4));
+  const ch=avail.sort(()=>Math.random()-.5).slice(0,types);let left=total;ch.forEach((k,i)=>{const n=i===ch.length-1?left:Math.max(1,Math.round(total/ch.length));const c=Math.max(1,Math.min(left,n));left-=c;if(c>0)army[k]={lvl,count:Math.max(1,Math.round(c/Math.max(1,UNITS[k].count>1?1:1)))}});
+  return army}
+function showModes(){let h='<h2>🎮 حالت‌های بازی</h2><div class="cmds">';
+  for(const k in MODES){const M=MODES[k];const best=k==='horde'&&save.best&&save.best.horde?` · رکورد: موج ${fa(save.best.horde)}`:k==='daily'&&save.dailyDone===dayKey()?' · ✅ امروز بردی':'';
+    h+=`<button data-k="${k}"><i class="mEmo">${M.emo}</i><div><b>${M.name}</b><span>${M.desc}${best}</span></div></button>`}
+  h+='</div><div class="row"><button class="btn ghost" id="okMd">بستن</button></div>';showModal(h);$('#okMd').onclick=hideModal;
+  document.querySelectorAll('.cmds button').forEach(b=>b.onclick=()=>{hideModal();startMatch({mode:b.dataset.k})})}
 function endlessStage(){const n=save.endless||0;return{idx:STAGES.length,name:'نبرد بی‌پایان',op:pick(['افراسیاب','ضحاک','گرسیوز','پولادوند','کک کوهزاد']),av:pick(['zahhak','akvan','fil','esfandiar','azhdaha']),unlock:[],mul:1.1+n*.03+leagueIdx()*.04,noise:.8,win:45,lose:18,pool:[...BASE_POOL,...STAGES.flatMap(x=>x.unlock)]}}
 const FAMS={
  rostam:{name:'خاندان رستم',emo:'🦁',m:['zal','rostam','sohrab','rakhsh'],t:[2,3],d:['اعضا +۲۰٪ جون و آسیب','اعضا +۴۵٪ جون و آسیب']},
@@ -369,6 +416,12 @@ const CMDS={
  simorgh:{name:'سیمرغ',pow:'پر سیمرغ',desc:'همه‌ی یاران ۴۰٪ جون می‌گیرن',need:5},
  jamshid:{name:'جمشید',pow:'جام جم',desc:'همه‌ی یاران سپر ۳۵٪ می‌گیرن',need:8},
  rostam:{name:'رستم دستان',pow:'گرز گران',desc:'زمین‌لرزه: ۱۲۰ آسیب به همه‌ی دشمن‌های زمینی',need:10},
+ pari:{name:'پری',pow:'طلسم خواب',desc:'همه‌ی دشمن‌ها ۲.۵ ثانیه به خواب می‌رن',need:1},
+ zal:{name:'زال',pow:'تیرباران',desc:'۱۲ تیر از آسمان، هر کدوم ۶۰ آسیب',need:2},
+ zahhak:{name:'ضحاک',pow:'مارهای زهرآگین',desc:'همه‌ی دشمن‌ها ۶ ثانیه مسموم می‌شن',need:3},
+ gordafarid:{name:'گردآفرید',pow:'سواران گردآفرید',desc:'۴ پهلوان دوستاره به کمکت میان',need:4},
+ azhdaha:{name:'اژدها',pow:'نفس اژدها',desc:'۱۶۰ آسیب آتشین به ۸ دشمن ردیف جلو',need:6},
+ esfandiar:{name:'اسفندیار',pow:'رویین‌تنی',desc:'یاران ۳ ثانیه هیچ آسیبی نمی‌گیرن',need:9},
 };
 const CMD_CHARGE=6;
 const BOT_CMD=['kaveh','arash','kaveh','simorgh','arash','jamshid','kaveh','simorgh','jamshid','rostam'];
@@ -412,7 +465,10 @@ function unlockedSet(){const u=new Set(BASE_POOL);STAGES.slice(0,save.cleared).f
 function unlockStage(k){if(BASE_POOL.includes(k))return -1;return STAGES.findIndex(st=>st.unlock.includes(k))}
 
 const RANKS=[[0,'تازه‌کار'],[100,'سپاهی'],[300,'پهلوان'],[600,'سردار'],[1000,'جهان‌پهلوان']];
-const MAX_UNITS=30,MAX_LVL=3,HEARTS=4,PICK_TIME=12;
+const MAX_UNITS=30,MAX_LVL=3,HEARTS=4,PICK_TIME=14;
+const MANA={start:10,win:6,lose:8,draw:7,cap:20,reroll:1};
+const COST_R={c:2,r:4,l:6};
+const cost=c=>c.kind==='spell'?3:COST_R[c.rar]||2;
 const RAR_W={c:10,r:6,s:4,l:2};
 
 /* ---------- SAVE ---------- */
@@ -499,7 +555,7 @@ let G=null; // match
 let units=[],projs=[],parts=[],texts=[],meteors=[],shake=0,battleT=0,speed=1;
 const BOUNDS={x0:40,x1:320,y0:96,y1:580};
 
-function newSide(name,av,isBot){return{name,av,isBot,hearts:HEARTS,army:{},spells:{meteor:0,farr:0,drum:0,noshdaru:0},lostLast:false,pool:null,feat:[]}}
+function newSide(name,av,isBot){return{name,av,isBot,hearts:HEARTS,mana:MANA.start,army:{},spells:{meteor:0,farr:0,drum:0,noshdaru:0},lostLast:false,pool:null,feat:[]}}
 function unitCount(side){return Object.values(side.army).reduce((s,a)=>s+a.count,0)}
 
 const ALL_POOL=()=>new Set([...Object.keys(UNITS),...Object.keys(SPELLS)]);
@@ -508,27 +564,32 @@ function startMatch(opt){
   let d;
   if(opt&&opt.online){d={idx:-1,name:'نبرد آنلاین',op:opt.peer.name||'حریف',av:UNITS[opt.peer.av]?opt.peer.av:'div',unlock:[],mul:1,noise:0,win:35,lose:15,online:true,pvp:true}}
   else if(opt&&opt.ghost){ME=0;FLIP=false;RNG=Math.random;const g=opt.ghost;d={idx:-2,name:'نبرد با سایه',op:'👻 '+(g.name||'سایه'),av:UNITS[g.av]?g.av:'div',unlock:[],mul:1,noise:0,win:30,lose:12,ghost:g,pvp:true,terr:vpick(Object.keys(TERR))}}
+  else if(opt&&opt.mode){ME=0;FLIP=false;RNG=Math.random;d=modeStage(opt.mode)}
   else{ME=0;FLIP=false;RNG=Math.random;d=save.sel>=STAGES.length?endlessStage():STAGES[save.sel]}
   G={round:1,pickIdx:0,picksThis:3,phase:'draft',diff:d,me:newSide(save.name||'تو',save.cmd||'rostam',false),op:newSide(d.op,d.av,!d.pvp),offer:[],timer:PICK_TIME,kills:0,introduced:{}};
   musicPlay('music_battle');REC.blob=null;$('#statBtn').classList.add('hidden');
   G.me.cmd=save.cmd;$('#emoBtn').classList.toggle('hidden',!d.online);
   G.snaps=[];G.recs=0;
   if(d.pvp){G.me.pool=d.online?ALL_POOL():unlockedSet();G.op.pool=ALL_POOL();if(d.ghost){G.op.cmd=CMDS[d.ghost.cmd]?d.ghost.cmd:null;G.op.skin=d.ghost.skin||{}}}
-  else{G.me.pool=unlockedSet();G.op.pool=new Set(d.pool);G.op.feat=d.unlock;G.op.cmd=d.idx>=STAGES.length?pick(Object.keys(CMDS)):d.idx>0?BOT_CMD[d.idx]:null}
+  else{G.me.pool=d.mePool?new Set(d.mePool):unlockedSet();G.op.pool=new Set(d.pool);G.op.feat=d.unlock;G.op.cmd=d.cmd!==undefined?d.cmd:d.idx>=STAGES.length?pick(Object.keys(CMDS)):d.idx>0?BOT_CMD[d.idx]:null}
+  G.maxH=d.hearts||HEARTS;if(d.hearts){G.me.hearts=d.hearts;G.op.hearts=d.hearts}if(d.opHearts)G.op.hearts=d.opHearts;
+  if(d.manaStart){G.me.mana=d.manaStart;G.op.mana=d.manaStart}
   $('#menu').classList.add('hidden');
   ['#hud','#bar','#quitBtn'].forEach(s=>$(s).classList.remove('hidden'));
   $('#opName').textContent=d.op;$('#opAv').src='img/'+d.av+'.webp';
   $('#meName').textContent=(save.name||'تو')+' · 🏆'+fa(save.trophies);$('#meAv').src='img/'+(save.cmd||'rostam')+'.webp';
   units=[];projs=[];parts=[];texts=[];meteors=[];
   updateHUD();
-  banner(d.ghost?'نبرد با سایه':d.online?'نبرد آنلاین':d.idx<STAGES.length?'مرحله '+fa(d.idx+1):'بی‌پایان',d.op+(d.boss?' · 👹 غول مرحله':''));
+  banner(d.mode?MODES[d.mode].emo+' '+d.name:d.ghost?'نبرد با سایه':d.online?'نبرد آنلاین':d.idx<STAGES.length?'مرحله '+fa(d.idx+1):'بی‌پایان',d.op+(d.boss?' · 👹 غول مرحله':''));
   const g=G;setTimeout(()=>{if(G===g)startDraft()},900);
 }
 
 function updateHUD(){
-  const h=n=>'❤️'.repeat(n)+'<span class="off">'+'❤️'.repeat(HEARTS-n)+'</span>';
+  const h=n=>'❤️'.repeat(Math.max(0,Math.min(n,9)))+'<span class="off">'+'❤️'.repeat(Math.max(0,(G.maxH||HEARTS)-n))+'</span>';
   $('#meHearts').innerHTML=h(G.me.hearts);$('#opHearts').innerHTML=h(G.op.hearts);
-  $('#roundPill').textContent='دور '+fa(G.round);
+  $('#roundPill').textContent=(G.diff.mode==='horde'?'موج ':'دور ')+fa(G.round);
+  $('#meMana').textContent='💧'+fa(G.me.mana);$('#opMana').textContent=G.diff.online||G.diff.noShop?'':'💧'+fa(G.op.mana);
+  if(G.op.hearts>9)$('#opHearts').innerHTML='<span class="inf">👹 بی‌پایان</span>';
 }
 
 /* ---------- CARDS ---------- */
@@ -541,7 +602,7 @@ function canOffer(side,c){
 }
 function makeOffer(side){
   const pool=[];
-  for(const k in UNITS){if(!side.pool.has(k))continue;const u=UNITS[k];if(u.rar==='l'&&G.round<2)continue;pool.push({kind:'unit',key:k,rar:u.rar})}
+  for(const k in UNITS){if(!side.pool.has(k))continue;const u=UNITS[k];if(u.rar==='l'&&G.round<2&&!G.diff.legend)continue;pool.push({kind:'unit',key:k,rar:u.rar})}
   for(const k in SPELLS)if(side.pool.has(k))pool.push({kind:'spell',key:k,rar:'s'});
   const ok=pool.filter(c=>canOffer(side,c));
   const out=[];
@@ -563,18 +624,22 @@ function applyCard(side,c){
 }
 
 function startDraft(){
-  G.phase='draft';G.pickIdx=0;G.picksThis=G.round===1||G.me.lostLast?3:2;
-  if(!G.diff.pvp&&G.round>1&&G.op.lostLast&&!G.me.lostLast){const bo=makeOffer(G.op);applyCard(G.op,botChoose(bo))}
-  if(G.round>1&&G.me.lostLast)G.opSkip=true;else G.opSkip=false;
+  G.phase='draft';G.pickIdx=0;G.bought=0;
+  if(!G.diff.pvp&&!G.diff.noShop)botShop(G.op);updateHUD();
   layoutArmies(true);updateSyn();
   if(RELIC_ROUNDS.includes(G.round)&&Object.keys(G.me.army).length){relicPick(()=>{if(G&&G.phase==='draft')nextPick()});return}
   nextPick();
 }
+function botShop(S){let g=0;while(g++<14){const off=makeOffer(S).filter(c=>cost(c)<=S.mana);if(!off.length){if(S.mana>=MANA.reroll+2&&g<8){S.mana-=MANA.reroll;continue}break}const c=botChoose(off,S,G.me);S.mana-=cost(c);applyCard(S,c)}}
+function canBuyAny(){return unitCount(G.me)<MAX_UNITS||Object.values(G.me.spells).some(v=>v<3)}
+function finishShop(){if(!G||G.phase!=='draft')return;$('#draft').classList.add('hidden');updateHUD();startArrange()}
+function rerollShop(){if(!G||G.phase!=='draft'||choosing)return;if(G.me.mana<MANA.reroll){SFX.tick();return}G.me.mana-=MANA.reroll;SFX.card();updateHUD();nextPick()}
 function nextPick(){
+  if(G.me.mana<2||!canBuyAny()){finishShop();return}
   G.offer=makeOffer(G.me);G.timer=PICK_TIME;coachStep('draft');
-  $('#pickPill').textContent=fa(G.pickIdx+1)+'/'+fa(G.picksThis);
+  $('#pickPill').textContent='💧 '+fa(G.me.mana);$('#rerollBtn').disabled=G.me.mana<MANA.reroll;
   $('#timerBox').classList.remove('hidden');$('#speedBtn').classList.add('hidden');
-  $('#draftHint').textContent=G.me.lostLast?'دور قبل رو باختی؛ یه انتخاب اضافه و کارت‌های قوی‌تر داری!':'یه کارت انتخاب کن';
+  $('#draftHint').innerHTML=`💧 <b>${fa(G.me.mana)}</b> مانا داری${G.me.lostLast&&G.round>1&&!G.bought?' · دور قبل رو باختی، کارت‌های قوی‌تر میان!':''}`;
   renderCards();$('#draft').classList.remove('hidden');
 }
 function cardHTML(c,side){
@@ -588,24 +653,26 @@ function cardHTML(c,side){
 }
 function renderCards(){
   const box=$('#cards');box.innerHTML='';
-  G.offer.forEach((c,i)=>{const b=document.createElement('button');b.className='card '+c.rar;b.innerHTML=cardHTML(c,G.me);
+  G.offer.forEach((c,i)=>{const b=document.createElement('button');const cc=cost(c);b.className='card '+c.rar+(cc>G.me.mana?' poor':'');b.innerHTML=cardHTML(c,G.me)+`<div class="cost">💧${fa(cc)}</div>`;
     b.onclick=()=>choose(i);b.onpointerenter=()=>SFX.card();box.appendChild(b)});
 }
 let choosing=false;
 function choose(i){
-  if(G.phase!=='draft'||choosing)return;choosing=true;audioInit();
+  if(G.phase!=='draft'||choosing)return;const c0=G.offer[i];if(!c0)return;
+  if(cost(c0)>G.me.mana){SFX.tick();const el=$('#cards').children[i];if(el){el.classList.remove('nope');void el.offsetWidth;el.classList.add('nope')}return}
+  choosing=true;audioInit();
   SFX.pick();
   [...$('#cards').children].forEach((el,j)=>el.classList.add(j===i?'pick':'drop'));
   const c=G.offer[i];const g=G;
   setTimeout(()=>{
     if(G!==g){choosing=false;return}
     // bot decides before seeing this pick
-    let bc=null;if(!G.diff.pvp&&!(G.opSkip&&G.pickIdx===G.picksThis-1)){const bo=makeOffer(G.op);bc=botChoose(bo)}
-    applyCard(G.me,c);if(bc)applyCard(G.op,bc);
-    layoutArmies(false);updateSyn();
+    G.me.mana-=cost(c);G.bought++;
+    applyCard(G.me,c);
+    layoutArmies(false);updateSyn();updateHUD();
     choosing=false;
     G.pickIdx++;
-    if(G.pickIdx<G.picksThis)nextPick();else{$('#draft').classList.add('hidden');startArrange()}
+    nextPick();
   },380);
 }
 
@@ -663,7 +730,8 @@ function spawnUnits(side,team,fresh){
       const rel=(side.relics||{})[k]||null;let uu=u,dm=1;
       if(rel==='gorz')dm*=1.4;if(rel==='kaman'){dm*=1.2;uu={...uu,range:uu.range*1.3}}
       if(G&&G.terrain==='dark'&&uu.tags.includes('ranged'))uu={...uu,range:uu.range*.7};
-      list.push({id:++uid,sid,key:k,u:uu,rel,team,lvl:a.lvl,maxHp:u.hp*m*FB.hp,hp:u.hp*m*FB.hp,dmg:u.dmg*m*FB.dmg*dm,shield:0,x:P.x,y:P.y,hx:P.x,hy:P.y,
+      const MU=G&&G.mut?MUTS[G.mut]:null;let mh=1;if(MU){mh=MU.hp;dm*=MU.dmg;if(MU.spd)uu={...uu,spd:uu.spd*MU.spd};if(MU.steal)uu={...uu,steal:Math.max(uu.steal||0,MU.steal)}}
+      list.push({id:++uid,sid,key:k,u:uu,rel,team,lvl:a.lvl,maxHp:u.hp*m*FB.hp*mh,hp:u.hp*m*FB.hp*mh,dmg:u.dmg*m*FB.dmg*dm,shield:0,x:P.x,y:P.y,hx:P.x,hy:P.y,
         cd:rnd(.1,.6),alive:true,flying:!!u.flying,r:u.size*.28,target:null,retarget:0,face:team?1:-1,
         anim:rnd(0,6),atkAnim:0,hitAnim:0,grow:1,poison:0,poisonT:0,charged:false,abil:rnd(.5,1.5),deadT:0});
     }}
@@ -696,15 +764,18 @@ function endDrag(){
   drag=null;
 }
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
-function chooseTerrain(){G.terrain=G.diff.online?(['none','dark','river','wind','fire','snow'][((NET&&NET.seed||0)+G.round*7)%6]):G.diff.terr||(G.diff.idx>=0&&G.diff.idx<STAGES.length?STAGE_TERR[G.diff.idx]:G.diff.idx>=STAGES.length?['none','dark','river','wind','fire','snow'][G.round%6]:'none')}
+function chooseTerrain(){if(G.diff.mode==='chaos'){G.mut=pick(Object.keys(MUTS))}else G.mut=null;
+  G.terrain=G.diff.mode==='chaos'?pick(['none','dark','river','wind','fire','snow']):G.diff.online?(['none','dark','river','wind','fire','snow'][((NET&&NET.seed||0)+G.round*7)%6]):G.diff.terr||(G.diff.idx>=0&&G.diff.idx<STAGES.length?STAGE_TERR[G.diff.idx]:G.diff.idx>=STAGES.length?['none','dark','river','wind','fire','snow'][G.round%6]:'none')}
 function startArrange(){
   G.phase='arrange';G.timer=ARRANGE_TIME;chooseTerrain();
-  $('#arrangeBox .hint').textContent=G.terrain!=='none'?'میدان: '+TERR[G.terrain].name+' · '+TERR[G.terrain].desc:'نیروهات رو بکش و جای‌شون رو عوض کن';coachStep('arrange');
+  $('#arrangeBox .hint').textContent=(G.mut?MUTS[G.mut].name+' · '+MUTS[G.mut].desc+' | ':'')+(G.terrain!=='none'?'میدان: '+TERR[G.terrain].name+' · '+TERR[G.terrain].desc:'نیروهات رو بکش و جای‌شون رو عوض کن');coachStep('arrange');
   $('#pickPill').textContent='آرایش';$('#arrangeBox').classList.remove('hidden');
   $('#timerBox').classList.remove('hidden');
 }
 function finishArrange(){if(!G||G.phase!=='arrange')return;endDrag();$('#arrangeBox').classList.add('hidden');const g=G;
   G.snaps[G.round-1]={army:JSON.parse(JSON.stringify(G.me.army)),spells:{...G.me.spells},slot:{...G.me.slot},relics:{...(G.me.relics||{})}};
+  if(G.diff.mode==='horde'){G.op.army=waveArmy(G.round);G.op.slot={};G.op.relics={};G.op.spells={meteor:G.round>4?1:0,farr:G.round>7?1:0,drum:G.round>9?1:0,noshdaru:0};G.diff.mul=.8+G.round*.05;G.diff.boss=G.round%5===0?(G.round%10===0?'div':'akvan'):null;G.op.cmd=G.round>2?pick(['kaveh','zahhak','azhdaha','arash']):null}
+  if(G.diff.mirror){G.op.army=JSON.parse(JSON.stringify(G.me.army));G.op.spells={...G.me.spells};G.op.relics={...(G.me.relics||{})};G.op.slot={}}
   if(G.diff.ghost){const R0=G.diff.ghost.rounds||[];const sn=R0[Math.min(G.round,R0.length)-1]||{};G.op.army=JSON.parse(JSON.stringify(sn.army||{}));G.op.spells=Object.assign({meteor:0,farr:0,drum:0,noshdaru:0},sn.spells||{});G.op.slot=sn.slot||{};G.op.relics=sn.relics||{};
     if(G.round>R0.length){for(const k in G.op.army)G.op.army[k].count=Math.min(G.op.army[k].count+1,12)}}
   if(G.diff.online){G.phase='wait';netSend({t:'ready',round:G.round,army:G.me.army,spells:G.me.spells,slot:G.me.slot,skin:save.skinSel,cmd:G.me.cmd,relics:G.me.relics||{}});$('#pickPill').textContent='⏳';banner('منتظر حریف…');netTryStart();return}
@@ -729,6 +800,7 @@ function startBattle(){
   for(const u of units){const s=sideOf(u);if(s.spells.farr)u.shield=u.maxHp*.2*s.spells.farr}
   for(const t of [0,1]){const s=sideT(t);s.cmdUsed=false;s.rage=0;s.cmdAt=G.diff.online?CMD_CHARGE+2:s.isBot?rnd(7,13):1e9}
   if(G.diff.boss)spawnBoss();
+  if(G.mut)floatText(180,300,MUTS[G.mut].name,'#ffd25a',16);
   if(G.terrain!=='none'){const T=TERR[G.terrain];floatText(180,330,T.name,'#fff',15);floatText(180,350,T.desc,'#ffe9b0',10)}
   if(G.diff.ghost)G.op.cmdAt=CMD_CHARGE+2;
   recStart();coachStep('battle');
@@ -772,7 +844,7 @@ function dmgMul(src,tgt,kind){
   return m;
 }
 function damage(src,tgt,amt,kind){
-  if(!tgt.alive)return;
+  if(!tgt.alive)return;if(tgt.invT>0){if(Math.random()<.3)floatText(tgt.x,tgt.y-30,'🛡️','#ffd25a',10);return}
   amt*=dmgMul(src,tgt,kind);
   if(tgt.key==='esfandiar')amt*=(kind==='arrow'||kind==='spear')?1.5:.5;
   if(tgt.rel==='babr')amt*=.7;
@@ -860,6 +932,8 @@ function updateBattle(dt){
   meteors=meteors.filter(m=>m.t<1);
   for(const u of units){
     if(!u.alive){u.deadT-=dt;continue}
+    if(u.invT>0)u.invT-=dt;
+    if(u.stunT>0){u.stunT-=dt;u.anim+=dt*.2;continue}
     let slow=u.slowT>0?.5:1;if(u.slowT>0)u.slowT-=dt;
     if(G.terrain==='snow')slow*=.8;else if(G.terrain==='river'&&!u.flying&&u.y>318&&u.y<362&&(u.x<150||u.x>210))slow*=.45;
     u.anim+=dt;u.atkAnim=Math.max(0,u.atkAnim-dt*4);u.hitAnim=Math.max(0,u.hitAnim-dt*6);u.cd-=dt*slow;
@@ -915,9 +989,11 @@ function endRound(res){
   G.me.lostLast=res<0;G.op.lostLast=res>0;const g=G;
   setTimeout(()=>{
     if(G!==g)return;
-    if(res>0){G.op.hearts--;banner('بردی این دور رو!','حریف یه قلب از دست داد 💔');SFX.win()}
-    else if(res<0){G.me.hearts--;banner('این دور رو باختی','یه قلب از دست دادی 💔');SFX.lose();vib(80)}
-    else banner('مساوی!','کسی قلب از دست نداد');
+    const M=G.diff.manaRule||MANA,inc=t=>t>0?M.win:t<0?M.lose:M.draw;const im=inc(res),io=inc(-res);
+    G.me.mana=Math.min(M.cap,G.me.mana+im);G.op.mana=Math.min(M.cap,G.op.mana+io);
+    if(res>0){G.op.hearts--;if(G.diff.mode==='horde'){G.wave=(G.wave||0)+1}banner(G.diff.mode==='horde'?'موج '+fa(G.round)+' رو شکست دادی!':'بردی این دور رو!',(G.diff.mode==='horde'?'':'حریف یه قلب از دست داد 💔 · ')+'+'+fa(im)+'💧');SFX.win()}
+    else if(res<0){G.me.hearts--;banner('این دور رو باختی','یه قلب از دست دادی 💔 · +'+fa(im)+'💧');SFX.lose();vib(80)}
+    else banner('مساوی!','کسی قلب از دست نداد · +'+fa(im)+'💧');
     SFX.heart();updateHUD();coachStep('result');
     setTimeout(()=>{
       if(G!==g)return;
@@ -936,32 +1012,34 @@ function endMatch(won,note){
   const isStage=d.idx>=0&&d.idx<STAGES.length;let st=0;
   qProg('play');if(won)qProg('win');if(d.online||d.ghost)qProg('online');
   if(d.ghost)api('/ghostresult',{gid:d.ghost.gid,pid:save.pid,name:save.name||'بازیکن',won});
-  if(won&&!d.ghost&&G.snaps.length)api('/ghost',{pid:save.pid,name:save.name||'پهلوان',av:save.cmd,trophies:save.trophies+(won?d.win:0),league:leagueIdx(),rounds:G.snaps.slice(0,7),army:G.me.army,spells:G.me.spells,slot:G.me.slot,skin:save.skinSel,cmd:save.cmd});if(G.kills)qProg('kills',G.kills);
+  if(won&&!d.ghost&&!d.mode&&G.snaps.length)api('/ghost',{pid:save.pid,name:save.name||'پهلوان',av:save.cmd,trophies:save.trophies+(won?d.win:0),league:leagueIdx(),rounds:G.snaps.slice(0,7),army:G.me.army,spells:G.me.spells,slot:G.me.slot,skin:save.skinSel,cmd:save.cmd});if(G.kills)qProg('kills',G.kills);
   if(won){
     st=G.me.hearts>=4?3:G.me.hearts>=2?2:1;if(isStage&&st===3)qProg('star3');
     if(isStage){save.stars[d.idx]=Math.max(save.stars[d.idx]||0,st);
       if(save.cleared===d.idx){save.cleared=d.idx+1;
         extra=`<p>کاراکترهای تازه باز شدن!</p><div class="newUnits">${d.unlock.map(k=>`<div>${keyImg(k)}<span>${keyName(k)}</span></div>`).join('')}</div>`}
       save.sel=Math.min(save.cleared,STAGES.length);nextTxt=save.sel>=STAGES.length?'نبرد بی‌پایان':'مرحله بعد';
-    }else if(!d.online){save.endless=(save.endless||0)+1;nextTxt='نبرد بعدی'}else nextTxt='🔁 دوباره'
+    }else if(d.mode){nextTxt='دوباره!'}else if(!d.online){save.endless=(save.endless||0)+1;nextTxt='نبرد بعدی'}else nextTxt='🔁 دوباره'
     if(isStage)extra=`<div class="troph">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3-st)}</div>`+extra;
   }
   if(!won&&d.online)nextTxt='🔁 دوباره';if(d.ghost)nextTxt='👻 سایه‌ی بعدی';
-  const coins=won?(isStage?25+st*10:d.online?40:35):10;save.coins=(save.coins||0)+coins;
+  let coins=won?(isStage?25+st*10:d.online?40:35):10;
+  if(d.mode==='horde'){const wv=G.round-1;coins=10+wv*6;save.best=save.best||{};const nb=wv>(save.best.horde||0);if(nb)save.best.horde=wv;note=(note?note+'<br>':'')+'👹 به موج '+fa(G.round)+' رسیدی'+(nb?' · 🎉 رکورد تازه!':'');nextTxt='دوباره!'}
+  if(d.mode==='daily'&&won&&save.dailyDone!==dayKey()){save.dailyDone=dayKey();coins+=60}save.coins=(save.coins||0)+coins;
   const lg1=leagueIdx();if(lg1>lg0){save.coins+=100;extra+=`<div class="lgUp" style="color:${LEAGUES[lg1][2]}">🎉 به لیگ ${LEAGUES[lg1][1]} رسیدی! +🪙${fa(100)}</div>`}
   persist();
   api('/score',{pid:save.pid,name:save.name||'پهلوان',av:save.cmd,trophies:save.trophies});
   if(d.online){const n=NET;setTimeout(()=>{if(NET===n)netClose()},5000)}
-  G.share={won,op:d.op,stage:d.online?'نبرد آنلاین':isStage?'مرحله '+fa(d.idx+1)+' · '+d.name:'نبرد بی‌پایان',st,army:JSON.parse(JSON.stringify(G.me.army))};
+  G.share={won,op:d.op,stage:d.mode?MODES[d.mode].emo+' '+d.name:d.online?'نبرد آنلاین':isStage?'مرحله '+fa(d.idx+1)+' · '+d.name:'نبرد بی‌پایان',st,army:JSON.parse(JSON.stringify(G.me.army))};
   (won?SFX.win:SFX.lose)();setTimeout(()=>{won?VO('victory'):VO('defeat')},600);if(won)vib([40,60,40,60,120]);
-  showModal(`<h2>${won?'🏆 پیروزی!':'شکست'}</h2>
+  showModal(`<h2>${d.mode==='horde'?'👹 پایان یورش':won?'🏆 پیروزی!':'شکست'}</h2>
    <p>${note?note+'<br>':''}${won?'ارتشت '+esc(d.op)+' رو شکست داد!':esc(d.op)+' این بار برد. ترکیب ارتشت رو عوض کن و دوباره بجنگ.'}</p>${extra}
    <div class="troph">🏆 ${won?'+':'−'}${fa(Math.abs(delta))} · ${fa(save.trophies)} &nbsp; 🪙 +${fa(coins)}</div>
    <div class="row"><button class="btn" id="againBtn">${nextTxt}</button><button class="btn blue" id="shareBtn">📤 اشتراک</button>${REC.blob?'<button class="btn blue" id="vidBtn">🎬 فیلم</button>':''}<button class="btn blue" id="endStat">📊 آمار</button><button class="btn ghost" id="homeBtn">منو</button></div>`);
   const html=$('#modal .box').innerHTML;
   const wire=()=>{$('#shareBtn').onclick=()=>shareResult();if($('#vidBtn'))$('#vidBtn').onclick=()=>shareVideo();
   $('#endStat').onclick=()=>{showStats.back=()=>{showModal(html);wire()};showStats('all')};
-  $('#againBtn').onclick=()=>{hideModal();if(d.online){toMenu();showOnline()}else if(d.ghost){toMenu();ghostFight()}else startMatch()};
+  $('#againBtn').onclick=()=>{hideModal();if(d.online){toMenu();showOnline()}else if(d.ghost){toMenu();ghostFight()}else if(d.mode)startMatch({mode:d.mode});else startMatch()};
   $('#homeBtn').onclick=()=>{hideModal();toMenu()}};wire();
 }
 function toMenu(){
@@ -978,11 +1056,18 @@ function castCmd(team){const s=sideT(team);if(s.cmdUsed||!s.cmd)return;s.cmdUsed
   else if(k==='arash'){let t=null;for(const f of foes)if(!t||f.hp>t.hp)t=f;if(t)projs.push({x:180,y:team?90:610,t,src,kind:'legend',spd:560,dmg:450,life:4});if(team===ME)VO('arash')}
   else if(k==='simorgh'){allies.forEach(u=>{ST(team,'cmd').h+=Math.min(u.maxHp-u.hp,u.maxHp*.4);u.hp=Math.min(u.maxHp,u.hp+u.maxHp*.4);sparks(u.x,u.y-10,'#9dffa8',6)});SFX.heal()}
   else if(k==='jamshid'){allies.forEach(u=>{u.shield+=u.maxHp*.35;ST(team,'cmd').h+=u.maxHp*.35;ring(u.x,u.y-10,16,'rgba(140,220,255,.9)')});SFX.shield()}
+  else if(k==='pari'){foes.forEach(e=>{e.stunT=2.5;e.cd+=1});sparks(180,team?470:200,'#ffb8f0',30);SFX.shield()}
+  else if(k==='zal'){for(let i=0;i<12;i++){const f=foes[Math.floor(Math.random()*foes.length)];if(f)projs.push({x:rnd(40,320),y:team?90:610,t:f,src,kind:'arrow',spd:480+i*15,dmg:60,life:4})}SFX.arrow()}
+  else if(k==='zahhak'){foes.forEach(e=>{e.poison=Math.max(e.poison||0,e.maxHp*.035);e.poisonT=6;sparks(e.x,e.y-10,'#8cff5a',4)});SFX.fire();VO('zahhak')}
+  else if(k==='gordafarid'){for(let i=0;i<4;i++){const x=110+i*47,y=team?150:540;units.push(mkUnit('pahlavan',team,2,x,y));sparks(x,y-10,'#ffe9a0',10)}SFX.levelup()}
+  else if(k==='azhdaha'){foes.slice().sort((a,b)=>team?a.y-b.y:b.y-a.y).slice(0,8).forEach(e=>{damage(src,e,160,'fire');for(let i=0;i<6;i++)parts.push({x:e.x+rnd(-8,8),y:e.y-10,vx:rnd(-30,30),vy:rnd(-80,-30),life:.5,max:.5,c:pick(['#ffd25a','#ff7b00','#ff3c00']),s:rnd(3,7),g:0})});addShake(5,true);SFX.fire()}
+  else if(k==='esfandiar'){allies.forEach(u=>{u.invT=3;ring(u.x,u.y-10,18,'rgba(255,215,90,.95)')});SFX.shield()}
   else if(k==='rostam'){addShake(6,true);vib(60);SFX.big();foes.forEach(e=>{if(!e.flying)damage(src,e,120,'quake')});for(let i=0;i<30;i++)parts.push({x:rnd(40,320),y:team?rnd(110,330):rnd(350,570),vx:0,vy:-40,life:.6,max:.6,c:'#b08a5a',s:rnd(3,6),g:80});if(team===ME)VO('rostam')}
   if(team===ME)qProg('cmd');
   floatText(180,team===ME?470:200,'⚡ '+C.pow+(team===ME?'':' (حریف)'),team===ME?'#8fd0ff':'#ff9a9a',17);
   updateCmdBtn();
 }
+function mkUnit(k,team,lvl,x,y){const u=UNITS[k],m=lvlMul(lvl);return{id:++uid,sid:'sum#'+uid,key:k,u,rel:null,team,lvl,maxHp:u.hp*m,hp:u.hp*m,dmg:u.dmg*m,shield:0,x,y,hx:x,hy:y,cd:.3,alive:true,flying:!!u.flying,r:u.size*.28,target:null,retarget:0,face:team?1:-1,anim:0,atkAnim:0,hitAnim:0,grow:1,poison:0,poisonT:0,charged:false,abil:1,deadT:0}}
 function updateCmdBtn(){const b=$('#cmdBtn');if(!G||G.phase!=='battle'||!G.me.cmd){b.classList.add('hidden');return}
   b.classList.remove('hidden');const s=G.me,k=Math.min(1,battleT/CMD_CHARGE);
   const ci=$('#cmdImg');if(ci.dataset.k!==s.cmd){ci.dataset.k=s.cmd;ci.src='img/'+s.cmd+'.webp'}
@@ -1020,14 +1105,15 @@ function showStats(scope,team){if(!G||!G.stAll||G.phase==='relic')return;scope=s
 
 /* ---------- TERRAIN ---------- */
 function terrainTick(dt){const T=G.terrain;
+  if(G.mut==='rain'){G.rainT=(G.rainT||0)-dt;if(G.rainT<=0){G.rainT=3;for(const team of [0,1]){const foes=units.filter(u=>u.alive&&u.team!==team);if(foes.length){const f=foes[Math.floor(Math.random()*foes.length)];meteors.push({x:f.x,y:f.y,t:0,team,dmg:55,src:{team,u:{tags:['aa']},key:'meteor'}})}}}}
   if(T==='wind'){G.gust-=dt;if(G.gust<=0){G.gust=5;const dx=rnd(-1,1)>0?1:-1;for(const u of units)if(u.alive&&!u.u.tags.includes('heavy'))u.x+=dx*(u.flying?26:16);G.windFx=1;G.windDir=dx;SFX.fire()}}
-  else if(T==='fire')for(const f of G.fires){f.t+=dt;f.on=(f.t%5)>3.2?1:0;if(f.on)for(const u of units)if(u.alive&&!u.flying&&Math.hypot(u.x-f.x,(u.y-f.y)*1.6)<34){u.hp-=24*dt;if(u.hp<=0)kill(u)}}}
+  else if(T==='fire')for(const f of (G.fires||[])){f.t+=dt;f.on=(f.t%5)>3.2?1:0;if(f.on)for(const u of units)if(u.alive&&!u.flying&&Math.hypot(u.x-f.x,(u.y-f.y)*1.6)<34){u.hp-=24*dt;if(u.hp<=0)kill(u)}}}
 function drawTerrain(top){if(!G)return;const T=G.terrain;if(!T||T==='none')return;
   if(!top){
     if(T==='river'){const y0=fy(318),y1=fy(362),a=Math.min(y0,y1),h=Math.abs(y1-y0);const g=ctx.createLinearGradient(0,a,0,a+h);g.addColorStop(0,'rgba(40,140,220,.75)');g.addColorStop(.5,'rgba(70,180,240,.8)');g.addColorStop(1,'rgba(40,140,220,.75)');ctx.fillStyle=g;ctx.fillRect(40,a,280,h);
       ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=1.5;const t=performance.now()/600;for(let k=0;k<3;k++){ctx.beginPath();for(let x=40;x<=320;x+=8)ctx.lineTo(x,a+10+k*12+Math.sin(x/14+t+k)*2.5);ctx.stroke()}
       ctx.fillStyle='#8a5a2b';ctx.fillRect(150,a-3,60,h+6);ctx.strokeStyle='#5a3510';ctx.lineWidth=2;for(let y=a;y<a+h;y+=7){ctx.beginPath();ctx.moveTo(150,y);ctx.lineTo(210,y);ctx.stroke()}ctx.strokeRect(150,a-3,60,h+6)}
-    else if(T==='fire'){for(const f of G.fires){const Y=fy(f.y),ph=(f.t%5);const warn=ph>2.4&&ph<=3.2;ctx.fillStyle=f.on?'rgba(255,90,0,.45)':warn?'rgba(255,60,0,.25)':'rgba(80,30,10,.25)';ctx.beginPath();ctx.ellipse(f.x,Y,34,21,0,0,7);ctx.fill();
+    else if(T==='fire'){for(const f of (G.fires||[])){const Y=fy(f.y),ph=(f.t%5);const warn=ph>2.4&&ph<=3.2;ctx.fillStyle=f.on?'rgba(255,90,0,.45)':warn?'rgba(255,60,0,.25)':'rgba(80,30,10,.25)';ctx.beginPath();ctx.ellipse(f.x,Y,34,21,0,0,7);ctx.fill();
       if(f.on&&Math.random()<.7)parts.push({x:f.x+vr(-28,28),y:fy(Y+vr(-12,12)),vx:vr(-8,8),vy:-60*(FLIP?-1:1),life:.5,max:.5,c:vpick(['#ffd25a','#ff7b00','#ff3c00']),s:vr(3,6),g:0})}}
   }else{
     if(T==='dark'){const g=ctx.createRadialGradient(180,340,60,180,340,330);g.addColorStop(0,'rgba(5,0,20,.05)');g.addColorStop(1,'rgba(5,0,20,.7)');ctx.fillStyle=g;ctx.fillRect(0,-OY,W,HH)}
@@ -1069,11 +1155,11 @@ function showStory(i,after){audioInit();const st=STAGES[i];
    <div class="row"><button class="btn" id="stGo">${after?'⚔️ به نبرد!':'بستن'}</button>${after?'<button class="btn ghost" id="stSkip">رد کردن</button>':''}</div></div>`);
   setTimeout(()=>playStory(i+1),250);save.storySeen[i]=1;persist();
   const go=()=>{if(AUD.buf['__s'+(i+1)]){}hideModal();if(after)after()};$('#stGo').onclick=go;if($('#stSkip'))$('#stSkip').onclick=go}
-const COACH={draft:['هر دور یکی از این کارت‌ها رو برمی‌داری. کارت تکراری یعنی ارتقا ★ و با سه ستاره نیروت تکامل پیدا می‌کنه!','mid'],
+const COACH={draft:['هر کارت یه قیمت 💧 داره. با مانات تا جایی که می‌خوای بخر؛ برد ۶💧 و باخت ۸💧 می‌ده و مانای خرج‌نشده می‌مونه. کارت تکراری = ارتقا ★','mid'],
  arrange:['نیروهات رو با انگشت بکش و بچین: تانک‌ها جلو، تیراندازها عقب. بعد «نبرد!» رو بزن.','mid'],
  battle:['نبرد خودکاره! وقتی دایره‌ی فرمانده (پایین سمت راست) پر شد، بزنش.','low'],
  result:['هر دوری که ببازی یه ❤️ از دست می‌دی. هر کی زودتر قلب‌هاش تموم بشه، باخته.','mid']};
-const COACH_BIT={draft:1,arrange:2,battle:4,result:8};
+const COACH_BIT={draft:16,arrange:2,battle:4,result:8};
 function coachStep(k){if(!G||G.diff.pvp||(save.coach&COACH_BIT[k]))return;save.coach|=COACH_BIT[k];persist();const c=$('#coach');c.className='coach '+COACH[k][1];c.innerHTML='💡 '+COACH[k][0]+'<small>بزن تا بسته بشه</small>';c.classList.remove('hidden');clearTimeout(coachStep.t);coachStep.t=setTimeout(()=>c.classList.add('hidden'),9000)}
 
 /* ---------- API: ghosts / leaderboard / notices ---------- */
@@ -1163,6 +1249,8 @@ function drawUnit(u,now){
     if(u.shield>0){ctx.fillStyle='#bff3ff';ctx.fillRect(bx,by-2,Math.min(bw,bw*u.shield/u.maxHp),2)}
   }
   if(u.lvl>1&&u.alive){ctx.font='bold 8px Vazirmatn,Tahoma';ctx.textAlign='center';ctx.fillStyle='#ffd25a';ctx.strokeStyle='#000';ctx.lineWidth=2;const st='★'.repeat(u.lvl);const yy=Y-lift-h-7+bob;ctx.strokeText(st,X,yy);ctx.fillText(st,X,yy)}
+  if(u.alive&&u.stunT>0){ctx.font='14px sans-serif';ctx.textAlign='center';ctx.fillText('💤',X,Y-u.r*2.6)}
+  if(u.alive&&u.invT>0){ctx.strokeStyle='rgba(255,215,90,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(X,Y-u.r,u.r*1.5,u.r*1.8,0,0,7);ctx.stroke()}
   if(u.rel&&u.alive&&RIMG[u.rel]){const ri=RIMG[u.rel],rs=13/Math.max(ri.naturalWidth,ri.naturalHeight);ctx.drawImage(ri,X+u.r*.9,Y-12,ri.naturalWidth*rs,ri.naturalHeight*rs)}
   if(u.slowT>0&&u.alive){ctx.fillStyle='rgba(160,60,255,.25)';ctx.beginPath();ctx.ellipse(X,Y,u.r*1.4,u.r*.6,0,0,7);ctx.fill()}
   if(u.poisonT>0&&u.alive){ctx.fillStyle='rgba(120,255,80,.25)';ctx.beginPath();ctx.ellipse(X,Y,u.r*1.4,u.r*.6,0,0,7);ctx.fill()}
@@ -1216,7 +1304,7 @@ function loop(now){
     if(G&&G.phase==='draft'&&!choosing&&!$('#draft').classList.contains('hidden')&&$('#modal').classList.contains('hidden')){
       const before=Math.ceil(G.timer);G.timer-=dt;const after=Math.ceil(G.timer);if(after<before&&after<=3&&after>0)SFX.tick();
       $('#timerFill').style.width=Math.max(0,G.timer/PICK_TIME*100)+'%';
-      if(G.timer<=0)choose(Math.floor(Math.random()*G.offer.length));
+      if(G.timer<=0)finishShop();
     }
     if(G&&G.phase==='arrange'&&$('#modal').classList.contains('hidden')){G.timer-=dt;$('#timerFill').style.width=Math.max(0,G.timer/ARRANGE_TIME*100)+'%';if(G.timer<=0)finishArrange()}
     if(G&&G.phase==='battle'){if(G.intro>0){G.intro-=dt}else{G.acc+=dt*speed*(G.slowmo>0?.3:1);let n=0;while(G.acc>=1/60&&n<14){updateBattle(1/60);G.acc-=1/60;n++;if(G.phase!=='battle')break}}
@@ -1245,7 +1333,7 @@ function refreshMenu(){
   const li=leagueIdx(),L=LEAGUES[li],N=LEAGUES[li+1];$('#rankName').textContent='لیگ '+L[1];$('#rankName').style.color=L[2];
   $('#lgFill').style.width=(N?Math.min(100,(save.trophies-L[0])/(N[0]-L[0])*100):100)+'%';$('#lgTx').textContent=N?`${fa(save.trophies)} / ${fa(N[0])} تا لیگ ${N[1]}`:'بالاترین لیگ!';
   if(!CMDS[save.cmd]||CMDS[save.cmd].need>save.cleared)save.cmd='kaveh';
-  $('#cmdPick').innerHTML=`<img src="img/${save.cmd}.webp"><span>فرمانده: <b>${CMDS[save.cmd].name}</b> · ${CMDS[save.cmd].pow}</span>`;
+  $('#cmdPick').innerHTML=`<img src="img/${save.cmd}.webp"><span>⚡ قدرت: <b>${CMDS[save.cmd].pow}</b> · ${CMDS[save.cmd].name} <small>(عوض کن)</small></span>`;
   const qr=qReady();$('#qBadge').textContent=fa(qr);$('#qBadge').classList.toggle('hidden',!qr);
   $('#sndBtn').textContent=save.sound?'🔊':'🔇';
   if(save.sel>save.cleared)save.sel=save.cleared;
@@ -1322,7 +1410,7 @@ function showChest(){
       const b=$('#openC');b.disabled=save.coins<CHEST_PRICE;b.style.opacity=save.coins<CHEST_PRICE?.5:1;b.textContent='یکی دیگه · 🪙'+fa(CHEST_PRICE);
       b.onclick=()=>{showChest();setTimeout(()=>$('#openC').click(),50)}},950)}}
 function showCmds(){
-  let h='<h2>فرمانده</h2><p>هر نبرد یه بار قدرتش رو آزاد می‌کنی (توی آنلاین خودکار).</p><div class="cmds">';
+  let h='<h2>⚡ فرمانده و قدرت</h2><p>هر نبرد یه بار قدرتش رو آزاد می‌کنی (توی آنلاین خودکار). با پیش رفتن توی مراحل قدرت‌های تازه باز می‌شن.</p><div class="cmds">';
   for(const k in CMDS){const C=CMDS[k],L=C.need>save.cleared;
     h+=`<button class="${save.cmd===k?'on':''} ${L?'lock':''}" data-k="${k}"><img src="img/${k}.webp"><div><b>${C.name} · ${C.pow}</b><span>${L?'🔒 بعد از مرحله‌ی '+fa(C.need):C.desc}</span></div></button>`}
   h+='</div><div class="row"><button class="btn ghost" id="okCm">بستن</button></div>';
@@ -1406,6 +1494,8 @@ $('#goBtn').onclick=()=>finishArrange();
 $('#mapBtn').onclick=()=>{audioInit();showMap()};
 $('#playBtn').onclick=()=>{audioInit();if(!save.tut){save.tut=true;persist()}const i=save.sel;if(i<STAGES.length&&!save.storySeen[i])showStory(i,()=>startMatch());else startMatch()};
 $('#topBtn').onclick=()=>{audioInit();showTop()};
+$('#modesBtn').onclick=()=>{audioInit();showModes()};
+$('#rerollBtn').onclick=()=>rerollShop();$('#doneBtn').onclick=()=>finishShop();
 $('#emoBtn').onclick=()=>$('#emoBox').classList.toggle('hidden');
 document.querySelectorAll('#emoBox button').forEach(b=>b.onclick=()=>sendEmo(b.dataset.k));
 $('#coach').onclick=()=>$('#coach').classList.add('hidden');
