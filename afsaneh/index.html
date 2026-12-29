@@ -31,7 +31,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 #menu{background:url(img/menu.webp) center/cover;display:flex;flex-direction:column;align-items:center}
 #menu .shade{position:absolute;inset:0;background:linear-gradient(rgba(20,8,40,.1) 30%,rgba(20,8,40,.85) 70%,#12081f);pointer-events:none}
 #menu>*{position:relative}
-.logo{margin-top:calc(var(--u)*78 + env(safe-area-inset-top));text-align:center;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.6))}
+.logo{margin-top:calc(var(--u)*78 + var(--sat,0px));text-align:center;filter:drop-shadow(0 calc(var(--u)*4) calc(var(--u)*6) rgba(0,0,0,.6))}
 .logo .t1{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*72);font-weight:400;line-height:1.1;background:linear-gradient(#fff6c8,#ffc23d 55%,#d77a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--u)*1.2) #5a2a00;filter:drop-shadow(0 calc(var(--u)*3) 0 #5a2a00)}
 .logo .t2{font-family:Lalezar,Vazirmatn;font-size:calc(var(--u)*17);font-weight:400;color:#ffe9b0;letter-spacing:.5px;margin-top:calc(var(--u)*4)}
 .profile{margin-top:auto;display:flex;gap:calc(var(--u)*8);align-items:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,210,90,.35);border-radius:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*14);font-size:calc(var(--u)*13)}
@@ -116,7 +116,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 .famL{text-align:right;margin-top:calc(var(--u)*8)}.famL div{font-size:calc(var(--u)*11);line-height:1.7;color:#efe4ff;margin-bottom:4px}
 .lgUp{font-size:calc(var(--u)*16);font-weight:900;margin:calc(var(--u)*6) 0}
 /* HUD */
-#hud{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--u)*8 + env(safe-area-inset-top)) calc(var(--u)*8) 0;height:calc(var(--u)*64);pointer-events:none}
+#hud{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--u)*8 + var(--sat,0px)) calc(var(--u)*8) 0;pointer-events:none}
 .plate{width:calc(var(--u)*150);border-radius:calc(var(--u)*12);padding:calc(var(--u)*4) calc(var(--u)*8);display:flex;flex-direction:column;gap:2px;box-shadow:0 calc(var(--u)*3) 0 rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.35)}
 .plate.me{background:linear-gradient(#5aa8ff,#2d5fd0)}
 .plate.op{background:linear-gradient(#ff6a6a,#c92f3c)}
@@ -125,7 +125,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:#fff}
 .hearts{font-size:calc(var(--u)*14);letter-spacing:1px;line-height:1}
 .hearts .off{filter:grayscale(1) brightness(.5)}
 .vs{font-weight:900;font-size:calc(var(--u)*20);color:#fff;text-shadow:0 2px 0 #000,0 0 10px #ff0;margin-top:calc(var(--u)*6)}
-#quitBtn{position:absolute;top:calc(var(--u)*72 + env(safe-area-inset-top));left:calc(var(--u)*8);width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:rgba(0,0,0,.45);font-size:calc(var(--u)*14)}
+#quitBtn{position:absolute;top:calc(var(--u)*72 + var(--sat,0px));left:calc(var(--u)*8);width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:rgba(0,0,0,.45);font-size:calc(var(--u)*14)}
 /* bottom bar */
 #bar{position:absolute;bottom:calc(var(--u)*10 + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*8);pointer-events:none}
 #bar>*{pointer-events:auto}
@@ -408,6 +408,9 @@ const cv=$('#cv'),ctx=cv.getContext('2d');let SC=1,DPR=1,HH=640,OY=0;
 function resize(){
   const vw=innerWidth,vh=innerHeight;let w=Math.min(vw,vh*9/16),h=Math.min(vh,w*2.17);
   const st=$('#stage');st.style.width=w+'px';st.style.height=h+'px';st.style.setProperty('--u',(w/360)+'px');
+  {const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;padding-top:env(safe-area-inset-top);visibility:hidden';document.body.appendChild(pr);let sat=parseFloat(getComputedStyle(pr).paddingTop)||0;pr.remove();
+   const sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(sat<20&&sa&&/iPhone|iPod/.test(navigator.userAgent))sat=Math.max(sat,47);
+   st.style.setProperty('--sat',Math.max(0,sat-(vh-h)/2)+'px')}
   DPR=Math.min(devicePixelRatio||1,2);SC=w/W;HH=h/SC;OY=(HH-H)/2;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);
 }
 addEventListener('resize',resize);resize();
