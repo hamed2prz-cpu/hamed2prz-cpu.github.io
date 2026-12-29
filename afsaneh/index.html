@@ -312,6 +312,112 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 .cu .st{font-size:calc(var(--u)*10);color:#ffd25a;margin-top:2px}
 .tut{text-align:right}
 .tut li{font-size:calc(var(--u)*13);line-height:1.8;margin:calc(var(--u)*4) calc(var(--u)*16) 0 0;color:#efe4ff}
+/* ===== HK home redesign (v8) ===== */
+#menu.hk{--bg:#15101F;--sf:#21192C;--el:#30243D;--g:#D9A441;--gl:#FFE1A0;--gd:#805522;--tq:#247E89;--tqh:#86D9D5;--pu:#38264D;--tx:#F6EDD9;--tx2:#BEB3CB;--U:var(--u,1px);
+ background:#120c1b url(img/hk/bg.webp) center top/cover no-repeat;display:flex;flex-direction:column;align-items:stretch;color:var(--tx);overflow:hidden}
+#menu.hk>*{position:relative}
+#menu.hk .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(12,8,20,.55),rgba(12,8,20,0) 14%,rgba(12,8,20,0) 46%,rgba(16,10,26,.55) 58%,rgba(16,10,26,.92) 70%,#120c1b 86%)}
+#menu.hk button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menu.hk button:focus-visible,#menu.hk .stageCard:focus-visible{outline:2px solid var(--tqh);outline-offset:2px}
+.hkFrame,#menu.hk .hkBar,#menu.hk .stageCard,#menu.hk .hkPow,#menu.hk .hkNav{background:linear-gradient(180deg,rgba(38,28,50,.92),rgba(18,13,26,.94));border:1px solid rgba(217,164,65,.85);box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 calc(var(--U)*2) rgba(0,0,0,.35),inset 0 0 0 calc(var(--U)*3) rgba(217,164,65,.22),0 calc(var(--U)*6) calc(var(--U)*14) rgba(0,0,0,.55)}
+/* top bar */
+#menu.hk .hkBar{flex:none;display:flex;align-items:center;gap:calc(var(--U)*6);margin:calc(var(--U)*8 + var(--sat,0px)) calc(var(--U)*12) 0;height:calc(var(--U)*36);padding:0 calc(var(--U)*10);border-radius:calc(var(--U)*12)}
+#menu.hk .hkBar:before,#menu.hk .hkBar:after{content:'';position:absolute;top:50%;width:calc(var(--U)*10);height:calc(var(--U)*10);transform:translateY(-50%) rotate(45deg);background:radial-gradient(circle,var(--tqh) 0 25%,var(--tq) 26% 45%,var(--g) 46%);border:1px solid var(--gd)}
+#menu.hk .hkBar:before{right:calc(var(--U)*-6)}#menu.hk .hkBar:after{left:calc(var(--U)*-6)}
+.hkSep{width:1px;align-self:stretch;margin:calc(var(--U)*8) 0;background:linear-gradient(transparent,rgba(217,164,65,.6),transparent)}
+.hkBurger{width:calc(var(--U)*36);height:calc(var(--U)*34);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:calc(var(--U)*4);background:none;padding:0;flex:none}
+.hkBurger i{display:block;width:calc(var(--U)*18);height:calc(var(--U)*3);border-radius:2px;background:linear-gradient(var(--gl),var(--g))}
+.hkProg{flex:1;min-width:0;display:flex;align-items:center;padding:0 calc(var(--U)*2)}
+#menu.hk .hkProg .lgBar{position:relative;width:100%;height:calc(var(--U)*15);margin:0;border-radius:99px;background:rgba(0,0,0,.6);border:1px solid rgba(217,164,65,.45);box-shadow:inset 0 1px 3px #000;overflow:hidden}
+#menu.hk .hkProg .lgBar i{position:absolute;inset:0 0 0 auto;width:0;border-radius:99px;background:linear-gradient(#ffd77a,#e1a12c 60%,#a86a14);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+#menu.hk .hkProg .lgBar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--U)*10);font-weight:900;color:var(--tx);text-shadow:0 1px 2px #000}
+.hkStat{display:flex;align-items:center;gap:calc(var(--U)*4);background:none;padding:0 calc(var(--U)*2);flex:none;min-height:calc(var(--U)*34)}
+.hkStat img{width:calc(var(--U)*26);height:calc(var(--U)*26);object-fit:contain;filter:drop-shadow(0 1px 2px #000)}
+.hkStat b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*17);color:var(--gl);line-height:1}
+/* quick menu */
+.hkQuick{position:absolute!important;z-index:20;top:calc(var(--U)*50 + var(--sat,0px));right:calc(var(--U)*12);width:calc(var(--U)*210);padding:calc(var(--U)*8);border-radius:calc(var(--U)*14);background:linear-gradient(rgba(42,31,56,.98),rgba(20,14,30,.98));border:1px solid var(--g);box-shadow:0 calc(var(--U)*10) calc(var(--U)*24) rgba(0,0,0,.7);pointer-events:auto;animation:hkIn .16s ease-out}
+@keyframes hkIn{from{opacity:0;transform:translateY(-6px)}}
+.hkProf{display:flex;align-items:center;gap:calc(var(--U)*8);padding:calc(var(--U)*4) calc(var(--U)*4) calc(var(--U)*8);border-bottom:1px solid rgba(217,164,65,.3);margin-bottom:calc(var(--U)*4)}
+.hkProf img{width:calc(var(--U)*40);height:calc(var(--U)*40);border-radius:50%;object-fit:cover;object-position:top;background:var(--pu);border:1px solid var(--g)}
+.hkProf b{display:block;font-size:calc(var(--U)*14);color:var(--gl)}.hkProf small{font-size:calc(var(--U)*10);color:var(--tx2)}
+.hkQi{display:flex;align-items:center;gap:calc(var(--U)*10);width:100%;min-height:44px;padding:0 calc(var(--U)*6);background:none;border-radius:calc(var(--U)*10);font-size:calc(var(--U)*13);font-weight:700;text-align:right}
+.hkQi:active{background:rgba(255,255,255,.06)}
+.hkQi img{width:calc(var(--U)*28);height:calc(var(--U)*28);object-fit:contain}
+.hkQi em{font-style:normal;color:var(--tqh)}#sndBtn.off em{color:#e07a6a}
+/* logo */
+#menu.hk .logo{flex:none;margin-top:calc(var(--U)*14);text-align:center;filter:none}
+#menu.hk .logo .orn{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*6);height:calc(var(--U)*14)}
+#menu.hk .logo .orn i{width:calc(var(--U)*70);height:1px;background:linear-gradient(90deg,transparent,var(--g))}#menu.hk .logo .orn i:last-child{transform:scaleX(-1)}
+#menu.hk .logo .orn span{width:calc(var(--U)*12);height:calc(var(--U)*12);transform:rotate(45deg);border:1px solid var(--g);background:radial-gradient(circle,var(--tqh) 0 30%,var(--tq) 31% 60%,transparent 61%)}
+#menu.hk .logo .t1{margin:calc(var(--U)*-2) 0 0;font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*68);line-height:1.15;background:linear-gradient(#fff3c4 5%,#ffd36b 35%,#d9922a 62%,#8a5418 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:calc(var(--U)*1) rgba(90,50,10,.55);filter:drop-shadow(0 calc(var(--U)*3) 0 #4a2a0c) drop-shadow(0 calc(var(--U)*6) calc(var(--U)*8) rgba(0,0,0,.6))}
+#menu.hk .logo .t2{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*8);margin-top:calc(var(--U)*-4);font-family:Lalezar,Vazirmatn;font-size:calc(var(--U)*17);color:var(--gl);text-shadow:0 1px 3px #000}
+#menu.hk .logo .t2 i{width:calc(var(--U)*44);height:1px;background:linear-gradient(90deg,transparent,var(--g));position:relative}
+#menu.hk .logo .t2 i:after{content:'';position:absolute;left:-3px;top:-3px;width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--g)}
+#menu.hk .logo .t2 i:first-child{transform:scaleX(-1)}
+.hkSpacer{flex:1 1 auto;min-height:calc(var(--U)*40)}
+/* stage card */
+#menu.hk .stageCard{flex:none;margin:0 calc(var(--U)*22);width:auto;height:calc(var(--U)*84);border-radius:calc(var(--U)*16);display:flex;align-items:stretch;overflow:visible;pointer-events:auto;cursor:pointer}
+.hkMed{position:absolute;top:50%;width:calc(var(--U)*26);height:calc(var(--U)*26);transform:translateY(-50%) rotate(45deg);padding:0;border-radius:calc(var(--U)*5);border:1px solid var(--g);background:radial-gradient(circle,#10333a 0 45%,var(--tq) 46% 62%,#1a1424 63%);box-shadow:0 2px 6px #000,inset 0 0 0 1px rgba(134,217,213,.5);display:flex;align-items:center;justify-content:center;z-index:3}
+.hkMed span{transform:rotate(-45deg);font-family:Vazirmatn,sans-serif;font-weight:900;font-size:calc(var(--U)*15);line-height:1;color:var(--gl);text-shadow:0 1px 2px #000}
+.hkMed:before{content:'';position:absolute;inset:-9px}
+.hkMed.next{left:calc(var(--U)*-14)}.hkMed.prev{right:calc(var(--U)*-14)}
+.hkMed:disabled{filter:grayscale(1) brightness(.6)}
+.hkMed:not(:disabled):active{transform:translateY(-50%) rotate(45deg) scale(.9)}
+.scInfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(var(--U)*6) calc(var(--U)*16) calc(var(--U)*6) calc(var(--U)*4);text-align:center}
+.scInfo>*{flex:none}
+.scInfo .k .tg{color:var(--tqh);font-size:calc(var(--U)*10);border:1px solid rgba(134,217,213,.4);border-radius:99px;padding:0 calc(var(--U)*5);line-height:1.5}
+.scInfo .k{font-size:calc(var(--U)*11);font-weight:700;color:var(--gl);display:flex;gap:calc(var(--U)*6);align-items:center}
+.scInfo .k .st{color:var(--g);letter-spacing:1px;font-size:calc(var(--U)*10)}.scInfo .k .st i{font-style:normal;color:rgba(255,255,255,.2)}
+.scInfo .nm{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*24);line-height:1.15;color:#fff0cc;text-shadow:0 2px 0 #3a2208,0 0 10px rgba(255,200,100,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.scInfo .ln{width:70%;height:1px;margin:calc(var(--U)*2) 0 calc(var(--U)*3);background:linear-gradient(90deg,transparent,rgba(217,164,65,.7),transparent)}
+.scInfo .meta{font-size:calc(var(--U)*10.5);color:var(--tx);display:flex;flex-wrap:wrap;justify-content:center;gap:0 calc(var(--U)*6);line-height:1.4}
+.scInfo .meta i{font-style:normal;color:rgba(217,164,65,.6)}
+.scInfo .meta .tg{color:var(--tqh)}
+.scArt2{flex:none;width:calc(var(--U)*96);position:relative;border-left:1px solid rgba(217,164,65,.45);margin:calc(var(--U)*8) 0 calc(var(--U)*8) calc(var(--U)*14);border-left:none;border-right:1px solid rgba(217,164,65,.45)}
+.scArt2 img{position:absolute;inset:calc(var(--U)*-4) calc(var(--U)*4) calc(var(--U)*-4) calc(var(--U)*-4);width:calc(100% - var(--U)*0);height:calc(100% + var(--U)*8);object-fit:cover;border-radius:calc(var(--U)*10);-webkit-mask-image:radial-gradient(75% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(75% 70% at 50% 50%,#000 55%,transparent 100%)}
+.scInfo .k{white-space:nowrap}
+.scInfo .meta span{white-space:nowrap}
+.scInfo .meta span+span:before{content:'';display:inline-block;width:1px;height:.9em;background:rgba(217,164,65,.7);margin-inline-end:calc(var(--U)*6);vertical-align:-.1em}
+.scTags{position:absolute;bottom:calc(var(--U)*-2);left:0;right:calc(var(--U)*4);display:flex;justify-content:center;gap:3px;z-index:2}
+.scTags .tg{font-size:calc(var(--U)*9);font-weight:700;color:#dffbf8;background:rgba(16,60,66,.85);border:1px solid rgba(134,217,213,.6);border-radius:99px;padding:0 calc(var(--U)*6);line-height:1.6;white-space:nowrap}
+.scTags .tg.boss{background:rgba(110,20,20,.85);border-color:#ff9a7a;color:#ffe3d8}
+/* power card */
+#menu.hk .hkPow{flex:none;margin:calc(var(--U)*10) calc(var(--U)*22) 0;height:calc(var(--U)*54);border-radius:calc(var(--U)*14);display:flex;align-items:center;padding:0;overflow:visible;border-color:rgba(134,217,213,.55);text-align:right}
+#menu.hk .hkPow:before,#menu.hk .hkPow:after{content:'';position:absolute;top:50%;width:calc(var(--U)*14);height:calc(var(--U)*14);transform:translateY(-50%) rotate(45deg);border:1px solid var(--g);background:radial-gradient(circle,var(--tqh) 0 20%,var(--tq) 21% 55%,#1a1424 56%);box-shadow:0 1px 4px #000}
+#menu.hk .hkPow:before{right:calc(var(--U)*-8)}#menu.hk .hkPow:after{left:calc(var(--U)*-8)}
+#menu.hk .hkPow:active{transform:translateY(1px)}
+.pwTx{flex:1;min-width:0;padding:0 calc(var(--U)*18) 0 calc(var(--U)*6);display:flex;flex-direction:column;align-items:center}
+.pwTx small{font-size:calc(var(--U)*10);color:var(--tx2)}
+.pwTx b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*21);line-height:1.1;color:#8fe6dd;text-shadow:0 0 8px rgba(36,126,137,.7),0 2px 0 #0b2f33;white-space:nowrap}
+.pwTx em{font-style:normal;font-size:calc(var(--U)*9.5);color:var(--tx2)}
+.pwArt{flex:none;width:calc(var(--U)*128);align-self:stretch;position:relative;overflow:hidden;border-radius:calc(var(--U)*13) 0 0 calc(var(--U)*13)}
+.pwArt:before{content:'';position:absolute;inset:0;background:radial-gradient(80% 120% at 30% 50%,rgba(56,38,77,.95),rgba(20,14,30,0) 75%)}
+.pwArt img.fl{position:absolute;left:calc(var(--U)*40);top:calc(var(--U)*-6);height:calc(var(--U)*64);width:auto;opacity:.9;object-fit:contain}
+.pwArt img.hr{position:absolute;left:calc(var(--U)*2);bottom:calc(var(--U)*-14);height:calc(var(--U)*76);width:auto;object-fit:contain;filter:drop-shadow(2px 0 4px rgba(0,0,0,.7))}
+.pwArt:after{content:'';position:absolute;inset:0;background:linear-gradient(270deg,rgba(22,16,32,.95),transparent 45%)}
+.pwChg{position:absolute;left:calc(var(--U)*6);bottom:calc(var(--U)*3);z-index:2;font-size:calc(var(--U)*8.5);color:var(--tqh);background:rgba(0,0,0,.55);border-radius:99px;padding:0 calc(var(--U)*5)}
+/* actions */
+#menu.hk .hkActs{flex:none;display:flex;gap:calc(var(--U)*10);margin:calc(var(--U)*14) calc(var(--U)*12) 0;height:calc(var(--U)*64)}
+#menu.hk #playBtn,#menu.hk #onlineBtn{animation:none;margin:0;padding:0;font-family:Lalezar,Vazirmatn;font-weight:400;display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*6);border-radius:calc(var(--U)*16);position:relative;overflow:hidden;transition:transform .12s,filter .12s}
+#menu.hk #playBtn{flex:60 1 0;font-size:calc(var(--U)*26);color:#3a1f05;background:linear-gradient(180deg,#ffe9a6 0%,#f3c552 22%,#d79a2a 64%,#a76a17 100%);border:1px solid #fff0b8;box-shadow:inset 0 calc(var(--U)*2) 0 rgba(255,255,255,.55),inset 0 calc(var(--U)*-4) 0 rgba(110,60,10,.55),0 0 0 calc(var(--U)*2) #5a370c,0 calc(var(--U)*6) calc(var(--U)*14) rgba(0,0,0,.6);text-shadow:0 1px 0 rgba(255,240,190,.7)}
+#menu.hk #playBtn:after{content:'';position:absolute;inset:calc(var(--U)*4);border-radius:calc(var(--U)*12);border:1px solid rgba(120,70,10,.35);pointer-events:none}
+#menu.hk #playBtn img{width:calc(var(--U)*58);height:calc(var(--U)*58);object-fit:contain;filter:drop-shadow(0 2px 2px rgba(60,30,0,.6))}
+#menu.hk #onlineBtn{flex:40 1 0;font-size:calc(var(--U)*19);color:#f4fffd;background:linear-gradient(180deg,#3aa3a6 0%,#1f7880 45%,#11484f 100%);border:1px solid #8fe6dd;box-shadow:inset 0 calc(var(--U)*2) 0 rgba(255,255,255,.3),inset 0 calc(var(--U)*-4) 0 rgba(0,30,35,.5),0 0 0 calc(var(--U)*2) #0b2f33,0 calc(var(--U)*6) calc(var(--U)*14) rgba(0,0,0,.6);text-shadow:0 2px 0 #0b3238}
+#menu.hk #onlineBtn img{width:calc(var(--U)*48);height:calc(var(--U)*48);object-fit:contain}
+#menu.hk #onlineBtn span{display:block;flex:none}
+#menu.hk #playBtn:active,#menu.hk #onlineBtn:active{transform:translateY(calc(var(--U)*3));filter:brightness(.95)}
+#menu.hk #playBtn:disabled,#menu.hk #onlineBtn:disabled{filter:grayscale(.8) brightness(.7)}
+/* nav */
+#menu.hk .hkNav{flex:none;display:flex;justify-content:space-between;align-items:stretch;margin:calc(var(--U)*16) calc(var(--U)*4) max(calc(var(--U)*6),calc(env(safe-area-inset-bottom,0px) - 18px))!important;padding:calc(var(--U)*6) calc(var(--U)*2) calc(var(--U)*5)!important;border-radius:calc(var(--U)*18);width:auto;background:linear-gradient(180deg,rgba(38,28,50,.95),rgba(16,11,24,.98))}
+#menu.hk .hkNav:before{content:'';position:absolute;top:calc(var(--U)*-8);left:50%;width:calc(var(--U)*40);height:calc(var(--U)*14);transform:translateX(-50%);background:radial-gradient(circle at 50% 60%,var(--tqh) 0 14%,var(--tq) 15% 26%,transparent 27%),radial-gradient(60% 100% at 50% 100%,var(--g) 0 60%,transparent 62%);pointer-events:none}
+#menu.hk .hkNav button{flex:1;min-width:0;min-height:44px;margin:0!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--U)*2);background:none;padding:0;color:var(--tx);font-weight:700;font-size:calc(var(--U)*12.5);position:relative}
+#menu.hk .hkNav button+button:before{content:'';position:absolute;right:0;top:12%;bottom:12%;width:1px;background:linear-gradient(transparent,rgba(217,164,65,.45),transparent)}
+#menu.hk .hkNav .ic{width:calc(var(--U)*46);height:calc(var(--U)*46);object-fit:contain;font-size:inherit;padding:0;background:none;border:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+#menu.hk .hkNav button:active .ic{transform:scale(.9)}
+#menu.hk .hkNav span{white-space:nowrap;text-shadow:0 1px 2px #000}
+#menu.hk .hkNav .badge{top:0;left:calc(50% - var(--U)*26)}
+#menu.hk .embers i{width:3px;height:3px}
+@media (prefers-reduced-motion:reduce){#menu.hk .embers{display:none}.hkQuick{animation:none}}
 </style>
 </head>
 <body>
@@ -351,34 +457,39 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 
   <div id="banner" class="ov"></div>
 
-  <div id="menu" class="ov">
+  <div id="menu" class="ov hk">
     <div class="shade"></div>
-    <div class="embers"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="mTop">
-      <div class="pChip" id="pChip">
-        <div class="pAv"><img id="pAvImg" src="img/kaveh.webp"></div>
-        <div class="pInfo"><b id="pName">پهلوان</b>
-          <div class="pLg"><img class="ic gemI" src="img/ui/gem.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic gemI em&quot;>💎</i>'"><span id="rankName" class="lgName">لیگ مسی</span><span class="pTr"><img class="ic trI" src="img/ui/trophy.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic trI em&quot;>🏆</i>'"><b id="trophies">۰</b></span></div>
-          <div class="lgBar"><i id="lgFill"></i><small id="lgTx"></small></div></div>
-      </div>
-      <div class="tRight">
-        <div class="coinChip" id="coinChip"><img class="ic coinI" src="img/ui/coin.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic coinI em&quot;>🪙</i>'"><b id="coins">۰</b><em>+</em></div>
-        <div class="miniRow"><button class="mini" id="topBtn"><img class="ic" src="img/ui/rank.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🏅</i>'"></button><button class="mini" id="helpBtn"><img class="ic" src="img/ui/help.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>❔</i>'"></button><button class="mini" id="sndBtn"><img class="ic" src="img/ui/sound.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🔊</i>'"></button></div>
-      </div>
+    <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <header class="hkBar" role="toolbar" aria-label="وضعیت">
+      <button class="hkBurger" id="hkMenuBtn" aria-label="منوی سریع" aria-haspopup="true" aria-expanded="false"><i></i><i></i><i></i></button>
+      <span class="hkSep"></span>
+      <div class="hkProg" id="pChip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="پیشرفت لیگ"><div class="lgBar"><i id="lgFill"></i><b id="lgPct">۰٪</b></div></div>
+      <span class="hkSep"></span>
+      <button class="hkStat" id="trChip" aria-label="جام‌ها و جدول هفتگی"><img src="img/hk/league.webp" alt=""><b id="trophies">۰</b></button>
+      <span class="hkSep"></span>
+      <button class="hkStat" id="coinChip" aria-label="سکه‌ها"><img src="img/hk/coin.webp" alt=""><b id="coins">۰</b></button>
+    </header>
+    <div class="hkQuick hidden" id="hkQuick" role="menu">
+      <div class="hkProf"><img id="pAvImg" src="img/kaveh.webp" alt=""><div><b id="pName">پهلوان</b><small><span id="rankName" class="lgName">لیگ مسی</span> · <span id="lgTx"></span></small></div></div>
+      <button class="hkQi" id="topBtn" role="menuitem"><img src="img/hk/achievements.webp" alt="">جدول هفتگی</button>
+      <button class="hkQi" id="helpBtn" role="menuitem"><img src="img/hk/help.webp" alt="">راهنما</button>
+      <button class="hkQi" id="sndBtn" role="menuitem"><img src="img/hk/settings.webp" alt=""><span>صدا: <em id="sndTx">روشن</em></span></button>
+      <button class="hkQi" id="profBtn" role="menuitem"><img src="img/hk/legends.webp" alt="">مجموعه‌ی افسانه‌ها</button>
     </div>
-    <div class="logo"><div class="t1">هفت‌خوان</div><div class="t2">نبرد افسانه‌ها · ارتش شاهنامه‌ای‌ات رو بساز</div></div>
-    <div class="stageCard" id="stageLbl"></div>
-    <div class="playRow">
-      <button class="cmdMed" id="cmdPick"></button>
-      <button class="playBig" id="playBtn"><span class="shine"></span><img class="ic plI" src="img/ui/play.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic plI em&quot;>⚔️</i>'"><span class="pl">نبرد!</span></button>
-      <button class="onBig" id="onlineBtn"><img class="ic onI" src="img/ui/online.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic onI em&quot;>🌐</i>'"><span>آنلاین</span></button>
+    <div class="logo"><div class="orn" aria-hidden="true"><i></i><span></span><i></i></div><h1 class="t1">هفت‌خوان</h1><div class="t2"><i></i><span>نبرد افسانه‌ها</span><i></i></div></div>
+    <div class="hkSpacer"></div>
+    <div class="stageCard" id="stageLbl" role="button" tabindex="0" aria-label="مرحله‌ی فعلی، باز کردن نقشه"></div>
+    <button class="hkPow" id="cmdPick" aria-label="قدرت فعال، تغییر فرمانده"></button>
+    <div class="hkActs">
+      <button class="hkPlay" id="playBtn"><span class="pl">آغاز نبرد</span><img src="img/hk/battle.webp" alt=""></button>
+      <button class="hkOn" id="onlineBtn"><span>نبرد آنلاین</span><img src="img/hk/online.webp" alt=""></button>
     </div>
-    <nav class="dock">
-      <button id="mapBtn"><img class="ic" src="img/ui/map.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🗺️</i>'"><span>مراحل</span></button>
-      <button id="collBtn"><img class="ic" src="img/ui/legends.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>📜</i>'"><span>افسانه‌ها</span></button>
-      <button id="modesBtn" class="mid"><img class="ic" src="img/ui/modes.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🎮</i>'"><span>حالت‌ها</span></button>
-      <button id="chestBtn"><img class="ic" src="img/ui/chest.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>🎁</i>'"><span>صندوقچه</span></button>
-      <button id="questBtn"><img class="ic" src="img/ui/quests.webp" alt="" onerror="this.outerHTML='<i class=&quot;ic em&quot;>📋</i>'"><span>مأموریت</span><em id="qBadge" class="badge hidden"></em></button>
+    <nav class="dock hkNav" aria-label="ناوبری">
+      <button id="modesBtn"><img class="ic" src="img/hk/modes.webp" alt=""><span>حالت‌ها</span></button>
+      <button id="mapBtn"><img class="ic" src="img/hk/stages.webp" alt=""><span>مراحل</span></button>
+      <button id="collBtn"><img class="ic" src="img/hk/legends.webp" alt=""><span>افسانه‌ها</span></button>
+      <button id="questBtn"><img class="ic" src="img/hk/missions.webp" alt=""><span>مأموریت</span><em id="qBadge" class="badge hidden"></em></button>
+      <button id="chestBtn"><img class="ic" src="img/hk/chest.webp" alt=""><span>صندوقچه</span></button>
     </nav>
   </div>
 
@@ -1417,21 +1528,22 @@ function stageOf(i){return i>=STAGES.length?null:STAGES[i]}
 function refreshMenu(){
   $('#trophies').textContent=fa(save.trophies);$('#coins').textContent=fa(save.coins||0);
   const li=leagueIdx(),L=LEAGUES[li],N=LEAGUES[li+1];$('#rankName').textContent='لیگ '+L[1];$('#rankName').style.color=L[2];
-  $('#lgFill').style.width=(N?Math.min(100,(save.trophies-L[0])/(N[0]-L[0])*100):100)+'%';$('#lgTx').textContent=N?`${fa(save.trophies)} / ${fa(N[0])} تا لیگ ${N[1]}`:'بالاترین لیگ!';
+  const lgP=N?clamp((save.trophies-L[0])/(N[0]-L[0])*100,0,100):100;$('#lgFill').style.width=lgP+'%';$('#lgPct').textContent=fa(Math.floor(lgP))+'٪';$('#pChip').setAttribute('aria-valuenow',Math.floor(lgP));$('#pChip').setAttribute('aria-label','لیگ '+L[1]+(N?`، ${fa(save.trophies)} از ${fa(N[0])} جام تا لیگ ${N[1]}`:''));$('#pChip').title=$('#pChip').getAttribute('aria-label');$('#lgTx').textContent=N?`${fa(save.trophies)} / ${fa(N[0])} تا لیگ ${N[1]}`:'بالاترین لیگ!';
   if(!CMDS[save.cmd]||CMDS[save.cmd].need>save.cleared)save.cmd='kaveh';
-  $('#cmdPick').innerHTML=`<div class="medRing"><img src="img/${save.cmd}.webp"></div><span class="medTag"><img class="ic" src="img/ui/power.webp" onerror="this.remove()">${CMDS[save.cmd].pow}</span>`;
+  const CM=CMDS[save.cmd];$('#cmdPick').innerHTML=`<div class="pwTx"><small>قدرت فعال:</small><b>${CM.pow}</b><em>${CM.name}</em></div><div class="pwArt"><img class="fl" src="img/hk/power.webp" alt=""><img class="hr" src="img/${save.cmd}.webp" alt=""><span class="pwChg">تغییر</span></div>`;$('#cmdPick').setAttribute('aria-label','قدرت فعال: '+CM.pow+'، '+CM.name+'. تغییر فرمانده');
   $('#pAvImg').src='img/'+save.cmd+'.webp';$('#pName').textContent=save.name||'پهلوان';
   const qr=qReady();$('#qBadge').textContent=fa(qr);$('#qBadge').classList.toggle('hidden',!qr);
-  $('#sndBtn').classList.toggle('off',!save.sound);
+  $('#sndBtn').classList.toggle('off',!save.sound);$('#sndTx').textContent=save.sound?'روشن':'خاموش';
   if(save.sel>save.cleared)save.sel=save.cleared;
   const st=stageOf(save.sel);
   const sr=st?save.stars[st.idx]||0:0;
-  $('#stageLbl').innerHTML=st?`<div class="scArt"><img src="img/story/story${st.idx+1}.webp"></div><div class="scRib">خوان ${fa(st.idx+1)} از ${fa(STAGES.length)}</div>
-    <button class="scNav prev" data-d="-1" ${save.sel<=0?'disabled':''}>‹</button><button class="scNav next" data-d="1" ${save.sel>=save.cleared?'disabled':''}>›</button>
-    <div class="scBody"><div class="scOp"><img src="img/${st.av}.webp"></div><div class="scTx"><b>${st.name}</b><small>حریف: ${st.op}${st.boss?' · 👹 غول':''}${STAGE_TERR[st.idx]!=='none'?' · '+TERR[STAGE_TERR[st.idx]].name:''}</small>
-    <div class="scStars">${'<i class="on">★</i>'.repeat(sr)}${'<i>★</i>'.repeat(3-sr)}</div></div>
-    <div class="scRew"><small>جایزه</small><div>${st.unlock.map(k=>`<span>${keyImg(k)}</span>`).join('')}</div></div></div>`
-   :`<div class="scArt"><img src="img/arena.webp"></div><div class="scRib">بی‌پایان</div><button class="scNav prev" data-d="-1">‹</button><div class="scBody"><div class="scOp"><img src="img/azhdaha.webp"></div><div class="scTx"><b>نبرد بی‌پایان</b><small>همه‌ی افسانه‌ها باز شدن</small><div class="scStars">🔥 برد پیاپی: ${fa(save.endless||0)}</div></div></div>`;
+  const kName=k=>UNITS[k]?UNITS[k].name:SPELLS[k]?SPELLS[k].name:k;
+  const nav=`<button class="hkMed prev scNav" data-d="-1" aria-label="مرحله‌ی قبل" ${save.sel<=0?'disabled':''}><span>‹</span></button><button class="hkMed next scNav" data-d="1" aria-label="مرحله‌ی بعد" ${save.sel>=Math.min(save.cleared,STAGES.length)?'disabled':''}><span>›</span></button>`;
+  $('#stageLbl').innerHTML=st?`${nav}<div class="scInfo"><div class="k">خوان ${fa(st.idx+1)} از ${fa(STAGES.length)}<span class="st" aria-label="${fa(sr)} ستاره">${'★'.repeat(sr)}${'<i>★</i>'.repeat(3-sr)}</span></div><div class="nm">${st.name}</div><div class="ln"></div>
+    <div class="meta"><span>حریف: ${st.op}</span><span>جایزه: ${st.unlock.length?st.unlock.map(kName).join('، '):'سکه'}</span></div></div>
+    <div class="scArt2"><img src="img/story/story${st.idx+1}.webp" alt=""><div class="scTags">${st.boss?'<span class="tg boss">غول</span>':''}${STAGE_TERR[st.idx]!=='none'?`<span class="tg">${TERR[STAGE_TERR[st.idx]].name.replace(/^\S+\s/,'')}</span>`:''}</div></div>`
+   :`${nav}<div class="scInfo"><div class="k">پس از هفت‌خوان</div><div class="nm">نبرد بی‌پایان</div><div class="ln"></div><div class="meta"><span>همه‌ی افسانه‌ها باز شدن</span><span>برد پیاپی: ${fa(save.endless||0)}</span></div></div><div class="scArt2"><img src="img/arena.webp" alt=""></div>`;
+  $('#stageLbl').setAttribute('aria-label',(st?`خوان ${fa(st.idx+1)}، ${st.name}، حریف ${st.op}`:'نبرد بی‌پایان')+'. باز کردن نقشه‌ی مراحل');
   document.querySelectorAll('.scNav').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=save.sel+(+b.dataset.d);if(n<0||n>Math.min(save.cleared,STAGES.length))return;save.sel=n;persist();SFX.card();refreshMenu()});
   $('#stageLbl').onclick=()=>{audioInit();showMap()};
 }
@@ -1581,7 +1693,15 @@ async function shareResult(){const S=G&&G.share;if(!S)return;
 
 $('#onlineBtn').onclick=()=>{audioInit();showOnline()};
 $('#coinChip').onclick=()=>{audioInit();$('#chestBtn').click()};
-$('#pChip').onclick=()=>{audioInit();$('#collBtn').click()};
+$('#pChip').onclick=()=>{audioInit();showTop()};
+$('#trChip').onclick=()=>{audioInit();showTop()};
+$('#profBtn').onclick=()=>{audioInit();$('#collBtn').click()};
+{const qm=$('#hkQuick'),qb=$('#hkMenuBtn');const qs=o=>{qm.classList.toggle('hidden',!o);qb.setAttribute('aria-expanded',o)};
+ qb.onclick=e=>{e.stopPropagation();audioInit();qs(qm.classList.contains('hidden'))};
+ qm.addEventListener('click',e=>{if(e.target.closest('.hkQi')&&e.target.closest('#sndBtn')==null)qs(false)});
+ document.addEventListener('pointerdown',e=>{if(!qm.classList.contains('hidden')&&!e.target.closest('#hkQuick,#hkMenuBtn'))qs(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')qs(false)});}
+$('#stageLbl').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.id==='stageLbl'){e.preventDefault();$('#stageLbl').click()}};
 $('#questBtn').onclick=()=>{audioInit();showQuests()};
 $('#chestBtn').onclick=()=>{audioInit();showChest()};
 $('#cmdPick').onclick=()=>{audioInit();showCmds()};
