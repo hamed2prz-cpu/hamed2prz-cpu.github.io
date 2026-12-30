@@ -434,6 +434,139 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 #menu.hk .hkNav .badge{top:0;left:calc(50% - var(--U)*26)}
 #menu.hk .embers i{width:3px;height:3px}
 @media (prefers-reduced-motion:reduce){#menu.hk .embers{display:none}.hkQuick{animation:none}}
+/* ===== HK secondary panels (v9) ===== */
+.pnWrap{position:absolute;inset:0;background:rgba(8,5,14,.72);display:flex;align-items:stretch;justify-content:center}
+.pn{--bg:#15101F;--md:#1A1424;--sf:#21192C;--el:#30243D;--g:#D9A441;--gl:#FFE1A0;--gd:#805522;--hl:rgba(190,148,77,.36);--tq:#247E89;--tqh:#86D9D5;--pu:#38264D;--tx:#F6EDD9;--tx2:#BEB3CB;--ok:#68B597;--cr:#B96262;--U:var(--u,1px);
+ position:relative;width:100%;height:100%;display:flex;flex-direction:column;min-height:0;background:#15101F;color:var(--tx);text-align:right;direction:rtl;animation:pnIn .2s ease-out;font-family:Vazirmatn,Tahoma,sans-serif}
+@keyframes pnIn{from{opacity:0;transform:translateY(calc(var(--U)*14))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pn{animation:none}}
+.pn button{font-family:inherit;color:inherit;cursor:pointer}
+.pn :focus-visible{outline:2px solid var(--tqh);outline-offset:2px}
+.pnHead{flex:none;position:relative;padding:calc(var(--U)*10 + var(--sat,0px)) calc(var(--U)*12) calc(var(--U)*10);background:linear-gradient(180deg,rgba(21,16,31,.25),rgba(21,16,31,.92) 78%,#15101F),url(img/hk/bg.webp) center 18%/cover no-repeat;border-bottom:1px solid var(--hl)}
+.pnHead:after{content:'';position:absolute;left:12%;right:12%;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.pnTop{display:flex;align-items:center;gap:calc(var(--U)*8);min-height:calc(var(--U)*44)}
+.pnTitle{flex:1;min-width:0;font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*25);line-height:1.2;color:var(--gl);text-shadow:0 calc(var(--U)*2) calc(var(--U)*6) rgba(0,0,0,.8)}
+.pnSub{font-size:calc(var(--U)*12);color:var(--tx2);margin-top:calc(var(--U)*2)}
+.pnClose{flex:none;width:calc(var(--U)*44);height:calc(var(--U)*44);min-width:44px;min-height:44px;border-radius:calc(var(--U)*12);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(48,36,61,.95),rgba(26,20,36,.95));border:1px solid rgba(217,164,65,.7);box-shadow:inset 0 0 0 calc(var(--U)*2) rgba(0,0,0,.35)}
+.pnClose svg{width:calc(var(--U)*20);height:calc(var(--U)*20)}
+.pnBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(var(--U)*12) calc(var(--U)*12) calc(var(--U)*16 + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:calc(var(--U)*10)}
+.pnCard{position:relative;background:linear-gradient(180deg,rgba(38,28,50,.96),rgba(24,18,33,.97));border:1px solid var(--hl);border-radius:calc(var(--U)*14);box-shadow:inset 0 0 0 calc(var(--U)*2) rgba(0,0,0,.3),0 calc(var(--U)*4) calc(var(--U)*10) rgba(0,0,0,.4)}
+.pn .pic{display:inline-block;width:calc(var(--U)*16);height:calc(var(--U)*16);object-fit:contain;vertical-align:middle;flex:none}
+.pn svg.pic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pn .chip{display:inline-flex;align-items:center;gap:calc(var(--U)*4);font-size:calc(var(--U)*11.5);line-height:1.3;padding:calc(var(--U)*3) calc(var(--U)*7);border-radius:calc(var(--U)*8);background:rgba(0,0,0,.32);border:1px solid rgba(190,148,77,.22);color:var(--tx);white-space:nowrap}
+.pn .chip .pic{width:calc(var(--U)*14);height:calc(var(--U)*14)}
+.pn .muted{color:var(--tx2)}
+/* progress */
+.pn .jProg{display:flex;align-items:center;gap:calc(var(--U)*8);margin-top:calc(var(--U)*8);font-size:calc(var(--U)*12);color:var(--tx2)}
+.pn .jBar{flex:1;height:calc(var(--U)*8);border-radius:99px;background:rgba(0,0,0,.5);border:1px solid var(--hl);overflow:hidden}
+.pn .jBar i{display:block;height:100%;background:linear-gradient(90deg,var(--gd),var(--g),var(--gl));border-radius:99px}
+/* stage card */
+.pn .sgc{display:flex;align-items:stretch;min-height:calc(var(--U)*96)}
+.pn .sgc.done{border-color:rgba(217,164,65,.6)}
+.pn .sgc.next{border-color:var(--tqh);box-shadow:0 0 0 1px rgba(134,217,213,.35),0 0 calc(var(--U)*14) rgba(36,126,137,.45),inset 0 0 0 calc(var(--U)*2) rgba(0,0,0,.3)}
+.pn .sgc.lock{opacity:.62;filter:saturate(.35)}
+.pn .sgMain{flex:1;min-width:0;display:flex;align-items:center;gap:calc(var(--U)*8);background:none;border:0;text-align:right;padding:calc(var(--U)*8) calc(var(--U)*8) calc(var(--U)*8) calc(var(--U)*4);border-radius:calc(var(--U)*14) 0 0 calc(var(--U)*14)}
+.pn .sgArt{flex:none;width:calc(var(--U)*68);height:calc(var(--U)*72);border-radius:calc(var(--U)*10);background:radial-gradient(circle at 50% 60%,rgba(217,164,65,.22),rgba(0,0,0,.25) 70%);border:1px solid rgba(190,148,77,.22);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pn .sgArt img{width:92%;height:92%;object-fit:contain}
+.pn .sgTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--U)*3)}
+.pn .sgTx b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*17);line-height:1.25;color:var(--gl)}
+.pn .sgOp{font-size:calc(var(--U)*12.5);color:var(--tx)}
+.pn .sgRw{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--U)*4);font-size:calc(var(--U)*11);color:var(--tx2)}
+.pn .rw{display:inline-flex;align-items:center;gap:calc(var(--U)*3);padding:calc(var(--U)*1) calc(var(--U)*5) calc(var(--U)*1) calc(var(--U)*2);border-radius:calc(var(--U)*8);background:rgba(0,0,0,.3);border:1px solid rgba(190,148,77,.2);color:var(--tx);font-size:calc(var(--U)*11)}
+.pn .rw img{width:calc(var(--U)*22);height:calc(var(--U)*22);object-fit:contain}
+.pn .pbg{align-self:flex-start;font-size:calc(var(--U)*10.5);padding:calc(var(--U)*1) calc(var(--U)*7);border-radius:99px;border:1px solid}
+.pn .pbg.boss{color:#f2c0c0;border-color:rgba(185,98,98,.7);background:rgba(185,98,98,.18)}
+.pn .pbg.cur{color:var(--tqh);border-color:rgba(134,217,213,.55);background:rgba(36,126,137,.2)}
+.pn .pbg.ok{color:#bfe6d6;border-color:rgba(104,181,151,.55);background:rgba(104,181,151,.14)}
+.pn .sgSide{flex:none;width:calc(var(--U)*86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--U)*6);padding:calc(var(--U)*6);border-right:1px solid rgba(190,148,77,.18)}
+.pn .stars3{display:flex;gap:calc(var(--U)*2)}.stars3 img{width:calc(var(--U)*21);height:calc(var(--U)*21);object-fit:contain}.stars3 img.off{opacity:.45;filter:grayscale(.6)}
+.pn .sgStory{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*4);min-height:44px;min-width:44px;height:calc(var(--U)*34);padding:0 calc(var(--U)*8);border-radius:calc(var(--U)*10);background:rgba(0,0,0,.35);border:1px solid rgba(217,164,65,.5);font-size:calc(var(--U)*12)}
+.pn .sgStory img{width:calc(var(--U)*20);height:calc(var(--U)*18);object-fit:contain}
+.pn .sgLock{font-size:calc(var(--U)*11);color:var(--tx2);text-align:center;display:flex;align-items:center;gap:calc(var(--U)*3)}
+.pn .sgEnd{display:flex;align-items:center;gap:calc(var(--U)*10);width:100%;padding:calc(var(--U)*10);border:1px solid rgba(217,164,65,.85)!important;text-align:right;background:linear-gradient(110deg,rgba(64,46,24,.9),rgba(30,22,40,.97) 55%)!important}
+.pn .sgEnd.lock{opacity:.62;filter:saturate(.35)}
+.pn .sgEnd .inf{flex:none;width:calc(var(--U)*64);height:calc(var(--U)*64);display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,rgba(134,217,213,.28),rgba(0,0,0,.35) 70%);border:1px solid rgba(217,164,65,.5)}
+.pn .sgEnd .inf img{width:78%;object-fit:contain}
+/* modes */
+.pn .mdc{display:flex;align-items:center;gap:calc(var(--U)*10);width:100%;min-height:calc(var(--U)*96);padding:calc(var(--U)*10);text-align:right;border-color:color-mix(in srgb,var(--ac) 55%,transparent);background:linear-gradient(105deg,color-mix(in srgb,var(--ac) 26%,#1d1528) ,rgba(24,18,33,.97) 62%)}
+.pn .mdc .em{flex:none;width:calc(var(--U)*62);height:calc(var(--U)*62);border-radius:calc(var(--U)*14);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 45%,transparent),rgba(0,0,0,.35) 72%);border:1px solid color-mix(in srgb,var(--ac) 60%,transparent)}
+.pn .mdc .em img{width:82%;height:82%;object-fit:contain}
+.pn .mdc .mx{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--U)*4)}
+.pn .mdc b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*19);color:var(--gl);line-height:1.2}
+.pn .mdc p{font-size:calc(var(--U)*12.5);line-height:1.75;color:var(--tx)}
+.pn .mdc .chev{flex:none;width:calc(var(--U)*30);height:calc(var(--U)*30);border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(217,164,65,.55);color:var(--gl)}
+.pn .mdc .chev svg{width:calc(var(--U)*16);height:calc(var(--U)*16)}
+.pn .coinI{width:calc(var(--U)*15);height:calc(var(--U)*15);vertical-align:-2px}
+/* tabs, search */
+.pn .tabs{display:flex;gap:calc(var(--U)*4);padding:calc(var(--U)*3);margin-top:calc(var(--U)*10);border-radius:calc(var(--U)*12);background:rgba(0,0,0,.4);border:1px solid var(--hl)}
+.pn .tabs button{flex:1;min-height:40px;height:calc(var(--U)*36);border-radius:calc(var(--U)*9);background:none;border:1px solid transparent;font-size:calc(var(--U)*13);color:var(--tx2);font-weight:700;white-space:nowrap}
+.pn .tabs button[aria-selected=true]{color:var(--tx);background:linear-gradient(180deg,rgba(36,126,137,.55),rgba(36,126,137,.25));border-color:rgba(134,217,213,.6)}
+.pn .srch{display:flex;align-items:center;gap:calc(var(--U)*6);margin-top:calc(var(--U)*8);height:calc(var(--U)*40);min-height:40px;padding:0 calc(var(--U)*10);border-radius:calc(var(--U)*12);background:rgba(0,0,0,.4);border:1px solid var(--hl);color:var(--tx2)}
+.pn .srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:16px;direction:rtl;-webkit-user-select:text;user-select:text}
+.pn .srch input::placeholder{color:#8f84a0}
+.pn .srch button{background:none;border:0;min-width:36px;min-height:36px;color:var(--tx2);font-size:calc(var(--U)*12)}
+/* legend grid */
+.pn .lgGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--U)*8)}
+.pn .lg{display:flex;flex-direction:column;padding:calc(var(--U)*8);gap:calc(var(--U)*5);border-top:calc(var(--U)*3) solid var(--rc,rgba(190,148,77,.5))}
+.pn .lg.c{--rc:rgba(214,206,196,.55)}.lg.r{--rc:#a879e0}.lg.l{--rc:#e0a83a}.lg.s{--rc:#3fb5ad}
+.pn .lg .art{position:relative;height:calc(var(--U)*96);border-radius:calc(var(--U)*10);background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--rc) 34%,transparent),rgba(0,0,0,.3) 72%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pn .lg .art img{max-width:88%;max-height:88%;object-fit:contain}
+.pn .lg .art img.sp{width:calc(var(--U)*64);height:calc(var(--U)*64)}
+.pn .lg.lock .art img{filter:grayscale(1) brightness(.42)}
+.pn .lg .art .lk{position:absolute;inset:auto auto calc(var(--U)*6) calc(var(--U)*6);width:calc(var(--U)*26);height:calc(var(--U)*26);border-radius:50%;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;color:var(--gl)}
+.pn .lg b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*16);color:var(--gl);line-height:1.25}
+.pn .lg .ds{font-size:calc(var(--U)*11.5);line-height:1.6;color:var(--tx)}
+.pn .lg .fm,.pn .lg .stt{display:flex;flex-wrap:wrap;gap:calc(var(--U)*4)}
+.pn .lg .fm .chip{background:rgba(56,38,77,.5)}
+.pn .lg .lkTx{font-size:calc(var(--U)*11.5);color:var(--gl);display:flex;align-items:center;gap:calc(var(--U)*4)}
+.pn .lg .stt{margin-top:auto}
+.pn .skSeg{display:flex;gap:calc(var(--U)*3);padding:calc(var(--U)*2);border-radius:calc(var(--U)*9);background:rgba(0,0,0,.35);border:1px solid var(--hl)}
+.pn .skSeg button{flex:1;min-height:34px;border-radius:calc(var(--U)*7);background:none;border:1px solid transparent;font-size:calc(var(--U)*11.5);color:var(--tx2)}
+.pn .skSeg button[aria-pressed=true]{color:var(--tx);background:rgba(36,126,137,.4);border-color:rgba(134,217,213,.55)}
+.pn .empty{padding:calc(var(--U)*24) calc(var(--U)*12);text-align:center;color:var(--tx2);font-size:calc(var(--U)*13);display:flex;flex-direction:column;align-items:center;gap:calc(var(--U)*10)}
+.pn .empty button{min-height:44px;padding:0 calc(var(--U)*16);border-radius:calc(var(--U)*10);background:rgba(36,126,137,.35);border:1px solid rgba(134,217,213,.55)}
+.pn .cnt{font-size:calc(var(--U)*12);color:var(--tx2)}
+/* synergy */
+.pn .synIntro{padding:calc(var(--U)*10) calc(var(--U)*12);font-size:calc(var(--U)*12.5);line-height:1.8;color:var(--tx);text-align:center}
+.pn .syn{padding:calc(var(--U)*10);display:flex;flex-direction:column;gap:calc(var(--U)*8)}
+.pn .syn .sh{display:flex;align-items:center;gap:calc(var(--U)*10)}
+.pn .syn .sh .em{flex:none;width:calc(var(--U)*54);height:calc(var(--U)*54);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(217,164,65,.25),rgba(0,0,0,.35) 72%);border:1px solid rgba(217,164,65,.5)}
+.pn .syn .sh .em img{width:80%;height:80%;object-fit:contain}
+.pn .syn .sh b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*19);color:var(--gl)}
+.pn .syn .mem{display:flex;flex-wrap:wrap;gap:calc(var(--U)*4)}
+.pn .syn .mem .chip{padding:calc(var(--U)*1) calc(var(--U)*7) calc(var(--U)*1) calc(var(--U)*2)}
+.pn .syn .mem .chip img{width:calc(var(--U)*24);height:calc(var(--U)*24);object-fit:contain}
+.pn .syn .th{display:flex;align-items:center;gap:calc(var(--U)*8);padding:calc(var(--U)*6) calc(var(--U)*8);border-radius:calc(var(--U)*10);background:rgba(0,0,0,.3);border:1px solid rgba(190,148,77,.2);font-size:calc(var(--U)*12.5);line-height:1.6}
+.pn .syn .th .n{flex:none;font-weight:800;font-size:calc(var(--U)*12);padding:calc(var(--U)*2) calc(var(--U)*9);border-radius:99px;background:rgba(36,126,137,.35);border:1px solid rgba(134,217,213,.5);color:var(--tqh)}
+/* commanders */
+.pn .cmAct{display:flex;align-items:stretch;overflow:hidden;border-color:rgba(217,164,65,.8)}
+.pn .cmAct .pt{flex:none;width:calc(var(--U)*112);background:#0e0a14}
+.pn .cmAct .pt img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pn .cmAct .cx{flex:1;min-width:0;padding:calc(var(--U)*10);display:flex;flex-direction:column;gap:calc(var(--U)*5)}
+.pn .cmAct .k{font-size:calc(var(--U)*11.5);color:var(--tx2)}
+.pn .cmAct b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*18);color:var(--gl);line-height:1.3}
+.pn .cmAct p{font-size:calc(var(--U)*12.5);line-height:1.7}
+.pn .cmInfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--U)*6)}
+.pn .cmInfo div{display:flex;flex-direction:column;align-items:center;gap:calc(var(--U)*4);text-align:center;font-size:calc(var(--U)*11);line-height:1.5;color:var(--tx2);padding:calc(var(--U)*8) calc(var(--U)*4);border-radius:calc(var(--U)*10);background:rgba(0,0,0,.28);border:1px solid rgba(190,148,77,.2)}
+.pn .cmInfo .pic{width:calc(var(--U)*24);height:calc(var(--U)*24)}
+.pn .cmL{display:flex;flex-direction:column;gap:calc(var(--U)*8)}
+.pn .cmc{display:flex;align-items:center;gap:calc(var(--U)*10);width:100%;padding:calc(var(--U)*8);text-align:right;min-height:calc(var(--U)*84)}
+.pn .cmc .pt{flex:none;width:calc(var(--U)*68);height:calc(var(--U)*68);border-radius:calc(var(--U)*12);overflow:hidden;border:1px solid rgba(190,148,77,.45);background:#0e0a14}
+.pn .cmc .pt img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pn .cmc .cx{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--U)*3)}
+.pn .cmc b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*16);color:var(--gl);line-height:1.3}
+.pn .cmc p{font-size:calc(var(--U)*12);line-height:1.65;color:var(--tx)}
+.pn .cmc .rd{flex:none;width:calc(var(--U)*26);height:calc(var(--U)*26);border-radius:50%;border:2px solid rgba(190,148,77,.55);display:flex;align-items:center;justify-content:center;color:#0f2a2c}
+.pn .cmc .rd svg{width:calc(var(--U)*15);height:calc(var(--U)*15)}
+.pn .cmc[aria-checked=true]{border-color:var(--tqh);box-shadow:0 0 0 1px rgba(134,217,213,.4),0 0 calc(var(--U)*12) rgba(36,126,137,.45)}
+.pn .cmc[aria-checked=true] .rd{background:var(--tqh);border-color:var(--tqh)}
+.pn .cmc.lock{opacity:.62}.cmc.lock .pt img{filter:grayscale(.85) brightness(.6)}
+.pn .cmc .st{font-size:calc(var(--U)*11);display:flex;align-items:center;gap:calc(var(--U)*4)}
+.pn .cmc .st.on{color:var(--tqh)}.cmc .st.lk{color:var(--gl)}
+.pn .secT{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*16);color:var(--gl);margin-top:calc(var(--U)*2)}
+.pn .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pnBody>*{flex:none}
+
 </style>
 </head>
 <body>
@@ -602,11 +735,6 @@ function waveArmy(w){const keys=['gorg','div','jadu','akvan','zahhak','fil','man
   const army={};const total=Math.min(MAX_UNITS,4+Math.round(w*2.2));const lvl=Math.min(3,1+Math.floor(w/4));
   const ch=avail.sort(()=>Math.random()-.5).slice(0,types);let left=total;ch.forEach((k,i)=>{const n=i===ch.length-1?left:Math.max(1,Math.round(total/ch.length));const c=Math.max(1,Math.min(left,n));left-=c;if(c>0)army[k]={lvl,count:Math.max(1,Math.round(c/Math.max(1,UNITS[k].count>1?1:1)))}});
   return army}
-function showModes(){let h='<h2>🎮 حالت‌های بازی</h2><div class="cmds">';
-  for(const k in MODES){const M=MODES[k];const best=k==='horde'&&save.best&&save.best.horde?` · رکورد: موج ${fa(save.best.horde)}`:k==='daily'&&save.dailyDone===dayKey()?' · ✅ امروز بردی':'';
-    h+=`<button data-k="${k}"><i class="mEmo">${M.emo}</i><div><b>${M.name}</b><span>${M.desc}${best}</span></div></button>`}
-  h+='</div><div class="row"><button class="btn ghost" id="okMd">بستن</button></div>';showModal(h);$('#okMd').onclick=hideModal;
-  document.querySelectorAll('.cmds button').forEach(b=>b.onclick=()=>{hideModal();startMatch({mode:b.dataset.k})})}
 function endlessStage(){const n=save.endless||0;return{idx:STAGES.length,name:'نبرد بی‌پایان',op:pick(['افراسیاب','ضحاک','گرسیوز','پولادوند','کک کوهزاد']),av:pick(['zahhak','akvan','fil','esfandiar','azhdaha']),unlock:[],mul:1.1+n*.03+leagueIdx()*.04,noise:.8,win:45,lose:18,pool:[...BASE_POOL,...STAGES.flatMap(x=>x.unlock)]}}
 const FAMS={
  rostam:{name:'خاندان رستم',emo:'🦁',m:['zal','rostam','sohrab','rakhsh'],t:[2,3],d:['اعضا +۲۰٪ جون و آسیب','اعضا +۴۵٪ جون و آسیب']},
@@ -1563,17 +1691,6 @@ function refreshMenu(){
   document.querySelectorAll('.scNav').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=save.sel+(+b.dataset.d);if(n<0||n>Math.min(save.cleared,STAGES.length))return;save.sel=n;persist();SFX.card();refreshMenu()});
   $('#stageLbl').onclick=()=>{audioInit();showMap()};
 }
-function showMap(){
-  let h='<h2>مراحل</h2><div class="stages">';
-  STAGES.forEach((st,i)=>{const done=i<save.cleared,next=i===save.cleared,lock=i>save.cleared;const sr=save.stars[i]||0;
-    h+=`<button class="stg ${done?'done':next?'next':'lock'}" data-i="${i}"><img class="av" src="img/${st.av}.webp"><div class="tx"><b>${fa(i+1)}. ${st.name} · ${st.op}</b><span>${st.boss?'👹 غول مرحله · ':''}${lock?'🔒 قفل':'جایزه:'}</span><div class="un">${st.unlock.map(keyImg).join('')}</div></div><div class="stars">${done?'⭐'.repeat(sr):next?'▶':''}${!lock?`<span class="stBtn" data-s="${i}">📖</span>`:''}</div></button>`});
-  const eo=save.cleared>=STAGES.length;
-  h+=`<button class="stg ${eo?'next':'lock'}" data-i="${STAGES.length}"><img class="av" src="img/azhdaha.webp"><div class="tx"><b>♾️ نبرد بی‌پایان</b><span>${eo?'هر برد، حریف قوی‌تر':'🔒 بعد از مرحله‌ی ۱۰'}</span></div></button>`;
-  h+='</div><div class="row"><button class="btn ghost" id="okMap">بستن</button></div>';
-  showModal(h);$('#okMap').onclick=hideModal;
-  document.querySelectorAll('.stBtn').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.s;showStory(i,()=>showMap())});
-  document.querySelectorAll('.stg').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>save.cleared)return SFX.tick();save.sel=i;persist();hideModal();refreshMenu();SFX.pick()});
-}
 function showModal(html){const m=$('#modal');m.innerHTML=`<div class="modal"><div class="box">${html}</div></div>`;m.classList.remove('hidden')}
 function hideModal(){$('#modal').classList.add('hidden');$('#modal').innerHTML=''}
 function showHelp(after){
@@ -1591,24 +1708,6 @@ function showHelp(after){
   <li>باختی؟ دور بعد یه انتخاب اضافه می‌گیری و کارت‌های کمیاب و افسانه‌ای بیشتر میان.</li></ul>
   <div class="row"><button class="btn" id="okHelp">فهمیدم!</button></div>`);
   $('#okHelp').onclick=()=>{hideModal();save.tut=true;persist();if(after)after()};
-}
-function showColl(){
-  const tagTxt=u=>(u.flying?'🪽 پرنده':u.tags.includes('ranged')?'🎯 دوربرد':'⚔️ نزدیک')+(u.tags.includes('aa')&&!u.flying&&!u.tags.includes('ranged')?' · ضدهوایی':'');
-  const un=unlockedSet();const lockTxt=k=>`<div class="st">🔒 جایزه‌ی مرحله‌ی ${fa(unlockStage(k)+1)}</div>`;
-  const total=Object.keys(UNITS).length+Object.keys(SPELLS).length;
-  let h=`<h2>افسانه‌ها</h2><p>${fa(un.size)} از ${fa(total)} باز شده</p><div class="coll">`;
-  const keys=[...Object.keys(UNITS),...Object.keys(SPELLS)].sort((a,b)=>(un.has(b)-un.has(a))||(unlockStage(a)-unlockStage(b)));
-  for(const k of keys){const L=!un.has(k);
-    if(UNITS[k]){const u=UNITS[k];const own=(save.skins[k]||[]);const cur=save.skinSel[k];
-      const skH=own.length?`<div class="sk"><button data-k="${k}" data-s="" class="${cur?'':'on'}">عادی</button>${own.map(x=>`<button data-k="${k}" data-s="${x}" class="${cur===x?'on':''}">${SKINS[x].name}</button>`).join('')}</div>`:'';
-      const img=cur?skinURL(k,cur):'img/'+k+'.webp';
-      h+=`<div class="cu ${u.rar} ${L?'lock':''}"><img src="${img}"><b>${u.name}</b><span>${u.desc}</span><span>${famOf(k).map(f=>FAMS[f].emo+' '+FAMS[f].name).join(' · ')}</span>${L?lockTxt(k):`<div class="st">${tagTxt(u)} · ❤️${fa(u.hp)} · ⚔️${fa(u.dmg)} · ×${fa(u.count)}</div>`}${skH}</div>`}
-    else{const sp=SPELLS[k];h+=`<div class="cu s ${L?'lock':''}"><div class="emo">${sp.emo}</div><b>${sp.name}</b><span>${sp.desc}</span>${L?lockTxt(k):'<div class="st">طلسم · تا ۳ بار جمع می‌شه</div>'}</div>`}}
-  h+='</div><h2 style="font-size:calc(var(--u)*24);margin-top:10px">هم‌افزایی‌ها</h2><div class="famL">'+Object.values(FAMS).map(F=>`<div><b>${F.emo} ${F.name}</b> (${F.m.map(keyName).join('، ')})<br>${fa(F.t[0])} تا: ${F.d[0]} · ${fa(F.t[1])} تا: ${F.d[1]}</div>`).join('')+'</div>';
-  h+='<div class="row"><button class="btn" id="okColl">بستن</button></div>';
-  const sc=$('#modal .box')?$('#modal .box').scrollTop:0;
-  showModal(h);$('#okColl').onclick=hideModal;$('#modal .box').scrollTop=sc;
-  document.querySelectorAll('.sk button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,x=b.dataset.s;if(x)save.skinSel[k]=x;else delete save.skinSel[k];persist();SFX.pick();showColl()});
 }
 function showQuests(){ensureQuests();
   let h='<h2>📋 مأموریت‌های امروز</h2><p>هر روز ۳ مأموریت تازه. جایزه: سکه برای صندوقچه.</p><div class="ql">';
@@ -1632,13 +1731,123 @@ function showChest(){
       persist();a.textContent='✨';$('#reward').innerHTML=html;$('.troph').textContent='🪙 '+fa(save.coins);
       const b=$('#openC');b.disabled=save.coins<CHEST_PRICE;b.style.opacity=save.coins<CHEST_PRICE?.5:1;b.textContent='یکی دیگه · 🪙'+fa(CHEST_PRICE);
       b.onclick=()=>{showChest();setTimeout(()=>$('#openC').click(),50)}},950)}}
-function showCmds(){
-  let h='<h2>⚡ فرمانده و قدرت</h2><p>هر نبرد یه بار قدرتش رو آزاد می‌کنی (توی آنلاین خودکار). با پیش رفتن توی مراحل قدرت‌های تازه باز می‌شن.</p><div class="cmds">';
-  for(const k in CMDS){const C=CMDS[k],L=C.need>save.cleared;
-    h+=`<button class="${save.cmd===k?'on':''} ${L?'lock':''}" data-k="${k}"><img src="img/hk/cmd/${k}.webp" onerror="this.src='img/${k}.webp'" style="object-fit:cover;object-position:left center"><div><b>${C.name} · ${C.pow}</b><span>${L?'🔒 بعد از مرحله‌ی '+fa(C.need):C.desc}</span></div></button>`}
-  h+='</div><div class="row"><button class="btn ghost" id="okCm">بستن</button></div>';
-  showModal(h);$('#okCm').onclick=()=>{hideModal();refreshMenu()};
-  document.querySelectorAll('.cmds button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(CMDS[k].need>save.cleared)return SFX.tick();save.cmd=k;persist();SFX.pick();showCmds()})}
+/* ---------- HK secondary panels (v9) ---------- */
+const SVG={
+ back:'<path d="M9 5l7 7-7 7"/>',chevL:'<path d="M15 5l-7 7 7 7"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.8.2 5 2.2 5 5.1"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+ aa:'<path d="M12 21V9"/><path d="M8 13l4-4 4 4"/><path d="M4 7c3-3 13-3 16 0"/>'};
+const svgI=(k,lbl)=>`<svg class="pic" viewBox="0 0 24 24" ${lbl?`role="img" aria-label="${esc(lbl)}"`:'aria-hidden="true"'}>${SVG[k]}</svg>`;
+const UI=(k,lbl)=>`<img class="pic" src="img/hk/ui/${k}.webp" alt="${lbl?esc(lbl):''}"${lbl?'':' aria-hidden="true"'}>`;
+const COIN=`<img class="coinI" src="img/hk/coin.webp" alt="سکه">`;
+const SPELL_IC={meteor:'meteor',farr:'spark',drum:'drum',noshdaru:'potion'};
+const FAM_IC={rostam:'lion-crest',div:'demon-mask',bird:'wing',iran:'shield',turan:'wolf-crest'};
+const MODE_IC={horde:['demon-mask','#B96262'],chaos:['dice','#8A5BC7'],legend:['crown','#D9A441'],mirror:['mirror','#2F9AA6'],daily:['calendar','#C9A04A']};
+const keyArt=(k,cls='')=>UNITS[k]?`<img class="${cls}" src="img/${k}.webp" alt="" loading="lazy">`:`<img class="sp ${cls}" src="img/hk/ui/${SPELL_IC[k]||'spark'}.webp" alt="" loading="lazy">`;
+const PN={close:null,ret:null};
+function openPanel(o){
+  const ret=document.activeElement;PN.ret=(ret&&ret!==document.body&&!$('#modal').contains(ret))?ret:(PN.ret||null);
+  const m=$('#modal');
+  m.innerHTML=`<div class="pnWrap"><section class="pn ${o.cls||''}" role="dialog" aria-modal="true" aria-labelledby="pnT"><header class="pnHead"><div class="pnTop"><div style="flex:1;min-width:0"><h2 class="pnTitle" id="pnT">${o.title}</h2>${o.sub?`<div class="pnSub" id="pnSub">${o.sub}</div>`:''}</div><button class="pnClose" id="pnX" aria-label="بازگشت">${svgI('back')}</button></div>${o.head||''}</header><div class="pnBody" id="pnB">${o.body}</div></section></div>`;
+  m.classList.remove('hidden');
+  PN.close=()=>{PN.close=null;hideModal();if(o.onClose)o.onClose();const r=PN.ret;PN.ret=null;if(r&&document.contains(r))try{r.focus({preventScroll:true})}catch(e){}};
+  $('#pnX').onclick=()=>{SFX.tick&&SFX.tick();PN.close&&PN.close()};
+  $('#modal .pnWrap').addEventListener('click',e=>{if(e.target.classList.contains('pnWrap'))PN.close&&PN.close()});
+  if(!o.keepFocus)try{$('#pnX').focus({preventScroll:true})}catch(e){}
+  return $('#pnB')}
+document.addEventListener('keydown',e=>{const pn=$('#modal .pn');if(!pn||$('#modal').classList.contains('hidden'))return;
+  if(e.key==='Escape'){e.preventDefault();PN.close&&PN.close();return}
+  if(e.key==='Tab'){const f=[...pn.querySelectorAll('button:not([disabled]),input,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* Stages */
+let MAP_SC=null;
+function stars3(n,max=3){let h='';for(let i=0;i<max;i++)h+=`<img src="img/hk/ui/${i<n?'star':'star-empty'}.webp" class="${i<n?'':'off'}" alt="">`;return `<div class="stars3" role="img" aria-label="${fa(n)} از ${fa(max)} ستاره">${h}</div>`}
+function showMap(){
+  const cl=Math.min(save.cleared,STAGES.length);
+  let h='';
+  STAGES.forEach((st,i)=>{const done=i<save.cleared,next=i===save.cleared,lock=i>save.cleared;const sr=save.stars[i]||0;
+    const state=done?'done':next?'next':'lock';
+    const rw=st.unlock.map(k=>`<span class="rw" title="${esc(keyName(k))}">${keyArt(k)}<span>${esc(keyName(k))}</span></span>`).join('');
+    const lbl=`خوان ${fa(i+1)}، ${st.name}، حریف ${st.op}${st.boss?'، غول مرحله':''}${done?`، ${fa(sr)} ستاره`:next?'، مرحله‌ی بعدی':'، قفل'}`;
+    h+=`<div class="pnCard sgc ${state}" data-i="${i}"><button class="sgMain" data-i="${i}" aria-label="${esc(lbl)}" ${lock?'aria-disabled="true"':''}>
+      <div class="sgArt"><img src="img/${st.av}.webp" alt=""></div>
+      <div class="sgTx"><b>${fa(i+1)}. ${esc(st.name)}</b><span class="sgOp">${esc(st.op)}</span>
+        ${st.boss||next||done?`<div style="display:flex;gap:4px;flex-wrap:wrap">${st.boss?'<span class="pbg boss">غول مرحله</span>':''}${next?'<span class="pbg cur">مرحله‌ی بعدی</span>':''}${done?`<span class="pbg ok">${svgI('check')} برده‌شده</span>`:''}</div>`:''}
+        <div class="sgRw"><span>جایزه:</span>${rw}</div></div></button>
+      <div class="sgSide">${stars3(done?sr:0)}${lock?`<span class="sgLock">${svgI('lock')} قفل</span>`:`<button class="sgStory" data-s="${i}" aria-label="داستان خوان ${fa(i+1)}">${UI('book')}<span>داستان</span></button>`}</div></div>`});
+  const eo=save.cleared>=STAGES.length;
+  h+=`<button class="pnCard sgEnd ${eo?'':'lock'}" data-i="${STAGES.length}" aria-label="نبرد بی‌پایان. ${eo?'هر برد، حریف قوی‌تر':'قفل، بعد از مرحله‌ی ۱۰'}" ${eo?'':'aria-disabled="true"'}>
+    <div class="inf">${UI('infinity')}</div><div class="sgTx"><b>نبرد بی‌پایان</b><span class="sgOp">${eo?'هر برد، حریف قوی‌تر':`${svgI('lock')} بعد از مرحله‌ی ۱۰`}</span>${eo?`<span class="sgRw">برد پیاپی: ${fa(save.endless||0)}</span>`:''}</div></button>`;
+  const head=`<div class="jProg"><span>پیشرفت سفر</span><div class="jBar" role="progressbar" aria-valuemin="0" aria-valuemax="${STAGES.length}" aria-valuenow="${cl}" aria-label="پیشرفت سفر"><i style="width:${cl/STAGES.length*100}%"></i></div><span>${fa(cl)} از ${fa(STAGES.length)}</span></div>`;
+  const B=openPanel({title:'مراحل',head,body:h,cls:'pnStages'});
+  if(MAP_SC!=null){B.scrollTop=MAP_SC;MAP_SC=null}
+  else{const n=B.querySelector('.sgc.next');if(n)B.scrollTop=Math.max(0,n.offsetTop-B.clientHeight/3)}
+  B.querySelectorAll('.sgStory').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.s;MAP_SC=B.scrollTop;showStory(i,()=>showMap())});
+  B.querySelectorAll('.sgMain,.sgEnd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>save.cleared)return SFX.tick();save.sel=i;persist();PN.ret=null;hideModal();PN.close=null;refreshMenu();SFX.pick()});
+}
+/* Modes */
+function showModes(){let h='';
+  for(const k in MODES){const M=MODES[k];const [ic,ac]=MODE_IC[k]||['spark','#D9A441'];
+    const best=k==='horde'&&save.best&&save.best.horde?`<span class="chip">رکورد: موج ${fa(save.best.horde)}</span>`:k==='daily'&&save.dailyDone===dayKey()?`<span class="chip" style="color:#bfe6d6">${svgI('check')} امروز بردی</span>`:'';
+    const desc=esc(M.desc).replace(/🪙/g,COIN);
+    h+=`<button class="pnCard mdc" data-k="${k}" style="--ac:${ac}" aria-label="${esc(M.name)}: ${esc(M.desc.replace(/🪙/g,' سکه'))}"><span class="em">${UI(ic)}</span><span class="mx"><b>${esc(M.name)}</b><p>${desc}</p>${best?`<span>${best}</span>`:''}</span><span class="chev">${svgI('chevL')}</span></button>`}
+  const B=openPanel({title:'حالت‌های بازی',body:h,cls:'pnModes'});
+  B.querySelectorAll('.mdc').forEach(b=>b.onclick=()=>{PN.ret=null;PN.close=null;hideModal();startMatch({mode:b.dataset.k})})}
+/* Legends + synergies */
+const LEG={tab:'all',q:'',sc:0};
+function roleChips(u){const r=[];
+  if(u.flying)r.push(`<span class="chip">${UI('wing')}پرنده</span>`);else if(u.tags.includes('ranged'))r.push(`<span class="chip">${UI('target')}دوربرد</span>`);else r.push(`<span class="chip">${UI('sword')}نزدیک</span>`);
+  if(u.tags.includes('aa')&&!u.flying&&!u.tags.includes('ranged'))r.push(`<span class="chip">${svgI('aa')}ضدهوایی</span>`);return r.join('')}
+function legCard(k,un){const L=!un.has(k);const lockTx=`<div class="lkTx">${svgI('lock')}جایزه‌ی مرحله‌ی ${fa(unlockStage(k)+1)}</div>`;
+  if(UNITS[k]){const u=UNITS[k];const own=(save.skins[k]||[]);const cur=save.skinSel[k];
+    const sk=own.length?`<div class="skSeg" role="group" aria-label="پوست ${esc(u.name)}"><button data-k="${k}" data-s="" aria-pressed="${!cur}">عادی</button>${own.map(x=>`<button data-k="${k}" data-s="${x}" aria-pressed="${cur===x}">${SKINS[x].name}</button>`).join('')}</div>`:'';
+    const img=cur?skinURL(k,cur):'img/'+k+'.webp';
+    const fm=famOf(k).map(f=>`<span class="chip">${UI(FAM_IC[f])}${FAMS[f].name}</span>`).join('');
+    return `<article class="pnCard lg ${u.rar} ${L?'lock':''}" aria-label="${esc(u.name)}${L?'، قفل':''}"><div class="art"><img src="${img}" alt="" loading="lazy">${L?`<span class="lk">${svgI('lock')}</span>`:''}</div><b>${esc(u.name)}</b><div class="ds">${esc(u.desc)}</div>${fm?`<div class="fm">${fm}</div>`:''}${L?lockTx:`<div class="stt">${roleChips(u)}<span class="chip">${UI('heart')}<span class="sr">جان</span> ${fa(u.hp)}</span><span class="chip">${UI('sword')}<span class="sr">آسیب</span> ${fa(u.dmg)}</span><span class="chip" title="تعداد نیرو">${svgI('users')}<span class="sr">تعداد</span> ×${fa(u.count)}</span></div>`}${sk}</article>`}
+  const sp=SPELLS[k];return `<article class="pnCard lg s ${L?'lock':''}" aria-label="${esc(sp.name)}${L?'، قفل':''}"><div class="art"><img class="sp" src="img/hk/ui/${SPELL_IC[k]||'spark'}.webp" alt="">${L?`<span class="lk">${svgI('lock')}</span>`:''}</div><b>${esc(sp.name)}</b><div class="ds">${esc(sp.desc)}</div>${L?lockTx:`<div class="stt"><span class="chip">${UI('spark')}طلسم · تا ۳ بار جمع می‌شه</span></div>`}</article>`}
+function synHTML(){return `<div class="pnCard synIntro">با جمع کردن اعضای هر خاندان توی ارتشت، قدرت ویژه‌اش فعال می‌شه.</div>`+Object.keys(FAMS).map(f=>{const F=FAMS[f];
+  return `<section class="pnCard syn" aria-labelledby="syn-${f}"><div class="sh"><span class="em">${UI(FAM_IC[f])}</span><b id="syn-${f}">${F.name}</b></div>
+   <div class="mem" aria-label="اعضا">${F.m.map(k=>`<span class="chip">${keyArt(k)}${esc(keyName(k))}</span>`).join('')}</div>
+   ${F.t.map((t,i)=>`<div class="th"><span class="n">${fa(t)} نفر</span><span>${esc(F.d[i])}</span></div>`).join('')}</section>`}).join('')}
+function legBody(){const un=unlockedSet();
+  if(LEG.tab==='syn')return synHTML();
+  let keys=[...Object.keys(UNITS),...Object.keys(SPELLS)].sort((a,b)=>(un.has(b)-un.has(a))||(unlockStage(a)-unlockStage(b)));
+  if(LEG.tab==='units')keys=keys.filter(k=>UNITS[k]);if(LEG.tab==='spells')keys=keys.filter(k=>SPELLS[k]);
+  const q=LEG.q.trim().replace(/ي/g,'ی').replace(/ك/g,'ک');if(q)keys=keys.filter(k=>keyName(k).replace(/\u200c/g,'').includes(q.replace(/\u200c/g,'')));
+  if(!keys.length)return `<div class="empty">چیزی با این نام پیدا نشد.<button id="lgReset">پاک کردن جست‌وجو</button></div>`;
+  return `<div class="cnt" aria-live="polite">${fa(keys.length)} مورد</div><div class="lgGrid">${keys.map(k=>legCard(k,un)).join('')}</div>`}
+function bindLeg(B){
+  B.querySelectorAll('.skSeg button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,x=b.dataset.s;if(x)save.skinSel[k]=x;else delete save.skinSel[k];persist();SFX.pick();renderLeg(true)});
+  const r=B.querySelector('#lgReset');if(r)r.onclick=()=>{LEG.q='';const i=$('#lgQ');if(i)i.value='';renderLeg();i&&i.focus()}}
+function renderLeg(keep){const B=$('#pnB');if(!B)return;const sc=B.scrollTop;B.innerHTML=legBody();bindLeg(B);B.scrollTop=keep?sc:0;
+  const s=$('#lgSrch');if(s)s.style.display=LEG.tab==='syn'?'none':'';
+  document.querySelectorAll('.tabs button').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===LEG.tab))}
+function showColl(){const un=unlockedSet();const total=Object.keys(UNITS).length+Object.keys(SPELLS).length;
+  const tabs=[['all','همه'],['units','نیروها'],['spells','طلسم‌ها'],['syn','هم‌افزایی‌ها']];
+  const head=`<div class="tabs" role="tablist" aria-label="دسته‌ها">${tabs.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${LEG.tab===k}" aria-controls="pnB">${n}</button>`).join('')}</div>
+   <label class="srch" id="lgSrch" ${LEG.tab==='syn'?'style="display:none"':''}>${svgI('search')}<input id="lgQ" type="search" placeholder="جست‌وجو در افسانه‌ها…" aria-label="جست‌وجو در افسانه‌ها" value="${esc(LEG.q)}" autocomplete="off"><button type="button" id="lgClr" aria-label="پاک کردن" ${LEG.q?'':'hidden'}>پاک</button></label>`;
+  const B=openPanel({title:'افسانه‌ها',sub:`${fa(un.size)} از ${fa(total)} باز شده`,head,body:legBody(),cls:'pnLeg'});bindLeg(B);
+  document.querySelectorAll('.tabs button').forEach(t=>t.onclick=()=>{LEG.tab=t.dataset.tab;SFX.card&&SFX.card();renderLeg()});
+  const inp=$('#lgQ'),clr=$('#lgClr');
+  inp.addEventListener('input',()=>{LEG.q=inp.value;clr.hidden=!LEG.q;renderLeg()});
+  inp.addEventListener('keydown',e=>{if(e.key==='Escape'&&inp.value){e.stopPropagation();e.preventDefault();inp.value='';LEG.q='';clr.hidden=true;renderLeg()}},true);
+  clr.onclick=()=>{inp.value='';LEG.q='';clr.hidden=true;renderLeg();inp.focus()};
+}
+/* Commanders */
+function cmdImg(k){return `<img src="img/hk/cmd/${k}.webp" onerror="this.onerror=null;this.src='img/${k}.webp'" alt="">`}
+function showCmds(keepSc){const cur=CMDS[save.cmd]?save.cmd:'kaveh',C0=CMDS[cur];
+  let h=`<div class="pnCard cmAct" aria-label="فرمانده‌ی فعلی: ${esc(C0.name)}، ${esc(C0.pow)}"><div class="pt">${cmdImg(cur)}</div><div class="cx"><span class="k">فرمانده‌ی انتخاب‌شده</span><b>${esc(C0.name)} · ${esc(C0.pow)}</b><p>${esc(C0.desc)}</p><span class="pbg cur">${svgI('check')} قدرت انتخاب‌شده</span></div></div>
+   <div class="cmInfo"><div>${UI('spark')}هر نبرد یه بار قدرتش رو آزاد می‌کنی</div><div>${UI('sword')}توی نبرد آنلاین خودکار</div><div>${UI('fortress')}با پیش رفتن توی مراحل قدرت‌های تازه باز می‌شن</div></div>
+   <div class="secT" id="cmLT">همه‌ی فرمانده‌ها</div><div class="cmL" role="radiogroup" aria-labelledby="cmLT">`;
+  for(const k in CMDS){const C=CMDS[k],L=C.need>save.cleared,on=save.cmd===k;
+    h+=`<button class="pnCard cmc ${L?'lock':''}" role="radio" aria-checked="${on}" ${L?'aria-disabled="true"':''} data-k="${k}" aria-label="${esc(C.name)}، ${esc(C.pow)}: ${esc(C.desc)}${L?'، قفل، بعد از مرحله‌ی '+fa(C.need):''}"><span class="pt">${cmdImg(k)}</span><span class="cx"><b>${esc(C.name)} · ${esc(C.pow)}</b><p>${esc(C.desc)}</p>${on?`<span class="st on">${svgI('check')}انتخاب‌شده</span>`:L?`<span class="st lk">${svgI('lock')}بعد از مرحله‌ی ${fa(C.need)}</span>`:''}</span><span class="rd">${on?svgI('check'):''}</span></button>`}
+  h+='</div>';
+  const prev=$('#pnB')&&$('#modal .pnCmd')?$('#pnB').scrollTop:0;
+  const B=openPanel({title:'فرمانده و قدرت',body:h,cls:'pnCmd',onClose:refreshMenu,keepFocus:keepSc});
+  if(keepSc)B.scrollTop=prev;
+  B.querySelectorAll('.cmc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(CMDS[k].need>save.cleared)return SFX.tick();save.cmd=k;persist();SFX.pick();showCmds(true);const nb=$(`#pnB .cmc[data-k="${k}"]`);nb&&nb.focus({preventScroll:true})})}
 
 /* ---------- ONLINE ---------- */
 const NET_URL=localStorage.getItem('afsane_net')||'wss://afsaneh-online.hamed2prz.workers.dev';
