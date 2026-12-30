@@ -1232,7 +1232,7 @@ button,input,select,textarea{font-family:inherit;font-synthesis:none}
  .pn .lg .art img{height:calc(var(--U)*92)}
 }
 </style>
-<script id="hkFonts">(function(){var D=document;if(D.fonts&&D.fonts.load){['800 16px Vazirmatn','700 10px Vazirmatn','1000 24px "Estedad Mad"'].forEach(function(f){D.fonts.load(f,'هفت‌خوان ۰۱۲۳۴۵۶۷۸۹').catch(function(){})})}var Q='.hxTitle,.pnTitle,.hxBig,#menu.hk .stageCard .scInfo .nm';function fitOne(e){if(!e.offsetParent)return;e.style.fontSize='';if(e.scrollWidth<=e.clientWidth+1)return;var b=parseFloat(getComputedStyle(e).fontSize),f=b;while(e.scrollWidth>e.clientWidth+1&&f>b*.82){f-=.5;e.style.fontSize=f+'px'}}var t=0;function fit(){clearTimeout(t);t=setTimeout(function(){D.querySelectorAll(Q).forEach(fitOne)},30)}function go(){new MutationObserver(fit).observe(D.body,{childList:true,subtree:true});addEventListener('resize',fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);fit()}if(D.body)go();else D.addEventListener('DOMContentLoaded',go)})();</script>
+<script id="hkFonts">(function(){var D=document;if(D.fonts&&D.fonts.load){['800 16px Vazirmatn','700 10px Vazirmatn','1000 24px "Estedad Mad"'].forEach(function(f){D.fonts.load(f,'هفت‌خوان ۰۱۲۳۴۵۶۷۸۹').catch(function(){})})}var Q='.hxTitle,.pnTitle,.hxBig,#menu.hk .stageCard .scInfo .nm';function fitOne(e){if(!e.offsetParent)return;e.style.fontSize='';if(e.scrollWidth<=e.clientWidth+1)return;var b=parseFloat(getComputedStyle(e).fontSize),f=b;while(e.scrollWidth>e.clientWidth+1&&f>b*.82){f-=.5;e.style.fontSize=f+'px'}}var t=0;function fit(){clearTimeout(t);t=setTimeout(function(){D.querySelectorAll(Q).forEach(fitOne)},30)}function go(){var M=D.getElementById('modal'),S=D.getElementById('stageLbl');if(M)new MutationObserver(fit).observe(M,{childList:true,subtree:true});if(S)new MutationObserver(fit).observe(S,{childList:true});addEventListener('resize',fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);fit()}if(D.body)go();else D.addEventListener('DOMContentLoaded',go)})();</script>
 </head>
 <body>
 <!--SPLASH--><div id="splash" role="status" aria-live="polite" aria-label="در حال بارگذاری هفت‌خوان">
@@ -2162,11 +2162,13 @@ function relicPick(done){const g=G;const keys=Object.keys(RELICS);const pool=key
 
 /* ---------- RECORD ---------- */
 const REC={rec:null,blob:null,mime:'',dest:null};
-function recStart(){try{if(!window.MediaRecorder||!cv.captureStream)return;recStop(true);const st=cv.captureStream(30);
+const IOS_WK=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function recStart(){try{if(!window.MediaRecorder||!cv.captureStream||document.hidden)return;recStop(true);const st=cv.captureStream(IOS_WK?20:30);
   if(AC&&master){try{if(!REC.dest){REC.dest=AC.createMediaStreamDestination();master.connect(REC.dest)}REC.dest.stream.getAudioTracks().forEach(t=>st.addTrack(t))}catch(e){}}
   const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m));if(!mt)return;
-  const r=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:2200000});const ch=[];r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
-  r.onstop=()=>{if(r._keep&&ch.length){REC.blob=new Blob(ch,{type:mt.split(';')[0]});REC.mime=mt}};r._keep=true;REC.rec=r;r.start(500)}catch(e){}}
+  const r=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:IOS_WK?900000:2200000});const ch=[];r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  r.onstop=()=>{if(r._keep&&ch.length){REC.blob=new Blob(ch,{type:mt.split(';')[0]});REC.mime=mt}ch.length=0;try{st.getVideoTracks().forEach(t=>t.stop())}catch(e){}};r._keep=true;REC.rec=r;r.start(500)}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)recStop(true)});
 function recStop(discard){const r=REC.rec;if(!r)return;REC.rec=null;r._keep=!discard;try{if(r.state!=='inactive'){if(discard)r.stop();else setTimeout(()=>{try{r.stop()}catch(e){}},1200)}}catch(e){}}
 async function shareVideo(){const b=REC.blob;if(!b)return;const ext=b.type.includes('mp4')?'mp4':'webm';const f=new File([b],'haftkhan.'+ext,{type:b.type});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'هفت‌خوان'});return}catch(e){if(e&&e.name==='AbortError')return}}
