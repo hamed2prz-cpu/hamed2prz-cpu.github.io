@@ -1077,6 +1077,18 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 #menu.hk .logo{margin-top:calc(var(--U)*6)!important}
 #menu.hk .logo .t1{font-size:calc(var(--U)*58)!important;line-height:1.08!important;filter:drop-shadow(0 calc(var(--U)*2) 0 #5a3410) drop-shadow(0 0 calc(var(--U)*10) rgba(20,8,30,.75)) drop-shadow(0 calc(var(--U)*4) calc(var(--U)*6) rgba(0,0,0,.6))!important}
 #menu.hk .logo .t2{margin-top:calc(var(--U)*-2)!important;font-size:calc(var(--U)*16)!important;text-shadow:0 1px 2px #000,0 0 calc(var(--U)*8) rgba(20,8,30,.9)!important}
+/* v13: «مراحل» + «نبرد آنلاین» as two identical primary actions; 4-item bottom nav */
+#menu.hk .hkActs{display:flex;gap:2.2%;width:94.4%;max-width:550px}
+#menu.hk #stagesBtn,#menu.hk #onlineBtn{flex:1 1 0;min-width:0;width:auto;aspect-ratio:370/160;height:auto!important;display:block;position:relative;margin:0;padding:0!important;border:0!important;border-radius:calc(var(--U)*16);box-shadow:none!important;overflow:visible;animation:none;color:inherit}
+#menu.hk #stagesBtn{background:url(img/hk/m/stagesbtn.webp) center/100% 100% no-repeat!important}
+#menu.hk #onlineBtn{background:url(img/hk/m/online.webp) center/100% 100% no-repeat!important}
+#menu.hk #stagesBtn .hkIco{display:block!important;position:absolute;left:8.5%;top:4%;width:33%;height:88%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 calc(var(--U)*2) calc(var(--U)*3) rgba(60,30,0,.55))}
+#menu.hk #stagesBtn .pl,#menu.hk #onlineBtn span{position:absolute;right:5%;left:44%;top:50%;transform:translateY(-52%);text-align:center;white-space:nowrap;margin:0}
+#menu.hk #stagesBtn .pl{color:#3A1E06;text-shadow:0 1px 0 rgba(255,236,180,.75)}
+#menu.hk #onlineBtn span{color:#FFF6E2;text-shadow:0 calc(var(--U)*2) 0 #0d3a3c,0 0 calc(var(--U)*4) rgba(0,0,0,.6)}
+#menu.hk .hkNav{background:url(img/hk/m/nav4.webp) center/100% 100% no-repeat!important;padding:0 2.35% 0 2.58%!important}
+#menu.hk .hkNav button,#menu.hk .hkNav button:nth-child(n){flex:1 1 0;width:auto}
+#menu.hk .hkNav .badge{right:30%}
 
 /* ===== HK splash ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;overflow:hidden;
@@ -1134,8 +1146,7 @@ button,input,select,textarea{font-family:inherit;font-synthesis:none}
 .hxBtn{font-size:calc(var(--U)*18.5);line-height:1.35}
 .playBig{font-size:calc(var(--u)*26);line-height:1.35}
 #menu.hk .stageCard .scInfo .nm{font-size:calc(var(--U)*23);line-height:1.34;top:23%}
-#menu.hk .hkPlay .pl{font-size:calc(var(--U)*21);line-height:1.35}
-#menu.hk .hkOn span{font-size:calc(var(--U)*19);line-height:1.35}
+#menu.hk .hkPlay .pl,#menu.hk .hkOn span{font-size:calc(var(--U)*20);line-height:1.35}
 /* .hxBig = missions page header (مأموریت‌های امروز) */
 .hxBig{font-family:var(--font-display);font-weight:var(--weight-display);font-size:calc(var(--U)*24);line-height:1.38}
 
@@ -1198,6 +1209,28 @@ button,input,select,textarea{font-family:inherit;font-synthesis:none}
 .hxSub{font-weight:var(--weight-label);font-size:calc(var(--U)*14.5);line-height:1.6}
 .pn .chip{font-weight:var(--weight-secondary);line-height:1.55}
 .box p{font-weight:var(--weight-body);line-height:1.75}
+/* ---- small-screen readability floors (v2.1): descriptions ≥12.5px, secondary ≥11.5px, tags ≥10.5px ---- */
+.pn .lg .ds,.pn .mdc p,.pn .cmc .cx p,.pn .cmAct p,.pn .cmAct .cx p,.pn .syn .mem,.pn .synIntro span,.hxGt p,.hxQ p{font-size:max(12.5px,calc(var(--U)*13));line-height:1.75}
+.box p,.box td,.topT td{font-size:max(12.5px,calc(var(--u)*13));line-height:1.75}
+.pn .lg .ds{line-height:1.7}
+.pn .syn .th span,.pn .syn .th .n,.pn .cx .k,.pn .cx .pbg,.pn .cx .st,.pn .cmInfo span,.pn .cmInfo>div,.pn .lg .lkTx,.pn .lgBody .cnt,.pn .pnBody .cnt,.pn .sgRw span,.pn .sgRw>span:first-child,.pn .sgLock,.pn .sgBoss,.pn .pnSub,.pn .jProg span,.pn .sgStory span,.hxQn bdi,#menu.hk .hkPow .pwTx small,#menu.hk .stageCard .scInfo .k{font-size:max(11.5px,calc(var(--U)*12.5))}
+.pn .lg .stt .st{font-size:max(12px,calc(var(--U)*13.5))}
+.pn .lg.s .stt .st{font-size:max(11.5px,calc(var(--U)*11.5))}
+.pn .chip,.pn .lg .fm .chip{font-size:max(10.5px,calc(var(--U)*10.5))}
+#menu.hk .stageCard .scTags .tg{font-size:max(10px,calc(var(--U)*10))}
+#menu.hk .hkBar .lgBar b{font-size:max(11px,calc(var(--U)*12))}
+#menu.hk .stageCard .scInfo .meta.two{font-size:max(10.5px,calc(var(--U)*10.5))}
+.coach small{font-size:max(10px,calc(var(--u)*10))}
+/* battle pick cards: fixed card size, so the description floor is lower */
+.card .ds{font-size:max(9.5px,calc(var(--u)*9));line-height:1.45}
+.card .fm span,.card .fm span.up{font-size:max(9.5px,calc(var(--u)*9))}
+/* legend cards on narrow phones: description takes the full card width above the art instead of a 58px column */
+@media (max-width:380px){
+ .pn .lg .lgTop{flex-direction:column;min-height:0;gap:calc(var(--U)*6)}
+ .pn .lg .ds{flex:none}
+ .pn .lg .art{flex:none;height:calc(var(--U)*92);margin:0}
+ .pn .lg .art img{height:calc(var(--U)*92)}
+}
 </style>
 <script id="hkFonts">(function(){var D=document;if(D.fonts&&D.fonts.load){['800 16px Vazirmatn','700 10px Vazirmatn','1000 24px "Estedad Mad"'].forEach(function(f){D.fonts.load(f,'هفت‌خوان ۰۱۲۳۴۵۶۷۸۹').catch(function(){})})}var Q='.hxTitle,.pnTitle,.hxBig,#menu.hk .stageCard .scInfo .nm';function fitOne(e){if(!e.offsetParent)return;e.style.fontSize='';if(e.scrollWidth<=e.clientWidth+1)return;var b=parseFloat(getComputedStyle(e).fontSize),f=b;while(e.scrollWidth>e.clientWidth+1&&f>b*.82){f-=.5;e.style.fontSize=f+'px'}}var t=0;function fit(){clearTimeout(t);t=setTimeout(function(){D.querySelectorAll(Q).forEach(fitOne)},30)}function go(){new MutationObserver(fit).observe(D.body,{childList:true,subtree:true});addEventListener('resize',fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);fit()}if(D.body)go();else D.addEventListener('DOMContentLoaded',go)})();</script>
 </head>
@@ -1283,12 +1316,11 @@ setTimeout(function(){window.hkSplashDone&&window.hkSplashDone(true);if(!sp.clas
     <div class="stageCard" id="stageLbl" role="button" tabindex="0" aria-label="مرحله‌ی فعلی، باز کردن نقشه"></div>
     <button class="hkPow" id="cmdPick" aria-label="قدرت فعال، تغییر فرمانده"></button>
     <div class="hkActs">
-      <button class="hkPlay" id="playBtn"><span class="pl">آغاز نبرد</span><img src="img/hk/battle.webp" alt=""></button>
+      <button class="hkPlay hkStg" id="stagesBtn" aria-label="مراحل، انتخاب و شروع مرحله"><img class="hkIco" src="img/hk/stages.webp" alt=""><span class="pl">مراحل</span></button>
       <button class="hkOn" id="onlineBtn"><span>نبرد آنلاین</span><img src="img/hk/online.webp" alt=""></button>
     </div>
     <nav class="dock hkNav" aria-label="ناوبری">
       <button id="modesBtn"><img class="ic" src="img/hk/modes.webp" alt=""><span>حالت‌ها</span></button>
-      <button id="mapBtn"><img class="ic" src="img/hk/stages.webp" alt=""><span>مراحل</span></button>
       <button id="collBtn"><img class="ic" src="img/hk/legends.webp" alt=""><span>افسانه‌ها</span></button>
       <button id="questBtn"><img class="ic" src="img/hk/missions.webp" alt=""><span>مأموریت</span><em id="qBadge" class="badge hidden"></em></button>
       <button id="chestBtn"><img class="ic" src="img/hk/chest.webp" alt=""><span>صندوقچه</span></button>
@@ -2544,7 +2576,7 @@ function showMap(){
   if(MAP_SC!=null){B.scrollTop=MAP_SC;MAP_SC=null}
   else{const n=B.querySelector('.sgc.next');if(n)B.scrollTop=Math.max(0,n.offsetTop-B.clientHeight/3)}
   B.querySelectorAll('.sgStory').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.s;MAP_SC=B.scrollTop;showStory(i,()=>showMap())});
-  B.querySelectorAll('.sgMain,.sgEnd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>save.cleared)return SFX.tick();save.sel=i;persist();PN.ret=null;hideModal();PN.close=null;refreshMenu();SFX.pick()});
+  B.querySelectorAll('.sgMain,.sgEnd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>save.cleared)return SFX.tick();save.sel=i;persist();PN.ret=null;hideModal();PN.close=null;refreshMenu();SFX.pick();playSel()});
 }
 /* Modes */
 function showModes(){let h=pRule()+'<div class="mdL">';
@@ -2692,8 +2724,8 @@ $('#cmdPick').onclick=()=>{audioInit();showCmds()};
 $('#cmdBtn').onclick=()=>{if(G&&G.phase==='battle'&&!G.diff.online&&!G.me.cmdUsed&&battleT>=CMD_CHARGE)castCmd(ME)};
 $('#autoBtn').onclick=()=>{if(!G)return;autoSlots(G.me);relayoutMine();SFX.pick()};
 $('#goBtn').onclick=()=>finishArrange();
-$('#mapBtn').onclick=()=>{audioInit();showMap()};
-$('#playBtn').onclick=()=>{audioInit();if(!save.tut){save.tut=true;persist()}const i=save.sel;if(i<STAGES.length&&!save.storySeen[i])showStory(i,()=>startMatch());else startMatch()};
+function playSel(){audioInit();if(!save.tut){save.tut=true;persist()}const i=save.sel;if(i<STAGES.length&&!save.storySeen[i])showStory(i,()=>startMatch());else startMatch()}
+$('#stagesBtn').onclick=()=>{audioInit();showMap()};
 $('#topBtn').onclick=()=>{audioInit();showTop()};
 $('#modesBtn').onclick=()=>{audioInit();showModes()};
 $('#rerollBtn').onclick=()=>rerollShop();$('#doneBtn').onclick=()=>finishShop();
