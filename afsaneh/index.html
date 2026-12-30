@@ -436,6 +436,268 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 #menu.hk .hkNav .badge{top:0;left:calc(50% - var(--U)*26)}
 #menu.hk .embers i{width:3px;height:3px}
 @media (prefers-reduced-motion:reduce){#menu.hk .embers{display:none}.hkQuick{animation:none}}
+/* ===== HK extras (v10) ===== */
+.hxWrap{--U:var(--u,1px);--g:#E5B968;--gh:#FFE0A2;--tx:#FFF3DC;--mu:#C9B8CB;--tq:#66D7CC;--bg:#120D1A;--sf:#1A1025;
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--sat,0px) + var(--U)*30) calc(var(--U)*12) calc(env(safe-area-inset-bottom,0px) + var(--U)*14);
+ background:radial-gradient(120% 60% at 50% 0%,rgba(20,10,30,.25),rgba(8,5,14,.78) 60%),rgba(8,5,14,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);direction:rtl;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--tx)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hxWrap{background:rgba(8,5,14,.86)}}
+.hx{position:relative;width:min(calc(var(--U)*440),100%);max-height:100%;display:flex;flex-direction:column;min-height:0;
+ border:calc(var(--U)*2.5) solid transparent;border-radius:calc(var(--U)*20);
+ background:radial-gradient(90% 40% at 50% 30%,rgba(120,60,140,.16),transparent 70%) padding-box,linear-gradient(180deg,#1E1429,#150E1E 40%,#120C19) padding-box,
+  linear-gradient(160deg,#FFF0B8,#C8913E 18%,#6E4518 34%,#E5B968 52%,#8A5A22 70%,#F7D48A 86%,#7a4f1c) border-box;
+ box-shadow:0 0 0 1px #2a1808,0 calc(var(--U)*18) calc(var(--U)*48) rgba(0,0,0,.7),0 0 calc(var(--U)*40) rgba(229,185,104,.12);animation:hxIn .22s ease-out}
+.hx:before{content:'';position:absolute;inset:calc(var(--U)*5);border-radius:calc(var(--U)*15);border:1px solid rgba(229,185,104,.38);pointer-events:none;box-shadow:inset 0 0 calc(var(--U)*24) rgba(0,0,0,.55)}
+.hx:after{content:'';position:absolute;inset:calc(var(--U)*8);border-radius:calc(var(--U)*13);pointer-events:none;
+ background:radial-gradient(circle at 0 0,rgba(229,185,104,.13),transparent calc(var(--U)*70)),radial-gradient(circle at 100% 0,rgba(229,185,104,.13),transparent calc(var(--U)*70)),radial-gradient(circle at 0 100%,rgba(229,185,104,.1),transparent calc(var(--U)*60)),radial-gradient(circle at 100% 100%,rgba(229,185,104,.1),transparent calc(var(--U)*60))}
+@keyframes hxIn{from{opacity:0;transform:translateY(calc(var(--U)*12)) scale(.985)}to{opacity:1;transform:none}}
+.hx button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hx :focus-visible{outline:2px solid var(--tq);outline-offset:2px}
+.hxCorner{position:absolute;width:calc(var(--U)*16);height:calc(var(--U)*16);z-index:3;pointer-events:none;
+ background:radial-gradient(circle at 40% 35%,#b8fff6,#36b3ad 45%,#0f4d50 80%);transform:rotate(45deg);border:calc(var(--U)*2) solid #E5B968;box-shadow:0 0 0 1px #3a2410,0 0 calc(var(--U)*8) rgba(102,215,204,.5)}
+.hxCorner.tl{top:calc(var(--U)*-7);left:calc(var(--U)*-7)}.hxCorner.tr{top:calc(var(--U)*-7);right:calc(var(--U)*-7)}.hxCorner.bl{bottom:calc(var(--U)*-7);left:calc(var(--U)*-7)}.hxCorner.br{bottom:calc(var(--U)*-7);right:calc(var(--U)*-7)}
+.hxBot{position:absolute;left:50%;bottom:calc(var(--U)*-13);transform:translateX(-50%);z-index:3;pointer-events:none}
+.hxBot .hxDia{width:calc(var(--U)*24);height:calc(var(--U)*24)}
+.hxDia{flex:none;width:calc(var(--U)*14);height:calc(var(--U)*14);display:block;filter:drop-shadow(0 0 calc(var(--U)*3) rgba(102,215,204,.45))}
+/* header */
+.hxHead{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;padding:calc(var(--U)*16) calc(var(--U)*54) calc(var(--U)*6);z-index:2}
+.hxCrest{position:absolute;top:calc(var(--U)*-30);left:50%;transform:translateX(-50%);width:calc(var(--U)*84);height:calc(var(--U)*42)}
+.hxCrest svg{width:100%;height:100%;filter:drop-shadow(0 calc(var(--U)*2) calc(var(--U)*4) rgba(0,0,0,.6))}
+.hxBook{position:absolute;top:calc(var(--U)*-46);left:50%;transform:translateX(-50%);width:calc(var(--U)*92);height:calc(var(--U)*62);display:flex;align-items:center;justify-content:center}
+.hxBook img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--U)*4) calc(var(--U)*8) rgba(0,0,0,.7)) drop-shadow(0 0 calc(var(--U)*10) rgba(229,185,104,.35))}
+.hx-help .hxHead{padding-top:calc(var(--U)*20)}
+.hxWrap:has(.hx-help){padding-top:calc(var(--sat,0px) + var(--U)*52)}
+.hxWrap:has(.hx-chest){padding-top:calc(var(--sat,0px) + var(--U)*38)}
+.hxPlaque{display:flex;align-items:center;gap:calc(var(--U)*6);max-width:100%}
+.hxPlaque .hxTitle{min-width:0;padding:calc(var(--U)*6) calc(var(--U)*18) calc(var(--U)*7);border-radius:calc(var(--U)*30);
+ background:linear-gradient(180deg,#2B1D33,#1A1122) padding-box,linear-gradient(180deg,#FFE7A8,#B9832F 50%,#7a4f1c) border-box;border:calc(var(--U)*2) solid transparent;
+ box-shadow:0 0 0 1px #2a1808,inset 0 calc(var(--U)*1) 0 rgba(255,224,162,.12),0 calc(var(--U)*4) calc(var(--U)*10) rgba(0,0,0,.5)}
+.hxTitle,.hxBig{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*23);line-height:1.25;white-space:nowrap;color:var(--gh)}
+.hxGtx{display:inline-block;background:linear-gradient(180deg,#FFF6D8,#FFE0A2 40%,#E5B968 75%,#B98336);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(var(--U)*2) 0 #2a1406)}
+.hxPlaque .hxDia{width:calc(var(--U)*16);height:calc(var(--U)*16)}
+.hxX{position:absolute;top:calc(var(--U)*12);left:calc(var(--U)*12);z-index:4;width:calc(var(--U)*44);height:calc(var(--U)*44);min-width:44px;min-height:44px;padding:0;
+ display:flex;align-items:center;justify-content:center;border-radius:calc(var(--U)*12);border:calc(var(--U)*2) solid transparent;
+ background:linear-gradient(180deg,#2E2036,#150E1C) padding-box,linear-gradient(160deg,#FFF0B8,#C8913E 40%,#6E4518 70%,#E5B968) border-box;box-shadow:0 0 0 1px #2a1808,0 calc(var(--U)*3) calc(var(--U)*8) rgba(0,0,0,.55)}
+.hxX svg{width:58%;height:58%}
+.hxX:active{transform:scale(.95)}
+.hx-chest .hxX{border-radius:50%;top:calc(var(--U)*10)}
+.hxX:disabled{opacity:.45;cursor:default}
+.hxScroll{display:flex;align-items:flex-end;justify-content:center;gap:0;margin-top:calc(var(--U)*-6)}
+.hxScrollI{width:calc(var(--U)*96);height:calc(var(--U)*82);object-fit:contain;filter:drop-shadow(0 calc(var(--U)*5) calc(var(--U)*8) rgba(0,0,0,.65)) drop-shadow(0 0 calc(var(--U)*12) rgba(229,185,104,.3))}
+.hxLaurel{width:calc(var(--U)*34);height:calc(var(--U)*54);margin-bottom:calc(var(--U)*4);opacity:.9}
+.hxLaurel.l{transform:scaleX(-1)}
+.hxBig{font-size:calc(var(--U)*30);margin-top:calc(var(--U)*2)}
+/* body + footer */
+.hxBody{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(var(--U)*6) calc(var(--U)*14) calc(var(--U)*10);display:flex;flex-direction:column;gap:calc(var(--U)*10)}
+.hxFoot{position:relative;z-index:2;flex:none;display:flex;gap:calc(var(--U)*12);padding:calc(var(--U)*10) calc(var(--U)*18) calc(var(--U)*20);border-top:1px solid rgba(229,185,104,.16);background:linear-gradient(180deg,rgba(18,12,25,0),rgba(18,12,25,.6))}
+.hxRule{display:flex;align-items:center;gap:calc(var(--U)*6);width:100%}
+.hxRule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(229,185,104,.85))}
+.hxRule i:last-child{background:linear-gradient(90deg,rgba(229,185,104,.85),transparent)}
+.hxRule .hxDia{width:calc(var(--U)*11);height:calc(var(--U)*11)}
+.hxNum{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.hxCoin{flex:none;width:calc(var(--U)*22);height:calc(var(--U)*22);object-fit:contain;filter:drop-shadow(0 calc(var(--U)*1) calc(var(--U)*2) rgba(0,0,0,.6))}
+.hxCoin.md{width:calc(var(--U)*30);height:calc(var(--U)*30)}.hxCoin.lg{width:calc(var(--U)*34);height:calc(var(--U)*34)}.hxCoin.rw{width:calc(var(--U)*32);height:calc(var(--U)*32)}
+/* buttons */
+.hxBtn{position:relative;flex:1;min-width:0;min-height:max(44px,calc(var(--U)*52));padding:0;border-radius:calc(var(--U)*15);border:calc(var(--U)*2) solid transparent;font-family:Lalezar,Vazirmatn!important;font-weight:400;font-size:calc(var(--U)*21);line-height:1;
+ box-shadow:0 0 0 1px #2a1808,0 calc(var(--U)*4) calc(var(--U)*10) rgba(0,0,0,.5);transition:transform .15s,filter .15s}
+.hxBtn.grow{flex:1.25}
+.hxBtnIn{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*8);width:100%;height:100%;padding:calc(var(--U)*6) calc(var(--U)*12);border-radius:calc(var(--U)*12);white-space:nowrap}
+.hxBtn:before,.hxBtn:after{content:'';position:absolute;top:50%;width:calc(var(--U)*11);height:calc(var(--U)*11);margin-top:calc(var(--U)*-5.5);transform:rotate(45deg);z-index:1;
+ background:radial-gradient(circle at 40% 35%,#b8fff6,#36b3ad 50%,#0f4d50);border:calc(var(--U)*1.5) solid #E5B968}
+.hxBtn:before{right:calc(var(--U)*-7)}.hxBtn:after{left:calc(var(--U)*-7)}
+.hxBtn.gold{color:#3A2208;background:linear-gradient(180deg,#FFF0B0,#F2C65E 35%,#D99A2E 70%,#B3741D) padding-box,linear-gradient(180deg,#FFF8D8,#9a6526) border-box;text-shadow:0 1px 0 rgba(255,240,190,.6)}
+.hxBtn.gold .hxBtnIn{box-shadow:inset 0 0 0 1px rgba(255,248,216,.55),inset 0 calc(var(--U)*-3) calc(var(--U)*6) rgba(120,70,10,.35);background:radial-gradient(60% 90% at 50% 0%,rgba(255,255,255,.35),transparent 70%)}
+.hxBtn.dark{color:#F3DCAE;background:linear-gradient(180deg,#30243A,#1A1222) padding-box,linear-gradient(180deg,#E5B968,#6E4518) border-box}
+.hxBtn.dark .hxBtnIn{box-shadow:inset 0 0 0 1px rgba(229,185,104,.18)}
+.hxBtn.teal{color:#FFF3DC;background:linear-gradient(180deg,#3AA5A0,#1F6F70 55%,#164F53) padding-box,linear-gradient(180deg,#FFE7A8,#8a5a22) border-box;text-shadow:0 1px 1px rgba(0,0,0,.45)}
+.hxBtn.teal .hxBtnIn{box-shadow:inset 0 0 0 1px rgba(184,255,246,.3)}
+.hxBtn:active:not(:disabled){transform:translateY(calc(var(--U)*2))}
+.hxBtn:disabled{cursor:default}
+.hxBtn.gold:disabled{color:#4a3a22;background:linear-gradient(180deg,#B8A47E,#9C8862 55%,#7D6B4A) padding-box,linear-gradient(180deg,#d8c49a,#6a5636) border-box;text-shadow:none}
+.hxBtn.gold:disabled .hxBtnIn{background:none;box-shadow:inset 0 0 0 1px rgba(255,240,200,.25)}
+.hxBtn.dark:disabled{opacity:.5}
+.hxBtn.teal:disabled{opacity:.55}
+.hxChev{width:calc(var(--U)*20);height:calc(var(--U)*20);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hxDot{width:calc(var(--U)*6);height:calc(var(--U)*6);border-radius:50%;background:currentColor;opacity:.75}
+.hxBtn .hxNum{font-size:calc(var(--U)*22)}
+/* chest */
+.hx-chest .hxHead{padding-top:calc(var(--U)*14)}
+.hxBal,.hxCost,.hxShort,.hxSum{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*10);align-self:center;min-height:calc(var(--U)*44);padding:calc(var(--U)*4) calc(var(--U)*10);border-radius:calc(var(--U)*16);
+ background:linear-gradient(180deg,#22162A,#150E1B) padding-box,linear-gradient(180deg,#E5B968,#6E4518) border-box;border:calc(var(--U)*1.5) solid transparent;box-shadow:0 0 0 1px #1a0f06,inset 0 0 calc(var(--U)*10) rgba(0,0,0,.5)}
+.hxBal,.hxCost,.hxShort,.hxSum{position:relative}
+.hxBal>.hxDia,.hxCost>.hxDia,.hxShort>.hxDia,.hxSum>.hxDia{position:absolute;top:50%;width:calc(var(--U)*14);height:calc(var(--U)*14);margin-top:calc(var(--U)*-7);right:calc(var(--U)*-8)}
+.hxBal>.hxDia:last-child,.hxCost>.hxDia:last-child,.hxShort>.hxDia:last-child,.hxSum>.hxDia:last-child{right:auto;left:calc(var(--U)*-8)}
+.hxBal{min-width:72%;padding:calc(var(--U)*4) calc(var(--U)*22);font-size:calc(var(--U)*15);font-weight:800;color:var(--gh)}
+.hxBal .hxNum{font-size:calc(var(--U)*19);font-weight:800;color:var(--tx);min-width:calc(var(--U)*20);text-align:center}
+.hxSep{width:1px;align-self:stretch;margin:calc(var(--U)*6) calc(var(--U)*4);background:linear-gradient(180deg,transparent,rgba(229,185,104,.8),transparent)}
+.hxHero{position:relative;height:clamp(150px,calc(var(--U)*212),236px);flex:none;display:flex;align-items:center;justify-content:center;margin:calc(var(--U)*-2) calc(var(--U)*-8) 0}
+.hxArc{position:absolute;left:50%;top:50%;width:calc(var(--U)*300);height:calc(var(--U)*300);transform:translate(-50%,-46%);border-radius:50%;border:1px solid rgba(229,185,104,.22);
+ -webkit-mask:linear-gradient(180deg,#000 55%,transparent 78%);mask:linear-gradient(180deg,#000 55%,transparent 78%);box-shadow:inset 0 0 0 calc(var(--U)*10) rgba(229,185,104,.03),inset 0 0 0 calc(var(--U)*11) rgba(229,185,104,.14)}
+.hxHalo{position:absolute;left:50%;top:48%;width:calc(var(--U)*260);height:calc(var(--U)*200);transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(closest-side,rgba(255,206,110,.55),rgba(229,150,50,.2) 50%,transparent);transition:opacity .25s}
+.hxFloor{position:absolute;left:50%;bottom:6%;width:calc(var(--U)*230);height:calc(var(--U)*36);transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,100,.45),rgba(255,170,60,.12) 60%,transparent);border:1px solid rgba(229,185,104,.25)}
+.hxChest{position:relative;height:100%;max-width:92%;object-fit:contain;filter:drop-shadow(0 calc(var(--U)*10) calc(var(--U)*14) rgba(0,0,0,.6));transition:transform .2s,filter .2s,opacity .25s}
+.hxHero.opening .hxChest{animation:hxShake .95s ease-in-out;filter:drop-shadow(0 0 calc(var(--U)*22) rgba(255,210,120,.9)) brightness(1.15)}
+.hxHero.opening .hxHalo{animation:hxPulse .95s ease-in-out}
+@keyframes hxShake{0%,100%{transform:none}15%{transform:rotate(-3deg) scale(1.02)}30%{transform:rotate(3deg) scale(1.04)}45%{transform:rotate(-3deg) scale(1.05)}60%{transform:rotate(2deg) scale(1.07)}80%{transform:scale(1.1)}}
+@keyframes hxPulse{50%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}}
+.hxHero.shown .hxChest{opacity:.28;filter:blur(1px) brightness(.8)}
+.hxRes{position:absolute;inset:8% 8%;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--U)*6);text-align:center}
+.hxHero.shown .hxRes{display:flex;animation:hxIn .25s ease-out}
+.hxResImg{width:calc(var(--U)*110);height:calc(var(--U)*110);object-fit:contain;filter:drop-shadow(0 0 calc(var(--U)*16) rgba(255,210,120,.65))}
+.hxResImg.coin{width:calc(var(--U)*84);height:calc(var(--U)*84)}
+.hxResTx{display:flex;flex-direction:column;gap:calc(var(--U)*2);padding:calc(var(--U)*6) calc(var(--U)*14);border-radius:calc(var(--U)*12);background:rgba(18,12,25,.82);border:1px solid rgba(229,185,104,.5)}
+.hxResTx b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*19);color:var(--gh)}
+.hxResTx small{font-size:calc(var(--U)*12);color:var(--mu)}
+.hxLead{text-align:center;font-size:calc(var(--U)*15);font-weight:800;line-height:1.6;color:var(--tx);text-shadow:0 1px 2px #000;margin-top:calc(var(--U)*-4)}
+.hx-chest .hxRule{margin-top:calc(var(--U)*-6);padding:0 calc(var(--U)*20)}
+.hxCats{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--U)*8)}
+.hxCat{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(var(--U)*4);aspect-ratio:1/1.02;padding:calc(var(--U)*8) calc(var(--U)*4) calc(var(--U)*10);border-radius:calc(var(--U)*12);
+ background:radial-gradient(70% 55% at 50% 42%,rgba(229,185,104,.16),transparent 70%) padding-box,linear-gradient(180deg,#2A1E33,#18101F) padding-box,linear-gradient(180deg,#E5B968,#6E4518) border-box;border:calc(var(--U)*1.5) solid transparent;box-shadow:0 0 0 1px #1a0f06,inset 0 0 0 calc(var(--U)*3) rgba(0,0,0,.35)}
+.hxCat:before{content:'';position:absolute;inset:calc(var(--U)*4);border-radius:calc(var(--U)*9);border:1px solid rgba(229,185,104,.2);pointer-events:none}
+.hxCat img{flex:1;min-height:0;width:84%;object-fit:contain;filter:drop-shadow(0 calc(var(--U)*4) calc(var(--U)*6) rgba(0,0,0,.6))}
+.hxCat.shadow{background:radial-gradient(70% 55% at 50% 42%,rgba(150,80,220,.3),transparent 70%) padding-box,linear-gradient(180deg,#2A1E33,#18101F) padding-box,linear-gradient(180deg,#E5B968,#6E4518) border-box}
+.hxCat b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*16);color:var(--tx);line-height:1.1;white-space:nowrap}
+.hxCost{min-width:74%;padding:calc(var(--U)*4) calc(var(--U)*22);font-family:Lalezar,Vazirmatn;font-size:calc(var(--U)*20);color:var(--tx);margin-top:calc(var(--U)*2)}
+.hxShort{min-width:62%;padding:calc(var(--U)*4) calc(var(--U)*22);min-height:calc(var(--U)*38);font-family:Lalezar,Vazirmatn;font-size:calc(var(--U)*18);color:#FF8A8A;background:linear-gradient(180deg,#3A1622,#241019) padding-box,linear-gradient(180deg,#c86a6a,#6a2a2a) border-box}
+.hxShort .hxDia{filter:hue-rotate(150deg) saturate(.8)}
+.hxShort.hide{visibility:hidden;height:0;min-height:0;padding:0;border:0;margin:calc(var(--U)*-10) 0 0}
+.hx-chest .hxFoot{flex-direction:row}
+.hx-chest .hxBtn.teal{flex:.85}
+/* missions */
+.hx-quests .hxHead{padding-top:calc(var(--U)*10)}
+.hx-quests .hxRule{padding:0 calc(var(--U)*30);margin-top:calc(var(--U)*-4)}
+.hxSub{text-align:center;font-size:calc(var(--U)*16);font-weight:800;color:var(--tx);margin-top:calc(var(--U)*-4)}
+.hxSum{align-self:stretch;justify-content:space-evenly;gap:calc(var(--U)*4);font-size:calc(var(--U)*13.5);font-weight:800;color:var(--tx);min-height:calc(var(--U)*52);border-radius:calc(var(--U)*26);padding:calc(var(--U)*4) calc(var(--U)*12)}
+.hxSum span{display:flex;align-items:center;gap:calc(var(--U)*4);white-space:nowrap}
+.hxSumB .hxNum{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*19)}
+.hxSum .hxCoin{width:calc(var(--U)*28);height:calc(var(--U)*28)}
+.hxQl{display:flex;flex-direction:column;gap:calc(var(--U)*10)}
+.hxQ{position:relative;display:flex;align-items:center;gap:calc(var(--U)*8);min-height:calc(var(--U)*96);padding:calc(var(--U)*8) calc(var(--U)*8) calc(var(--U)*8) calc(var(--U)*6);border-radius:calc(var(--U)*16);
+ background:radial-gradient(60% 100% at 100% 50%,rgba(229,185,104,.08),transparent 70%) padding-box,linear-gradient(180deg,#241A2C,#150E1C) padding-box,linear-gradient(180deg,#F0CC80,#7a4f1c) border-box;border:calc(var(--U)*1.5) solid transparent;box-shadow:0 0 0 1px #1a0f06,0 calc(var(--U)*4) calc(var(--U)*10) rgba(0,0,0,.45),inset 0 0 0 calc(var(--U)*3) rgba(0,0,0,.25)}
+.hxQ:before{content:'';position:absolute;inset:calc(var(--U)*4);border-radius:calc(var(--U)*12);border:1px solid rgba(229,185,104,.14);pointer-events:none}
+.hxQi{flex:none;width:calc(var(--U)*62);height:calc(var(--U)*66);display:flex;align-items:center;justify-content:center}
+.hxQi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 calc(var(--U)*4) calc(var(--U)*6) rgba(0,0,0,.6))}
+.hxQm{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--U)*6)}
+.hxQm h3{font-size:calc(var(--U)*14.5);font-weight:800;line-height:1.45;color:var(--tx)}
+.hxBar{height:calc(var(--U)*13);border-radius:99px;background:linear-gradient(180deg,#0a070e,#1c1522);border:1px solid rgba(229,185,104,.32);box-shadow:inset 0 calc(var(--U)*2) calc(var(--U)*4) rgba(0,0,0,.7);overflow:hidden;display:flex;justify-content:flex-start}
+.hxBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(270deg,#FFE7A8,#E5B968 40%,#A86E24);box-shadow:0 0 calc(var(--U)*6) rgba(255,200,100,.6)}
+.hxQn{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*8);font-size:calc(var(--U)*13);font-weight:700;color:var(--mu)}
+.hxQn bdi{font-variant-numeric:tabular-nums;color:var(--tx)}
+.hxOk{color:var(--tq);font-weight:800}
+.hxVsep{flex:none;align-self:stretch;width:1px;margin:calc(var(--U)*10) 0;background:linear-gradient(180deg,transparent,rgba(229,185,104,.75),transparent)}
+.hxRw{flex:none;width:calc(var(--U)*66);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--U)*2);padding:calc(var(--U)*4) 0}
+.hxRw{flex-direction:row;gap:calc(var(--U)*5)}
+.hxRw b{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*22);color:var(--tx);line-height:1}
+.hxRw.claim{flex-direction:column;gap:calc(var(--U)*1);min-height:max(44px,calc(var(--U)*74));border-radius:calc(var(--U)*14);border:calc(var(--U)*1.5) solid transparent;
+ background:linear-gradient(180deg,#FFF0B0,#F2C65E 40%,#C98A28) padding-box,linear-gradient(180deg,#FFF8D8,#8a5a22) border-box;color:#3A2208;box-shadow:0 0 calc(var(--U)*12) rgba(255,200,100,.45);animation:hxGlow 1.8s ease-in-out infinite}
+.hxRw.claim b{color:#3A2208;font-size:calc(var(--U)*20)}
+.hxRw.claim small{font-family:Lalezar,Vazirmatn;font-size:calc(var(--U)*14);line-height:1}
+.hxRw.claim .hxCoin{width:calc(var(--U)*26);height:calc(var(--U)*26)}
+@keyframes hxGlow{50%{box-shadow:0 0 calc(var(--U)*20) rgba(255,210,120,.8)}}
+.hxRw.done{flex-direction:column;gap:calc(var(--U)*2);color:var(--tq)}
+.hxRw.done b{font-family:Vazirmatn;font-weight:800;font-size:calc(var(--U)*11.5);white-space:nowrap;color:var(--tq)}
+.hxRw.done small{font-size:calc(var(--U)*11);color:var(--mu)}
+.hxChk{width:calc(var(--U)*28);height:calc(var(--U)*28);fill:none;stroke:var(--tq);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;padding:calc(var(--U)*3);border-radius:50%;border:calc(var(--U)*1.5) solid var(--tq);box-sizing:content-box;width:calc(var(--U)*22);height:calc(var(--U)*22)}
+.hxQ.ready,.hxQ.claimed{background:radial-gradient(60% 100% at 100% 50%,rgba(102,215,204,.12),transparent 70%) padding-box,linear-gradient(180deg,#1E2430,#131420) padding-box,linear-gradient(180deg,#9ff0e6,#2a7f7c) border-box;box-shadow:0 0 0 1px #0c2224,0 0 calc(var(--U)*14) rgba(102,215,204,.25),inset 0 0 0 calc(var(--U)*3) rgba(0,0,0,.25)}
+.hxQ.ready .hxBar i,.hxQ.claimed .hxBar i{background:linear-gradient(270deg,#c8fff7,#66D7CC 45%,#258c88);box-shadow:0 0 calc(var(--U)*6) rgba(102,215,204,.6)}
+.hxQ.claimed .hxQi,.hxQ.claimed .hxQm h3{opacity:.78}
+/* guide */
+.hxTabs{display:flex;align-items:center;gap:calc(var(--U)*5);margin:calc(var(--U)*2) calc(var(--U)*-4) 0}
+.hxTabs>.hxDia{width:calc(var(--U)*12);height:calc(var(--U)*12)}
+.hxTab{flex:1;min-width:0;min-height:max(44px,calc(var(--U)*48));padding:0 calc(var(--U)*4);border-radius:calc(var(--U)*14);font-family:Lalezar,Vazirmatn!important;font-weight:400;font-size:calc(var(--U)*16.5);white-space:nowrap;color:#F3DCAE;
+ border:calc(var(--U)*1.5) solid transparent;background:linear-gradient(180deg,#2A1F33,#17101E) padding-box,linear-gradient(180deg,#B98A44,#4e3214) border-box;box-shadow:0 0 0 1px #1a0f06,inset 0 0 0 1px rgba(229,185,104,.12)}
+.hxTab.on{color:#3A2208;background:linear-gradient(180deg,#FFF0B0,#F2C65E 40%,#D3952C 80%,#B3741D) padding-box,linear-gradient(180deg,#FFF8D8,#9a6526) border-box;box-shadow:0 0 0 1px #2a1808,0 0 calc(var(--U)*12) rgba(255,200,100,.35),inset 0 0 0 1px rgba(255,248,216,.5)}
+.hxGh{display:flex;flex-direction:column;align-items:center;gap:calc(var(--U)*4);margin:calc(var(--U)*2) 0 calc(var(--U)*4);padding:calc(var(--U)*6) 0 calc(var(--U)*2);background:radial-gradient(60% 100% at 50% 40%,rgba(229,185,104,.07),transparent 70%)}
+.hxGhT{display:flex;align-items:center;gap:calc(var(--U)*8);width:100%}
+.hxGhT>i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(229,185,104,.85))}
+.hxGhT>i:last-child{background:linear-gradient(90deg,rgba(229,185,104,.85),transparent)}
+.hxGhT .hxDia{width:calc(var(--U)*12);height:calc(var(--U)*12)}
+.hxGhT h3{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*25);line-height:1.2;color:var(--gh);text-shadow:0 calc(var(--U)*2) 0 #2a1406,0 0 calc(var(--U)*12) rgba(229,185,104,.25);white-space:nowrap}
+.hxPg{position:relative;word-spacing:.25em;font-family:Lalezar,Vazirmatn;font-size:calc(var(--U)*15);color:#d8fff9;padding:calc(var(--U)*3) calc(var(--U)*18);border-radius:calc(var(--U)*10);
+ background:linear-gradient(180deg,#1d5a5c,#123b3f) padding-box,linear-gradient(180deg,#E5B968,#6E4518) border-box;border:calc(var(--U)*1.5) solid transparent;box-shadow:0 0 0 1px #0b1d1f}
+.hxGl{display:flex;flex-direction:column;gap:calc(var(--U)*10)}
+.hxGc{position:relative;display:flex;align-items:stretch;min-height:calc(var(--U)*112);border-radius:calc(var(--U)*16);overflow:hidden;
+ background:linear-gradient(180deg,#221828,#130D19) padding-box,linear-gradient(180deg,#F0CC80,#7a4f1c) border-box;border:calc(var(--U)*1.5) solid transparent;box-shadow:0 0 0 1px #1a0f06,0 calc(var(--U)*4) calc(var(--U)*10) rgba(0,0,0,.45)}
+.hxGc:before{content:'';position:absolute;inset:calc(var(--U)*4);border-radius:calc(var(--U)*12);border:1px solid rgba(229,185,104,.14);pointer-events:none;z-index:2}
+.hxGt{position:relative;z-index:1;flex:0 0 50%;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--U)*4);padding:calc(var(--U)*10) calc(var(--U)*12) calc(var(--U)*10) calc(var(--U)*4)}
+.hxGt h3{font-family:Lalezar,Vazirmatn;font-weight:400;font-size:calc(var(--U)*20);line-height:1.2;color:var(--gh);text-shadow:0 calc(var(--U)*2) 0 #2a1406}
+.hxGt .hxRule .hxDia{width:calc(var(--U)*9);height:calc(var(--U)*9)}
+.hxGt .hxRule i:first-child{background:linear-gradient(90deg,transparent,rgba(229,185,104,.85))}
+.hxGt p{font-size:calc(var(--U)*12.5);font-weight:600;line-height:1.7;color:var(--tx)}
+.hxGv{position:relative;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:calc(var(--U)*6) calc(var(--U)*4)}
+.hxGv>*{direction:ltr}
+.hxGc.swirl .hxGv{background:radial-gradient(45% 40% at 30% 55%,rgba(60,140,170,.28),transparent 70%),radial-gradient(40% 35% at 75% 45%,rgba(229,185,104,.16),transparent 70%)}
+.hxGc.mist .hxGv{background:radial-gradient(60% 40% at 50% 70%,rgba(110,90,160,.3),transparent 70%)}
+.hxGc.vortex .hxGv{background:radial-gradient(35% 45% at 30% 50%,rgba(60,200,200,.3),transparent 70%),radial-gradient(30% 40% at 72% 50%,rgba(60,200,200,.25),transparent 70%)}
+.hxGc.glow .hxGv{background:radial-gradient(40% 50% at 50% 50%,rgba(255,200,100,.22),transparent 70%)}
+.hxGc.ember .hxGv{background:radial-gradient(50% 50% at 50% 55%,rgba(200,60,60,.35),transparent 70%),radial-gradient(70% 40% at 50% 80%,rgba(170,60,140,.2),transparent 70%)}
+.hxGc.spark .hxGv{background:radial-gradient(50% 50% at 55% 55%,rgba(229,185,104,.18),transparent 70%)}
+/* card mini */
+.hxTc{position:relative;display:flex;align-items:flex-end;justify-content:center;width:calc(var(--U)*50);height:calc(var(--U)*70);border-radius:calc(var(--U)*7);overflow:hidden;
+ background:radial-gradient(80% 60% at 50% 35%,#4b5d95,#1f2647 70%,#141831) padding-box,linear-gradient(160deg,#FFF0B8,#C8913E 40%,#6E4518 70%,#E5B968) border-box;border:calc(var(--U)*2) solid transparent;box-shadow:0 calc(var(--U)*4) calc(var(--U)*8) rgba(0,0,0,.6)}
+.hxTc img{width:118%;height:96%;object-fit:contain;object-position:50% 100%}
+.hxTc:after{content:'';position:absolute;left:50%;bottom:calc(var(--U)*2);width:calc(var(--U)*7);height:calc(var(--U)*7);margin-left:calc(var(--U)*-3.5);transform:rotate(45deg);background:#36b3ad;border:1px solid #E5B968}
+.hxFan{display:flex;align-items:center;justify-content:center}
+.hxFan .hxTc{width:calc(var(--U)*44);height:calc(var(--U)*62)}
+.hxFan .hxTc.a{transform:rotate(-9deg) translateX(calc(var(--U)*6));z-index:1}
+.hxFan .hxTc.c{transform:rotate(9deg) translateX(calc(var(--U)*-6));z-index:1}
+.hxFan .hxTc.sel{z-index:2;width:calc(var(--U)*54);height:calc(var(--U)*76);background:radial-gradient(80% 60% at 50% 35%,#3f8c96,#1d3c52 70%,#13253a) padding-box,linear-gradient(160deg,#c8fff7,#66D7CC 40%,#1f6f70 70%,#9ff0e6) border-box;box-shadow:0 0 0 1px #0c2224,0 0 calc(var(--U)*14) rgba(102,215,204,.75)}
+.hxStars{display:flex;align-items:center;gap:calc(var(--U)*2)}
+.hxStars img{width:calc(var(--U)*19);height:calc(var(--U)*19);object-fit:contain;filter:drop-shadow(0 0 calc(var(--U)*4) rgba(255,200,90,.6))}
+.hxArr{width:calc(var(--U)*11);height:calc(var(--U)*9);margin:0 calc(var(--U)*1);background:linear-gradient(90deg,#9a6526,#FFE0A2);clip-path:polygon(0 35%,55% 35%,55% 0,100% 50%,55% 100%,55% 65%,0 65%)}
+.hxGv .hxStars{direction:ltr}
+.hxHearts{display:flex;gap:calc(var(--U)*2);direction:ltr}
+.hxHearts img{width:calc(var(--U)*33);height:calc(var(--U)*33);object-fit:contain;filter:drop-shadow(0 calc(var(--U)*3) calc(var(--U)*4) rgba(0,0,0,.6))}
+.hxHearts img.lost{filter:grayscale(.85) brightness(.55) sepia(.3);opacity:.85}
+.hxForm{position:relative;width:calc(var(--U)*170);height:calc(var(--U)*96)}
+.hxTile{position:absolute;width:calc(var(--U)*50);height:calc(var(--U)*22);clip-path:polygon(20% 0,100% 0,80% 100%,0 100%);background:linear-gradient(180deg,rgba(102,215,204,.28),rgba(102,215,204,.08));box-shadow:inset 0 0 0 calc(var(--U)*2) rgba(102,215,204,.9)}
+.hxTile:after{content:'';position:absolute;inset:0;clip-path:inherit;border:calc(var(--U)*1.5) solid #66D7CC}
+.hxTile.g{width:calc(var(--U)*58);background:linear-gradient(180deg,rgba(255,210,120,.38),rgba(229,185,104,.1))}
+.hxTile.g:after{border-color:#FFE0A2}
+.hxTile.t1{left:calc(var(--U)*14);top:calc(var(--U)*30)}.hxTile.t2{left:calc(var(--U)*0);top:calc(var(--U)*70)}.hxTile.t3{left:calc(var(--U)*58);top:calc(var(--U)*72)}.hxTile.t4{left:calc(var(--U)*118);top:calc(var(--U)*72)}
+.hxForm img{position:absolute;object-fit:contain;filter:drop-shadow(0 calc(var(--U)*3) calc(var(--U)*3) rgba(0,0,0,.6))}
+.hxForm .u1{left:calc(var(--U)*20);top:calc(var(--U)*-2);width:calc(var(--U)*42);height:calc(var(--U)*44)}
+.hxForm .u2{left:calc(var(--U)*0);top:calc(var(--U)*52);width:calc(var(--U)*56);height:calc(var(--U)*30)}
+.hxForm .u3{left:calc(var(--U)*58);top:calc(var(--U)*22);width:calc(var(--U)*58);height:calc(var(--U)*64)}
+.hxForm .u4{left:calc(var(--U)*116);top:calc(var(--U)*44);width:calc(var(--U)*56);height:calc(var(--U)*42)}
+.hxSyn{display:flex;align-items:center;gap:0}
+.hxSyn .hxTc{width:calc(var(--U)*34);height:calc(var(--U)*48)}
+.hxSyn .s1{transform:rotate(-8deg)}.hxSyn .s3{transform:rotate(7deg);margin-left:calc(var(--U)*-10)}
+.hxCrestI{position:relative;z-index:2;width:calc(var(--U)*48);height:calc(var(--U)*54);margin:0 calc(var(--U)*-2)}
+.hxCrestI img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 calc(var(--U)*10) rgba(255,200,100,.5))}
+.hxLink{width:calc(var(--U)*6);height:2px;background:linear-gradient(90deg,#FFE0A2,#9a6526);box-shadow:0 0 calc(var(--U)*4) rgba(255,210,120,.8)}
+.hxCmd{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*10);width:100%;height:100%}
+.hxCmd .mage{width:calc(var(--U)*84);height:calc(var(--U)*92);object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 calc(var(--U)*3) calc(var(--U)*4) rgba(0,0,0,.6))}
+.hxPow{position:relative;width:calc(var(--U)*58);height:calc(var(--U)*58);border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 45% 40%,#2f9a9a,#0f4446 70%) padding-box,linear-gradient(160deg,#FFF0B8,#C8913E 40%,#6E4518 70%,#E5B968) border-box;border:calc(var(--U)*3) solid transparent;box-shadow:0 0 0 1px #2a1808,0 0 calc(var(--U)*18) rgba(102,215,204,.75),inset 0 0 calc(var(--U)*10) rgba(0,0,0,.5)}
+.hxPow svg{width:60%;height:60%;filter:drop-shadow(0 0 calc(var(--U)*4) rgba(255,220,120,.8))}
+.hxVort{position:absolute;left:12%;top:50%;width:calc(var(--U)*70);height:calc(var(--U)*70);margin-top:calc(var(--U)*-35);border-radius:50%;border:2px solid rgba(102,215,204,.35);border-right-color:transparent;border-bottom-color:rgba(102,215,204,.12);pointer-events:none}
+.hxAir{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*6)}
+.hxAir .bird{width:calc(var(--U)*96);height:calc(var(--U)*78);object-fit:contain;filter:drop-shadow(0 0 calc(var(--U)*8) rgba(229,185,104,.4))}
+.hxAir .tgt{width:calc(var(--U)*58);height:calc(var(--U)*64);object-fit:contain}
+.hxAim{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--U)*2);height:100%;padding-bottom:calc(var(--U)*6)}
+.hxAim img{object-fit:contain;filter:drop-shadow(0 calc(var(--U)*3) calc(var(--U)*3) rgba(0,0,0,.6))}
+.hxAim .p1{width:calc(var(--U)*42);height:calc(var(--U)*56)}
+.hxAim .p3{width:calc(var(--U)*50);height:calc(var(--U)*42)}
+.hxRing{position:relative;width:calc(var(--U)*56);height:calc(var(--U)*56);margin-bottom:calc(var(--U)*6);border-radius:50%;display:flex;align-items:center;justify-content:center;border:calc(var(--U)*2) solid rgba(255,210,120,.85);box-shadow:0 0 calc(var(--U)*10) rgba(255,200,100,.5),inset 0 0 calc(var(--U)*10) rgba(255,200,100,.25)}
+.hxRing:before,.hxRing:after{content:'';position:absolute;background:rgba(255,224,162,.7)}
+.hxRing:before{left:50%;top:calc(var(--U)*-8);bottom:calc(var(--U)*-8);width:1px}
+.hxRing:after{top:50%;left:calc(var(--U)*-8);right:calc(var(--U)*-8);height:1px}
+.hxRing img{position:relative;z-index:1;width:86%;height:86%}
+.hxBoss img{width:calc(var(--U)*96);height:calc(var(--U)*96);object-fit:contain;filter:drop-shadow(0 0 calc(var(--U)*14) rgba(255,80,60,.55))}
+.hxMc{display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*4)}
+.hxMc .sc{width:calc(var(--U)*76);height:calc(var(--U)*70);object-fit:contain;transform:rotate(-6deg)}
+.hxMc .ch{width:calc(var(--U)*84);height:calc(var(--U)*80);object-fit:contain;filter:drop-shadow(0 0 calc(var(--U)*10) rgba(255,200,100,.45))}
+.hxConq{display:flex;align-items:center;justify-content:center;gap:0}
+.hxConq .fort{width:calc(var(--U)*96);height:calc(var(--U)*80);object-fit:contain;filter:drop-shadow(0 calc(var(--U)*4) calc(var(--U)*6) rgba(0,0,0,.6))}
+.hxConq .inf{position:relative;z-index:1;width:calc(var(--U)*66);height:calc(var(--U)*48);object-fit:contain;margin-left:calc(var(--U)*-6);filter:drop-shadow(0 0 calc(var(--U)*10) rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--U)*6) rgba(255,200,100,.4))}
+.hxBacks{display:flex;align-items:center;justify-content:center}
+.hxBk{display:block;width:calc(var(--U)*50);height:calc(var(--U)*72);border-radius:calc(var(--U)*7);border:calc(var(--U)*2) solid transparent;
+ background:url(img/hk/splash.webp) center/120% no-repeat padding-box,linear-gradient(160deg,#FFF0B8,#C8913E 40%,#6E4518 70%,#E5B968) border-box;box-shadow:0 calc(var(--U)*4) calc(var(--U)*8) rgba(0,0,0,.6),inset 0 0 0 calc(var(--U)*3) rgba(18,12,25,.55)}
+.hxBk.a{transform:rotate(-10deg) translateX(calc(var(--U)*6))}.hxBk.b{position:relative;z-index:2;width:calc(var(--U)*56);height:calc(var(--U)*80)}.hxBk.c{transform:rotate(10deg) translateX(calc(var(--U)*-6))}
+@media (max-height:620px){.hxHero{height:clamp(130px,calc(var(--U)*170),200px)}.hxBig{font-size:calc(var(--U)*26)}.hxScrollI{height:calc(var(--U)*64)}}
+@media (prefers-reduced-motion:reduce){.hx,.hxHero.opening .hxChest,.hxHero.opening .hxHalo,.hxRw.claim,.hxHero.shown .hxRes{animation:none!important}.hxBtn,.hxChest{transition:none}}
+
 /* ===== HK secondary panels (v9) ===== */
 .pnWrap{position:absolute;inset:0;background:rgba(8,5,14,.72);display:flex;align-items:stretch;justify-content:center}
 .pn{--bg:#15101F;--md:#1A1424;--sf:#21192C;--el:#30243D;--g:#D9A441;--gl:#FFE1A0;--gd:#805522;--hl:rgba(190,148,77,.36);--tq:#247E89;--tqh:#86D9D5;--pu:#38264D;--tx:#F6EDD9;--tx2:#BEB3CB;--ok:#68B597;--cr:#B96262;--U:var(--u,1px);
@@ -1749,44 +2011,148 @@ function refreshMenu(){
 }
 function showModal(html){const m=$('#modal');m.innerHTML=`<div class="modal"><div class="box">${html}</div></div>`;m.classList.remove('hidden')}
 function hideModal(){$('#modal').classList.add('hidden');$('#modal').innerHTML=''}
-function showHelp(after){
-  showModal(`<h2>چطور بازی کنم؟</h2><ul class="tut">
-  <li>هر دور از بین ۳ کارت یکی رو برمی‌داری تا ارتشت بزرگ‌تر بشه. حریف هم همزمان انتخاب می‌کنه.</li>
-  <li>کارت تکراری = <b>ارتقا ★</b>: نیروهات قوی‌تر و بیشتر می‌شن (تا ★★★).</li>
-  <li>بعد از انتخاب‌ها، نبرد خودکار شروع می‌شه. هر کی ببازه یه ❤️ از دست می‌ده؛ ۴ قلب داری.</li>
-  <li>بعد از انتخاب کارت‌ها، نیروهات رو بکش و بچین: تانک‌ها جلو، تیراندازها عقب، رخش و گرگ‌ها کناره‌ها برای دور زدن. حین انتخاب کارت هم می‌شه جابه‌جا کرد.</li>
-  <li><b>هم‌افزایی:</b> چندتا کاراکتر از یه خاندان بگیر تا قدرت ویژه فعال بشه (روی کارت‌ها و پایین صفحه نشون داده می‌شه).</li>
-  <li><b>فرمانده:</b> توی منو انتخابش کن. وسط نبرد وقتی دکمه‌ش پر شد، بزنش تا قدرتش آزاد بشه.</li>
-  <li>👹 مرحله‌های ۵ و ۱۰ غول دارن. مأموریت‌های روزانه سکه می‌دن و با سکه صندوقچه باز می‌کنی تا پوست طلایی و سایه بگیری.</li>
-  <li>🪽 پرنده‌ها رو فقط تیرانداز و جادوگر و 🎯 ها می‌زنن. شمشیرزن‌ها دستشون بهشون نمی‌رسه!</li>
-  <li>رخش اول می‌ره سراغ تیراندازها، آرش پرنده‌ها رو له می‌کنه، موبد آتش غول‌ها رو.</li>
-  <li>هر مرحله رو ببری، کاراکترهای تازه باز می‌شن. ۱۰ مرحله داره و بعدش نبرد بی‌پایان.</li>
-  <li>باختی؟ دور بعد یه انتخاب اضافه می‌گیری و کارت‌های کمیاب و افسانه‌ای بیشتر میان.</li></ul>
-  <div class="row"><button class="btn" id="okHelp">فهمیدم!</button></div>`);
-  $('#okHelp').onclick=()=>{hideModal();save.tut=true;persist();if(after)after()};
-}
-function showQuests(){ensureQuests();
-  let h='<h2>📋 مأموریت‌های امروز</h2><p>هر روز ۳ مأموریت تازه. جایزه: سکه برای صندوقچه.</p><div class="ql">';
-  save.q.list.forEach((q,i)=>{const Q=QPOOL[q.id],ok=q.p>=Q.g;
-    h+=`<div class="qi ${q.c?'done':''}"><div class="qt">${Q.t}<div class="qb"><i style="width:${q.p/Q.g*100}%"></i></div><small>${fa(q.p)}/${fa(Q.g)}</small></div>${q.c?'✅':ok?`<button class="btn" data-i="${i}">🪙 ${fa(Q.r)}</button>`:`<span>🪙 ${fa(Q.r)}</span>`}</div>`});
-  h+='</div><div class="row"><button class="btn ghost" id="okQ">بستن</button></div>';
-  showModal(h);$('#okQ').onclick=()=>{hideModal();refreshMenu()};
-  document.querySelectorAll('.qi .btn').forEach(b=>b.onclick=()=>{const q=save.q.list[+b.dataset.i];if(q.c)return;q.c=true;save.coins=(save.coins||0)+QPOOL[q.id].r;persist();SFX.coin();showQuests()})}
+/* ---------- HK extras (v10) ---------- */
+const HX_COIN=(c='')=>`<img class="hxCoin ${c}" src="img/hk/x/coin.webp" alt="" aria-hidden="true">`;
+const HX_DIA='<svg class="hxDia" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l9 9-9 9-9-9z" fill="#3a2410" stroke="#E5B968" stroke-width="1.6"/><path d="M10 5l5 5-5 5-5-5z" fill="url(#hxTq)"/></svg>';
+const HX_DEFS='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="hxTq" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#b8fff6"/><stop offset=".5" stop-color="#36b3ad"/><stop offset="1" stop-color="#0f4d50"/></radialGradient><linearGradient id="hxGd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset=".55" stop-color="#E5B968"/><stop offset="1" stop-color="#9a6526"/></linearGradient></defs></svg>';
+const HX_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#3a2410" stroke-width="5.4" stroke-linecap="round"/><path d="M6 6l12 12M18 6L6 18" stroke="url(#hxGd)" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const HX_CHEV=d=>`<svg class="hxChev" viewBox="0 0 24 24" aria-hidden="true"><path d="${d==='l'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+const HX_LAUREL=s=>`<svg class="hxLaurel ${s}" viewBox="0 0 60 90" aria-hidden="true"><g fill="none" stroke="#c99a4e" stroke-width="2" stroke-linecap="round"><path d="M50 86C22 70 12 44 22 6"/></g><g fill="#b88a42">${[14,26,38,50,62,74].map((y,i)=>`<ellipse cx="${22+i*3.2}" cy="${y}" rx="9" ry="3.6" transform="rotate(${-55+i*6} ${22+i*3.2} ${y})"/><ellipse cx="${30+i*3.6}" cy="${y+4}" rx="8" ry="3.2" transform="rotate(${30-i*4} ${30+i*3.6} ${y+4})" opacity=".8"/>`).join('')}</g></svg>`;
+const hxN=n=>`<bdi class="hxNum">${fa(n)}</bdi>`;
+const hxU=(k,c='')=>`<img class="${c}" src="img/${k}.webp" alt="" aria-hidden="true" draggable="false">`;
+const hxI=(k,c='')=>`<img class="${c}" src="img/hk/ui/${k}.webp" alt="" aria-hidden="true" draggable="false">`;
+const hxBtn=(id,html,kind,extra='')=>`<button type="button" class="hxBtn ${kind}" id="${id}" ${extra}><span class="hxBtnIn">${html}</span></button>`;
+let HX=null;
+function openHx(o){
+  const m=$('#modal'),already=HX&&m.querySelector('.hx');
+  if(!already){const ret=document.activeElement;PN.ret=(ret&&ret!==document.body&&!m.contains(ret))?ret:(PN.ret||null)}
+  HX={view:o.view,onClose:o.onClose};
+  m.innerHTML=`<div class="hxWrap">${HX_DEFS}<section class="hx hx-${o.view}" role="dialog" aria-modal="true" aria-labelledby="hxT" data-view="${o.view}">
+   <i class="hxCorner tl" aria-hidden="true"></i><i class="hxCorner tr" aria-hidden="true"></i><i class="hxCorner bl" aria-hidden="true"></i><i class="hxCorner br" aria-hidden="true"></i>
+   <header class="hxHead">${o.head}</header>
+   <button type="button" class="hxX" id="hxX" aria-label="بستن">${HX_X}</button>
+   <div class="hxBody" id="hxB">${o.body}</div>
+   <footer class="hxFoot" id="hxF">${o.foot}</footer>
+   <i class="hxBot" aria-hidden="true">${HX_DIA}</i></section></div>`;
+  m.classList.remove('hidden');
+  PN.close=()=>{if(HX&&HX.busy)return;const cb=HX&&HX.onClose;PN.close=null;HX=null;hideModal();if(cb)cb();const r=PN.ret;PN.ret=null;if(r&&document.contains(r))try{r.focus({preventScroll:true})}catch(e){}};
+  $('#hxX').onclick=()=>{SFX.tick&&SFX.tick();PN.close&&PN.close()};
+  m.querySelector('.hxWrap').addEventListener('click',e=>{if(e.target.classList.contains('hxWrap'))PN.close&&PN.close()});
+  if(o.focus!==false)try{$('#hxX').focus({preventScroll:true})}catch(e){}
+  return $('#hxB')}
+document.addEventListener('keydown',e=>{const pn=$('#modal .hx');if(!pn||$('#modal').classList.contains('hidden'))return;
+  if(e.key==='Escape'){e.preventDefault();PN.close&&PN.close();return}
+  if(e.key==='Tab'){const f=[...pn.querySelectorAll('button:not([disabled]),[tabindex="0"]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+const hxPlaque=(t,crest='')=>`${crest}<div class="hxPlaque">${HX_DIA}<h2 class="hxTitle" id="hxT"><span class="hxGtx">${t}</span></h2>${HX_DIA}</div>`;
+const hxRule=()=>`<div class="hxRule" aria-hidden="true"><i></i>${HX_DIA}<i></i></div>`;
+
+/* Legendary chest */
 function chestPool(){const un=unlockedSet();const out=[];for(const k in UNITS)if(un.has(k))for(const sk in SKINS)if(!(save.skins[k]||[]).includes(sk))out.push([k,sk]);return out}
+function chestRoll(){const pool=chestPool();
+  if(pool.length&&Math.random()<.65){const [k,sk]=vpick(pool);(save.skins[k]=save.skins[k]||[]).push(sk);save.skinSel[k]=sk;persist();SFX.levelup();
+    return `<img class="hxResImg" src="${skinURL(k,sk)}" alt=""><div class="hxResTx"><b>پوست ${SKINS[sk].name}: ${esc(UNITS[k].name)}</b><small>خودکار پوشیده شد</small></div>`}
+  const c=Math.round(vr(60,200)/10)*10;save.coins+=c;persist();SFX.coin();
+  return `<img class="hxResImg coin" src="img/hk/x/coin.webp" alt=""><div class="hxResTx"><b>+${fa(c)} سکه</b><small>به موجودی‌ات اضافه شد</small></div>`}
 function showChest(){
-  const can=(save.coins||0)>=CHEST_PRICE;
-  showModal(`<h2>🎁 صندوقچه‌ی افسانه</h2><p>داخلش یا یه پوست تازه (طلایی یا سایه) برای یکی از کاراکترهاته، یا یه مشت سکه.</p>
-   <div class="chestArt" id="chestArt">🎁</div><div class="reward" id="reward"></div>
-   <div class="troph">🪙 ${fa(save.coins||0)}</div>
-   <div class="row"><button class="btn" id="openC" ${can?'':'disabled style="opacity:.5"'}>باز کن · 🪙${fa(CHEST_PRICE)}</button><button class="btn ghost" id="okC">بستن</button></div>`);
-  $('#okC').onclick=()=>{hideModal();refreshMenu()};
-  $('#openC').onclick=()=>{if((save.coins||0)<CHEST_PRICE)return;save.coins-=CHEST_PRICE;const a=$('#chestArt');a.classList.add('open');SFX.chest();$('#openC').disabled=true;
-    setTimeout(()=>{const pool=chestPool();let html;
-      if(pool.length&&Math.random()<.65){const [k,sk]=vpick(pool);(save.skins[k]=save.skins[k]||[]).push(sk);save.skinSel[k]=sk;html=`<img src="${skinURL(k,sk)}"><b>پوست ${SKINS[sk].name}: ${UNITS[k].name}</b><small>خودکار پوشیده شد</small>`;SFX.levelup()}
-      else{const c=Math.round(vr(60,200)/10)*10;save.coins+=c;html=`<div class="chestArt">🪙</div><b>+${fa(c)} سکه</b>`;SFX.coin()}
-      persist();a.textContent='✨';$('#reward').innerHTML=html;$('.troph').textContent='🪙 '+fa(save.coins);
-      const b=$('#openC');b.disabled=save.coins<CHEST_PRICE;b.style.opacity=save.coins<CHEST_PRICE?.5:1;b.textContent='یکی دیگه · 🪙'+fa(CHEST_PRICE);
-      b.onclick=()=>{showChest();setTimeout(()=>$('#openC').click(),50)}},950)}}
+  const bal=save.coins||0,cost=CHEST_PRICE,can=bal>=cost,short=Math.max(0,cost-bal);
+  const head=hxPlaque('صندوقچه‌ی افسانه','<div class="hxCrest" aria-hidden="true"><svg viewBox="0 0 80 40"><path d="M2 38C14 38 22 30 28 20C32 12 36 6 40 2C44 6 48 12 52 20C58 30 66 38 78 38" fill="#2a1a2e" stroke="url(#hxGd)" stroke-width="2.4"/><path d="M40 10l8 9-8 9-8-9z" fill="url(#hxTq)" stroke="#E5B968" stroke-width="1.4"/><path d="M22 34c4-6 10-8 14-6M58 34c-4-6-10-8-14-6" fill="none" stroke="#E5B968" stroke-width="1.6" stroke-linecap="round"/></svg></div>');
+  const body=`<div class="hxBal" role="group" aria-label="موجودی سکه: ${fa(bal)}">${HX_DIA}<span class="hxBalL">موجودی سکه</span><i class="hxSep" aria-hidden="true"></i>${hxN(bal)}${HX_COIN('lg')}${HX_DIA}</div>
+   <div class="hxHero" id="hxHero"><div class="hxArc" aria-hidden="true"></div><div class="hxHalo" aria-hidden="true"></div><div class="hxFloor" aria-hidden="true"></div>
+    <img class="hxChest" id="hxChest" src="img/hk/x/chest.webp" alt="صندوقچه‌ی افسانه، بسته"><div class="hxRes" id="hxRes" role="status" aria-live="polite"></div></div>
+   <p class="hxLead">یک پوست طلایی یا سایه، یا مقداری سکه</p>${hxRule()}
+   <div class="hxCats" role="list" aria-label="نوع جایزه‌ها">
+    <div class="hxCat" role="listitem"><img src="img/hk/x/coin.webp" alt=""><b>سکه</b></div>
+    <div class="hxCat shadow" role="listitem"><img src="img/hk/x/shadow.webp" alt=""><b>پوست سایه</b></div>
+    <div class="hxCat gold" role="listitem">${hxI('crown')}<b>پوست طلایی</b></div></div>
+   <div class="hxCost" id="hxCost">${HX_DIA}<span>هزینه: ${hxN(cost)} سکه</span>${HX_COIN('md')}${HX_DIA}</div>
+   <div class="hxShort${short?'':' hide'}" id="hxShort" role="status">${HX_DIA}<span>${short?`${hxN(short)} سکه کم داری`:''}</span>${HX_DIA}</div>`;
+  const foot=hxBtn('hxOpen',`${HX_COIN('md')}<span id="hxOpenL">باز کن</span><i class="hxDot" aria-hidden="true"></i>${hxN(cost)}`,'gold grow',can?`aria-label="باز کن، ${fa(cost)} سکه"`:`disabled aria-disabled="true" aria-label="باز کن، ${fa(cost)} سکه؛ سکه کافی نداری"`)+hxBtn('hxToQ','مأموریت‌ها','teal');
+  openHx({view:'chest',head,body,foot,onClose:refreshMenu});
+  $('#hxToQ').onclick=()=>{SFX.tick&&SFX.tick();showQuests()};
+  const ob=$('#hxOpen');
+  const sync=()=>{const b=save.coins||0,ok=b>=CHEST_PRICE,s=Math.max(0,CHEST_PRICE-b);
+    $('.hxBal .hxNum').textContent=fa(b);$('.hxBal').setAttribute('aria-label','موجودی سکه: '+fa(b));
+    const sh=$('#hxShort');sh.classList.toggle('hide',!s);sh.querySelector('span').innerHTML=s?`${hxN(s)} سکه کم داری`:'';
+    ob.disabled=!ok;ok?ob.removeAttribute('aria-disabled'):ob.setAttribute('aria-disabled','true');
+    ob.setAttribute('aria-label',`${$('#hxOpenL').textContent}، ${fa(CHEST_PRICE)} سکه${ok?'':'؛ سکه کافی نداری'}`)};
+  ob.onclick=()=>{if(HX.busy||(save.coins||0)<CHEST_PRICE)return;HX.busy=true;
+    save.coins-=CHEST_PRICE;persist();sync();ob.disabled=true;ob.setAttribute('aria-disabled','true');$('#hxX').disabled=true;$('#hxToQ').disabled=true;
+    const hero=$('#hxHero');hero.classList.remove('shown');hero.classList.add('opening');$('#hxRes').innerHTML='';SFX.chest();
+    setTimeout(()=>{let html;try{html=chestRoll()}catch(e){html='<div class="hxResTx"><b>خطا</b></div>'}
+      HX.busy=false;hero.classList.remove('opening');hero.classList.add('shown');$('#hxRes').innerHTML=html;$('#hxOpenL').textContent='یکی دیگه';
+      $('#hxX').disabled=false;$('#hxToQ').disabled=false;sync();try{(ob.disabled?$('#hxX'):ob).focus({preventScroll:true})}catch(e){}},950)}}
+
+/* Daily missions */
+const Q_IC={win:'target',play:'shield',kills:'sword',legend:'crown',cmd:'spark',syn:'lion-crest',star3:'star',online:'mirror'};
+function showQuests(){ensureQuests();
+  const L=save.q.list,done=L.filter(q=>q.p>=QPOOL[q.id].g).length,tot=L.reduce((a,q)=>a+QPOOL[q.id].r,0);
+  const head=`<div class="hxScroll" aria-hidden="true">${HX_LAUREL('r')}${hxI('calendar','hxScrollI')}${HX_LAUREL('l')}</div><h2 class="hxBig" id="hxT"><span class="hxGtx">مأموریت‌های امروز</span></h2>`;
+  let body=`${hxRule()}<p class="hxSub">هر روز ${fa(L.length)} مأموریت تازه</p>
+   <div class="hxSum" role="group" aria-label="${fa(done)} از ${fa(L.length)} تکمیل شده؛ مجموع جوایز ${fa(tot)} سکه">${HX_DIA}<span class="hxSumA">${hxN(done)} از ${hxN(L.length)} تکمیل شده</span><i class="hxSep" aria-hidden="true"></i><span class="hxSumB">مجموع جوایز ${hxN(tot)}${HX_COIN('lg')}</span>${HX_DIA}</div><div class="hxQl">`;
+  L.forEach((q,i)=>{const Q=QPOOL[q.id],cur=Math.min(q.p,Q.g),ok=q.p>=Q.g,pc=Math.round(cur/Q.g*100);
+    const st=q.c?'claimed':ok?'ready':'prog';
+    const rw=q.c?`<div class="hxRw done"><svg class="hxChk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>تکمیل شده</b><small>${fa(Q.r)} سکه</small></div>`
+      :ok?`<button type="button" class="hxRw claim" data-i="${i}" aria-label="گرفتن ${fa(Q.r)} سکه جایزه‌ی ${esc(Q.t)}">${HX_COIN('rw')}<b>${fa(Q.r)}</b><small>بگیر</small></button>`
+      :`<div class="hxRw" aria-label="جایزه ${fa(Q.r)} سکه">${HX_COIN('rw')}<b>${fa(Q.r)}</b></div>`;
+    body+=`<article class="hxQ ${st}"><div class="hxQi">${hxI(Q_IC[q.id]||'calendar')}</div><div class="hxQm"><h3>${esc(Q.t)}</h3>
+     <div class="hxBar" role="progressbar" aria-label="${esc(Q.t)}" aria-valuemin="0" aria-valuemax="${Q.g}" aria-valuenow="${cur}" aria-valuetext="${fa(cur)} از ${fa(Q.g)}${ok?'، تکمیل شده':''}"><i style="width:${pc}%"></i></div>
+     <div class="hxQn">${ok&&!q.c?'<span class="hxOk">تکمیل شده</span>':''}<bdi dir="ltr">${fa(cur)}/${fa(Q.g)}</bdi></div></div><i class="hxVsep" aria-hidden="true"></i>${rw}</article>`});
+  body+='</div>';
+  const foot=hxBtn('hxQx','بستن','gold grow')+hxBtn('hxToC','صندوقچه','dark grow');
+  const keep=HX&&HX.view==='quests'?$('#hxB').scrollTop:0;
+  openHx({view:'quests',head,body,foot,onClose:refreshMenu,focus:!keep});
+  if(keep)$('#hxB').scrollTop=keep;
+  $('#hxQx').onclick=()=>PN.close&&PN.close();
+  $('#hxToC').onclick=()=>{SFX.tick&&SFX.tick();showChest()};
+  document.querySelectorAll('#hxB .hxRw.claim').forEach(b=>b.onclick=()=>{const q=save.q.list[+b.dataset.i];if(!q||q.c)return;q.c=true;save.coins=(save.coins||0)+QPOOL[q.id].r;persist();SFX.coin();showQuests();
+    const n=$('#hxB .hxQ:nth-child('+(+b.dataset.i+1)+') .hxRw');try{(n||$('#hxQx')).focus({preventScroll:true})}catch(e){}})}
+
+/* How to play */
+const HX_TABS=[{t:'آغاز نبرد',h:'انتخاب و نبرد'},{t:'آرایش ارتش',h:'استراتژی نبرد'},{t:'پیشرفت',h:'مسیر پیشرفت'}];
+const hxCard=(tc,c='')=>`<span class="hxTc ${c}">${hxU(tc)}</span>`;
+const hxG=(t,p,vis,lbl,c='')=>`<article class="hxGc ${c}"><div class="hxGt"><h3>${t}</h3>${hxRule()}<p>${p}</p></div><div class="hxGv" role="img" aria-label="${lbl}">${vis}</div></article>`;
+const HX_PAGES=[
+ ()=>hxG('انتخاب کارت','هر دور یکی از ۳ کارت را بردار؛ حریف هم هم‌زمان انتخاب می‌کند.',
+     `<div class="hxFan">${hxCard('pahlavan','a')}${hxCard('arash','b sel')}${hxCard('rakhsh','c')}</div>`,'نمونه: انتخاب یکی از سه کارت')+
+   hxG('ارتقای نیرو','کارت تکراری، نیرو را تا ۳ ستاره ارتقا می‌دهد.',
+     `<div class="hxStars">${hxI('star')}<i class="hxArr"></i>${hxI('star')}${hxI('star')}<i class="hxArr"></i>${hxI('star')}${hxI('star')}${hxI('star')}</div>`,'ارتقا از یک تا سه ستاره','swirl')+
+   hxG('نبرد خودکار','نبرد خودکار است؛ هر شکست، یک قلب کمتر. ۴ قلب داری.',
+     `<div class="hxHearts">${hxI('heart')}${hxI('heart')}${hxI('heart')}${hxI('heart','lost')}</div>`,'چهار قلب؛ یکی با شکست از دست رفته','mist'),
+ ()=>hxG('آرایش نیروها','تانک جلو، تیرانداز عقب، رخش و گرگ کنار. حین انتخاب کارت هم جابه‌جا کن.',
+     `<div class="hxForm"><i class="hxTile t1"></i><i class="hxTile t2"></i><i class="hxTile t3 g"></i><i class="hxTile t4"></i>${hxU('arash','u1')}${hxU('gorg','u2')}${hxU('kaveh','u3')}${hxU('rakhsh','u4')}</div>`,'نمونه‌ی چینش: تانک جلو، تیرانداز عقب، رخش و گرگ کنار')+
+   hxG('هم‌افزایی','چند نیرو از یک خاندان، قدرت ویژه؛ روی کارت‌ها و پایین میدان.',
+     `<div class="hxSyn">${hxCard('rostam','s1')}<i class="hxLink l1"></i><span class="hxCrestI">${hxI('lion-crest')}</span><i class="hxLink l2"></i>${hxCard('zal','s2')}${hxCard('sohrab','s3')}</div>`,'نیروهای یک خاندان کنار نشان خاندان')+
+   hxG('قدرت فرمانده','فرمانده را در منو بردار؛ دکمه که پر شد، قدرت را آزاد کن. در آنلاین خودکار است.',
+     `<div class="hxCmd">${hxU('jadu','mage')}<i class="hxVort" aria-hidden="true"></i><span class="hxPow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6z" fill="url(#hxGd)" stroke="#5a3a10" stroke-width=".8"/></svg></span></div>`,'دکمه‌ی پرشده‌ی قدرت فرمانده','vortex')+
+   hxG('دشمنان هوایی','فقط تیرانداز، جادوگر و ضدهوایی به پرنده‌ها می‌زنند؛ شمشیرزن نه.',
+     `<div class="hxAir">${hxU('simorgh','bird')}${hxI('target','tgt')}</div>`,'سیمرغ و نشانه‌ی هدف')+
+   hxG('هدف‌گیری ویژه','رخش سراغ تیرانداز، آرش سراغ پرنده و موبد آتش سراغ غول.',
+     `<div class="hxAim">${hxU('atash','p1')}<span class="hxRing">${hxU('arash')}</span>${hxU('rakhsh','p3')}</div>`,'رخش، آرش و موبد آتش','glow'),
+ ()=>hxG('غول‌های مرحله','مرحله‌های ۵ و ۱۰ غول دارند.',
+     `<div class="hxBoss">${hxI('demon-mask')}</div>`,'نقاب غول','ember')+
+   hxG('مأموریت و صندوقچه','از مأموریت سکه بگیر و صندوقچه باز کن: پوست طلایی، سایه یا سکه.',
+     `<div class="hxMc">${hxI('calendar','sc')}<img class="ch" src="img/hk/x/chest.webp" alt="" aria-hidden="true"></div>`,'طومار مأموریت و صندوقچه','spark')+
+   hxG('فتح مراحل','هر مرحله، کاراکتر تازه؛ ۱۰ مرحله، سپس نبرد بی‌پایان.',
+     `<div class="hxConq"><img class="fort" src="img/hk/stage/9.webp" alt="" aria-hidden="true">${hxI('infinity','inf')}</div>`,'دژ مرحله‌ها و نشان بی‌پایان')+
+   hxG('فرصت جبران','بعد از شکست، یک انتخاب اضافه و کارت کمیاب و افسانه‌ای بیشتر.',
+     `<div class="hxBacks"><span class="hxBk a"></span><span class="hxBk b"></span><span class="hxBk c"></span></div>`,'سه کارت پشت‌ورو','swirl')];
+function showHelp(after,pg=0){
+  pg=Math.max(0,Math.min(2,pg|0));let fired=false;
+  const dismiss=()=>{if(fired)return;fired=true;save.tut=true;persist();if(after)after()};
+  const head=hxPlaque('چطور بازی کنم؟',`<div class="hxBook" aria-hidden="true">${hxI('book')}</div>`);
+  const tabs=`<div class="hxTabs" role="tablist" aria-label="فصل‌های راهنما">${HX_DIA}${HX_TABS.map((t,i)=>`<button type="button" role="tab" class="hxTab${i===pg?' on':''}" id="hxTab${i}" aria-controls="hxGp" aria-selected="${i===pg}" tabindex="${i===pg?0:-1}" data-p="${i}">${t.t}</button>`).join('')}${HX_DIA}</div>`;
+  const body=`${tabs}<section id="hxGp" role="tabpanel" aria-labelledby="hxTab${pg}"><div class="hxGh"><div class="hxGhT"><i></i>${HX_DIA}<h3>${HX_TABS[pg].h}</h3>${HX_DIA}<i></i></div><span class="hxPg">${fa(pg+1)} از ${fa(3)}</span></div><div class="hxGl">${HX_PAGES[pg]()}</div></section>`;
+  const foot=hxBtn('hxPrev',`قبلی${HX_CHEV('r')}`,'dark grow',pg===0?'disabled aria-disabled="true"':'')+(pg<2?hxBtn('hxNext',`بعدی${HX_CHEV('l')}`,'gold grow'):hxBtn('hxGot','فهمیدم!','gold grow'));
+  const keepFocus=HX&&HX.view==='help';
+  openHx({view:'help',head,body,foot,onClose:dismiss,focus:!keepFocus});
+  HX.after=after;
+  const go=(n,tab)=>{SFX.tick&&SFX.tick();showHelp(HX.after,n);try{(tab?$('#hxTab'+n):($('#hxNext')||$('#hxGot'))).focus({preventScroll:true})}catch(e){}};
+  document.querySelectorAll('#hxB .hxTab').forEach(b=>{b.onclick=()=>{if(+b.dataset.p!==pg)go(+b.dataset.p,true)};
+    b.onkeydown=e=>{const k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'||k==='Home'||k==='End'){e.preventDefault();go(k==='Home'?0:k==='End'?2:k==='ArrowLeft'?(pg+1)%3:(pg+2)%3,true)}}});
+  if($('#hxNext'))$('#hxNext').onclick=()=>go(pg+1);
+  $('#hxPrev').onclick=()=>{if(pg>0)go(pg-1)};
+  if($('#hxGot'))$('#hxGot').onclick=()=>PN.close&&PN.close()}
 /* ---------- HK secondary panels (v9) ---------- */
 const SVG={
  back:'<path d="M9 5l7 7-7 7"/>',chevL:'<path d="M15 5l-7 7 7 7"/>',
