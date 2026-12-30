@@ -1067,6 +1067,12 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 #menu.hk .hkNav button:focus-visible{outline:2px solid #86D9D5;outline-offset:-4px;border-radius:calc(var(--U)*10)}
 #menu.hk .stageCard .scInfo .meta.two{flex-wrap:nowrap;white-space:normal;top:64%;bottom:7%;padding-top:0;font-size:calc(var(--U)*10.5);line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #menu.hk .stageCard .scInfo .meta.two span+span:before{display:none}
+/* v12b: clear the iPhone status bar, tighter title above the Simorgh */
+#menu.hk{background:linear-gradient(180deg,#130d22 0,#130d22 calc(var(--U)*26),rgba(19,13,34,0) calc(var(--U)*70)) no-repeat,url(img/hk/bg.webp) center calc(var(--U)*26)/cover no-repeat,#130d22!important}
+#menu.hk .hkBar{margin-top:calc(var(--U)*6 + max(var(--sat,0px),env(safe-area-inset-top,0px)))!important}
+#menu.hk .logo{margin-top:calc(var(--U)*6)!important}
+#menu.hk .logo .t1{font-size:calc(var(--U)*58)!important;line-height:1.08!important;filter:drop-shadow(0 calc(var(--U)*2) 0 #5a3410) drop-shadow(0 0 calc(var(--U)*10) rgba(20,8,30,.75)) drop-shadow(0 calc(var(--U)*4) calc(var(--U)*6) rgba(0,0,0,.6))!important}
+#menu.hk .logo .t2{margin-top:calc(var(--U)*-2)!important;font-size:calc(var(--U)*16)!important;text-shadow:0 1px 2px #000,0 0 calc(var(--U)*8) rgba(20,8,30,.9)!important}
 
 /* ===== HK splash ===== */
 #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;overflow:hidden;
