@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>اسکادران هویج · مرحله ۱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Vazirmatn:wght@400;600;800&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <style>
+      html, body { margin: 0; height: 100vh; overflow: hidden; background: #8fd0ff; overscroll-behavior: none; }
+      body { font-family: "Vazirmatn", var(--sans); color: #1d1d1f; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+      #game { position: fixed; inset: 0; width: 100%; height: 100vh; display: block; }
+      @supports (height: 100dvh) { html, body, #game { height: 100dvh; } }
+      .x-gl {
+        position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 20; pointer-events: none;
+        font-weight: 800; font-size: 15px; color: #fff; background: rgb(22 31 57 / 0.85); padding: 10px 18px; border-radius: var(--r-pill);
+        box-shadow: var(--hark-shadow); width: max-content; max-width: 88vw; text-align: center; line-height: 1.6;
+      }
+      .x-gl[hidden] { display: none; }
+      .x-toggle { min-width: 220px; }
+      .x-toggle[aria-pressed="false"] { opacity: 0.75; }
+      .x-layer { position: fixed; inset: 0; pointer-events: none; }
+      .x-layer [hidden] { display: none !important; }
+      .x-btn {
+        pointer-events: auto; font: inherit; font-weight: 800; font-size: 20px; border: 0; cursor: pointer;
+        min-height: var(--tap); padding: 14px 34px; border-radius: var(--r-pill);
+        background: #ff7a1a; color: #fff; box-shadow: 0 6px 0 #c4520a, var(--hark-shadow);
+        transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c4520a; }
+      .x-btn:disabled { background: #d1d1d6; color: #1d1d1f; box-shadow: 0 6px 0 #8e8e93; cursor: default; font-size: 16px; }
+      .x-btn--ghost { background: var(--mat-agent); color: #1d1d1f; box-shadow: 0 6px 0 #0000001f; font-size: 17px; }
+      .x-icon {
+        pointer-events: auto; width: var(--tap); height: var(--tap); border-radius: 50%; border: 0; cursor: pointer;
+        background: var(--mat-agent); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        box-shadow: var(--hark-shadow); font-size: 20px; line-height: 1; display: grid; place-items: center; color: #1d1d1f;
+      }
+      /* screens */
+      .x-screen {
+        position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; padding: 24px; text-align: center; pointer-events: auto;
+      }
+      .x-screen[hidden] { display: none; }
+      #title { background: linear-gradient(180deg, #6ec3ff 0%, #bfe6ff 60%, #fff4dc 100%); overflow: auto; }
+      #title img { width: min(62vw, 300px, 40vh); height: auto; border-radius: var(--r-xl); box-shadow: var(--hark-shadow); }
+      .x-h1 { margin: 0; font-weight: 800; font-size: clamp(30px, 7vw, 46px); line-height: 1.2; color: #12305a; text-shadow: 0 2px 0 #ffffffb3; }
+      .x-sub { margin: 0; font-size: 17px; font-weight: 600; color: #1d3a5c; }
+      .x-hint { margin: 0; font-size: 13px; color: #1d3a5c; max-width: 34em; line-height: 1.7; }
+      .x-card {
+        background: var(--mat-agent); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-radius: var(--r-xl); box-shadow: var(--hark-shadow); padding: 22px 26px; display: flex; flex-direction: column;
+        align-items: center; gap: 12px; max-width: 92vw;
+      }
+      #pause { background: rgb(22 31 57 / 0.35); }
+      #end { justify-content: flex-end; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+      #end .x-h1 { font-size: clamp(28px, 6vw, 40px); }
+      .x-stars { font-size: 42px; letter-spacing: 6px; direction: ltr; }
+      .x-stars span { display: inline-block; filter: grayscale(1) opacity(0.35); transform: scale(0.6); transition: transform 0.4s var(--ease-out), filter 0.4s; }
+      .x-stars span.on { filter: none; transform: scale(1); }
+      .x-stats { margin: 0; font-size: 15px; color: #1d1d1f; line-height: 1.8; }
+      .x-coins { width: min(300px, 80vw); font-size: 15px; }
+      .x-row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-row b { font-weight: 800; min-width: 3ch; text-align: left; }
+      .x-row--sum { font-weight: 800; border-bottom: 0; }
+      .x-row--sum b { color: #c4520a; font-size: 18px; }
+      .x-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .x-coin { font-size: 15px; }
+      #end .x-card { max-height: calc(100vh - 40px); overflow: auto; }
+      /* hud */
+      #hud { padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+      .x-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+      .x-panel {
+        background: var(--mat-agent); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-radius: var(--r-m); box-shadow: var(--hark-shadow); padding: 8px 12px;
+      }
+      .x-hearts { font-size: 20px; letter-spacing: 2px; direction: ltr; text-align: right; min-height: 26px; }
+      .x-score { font-weight: 800; font-size: 18px; }
+      .x-goals { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; font-weight: 600; line-height: 1.75; }
+      .x-goals li::before { content: "○ "; color: #8e8e93; }
+      .x-goals li.done { color: var(--fill-system-green); }
+      .x-goals li.done::before { content: "✓ "; color: var(--fill-system-green); }
+      .x-tools { display: flex; gap: 8px; }
+      .x-progress { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(30vw, 220px); height: 8px; border-radius: var(--r-pill); background: #ffffff8c; overflow: hidden; box-shadow: var(--hark-shadow); }
+      .x-progress i { display: block; height: 100%; width: 0; background: #ff7a1a; margin-right: auto; }
+      #toast {
+        position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-weight: 800; font-size: 18px; color: #12305a;
+        background: var(--mat-agent); padding: 8px 18px; border-radius: var(--r-pill); box-shadow: var(--hark-shadow); width: max-content; max-width: 88vw; text-align: center; line-height: 1.6; opacity: 0; transition: opacity 0.3s;
+      }
+      #toast.show { opacity: 1; }
+      .x-boss {
+        position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(38vw, 360px);
+        background: var(--mat-agent); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur);
+        border-radius: var(--r-m); box-shadow: var(--hark-shadow); padding: 6px 12px 8px; text-align: center; font-size: 14px; font-weight: 800;
+      }
+      .x-boss[hidden] { display: none; }
+      .x-bossbar { display: block; height: 12px; margin-top: 4px; border-radius: var(--r-pill); background: #1d1d1f33; overflow: hidden; }
+      .x-bossbar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff3b30, #ff9a3a); margin-right: auto; transition: width 0.2s; }
+      #hurt { position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 11vmin rgba(255, 42, 42, 0.35); opacity: 0; transition: opacity 0.4s; }
+      /* controls */
+      #joyzone { position: fixed; left: 0; bottom: 0; width: 55%; height: 60%; pointer-events: auto; touch-action: none; }
+      #joy { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: #ffffff40; border: 2px solid #ffffff99; left: 90px; top: calc(100% - 110px); }
+      #knob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: #ffffffd9; box-shadow: var(--hark-shadow); }
+      #bombBtn {
+        position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(26px, env(safe-area-inset-bottom));
+        width: 100px; height: 100px; border-radius: 50%; border: 0; pointer-events: auto; touch-action: none; cursor: pointer;
+        background: #ff7a1a; box-shadow: 0 6px 0 #c4520a, var(--hark-shadow); font-size: 36px; display: grid; place-items: center;
+      }
+      #bombBtn::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; }
+      #bombBtn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c4520a; }
+      #abilBtn {
+        position: fixed; right: max(36px, calc(env(safe-area-inset-right) + 14px)); bottom: max(146px, calc(env(safe-area-inset-bottom) + 120px));
+        width: 72px; height: 72px; border-radius: 50%; border: 0; padding: 0; pointer-events: auto; touch-action: none; cursor: pointer; overflow: hidden;
+        background: #3a6fd8; box-shadow: 0 5px 0 #24489a, var(--hark-shadow); font-size: 30px; display: grid; place-items: center; --p: 0;
+      }
+      #abilBtn::before { content: ""; position: absolute; inset: 0; background: conic-gradient(rgb(20 24 40 / 0.6) calc(var(--p) * 360deg), transparent 0); }
+      #abilBtn span { position: relative; }
+      #abilBtn:not(.x-ready) span { filter: grayscale(0.6) opacity(0.7); }
+      #abilBtn.x-ready { animation: x-pulse 1.6s ease-in-out infinite; }
+      #abilBtn:active { transform: translateY(4px); box-shadow: 0 1px 0 #24489a; }
+      @keyframes x-pulse { 50% { box-shadow: 0 5px 0 #24489a, 0 0 0 6px #ffd23a99; } }
+      @media (prefers-reduced-motion: reduce) { #abilBtn.x-ready { animation: none; } }
+      .x-up .x-val + small { display: block; margin: 4px 0 0; }
+      /* hangar */
+      #hangar { background: rgb(22 31 57 / 0.35); justify-content: flex-end; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+      .x-hangar { width: min(520px, 94vw); max-height: min(78vh, 720px); gap: 10px; padding: 18px; }
+      .x-hhead { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; }
+      .x-hhead .x-h1 { font-size: clamp(26px, 6vw, 34px); }
+      .x-cloud { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1d3a5c; background: #ffffffcc; padding: 4px 12px; border-radius: var(--r-pill); }
+      .x-cloud[hidden] { display: none; }
+      .x-cloud[data-cloud="saving"]::before, .x-cloud[data-cloud="local"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fill-system-orange); }
+      .x-cloud[data-cloud="local"]::before, .x-cloud[data-cloud="signin"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #8a94a6; }
+      .x-bal { font-weight: 800; font-size: 18px; color: #c4520a; background: #fff; padding: 6px 14px; border-radius: var(--r-pill); }
+      .x-tabs { display: flex; gap: 4px; width: 100%; background: #0000000f; padding: 4px; border-radius: var(--r-pill); box-sizing: border-box; }
+      .x-tabs button { flex: 1; min-height: var(--tap); border: 0; border-radius: var(--r-pill); font: inherit; font-weight: 800; font-size: 16px; background: transparent; color: #1d1d1f; cursor: pointer; }
+      .x-tabs button[aria-selected="true"] { background: #fff; box-shadow: var(--hark-shadow); }
+      .x-hlist { width: 100%; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+      .x-up { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; text-align: right; background: #ffffffb3; border-radius: var(--r-m); padding: 10px 12px; }
+      .x-up h3 { display: inline; margin: 0; font-size: 16px; font-weight: 800; }
+      .x-up small { margin-right: 8px; font-size: 12px; color: #3a3a3c; }
+      .x-tip { display: inline-block; margin-right: 8px; padding: 1px 8px; border-radius: var(--r-pill); background: #1d6b3a; color: #fff; font-size: 12px; font-weight: 800; vertical-align: 2px; }
+      .x-bar { display: flex; gap: 3px; margin: 6px 0 4px; max-width: 180px; }
+      .x-bar i { flex: 1; height: 8px; border-radius: 4px; background: #0000001a; }
+      .x-bar i.on { background: #ff7a1a; }
+      .x-val { margin: 0; font-size: 13px; font-weight: 600; color: #1d3a5c; }
+      .x-paint { display: flex; align-items: center; gap: 10px; }
+      .x-sw { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 2px #ffffffb3, 0 1px 3px #0003; }
+      .x-buy { font: inherit; font-weight: 800; font-size: 15px; min-height: var(--tap); min-width: 92px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: #ff7a1a; color: #fff; box-shadow: 0 4px 0 #c4520a; cursor: pointer; }
+      .x-buy:active { transform: translateY(3px); box-shadow: 0 1px 0 #c4520a; }
+      .x-wbtns { display: flex; flex-direction: column; gap: 8px; }
+      .x-wbtns .x-buy { font-size: 14px; }
+      .x-buy:disabled { background: #e5e5ea; color: #6e6e73; box-shadow: none; cursor: default; transform: none; }
+      .x-flash { animation: x-flash 0.6s var(--ease-out); }
+      @keyframes x-flash { 0% { background: #ffe08a; transform: scale(1.04); box-shadow: 0 0 0 4px #ffc43a; } 100% { transform: scale(1); } }
+      .x-shield { font-size: 15px; }
+      .x-shield.x-off { color: #6e6e73; }
+      @media (hover: hover) and (pointer: fine) { #joy { opacity: 0.55; } }
+      /* story mode */
+      #title { justify-content: flex-start; }
+      #title > :first-child { margin-top: auto; }
+      #title > :last-child { margin-bottom: auto; }
+      #title img { width: min(56vw, 260px, 32vh); }
+      .x-mode { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 17px; padding: 10px 22px; background: #3a6fd8; box-shadow: 0 6px 0 #24489a, var(--hark-shadow); }
+      .x-mode:active { box-shadow: 0 2px 0 #24489a; }
+      .x-mode small { font-size: 12px; font-weight: 600; opacity: 0.92; }
+      .x-timer {
+        position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); min-width: 2.4ch; text-align: center;
+        font-weight: 800; font-size: clamp(40px, 9vw, 60px); line-height: 1.1; color: #12305a; background: var(--mat-agent);
+        -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); padding: 4px 18px; border-radius: var(--r-l); box-shadow: var(--hark-shadow);
+      }
+      .x-timer[hidden], .x-score[hidden], .x-goals[hidden] { display: none; }
+      .x-timer.x-red { color: #ff3b30; animation: x-tick 1s steps(2) infinite; }
+      @keyframes x-tick { 50% { transform: translateX(-50%) scale(1.08); } }
+      @media (prefers-reduced-motion: reduce) { .x-timer.x-red { animation: none; } }
+      #flash { position: fixed; inset: 0; pointer-events: none; background: #ece6ff; opacity: 0; }
+      #cloudFade { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle, #ffffffd9 0%, #ffffff 75%); opacity: 0; }
+      .x-gfx { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 220px; }
+      .x-gfx__label { font-weight: 800; font-size: 15px; color: #12305a; }
+      .x-gfx__row { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+      .x-gfxopt {
+        font: inherit; font-weight: 800; font-size: 14px; border: 0; cursor: pointer; min-height: var(--tap); min-width: 64px; padding: 8px 14px;
+        border-radius: var(--r-pill); background: var(--mat-agent); color: #1d1d1f; box-shadow: 0 4px 0 #0000001f;
+      }
+      .x-gfxopt[aria-pressed="true"] { background: #ff7a1a; color: #fff; box-shadow: 0 4px 0 #c4520a; }
+      .x-gfx__now { font-size: 12px; color: #1d3a5c; min-height: 1.4em; }
+      #chapters { background: linear-gradient(180deg, #6ec3ff 0%, #bfe6ff 60%, #fff4dc 100%); }
+      .x-chap { width: min(520px, 94vw); max-height: calc(100vh - 40px); overflow: auto; box-sizing: border-box; }
+      .x-chlist { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+      .x-ch {
+        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px;
+        border: 3px solid #1d1d1f; border-radius: var(--r-m); box-shadow: 4px 4px 0 #1d1d1f; font: inherit; color: #12305a; text-align: right; cursor: pointer;
+        transition: transform var(--dur-quick) var(--ease-out);
+      }
+      .x-ch:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #1d1d1f; }
+      .x-ch.x-dark { color: #fff; }
+      .x-chno { font-size: 13px; font-weight: 800; background: #ffffffd9; color: #12305a; padding: 2px 10px; border-radius: var(--r-pill); }
+      .x-chname { font-size: 18px; font-weight: 800; }
+      .x-chstar { font-size: 18px; letter-spacing: 2px; direction: ltr; color: #ffd23a; text-shadow: 0 1px 0 #00000059; }
+      .x-ch.x-locked { cursor: default; filter: grayscale(0.85); opacity: 0.6; }
+      #intro { gap: 18px; }
+      .x-comic {
+        position: relative; display: flex; align-items: flex-end; gap: 14px; width: min(560px, 92vw); padding: 16px; box-sizing: border-box;
+        background: #fffdf4 radial-gradient(#0000001a 1.2px, transparent 1.4px) 0 0 / 9px 9px;
+        border: 4px solid #1d1d1f; border-radius: var(--r-s); box-shadow: 8px 8px 0 #1d1d1f; transform: rotate(-1deg);
+      }
+      .x-comic img { width: min(34vw, 170px); height: auto; border: 3px solid #1d1d1f; border-radius: var(--r-s); flex: none; transform: rotate(2deg); }
+      .x-bubble {
+        position: relative; flex: 1; background: #fff; border: 3px solid #1d1d1f; border-radius: var(--r-l); padding: 14px 16px; text-align: right; align-self: flex-start;
+      }
+      .x-bubble::after {
+        content: ""; position: absolute; right: -14px; top: 40%; width: 22px; height: 22px; background: #fff;
+        border-top: 3px solid #1d1d1f; border-right: 3px solid #1d1d1f; transform: rotate(45deg);
+      }
+      .x-bubble .x-chno { display: inline-block; background: #ff7a1a; color: #fff; }
+      .x-bubble h2 { margin: 6px 0 8px; font-size: clamp(22px, 5vw, 30px); font-weight: 800; color: #12305a; line-height: 1.3; }
+      .x-bubble ul { list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 600; line-height: 1.8; color: #1d1d1f; }
+      .x-bubble li { animation: x-in 0.5s var(--ease-out) both; }
+      .x-bubble li.x-mechline { margin-top: 6px; padding: 4px 10px; background: #fff1d6; border: 2px solid #1d1d1f; border-radius: var(--r-s); font-weight: 800; color: #12305a; }
+      @keyframes x-in { from { opacity: 0; transform: translateY(6px); } }
+      @media (prefers-reduced-motion: reduce) { .x-bubble li { animation: none; } }
+      .x-goalline { margin: 0; font-size: 14px; font-weight: 800; color: #12305a; background: #ffffffd9; padding: 6px 14px; border-radius: var(--r-pill); }
+      @media (max-width: 480px) { .x-comic { flex-direction: column; align-items: center; } .x-bubble::after { display: none; } .x-comic img { width: 120px; } }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="cloudFade"></div>
+    <div id="flash"></div>
+
+    <div class="x-layer" id="hud" hidden>
+      <div class="x-top">
+        <div class="x-panel">
+          <div class="x-hearts" id="hearts" aria-label="جان‌ها"></div>
+          <div class="x-score">امتیاز: <span id="score">۰</span></div>
+          <div class="x-score x-coin">🪙 سکه: <span id="coins">۰</span></div>
+          <div class="x-score" id="waveHud" hidden>🌊 موج: <span id="wave">۱</span></div>
+          <div class="x-score x-shield" id="shieldHud" hidden>🛡️ سپر:<span> آماده</span></div>
+          <ul class="x-goals" id="goals">
+            <li id="g-carrots">۰ از ۲۰ هویج</li>
+            <li id="g-rings">۰ از ۸ حلقه</li>
+            <li id="g-crows">۰ از ۶ دشمن</li>
+          </ul>
+        </div>
+        <div class="x-tools">
+          <button class="x-icon" id="muteBtn" type="button" aria-label="قطع صدا">🔊</button>
+          <button class="x-icon" id="pauseBtn" type="button" aria-label="مکث">⏸</button>
+        </div>
+      </div>
+      <div class="x-progress" aria-hidden="true"><i id="progress"></i></div>
+      <div class="x-boss" id="bossHud" hidden><b>کاپیتان کلاغ</b><span class="x-bossbar"><i id="bossFill"></i></span></div>
+      <div class="x-timer" id="timer" hidden aria-label="ثانیه‌های باقی‌مانده">۹۰</div>
+      <div id="toast" role="status"></div>
+      <div id="joyzone"><div id="joy"><div id="knob"></div></div></div>
+      <button id="abilBtn" type="button" aria-label="قابلیت" hidden><span>🚀</span></button>
+      <button id="bombBtn" type="button" aria-label="پرتاب هویج">🥕</button>
+    </div>
+    <div id="hurt"></div>
+
+    <section class="x-screen" id="title">
+      <img src="red-panda-pilot-800.webp" alt="پاندای قرمز خلبان در کابین هواپیمای نهنگی" width="649" height="800" />
+      <h1 class="x-h1">اسکادران هویج</h1>
+      <p class="x-sub">ماجرای پاندای خلبان در پنج فصل</p>
+      <p class="x-sub" id="titleCoins"></p>
+      <p class="x-cloud" data-cloud role="status" hidden></p>
+      <button class="x-btn" id="startBtn" type="button" disabled>در حال بارگذاری…</button>
+      <button class="x-btn x-btn--ghost" id="hangarBtn" type="button">🛠️ آشیانه</button>
+      <div class="x-actions">
+        <button class="x-btn x-mode" id="endlessBtn" type="button" disabled><span>♾️ بی‌پایان</span><small id="endlessBest"></small></button>
+        <button class="x-btn x-mode" id="timeBtn" type="button" disabled><span>⏱️ مسابقه با زمان</span><small id="timeBest"></small></button>
+      </div>
+      <p class="x-hint">هدایت: جوی‌استیک یا کلیدهای WASD و جهت‌ها · پرتاب هویج: دکمهٔ 🥕 یا Space · قابلیت: E یا Shift · مکث: P</p>
+    </section>
+
+    <section class="x-screen" id="chapters" hidden>
+      <div class="x-card x-chap">
+        <h2 class="x-h1">حالت داستانی</h2>
+        <p class="x-sub">هر فصل را ببری، فصل بعد باز می‌شود.</p>
+        <div class="x-chlist" id="chList"></div>
+        <button class="x-btn x-btn--ghost" id="chBack" type="button">بازگشت</button>
+      </div>
+    </section>
+
+    <section class="x-screen" id="intro" hidden>
+      <div class="x-comic">
+        <img src="red-panda-pilot-800.webp" alt="پاندای قرمز خلبان" width="649" height="800" />
+        <div class="x-bubble">
+          <span class="x-chno" id="inNo"></span>
+          <h2 id="inName"></h2>
+          <ul id="inLines"></ul>
+        </div>
+      </div>
+      <p class="x-goalline" id="inGoals"></p>
+      <div class="x-actions">
+        <button class="x-btn" id="inGo" type="button">پرواز! ✈️</button>
+        <button class="x-btn x-btn--ghost" id="inBack" type="button">بازگشت</button>
+      </div>
+    </section>
+
+    <section class="x-screen" id="pause" hidden>
+      <div class="x-card">
+        <h2 class="x-h1">مکث</h2>
+        <button class="x-btn" id="resumeBtn" type="button">ادامه</button>
+        <button class="x-btn x-btn--ghost" id="restartBtn" type="button">از اول</button>
+        <button class="x-btn x-btn--ghost x-toggle" id="shakeBtn" type="button" aria-pressed="true">لرزش صفحه: روشن</button>
+        <div class="x-gfx" role="group" aria-labelledby="gfxLabel">
+          <span class="x-gfx__label" id="gfxLabel">کیفیت گرافیک</span>
+          <div class="x-gfx__row">
+            <button class="x-gfxopt" type="button" data-gfx="auto" aria-pressed="true">خودکار</button>
+            <button class="x-gfxopt" type="button" data-gfx="low" aria-pressed="false">کم</button>
+            <button class="x-gfxopt" type="button" data-gfx="mid" aria-pressed="false">متوسط</button>
+            <button class="x-gfxopt" type="button" data-gfx="high" aria-pressed="false">زیاد</button>
+          </div>
+          <span class="x-gfx__now" id="gfxNow" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="x-gl" id="glLost" role="alert" hidden>گرافیک موقتاً قطع شد… لطفاً صبر کن</div>
+
+    <section class="x-screen" id="end" hidden>
+      <div class="x-card">
+        <h2 class="x-h1" id="endTitle">آفرین!</h2>
+        <div class="x-stars" id="stars" aria-label="ستاره‌ها"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+        <p class="x-stats" id="endStats"></p>
+        <div class="x-coins">
+          <div id="coinRows"></div>
+          <div class="x-row x-row--sum"><span>سکهٔ این پرواز</span><b id="coinEarned">۰</b></div>
+          <div class="x-row x-row--sum"><span>🪙 کل سکه‌ها</span><b id="coinTotal">۰</b></div>
+        </div>
+        <div class="x-actions">
+          <button class="x-btn" id="nextBtn" type="button" hidden>مرحله بعد</button>
+          <button class="x-btn" id="againBtn" type="button">دوباره</button>
+          <button class="x-btn x-btn--ghost" id="endHangarBtn" type="button">🛠️ آشیانه</button>
+          <button class="x-btn x-btn--ghost" id="menuBtn" type="button">منو</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="x-screen" id="hangar" hidden>
+      <div class="x-card x-hangar">
+        <div class="x-hhead">
+          <h2 class="x-h1">آشیانه</h2>
+          <span class="x-bal" id="hBal" aria-label="سکه‌ها">🪙 ۰</span>
+        </div>
+        <p class="x-cloud" data-cloud role="status" hidden></p>
+        <div class="x-tabs" id="hTabs" role="tablist">
+          <button type="button" role="tab" data-tab="up" aria-selected="true">ارتقا</button>
+          <button type="button" role="tab" data-tab="paint" aria-selected="false">رنگ</button>
+          <button type="button" role="tab" data-tab="wpn" aria-selected="false">سلاح‌ها</button>
+          <button type="button" role="tab" data-tab="abl" aria-selected="false">قابلیت‌ها</button>
+        </div>
+        <div class="x-hlist" id="hList"></div>
+        <button class="x-btn x-btn--ghost" id="hBack" type="button">بازگشت</button>
+      </div>
+    </section>
+
+    <script src="three.min.js"></script>
+    <script src="GLTFLoader.js"></script>
+    <script src="SkeletonUtils.js"></script>
+    <script src="CopyShader.js"></script>
+    <script src="LuminosityHighPassShader.js"></script>
+    <script src="FXAAShader.js"></script>
+    <script src="VignetteShader.js"></script>
+    <script src="EffectComposer.js"></script>
+    <script src="MaskPass.js"></script>
+    <script src="RenderPass.js"></script>
+    <script src="ShaderPass.js"></script>
+    <script src="UnrealBloomPass.js"></script>
+    <script src="save.js"></script>
+    <script src="ui.js"></script>
+    <script src="audio.js"></script>
+    <script src="levels.js"></script>
+    <script src="Sky.js"></script>
+    <script src="world.js"></script>
+    <script src="gfx.js"></script>
+    <script src="outline.js"></script>
+    <script src="props.js"></script>
+    <script src="vfx.js"></script>
+    <script src="items.js"></script>
+    <script src="enemies.js"></script>
+    <script src="foes.js"></script>
+    <script src="weapons.js"></script>
+    <script src="abilities.js"></script>
+    <script src="hazards.js"></script>
+    <script src="hangar.js"></script>
+    <script src="model_plane.js"></script>
+    <script src="model_panda.js"></script>
+    <script src="model_crow.js"></script>
+    <script src="model_owl.js"></script>
+    <script src="birds.js"></script>
+    <script src="game.js"></script>
+    <script src="modes.js"></script>
+  </body>
+</html>
