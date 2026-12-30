@@ -1123,6 +1123,71 @@ html.sa #stage{--sat:max(env(safe-area-inset-top,0px),50px)!important}
 @keyframes spUp{from{opacity:0;transform:translateY(14px)}}
 @keyframes spRise{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-105vh)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .sp-emb{display:none}}
+/* ===== HK story v14 ===== */
+/* comic viewer */
+#cmx{--U:var(--u,1px);position:absolute;inset:0;z-index:75;background:radial-gradient(120% 60% at 50% 0%,#2a1c34,#0d0912 70%);display:flex;justify-content:center;pointer-events:auto;animation:cmxIn .22s ease-out}
+@keyframes cmxIn{from{opacity:0}to{opacity:1}}
+#cmx .cmxIn{width:100%;max-width:calc(var(--U)*360);display:flex;flex-direction:column;padding:calc(max(var(--sat,0px),env(safe-area-inset-top,0px)) + var(--U)*8) calc(var(--U)*12) calc(env(safe-area-inset-bottom,0px) + var(--U)*10);gap:calc(var(--U)*8);min-height:0}
+#cmx .cmxHd{position:relative;text-align:center;padding:0 calc(var(--U)*50)}
+#cmx .cmxK{font-family:var(--font-ui);font-weight:600;font-size:calc(var(--U)*12);line-height:1.5;color:#86D9D5}
+#cmx .cmxT{font-family:var(--font-display);font-weight:1000;font-size:calc(var(--U)*21);line-height:1.4;color:#FFE1A0;margin:0;text-shadow:0 2px 0 #3a2410,0 0 calc(var(--U)*12) rgba(229,185,104,.35)}
+#cmx .cmxX{position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);border:1px solid rgba(229,185,104,.55);color:#FFE1A0}
+#cmx .cmxX .pic{width:20px;height:20px}
+#cmx .cmxFr{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+#cmx .cmxImg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(var(--U)*3);border:0;background:none;cursor:pointer}
+#cmx .cmxImg img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:calc(var(--U)*14);box-shadow:0 0 0 1px #0c0710,0 0 0 calc(var(--U)*3) #B98336,0 calc(var(--U)*10) calc(var(--U)*28) rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
+#cmx .cmxImg img.in{opacity:1}
+#cmx .cmxNum{position:absolute;top:calc(var(--U)*8);right:calc(var(--U)*8);font-family:var(--font-ui);font-weight:700;font-size:calc(var(--U)*12);line-height:1.4;padding:0 calc(var(--U)*8);border-radius:99px;background:rgba(0,0,0,.6);color:#FFF3DC;pointer-events:none}
+#cmx .cmxCap{flex:none;background:linear-gradient(180deg,rgba(42,30,44,.96),rgba(22,15,28,.96));border:1px solid rgba(229,185,104,.5);border-radius:calc(var(--U)*14);padding:calc(var(--U)*10) calc(var(--U)*14);max-height:calc(var(--U)*200);overflow-y:auto}
+#cmx .cmxTx{margin:0;font-family:var(--font-ui);font-weight:400;font-size:calc(var(--U)*15);line-height:1.95;color:#FFF3DC;text-align:justify}
+#cmx .cmxV{margin-top:calc(var(--U)*8);padding-top:calc(var(--U)*8);border-top:1px solid rgba(229,185,104,.3);display:flex;flex-direction:column;align-items:center;gap:calc(var(--U)*2);font-family:var(--font-ui);font-weight:600;font-size:calc(var(--U)*14);line-height:1.9;color:#FFE1A0}
+#cmx .cmxV[hidden]{display:none}
+#cmx .cmxV small{font-weight:500;font-size:calc(var(--U)*11);color:#BEB3CB}
+#cmx .cmxDots{display:flex;justify-content:center;gap:calc(var(--U)*6)}
+#cmx .cmxDots i{width:calc(var(--U)*7);height:calc(var(--U)*7);border-radius:50%;background:rgba(229,185,104,.3)}
+#cmx .cmxDots i.on{background:#FFE1A0;box-shadow:0 0 calc(var(--U)*6) rgba(255,225,160,.8)}
+#cmx .cmxNav{display:flex;gap:calc(var(--U)*8);align-items:stretch}
+#cmx .cmxB{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*4);border-radius:calc(var(--U)*12);font-family:var(--font-ui);font-weight:700;font-size:calc(var(--U)*15);line-height:1.3;color:#FFF3DC;background:rgba(0,0,0,.4);border:1px solid rgba(229,185,104,.45)}
+#cmx .cmxB.main{flex:1.4;font-family:var(--font-display);font-weight:1000;font-size:calc(var(--U)*17);color:#2a1606;background:linear-gradient(180deg,#FFE7A8,#E5B968 55%,#B98336);border-color:#FFE7A8}
+#cmx .cmxB:disabled{opacity:.4}
+#cmx .cmxB .pic{width:18px;height:18px}
+#cmx svg.pic{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#cmx button:focus-visible{outline:3px solid #86D9D5;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#cmx{animation:none}#cmx .cmxImg img{transition:none}}
+/* story card */
+#storyBox.sv14 .stImg{max-height:calc(var(--u)*300)}
+#storyBox.sv14 .stImg img{animation:none;width:100%;height:calc(var(--u)*230);object-fit:cover;object-position:50% 35%}
+#storyBox.sv14 .stK{font-family:var(--font-ui);font-weight:600;font-size:calc(var(--u)*12.5);color:#86D9D5;line-height:1.6}
+#storyBox.sv14 .stTw{font-family:var(--font-ui);font-weight:500;font-size:calc(var(--u)*12.5);line-height:1.8;color:#BEB3CB;margin:calc(var(--u)*4) 0 0}
+#storyBox.sv14 .row{flex-wrap:wrap}
+/* stages screen: books and khans */
+.pn .bkTabs{display:flex;gap:calc(var(--U)*8);margin-top:calc(var(--U)*6)}
+.pn .bkT{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:calc(var(--U)*4);padding:calc(var(--U)*4) calc(var(--U)*6);border-radius:calc(var(--U)*12);background:rgba(0,0,0,.4);border:1px solid rgba(190,148,77,.4);color:#BEB3CB;text-align:center}
+.pn .bkT span{display:flex;flex-direction:column;font-family:var(--font-ui);font-weight:800;font-size:calc(var(--U)*13);line-height:1.35}
+.pn .bkT small{font-weight:600;font-size:calc(var(--U)*10.5);color:inherit;opacity:.85}
+.pn .bkT.on{color:#2a1606;background:linear-gradient(180deg,#FFE7A8,#E5B968 55%,#B98336);border-color:#FFE7A8}
+.pn .bkT .pic{width:16px;height:16px}
+.pn .bkT:focus-visible{outline:3px solid #86D9D5;outline-offset:2px}
+.pn .bkSec[hidden]{display:none}
+.pn .bkSec{display:flex;flex-direction:column;gap:calc(var(--U)*18)}
+.pn .khS{contain:layout paint}
+.pn .khH{display:flex;align-items:center;gap:calc(var(--U)*8);margin:0 0 calc(var(--U)*10);padding:calc(var(--U)*6) calc(var(--U)*8);border-radius:calc(var(--U)*12);background:linear-gradient(90deg,rgba(185,131,54,.0),rgba(185,131,54,.22) 30%,rgba(185,131,54,.22) 70%,rgba(185,131,54,0));border-top:1px solid rgba(229,185,104,.35);border-bottom:1px solid rgba(229,185,104,.35)}
+.pn .khN{flex:none;width:calc(var(--U)*34);height:calc(var(--U)*34);display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:var(--font-display);font-weight:1000;font-size:calc(var(--U)*16);line-height:1;color:#2a1606;background:radial-gradient(circle at 40% 35%,#FFE7A8,#B98336);box-shadow:0 0 0 2px #3a2410}
+.pn .khTx{flex:1;min-width:0;display:flex;flex-direction:column}
+.pn .khTx h3{margin:0;font-family:var(--font-ui);font-weight:800;font-size:calc(var(--U)*15);line-height:1.5;color:#FFE1A0}
+.pn .khSt{display:flex;align-items:center;gap:calc(var(--U)*3);font-family:var(--font-ui);font-weight:600;font-size:calc(var(--U)*11.5);line-height:1.5;color:#BEB3CB}
+.pn .khSt .pic{width:calc(var(--U)*13);height:calc(var(--U)*13)}
+.pn .khCx{flex:none;min-height:44px;min-width:44px;display:flex;align-items:center;gap:calc(var(--U)*4);padding:0 calc(var(--U)*8);border-radius:calc(var(--U)*10);background:rgba(36,126,137,.35);border:1px solid rgba(134,217,213,.6);color:#d8fff9;font-family:var(--font-ui);font-weight:700;font-size:calc(var(--U)*12);line-height:1.3}
+.pn .khCx .pic{width:calc(var(--U)*20);height:calc(var(--U)*18)}
+.pn .khLk{flex:none;width:44px;display:flex;justify-content:center;color:#BEB3CB}
+.pn .sgN{font-family:var(--font-ui);font-weight:600;font-size:calc(var(--U)*11);line-height:1.4;color:#86D9D5}
+.pn .sgRw .rwC .coinI{width:calc(var(--U)*20);height:calc(var(--U)*20)}
+.pn .bkLock{display:flex;flex-direction:column;align-items:center;gap:calc(var(--U)*6);padding:calc(var(--U)*20) calc(var(--U)*14);text-align:center;color:#BEB3CB}
+.pn .bkLock b{font-family:var(--font-ui);font-weight:800;font-size:calc(var(--U)*16);color:#FFE1A0}
+.pn .bkLock p{margin:0;font-size:calc(var(--U)*13);line-height:1.8}
+.pn .bkLock .pic{width:28px;height:28px}
+#menu.hk .stageCard .scInfo .k .kT{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:84%}
+/* ===== /HK story v14 ===== */
 /* ===== HK typography v2.0 ===== */
 /* Estedad Mad (1000) for short display labels · Vazirmatn variable (100–900) for every UI role. Logo wordmark keeps its brand face. */
 :root{--font-display:"Estedad Mad","Vazirmatn","HKPersian","Noto Sans Arabic",Tahoma,sans-serif;--font-ui:"Vazirmatn","HKPersian","Noto Sans Arabic",Tahoma,sans-serif;--font-brand:Lalezar,"Estedad Mad","Vazirmatn",sans-serif;--weight-display:1000;--weight-body:400;--weight-secondary:500;--weight-label:600;--weight-bold:700;--weight-strong:800}
@@ -1380,20 +1445,10 @@ const SPELLS={
  noshdaru:{name:'نوشدارو',emo:'🧪',rar:'s',desc:'یارانت توی نبرد کم‌کم درمان می‌شن',val:4.5},
 };
 const BASE_POOL=['pahlavan','arash','rakhsh','gorg','gordafarid','homa','meteor','drum'];
-const STAGES=[
- {name:'خوان اول',op:'شیر ژیان',av:'shir',unlock:['shir','farr'],mul:.78,noise:6},
- {name:'خوان چهارم',op:'زن جادو',av:'jadu',unlock:['jadu','pari'],mul:.83,noise:5},
- {name:'غار مازندران',op:'ارژنگ دیو',av:'div',unlock:['div','atash'],mul:.87,noise:4.5},
- {name:'قیام آهنگر',op:'کاوه آهنگر',av:'kaveh',unlock:['kaveh','zahhak'],mul:.9,noise:4},
- {name:'دشت گردباد',op:'اکوان دیو',av:'akvan',unlock:['akvan','simorgh'],mul:.93,noise:3.5},
- {name:'لشکر توران',op:'پیران ویسه',av:'fil',unlock:['fil','manjaniq'],mul:.96,noise:3},
- {name:'دژ سپید',op:'سهراب',av:'sohrab',unlock:['sohrab','noshdaru'],mul:.99,noise:2.5},
- {name:'کوه البرز',op:'زال',av:'zal',unlock:['zal','jamshid'],mul:1.02,noise:2},
- {name:'رویین‌دژ',op:'اسفندیار',av:'esfandiar',unlock:['esfandiar','azhdaha'],mul:1.06,noise:1.5},
- {name:'خوان هفتم',op:'دیو سپید',av:'div',unlock:['rostam'],mul:1.1,noise:1},
-];
-STAGES[4].boss='akvan';STAGES[4].mul=.86;STAGES[9].boss='div';STAGES[9].mul=.94;
-STAGES.forEach((st,i)=>{st.idx=i;st.win=20+i*4;st.lose=8+i;st.pool=[...BASE_POOL,...STAGES.slice(0,i).flatMap(x=>x.unlock),...st.unlock]});
+/*CAMP14*/const CAMP_DATA=[{"name":"لشکرکشی به مازندران","op":"سپاهیان مازندران","av":"pahlavan","unlock":["farr"],"mul":0.76,"noise":6.5,"terr":"none","feat":["pahlavan","farr"],"book":1,"khan":0,"beat":1,"kname":"پیش‌درآمد: بندِ مازندران","card":"کاووس‌شاه فریب آواز دیو را خورد و به مازندران لشکر کشید. پیش از آن‌که جادوی دیو سپید فرود آید، سپاهیان مازندران راه را بسته‌اند.","comic":"b1p","art":"b1p_1"},{"name":"تاختِ شبانه‌روز","op":"ددانِ دشت","av":"gorg","unlock":[],"mul":0.767,"noise":6.23,"terr":"none","feat":["gorg"],"book":1,"khan":1,"beat":1,"kname":"خوان یکم: شیرِ نیستان","card":"رستم راهِ دوروزه را یک‌روزه می‌تازد. در دشتِ گوران، ددانِ گرسنه بر سرِ شکارش می‌ریزند.","comic":"b1k1","art":"b1k1_2","bot":"arash"},{"name":"نیستانِ شب","op":"ددانِ نیستان","av":"gorg","unlock":[],"mul":0.775,"noise":6.03,"terr":"dark","feat":["gorg"],"book":1,"khan":1,"beat":2,"kname":"خوان یکم: شیرِ نیستان","card":"رستم لگام از سرِ رخش برداشت و در نیستان خفت. در تاریکیِ نی‌ها چشم‌هایی برق می‌زند.","art":"b1k1_3","bot":"kaveh"},{"name":"شیرِ ژیان","op":"شیرِ ژیان","av":"shir","unlock":["shir"],"mul":0.783,"noise":5.85,"terr":"dark","feat":["shir"],"book":1,"khan":1,"beat":3,"kname":"خوان یکم: شیرِ نیستان","card":"شیرِ بیشه به کنامش برگشت و پیلتنی خفته و اسبی بیدار دید. رخش چون آتش جوشید؛ اکنون نوبت توست.","art":"b1k1_4","bot":"arash"},{"name":"بیابانِ سوزان","op":"تفِ بیابان","av":"atash","unlock":["atash"],"mul":0.791,"noise":5.68,"terr":"fire","feat":["atash"],"book":1,"khan":2,"beat":1,"kname":"خوان دوم: بیابانِ بی‌آب","card":"راهی ناگزیر به بیابانی بی‌آب رسید. آفتاب چون آتش بر زمین می‌بارد.","comic":"b1k2","art":"b1k2_2","bot":"kaveh"},{"name":"تشنگی","op":"پریانِ سراب","av":"pari","unlock":["pari"],"mul":0.799,"noise":5.52,"terr":"fire","feat":["pari"],"book":1,"khan":2,"beat":2,"kname":"خوان دوم: بیابانِ بی‌آب","card":"زبانِ پهلوان از تشنگی چاک خورده و سراب‌ها او را به بیراهه می‌خوانند. تا چشمه دوام بیاور.","art":"b1k2_3","bot":"arash"},{"name":"میش و چشمه","op":"گردبادِ بیابان","av":"akvan","unlock":["noshdaru"],"mul":0.807,"noise":5.36,"terr":"wind","feat":["akvan","noshdaru"],"book":1,"khan":2,"beat":3,"kname":"خوان دوم: بیابانِ بی‌آب","card":"رستم دست به نیایش برداشت و میشی از راه رسید. پیِ میش را بگیر و از گردبادِ ریگ بگذر تا به آبِ روشن برسی.","art":"b1k2_4","bot":"kaveh"},{"name":"شبِ بی‌ستاره","op":"مارهای شب","av":"zahhak","unlock":["zahhak"],"mul":0.815,"noise":5.21,"terr":"dark","feat":["zahhak"],"book":1,"khan":3,"beat":1,"kname":"خوان سوم: اژدهای شب","card":"کنارِ چشمه رستم به رخش گفت: «اگر دشمنی آمد، خود نجنگ؛ مرا خبر کن.» در تاریکی چیزی می‌خزد.","comic":"b1k3","art":"b1k3_2","bot":"pari"},{"name":"بیداریِ رخش","op":"اژدهای پنهان","av":"azhdaha","unlock":[],"mul":0.824,"noise":5.07,"terr":"dark","feat":["zahhak"],"book":1,"khan":3,"beat":2,"kname":"خوان سوم: اژدهای شب","card":"رخش دو بار رستم را بیدار کرد و اژدها هر بار در تاریکی پنهان شد. پهلوان خشمگین است؛ هوشیار بمان.","art":"b1k3_3","bot":"zahhak"},{"name":"اژدهای شب","op":"اژدها","av":"azhdaha","unlock":["akvan"],"mul":0.762,"noise":4.93,"terr":"dark","boss":"azhdaha","feat":["zahhak","akvan"],"book":1,"khan":3,"beat":3,"kname":"خوان سوم: اژدهای شب","card":"جهان‌آفرین شب را روشن کرد و اژدها آشکار شد. با یاریِ رخش، کار این غول را بساز.","art":"b1k3_4","bot":"zahhak"},{"name":"چشمه‌سارِ سبز","op":"پریانِ بیشه","av":"pari","unlock":[],"mul":0.84,"noise":4.79,"terr":"none","feat":["pari"],"book":1,"khan":4,"beat":1,"kname":"خوان چهارم: زنِ جادو","card":"رستم به بیشه‌ای خرم رسید با خوانی آراسته و جامی زرین. اما این‌جا هر زیبایی، نیرنگی پنهان دارد.","comic":"b1k4","art":"b1k4_2","bot":"pari"},{"name":"زنِ زیبارو","op":"زنِ جادو","av":"jadu","unlock":[],"mul":0.849,"noise":4.65,"terr":"none","feat":["jadu","pari"],"book":1,"khan":4,"beat":2,"kname":"خوان چهارم: زنِ جادو","card":"آوازِ تنبورِ رستم به گوشِ زنِ جادو رسید و او خود را چون زیبارویی آراست.","art":"b1k4_3","bot":"pari"},{"name":"نامِ یزدان","op":"زنِ جادو","av":"jadu","unlock":["jadu"],"mul":0.857,"noise":4.52,"terr":"dark","feat":["jadu"],"book":1,"khan":4,"beat":3,"kname":"خوان چهارم: زنِ جادو","card":"رستم نامِ یزدان را بر زبان آورد و چهره‌ی جادو سیاه شد. اکنون جادو با همه‌ی نیرنگش می‌جنگد.","art":"b1k4_4","bot":"zal"},{"name":"سرزمینِ تاریک","op":"سایه‌های تاریکی","av":"akvan","unlock":[],"mul":0.866,"noise":4.39,"terr":"dark","feat":["akvan","zahhak"],"book":1,"khan":5,"beat":1,"kname":"خوان پنجم: دشتبان و اولاد","card":"رخش در سرزمینی می‌تازد که نه خورشید دارد و نه ستاره. از دلِ تاریکی بگذر.","comic":"b1k5","art":"b1k5_2","bot":"zahhak"},{"name":"دشتبان","op":"دشتبان و یارانش","av":"pahlavan","unlock":["kaveh"],"mul":0.874,"noise":4.26,"terr":"none","feat":["pahlavan","kaveh"],"book":1,"khan":5,"beat":2,"kname":"خوان پنجم: دشتبان و اولاد","card":"رستم رخش را در کشتزار رها کرد و خفت. دشتبان با چوب سر رسید و فریاد کشید.","art":"b1k5_3","bot":"kaveh"},{"name":"اولاد","op":"اولاد و سوارانش","av":"sohrab","unlock":["sohrab"],"mul":0.883,"noise":4.13,"terr":"none","feat":["sohrab"],"book":1,"khan":5,"beat":3,"kname":"خوان پنجم: دشتبان و اولاد","card":"اولاد، پهلوانِ آن مرز، با سوارانش آمده است. او را با کمند بگیر تا راهنمای راه شود.","art":"b1k5_4","bot":"gordafarid"},{"name":"کوهِ اسپروز","op":"دیوانِ نگهبان","av":"akvan","unlock":[],"mul":0.892,"noise":4.01,"terr":"dark","feat":["akvan","jadu"],"book":1,"khan":6,"beat":1,"kname":"خوان ششم: ارژنگِ دیو","card":"اولاد شبانه رستم را به کوهی رساند که کاووس آن‌جا در بند است. آتشِ لشکرِ دیوان در دشت می‌سوزد.","comic":"b1k6","art":"b1k6_2","bot":"zal"},{"name":"یورشِ بامدادی","op":"لشکرِ ارژنگ","av":"manjaniq","unlock":["manjaniq"],"mul":0.9,"noise":3.88,"terr":"none","feat":["manjaniq","akvan"],"book":1,"khan":6,"beat":2,"kname":"خوان ششم: ارژنگِ دیو","card":"رستم اولاد را به درختی بست و با نعره‌ای به لشکرگاهِ دیوان تاخت.","art":"b1k6_3","bot":"gordafarid"},{"name":"ارژنگِ دیو","op":"ارژنگِ دیو","av":"akvan","unlock":["div"],"mul":0.839,"noise":3.76,"terr":"none","boss":"akvan","feat":["akvan","div"],"book":1,"khan":6,"beat":3,"kname":"خوان ششم: ارژنگِ دیو","card":"ارژنگ از خیمه بیرون آمد. این غولِ خوانِ ششم است؛ پس از او راهِ زندانِ کاووس باز می‌شود.","art":"b1k6_4","bot":"simorgh"},{"name":"هفت کوه","op":"نره‌دیوان","av":"div","unlock":["zal"],"mul":0.918,"noise":3.64,"terr":"wind","feat":["div","akvan","zal"],"book":1,"khan":7,"beat":1,"kname":"خوان هفتم: دیو سپید","card":"اولاد گفت: «درنگ کن تا آفتاب گرم شود و دیوان به خواب روند.» از هفت کوه بگذر.","comic":"b1k7","art":"b1k7_2","bot":"jamshid"},{"name":"غارِ تاریک","op":"نگهبانانِ غار","av":"div","unlock":["jamshid"],"mul":0.926,"noise":3.52,"terr":"dark","feat":["div","jadu","jamshid"],"book":1,"khan":7,"beat":2,"kname":"خوان هفتم: دیو سپید","card":"دهانه‌ی غار سیاه است و نگهبانانش بیدار. چشم بشوی و پیش برو.","art":"b1k7_3","bot":"zal"},{"name":"دیو سپید","op":"دیو سپید","av":"div","unlock":["rostam"],"mul":0.865,"noise":3.4,"terr":"dark","boss":"div","feat":["div","akvan","rostam"],"book":1,"khan":7,"beat":3,"kname":"خوان هفتم: دیو سپید","card":"دیو سپید چون کوهی از خواب برخاست. خونِ جگرِ او درمانِ چشمِ شاه و سپاه است.","art":"b1k7_4","bot":"jamshid"},{"name":"شاهِ مازندران","op":"شاهِ مازندران و پیلانش","av":"fil","unlock":["fil"],"mul":0.944,"noise":3.28,"terr":"none","feat":["fil","jadu","div"],"book":1,"khan":8,"beat":1,"kname":"پایان: شاهِ مازندران","card":"شاهِ مازندران پاسخی گستاخانه داد و با سپاه و پیلانش به میدان آمد. این نبردِ پایانِ کتابِ یکم است.","comic":"b1f","art":"b1f_1","bot":"rostam"},{"name":"پیمانِ گشتاسپ","op":"سوارانِ توران","av":"gorg","unlock":["esfandiar"],"mul":0.953,"noise":3.17,"terr":"none","feat":["gorg","shir","esfandiar"],"book":2,"khan":0,"beat":1,"kname":"پیش‌درآمد: خواهرانِ دربند","card":"ارجاسپ خواهرانِ اسفندیار را به رویین‌دژ برده است. اسفندیار با پشوتن و سپاهی گزیده راهی شد؛ پیشتازانِ توران سرِ راه‌اند.","comic":"b2p","art":"b2p_1","bot":"gordafarid"},{"name":"راهِ گرگسار","op":"دیده‌بانانِ توران","av":"gorg","unlock":[],"mul":0.962,"noise":3.05,"terr":"none","feat":["gorg","manjaniq"],"book":2,"khan":1,"beat":1,"kname":"خوان یکم: دو گرگ","card":"گرگسارِ دربند گفت کوتاه‌ترین راه هفت‌خوان است. نخستین منزل نزدیک است.","comic":"b2k1","art":"b2k1_2","bot":"arash"},{"name":"زوزه‌ی گرگان","op":"گله‌ی گرگ","av":"gorg","unlock":[],"mul":0.97,"noise":2.94,"terr":"wind","feat":["gorg","shir"],"book":2,"khan":1,"beat":2,"kname":"خوان یکم: دو گرگ","card":"اسفندیار سپاه را به پشوتن سپرد و خود پیشاپیش رفت. زوزه‌ای از هامون برمی‌خیزد.","art":"b2k1_3","bot":"zal"},{"name":"دو گرگِ سترگ","op":"دو گرگِ شاخدار","av":"gorg","unlock":[],"mul":0.979,"noise":2.82,"terr":"none","feat":["gorg","fil"],"book":2,"khan":1,"beat":3,"kname":"خوان یکم: دو گرگ","card":"دو گرگِ نر و ماده، هر یک چون پیلی، با دندانِ پیل و شاخِ گوزن، به سویت می‌تازند.","art":"b2k1_4","bot":"kaveh"},{"name":"هامونِ شیران","op":"شیرانِ هامون","av":"shir","unlock":[],"mul":0.988,"noise":2.71,"terr":"fire","feat":["shir","gorg"],"book":2,"khan":2,"beat":1,"kname":"خوان دوم: شیرِ نر و ماده","card":"گرگسار گفت: «در این راه حتی عقاب پر نمی‌زند.» اسفندیار خندید و به هامون رفت.","comic":"b2k2","art":"b2k2_2","bot":"zal"},{"name":"ماده‌شیر","op":"ماده‌شیر","av":"shir","unlock":[],"mul":0.997,"noise":2.6,"terr":"fire","feat":["shir","fil"],"book":2,"khan":2,"beat":2,"kname":"خوان دوم: شیرِ نر و ماده","card":"شیرِ ماده نخست پیش آمد و غرّشش ریگِ هامون را لرزاند.","art":"b2k2_3","bot":"gordafarid"},{"name":"نره‌شیر","op":"شیرِ نر و ماده","av":"shir","unlock":[],"mul":1.006,"noise":2.49,"terr":"none","feat":["shir","fil","gorg"],"book":2,"khan":2,"beat":3,"kname":"خوان دوم: شیرِ نر و ماده","card":"شیرِ نر و ماده با هم آمده‌اند. یک زخمِ درست و سریع، کارِ این خوان را تمام می‌کند.","art":"b2k2_4","bot":"simorgh"},{"name":"کرانه‌ی دریا","op":"مارهای کرانه","av":"zahhak","unlock":[],"mul":1.015,"noise":2.38,"terr":"river","feat":["zahhak","manjaniq"],"book":2,"khan":3,"beat":1,"kname":"خوان سوم: اژدها و گردونِ تیغ‌دار","card":"گرگسار از اژدهایی گفت که ماهی را با دمش از دریا برمی‌کشد. کرانه پر از مار است.","comic":"b2k3","art":"b2k3_2","bot":"zahhak"},{"name":"گردونِ تیغ‌دار","op":"اژدهای دریا","av":"azhdaha","unlock":[],"mul":1.024,"noise":2.27,"terr":"river","feat":["zahhak","manjaniq","jadu"],"book":2,"khan":3,"beat":2,"kname":"خوان سوم: اژدها و گردونِ تیغ‌دار","card":"درودگران گردونی با تیغ‌های تیز ساختند. اکنون باید اژدها را به سوی گردون کشاند.","art":"b2k3_3","bot":"azhdaha"},{"name":"دمِ اژدها","op":"اژدها","av":"azhdaha","unlock":["azhdaha"],"mul":0.963,"noise":2.16,"terr":"river","boss":"azhdaha","feat":["azhdaha","zahhak"],"book":2,"khan":3,"beat":3,"kname":"خوان سوم: اژدها و گردونِ تیغ‌دار","card":"اژدها گردون را به دم فرو کشید و تیغ‌ها در کامش ماند. از صندوق بیرون بیا و کارش را بساز.","art":"b2k3_4","bot":"azhdaha"},{"name":"بیشه‌ی بهشتی","op":"پریانِ بیشه","av":"pari","unlock":[],"mul":1.042,"noise":2.05,"terr":"none","feat":["pari","homa"],"book":2,"khan":4,"beat":1,"kname":"خوان چهارم: زنِ جادو","card":"به بیشه‌ای چون بهشت رسیدند، با چشمه‌هایی چون گلاب. خوشی‌اش فریبنده است.","comic":"b2k4","art":"b2k4_2","bot":"pari"},{"name":"زنِ جادو","op":"زنِ جادو","av":"jadu","unlock":[],"mul":1.051,"noise":1.95,"terr":"none","feat":["jadu","pari"],"book":2,"khan":4,"beat":2,"kname":"خوان چهارم: زنِ جادو","card":"اسفندیار تنبور زد و خواند و زنِ جادو به سانِ زیبارویی کنارش نشست.","art":"b2k4_3","bot":"zahhak"},{"name":"زنجیرِ زردشت","op":"زنِ جادو","av":"jadu","unlock":[],"mul":1.06,"noise":1.84,"terr":"dark","feat":["jadu","shir","zahhak"],"book":2,"khan":4,"beat":3,"kname":"خوان چهارم: زنِ جادو","card":"زنجیرِ پولادینِ زردشت در گردنِ جادو افتاد؛ او شیر شد و سپس گنده‌پیری سیاه‌روی. کارش را تمام کن.","art":"b2k4_4","bot":"pari"},{"name":"کوهِ سر به آسمان","op":"همای کوهسار","av":"homa","unlock":[],"mul":1.069,"noise":1.73,"terr":"wind","feat":["homa","pari"],"book":2,"khan":5,"beat":1,"kname":"خوان پنجم: سیمرغ","card":"گرگسار گفت سیمرغ بر کوهی سر به آسمان آشیان دارد و چون کوهی پرنده است.","comic":"b2k5","art":"b2k5_2","bot":"simorgh"},{"name":"سایه‌ی سیمرغ","op":"بال‌داران","av":"simorgh","unlock":[],"mul":1.078,"noise":1.63,"terr":"wind","feat":["homa","pari","azhdaha"],"book":2,"khan":5,"beat":2,"kname":"خوان پنجم: سیمرغ","card":"گردون و صندوق در سایه‌ی کوه ایستاده‌اند و سپاه با بوق و کرنای از پی می‌آید.","art":"b2k5_3","bot":"jamshid"},{"name":"سیمرغ","op":"سیمرغ","av":"simorgh","unlock":["simorgh"],"mul":1.017,"noise":1.52,"terr":"wind","boss":"simorgh","feat":["simorgh","homa","pari"],"book":2,"khan":5,"beat":3,"kname":"خوان پنجم: سیمرغ","card":"سیمرغ چون ابری سیاه از کوه فرود آمد تا گردون را بگیرد. این سخت‌ترین آزمونِ بال‌داران است.","art":"b2k5_4","bot":"simorgh"},{"name":"هشدارِ گرگسار","op":"سرمای کوهسار","av":"akvan","unlock":[],"mul":1.096,"noise":1.42,"terr":"snow","feat":["akvan","div"],"book":2,"khan":6,"beat":1,"kname":"خوان ششم: برف و بوران","card":"گرگسار گفت برفی به بلندای نیزه در پیش است. سرداران بازگشت می‌خواهند، اما اسفندیار پیش می‌رود.","comic":"b2k6","art":"b2k6_2","bot":"jamshid"},{"name":"بوران","op":"دیوِ بوران","av":"div","unlock":[],"mul":1.105,"noise":1.31,"terr":"snow","feat":["div","akvan"],"book":2,"khan":6,"beat":2,"kname":"خوان ششم: برف و بوران","card":"تندبادی از کوه برآمد و برف بارید. سپاه در برف گیر افتاده است.","art":"b2k6_3","bot":"azhdaha"},{"name":"سه روز برف","op":"بورانِ سه‌روزه","av":"akvan","unlock":[],"mul":1.044,"noise":1.21,"terr":"snow","boss":"akvan","feat":["akvan","div","fil"],"book":2,"khan":6,"beat":3,"kname":"خوان ششم: برف و بوران","card":"سه روز و سه شب برف بارید. سپاه به نیایش ایستاد؛ تا بادِ خوش بیاید، دوام بیاور.","art":"b2k6_4","bot":"rostam"},{"name":"آبِ بی‌بن","op":"نگهبانانِ رود","av":"fil","unlock":[],"mul":1.123,"noise":1.11,"terr":"river","feat":["fil","manjaniq"],"book":2,"khan":7,"beat":1,"kname":"خوان هفتم: دریای بی‌بن","card":"شبانه به آبی ژرف و بی‌بن رسیدند و اشترِ پیشرو در آب فرو رفت.","comic":"b2k7","art":"b2k7_2","bot":"zal"},{"name":"گذرگاهِ شبانه","op":"سوارانِ ترک","av":"gorg","unlock":[],"mul":1.132,"noise":1.0,"terr":"river","feat":["gorg","fil","shir"],"book":2,"khan":7,"beat":2,"kname":"خوان هفتم: دریای بی‌بن","card":"گرگسار ناچار گذرگاه را نشان داد. سپاه باید پیش از سپیده به خشکی برسد.","art":"b2k7_3","bot":"gordafarid"},{"name":"دو ترکِ دیده‌بان","op":"دو ترک و سگانشان","av":"gorg","unlock":[],"mul":1.141,"noise":0.9,"terr":"none","feat":["gorg","shir","manjaniq"],"book":2,"khan":7,"beat":3,"kname":"خوان هفتم: دریای بی‌بن","card":"گرگسار به نفرین زبان گشود و به سزایش رسید. اکنون دو دیده‌بانِ ترک با سگانشان راهِ دژ را بسته‌اند.","art":"b2k7_4","bot":"jamshid"},{"name":"رویین‌دژ","op":"ارجاسپ و پاسدارانِ دژ","av":"manjaniq","unlock":[],"mul":1.15,"noise":0.8,"terr":"dark","feat":["manjaniq","fil","zahhak","esfandiar"],"book":2,"khan":8,"beat":1,"kname":"پایان: رویین‌دژ","card":"اسفندیار در جامه‌ی بازرگانی به نامِ خرّاد به دژ رفت و شبانه آتش افروخت. اکنون نبرد با ارجاسپ است.","comic":"b2f","art":"b2f_1","bot":"esfandiar"}];
+const COMICS={"b1p":{"t":"پیش‌درآمد: بندِ مازندران","b":1,"v":["یکی خیمه زد بر سر او دود و قیر","سیه شد جهان چشمها خیره خیر"],"p":[{"src":"img/comic/b1p_1.webp","th":"img/comic/t/b1p_1.webp","cap":"دیوی در جامه‌ی رامشگر برای کاووس‌شاه از مازندران خواند؛ از باغ‌های همیشه‌بهار و گنج‌هایش. شاه هوس آن سرزمین را به دل گرفت."},{"src":"img/comic/b1p_2.webp","th":"img/comic/t/b1p_2.webp","cap":"زالِ سپیدموی به درگاه آمد و پند داد که به سرزمین دیوان لشکر نکشد؛ اما شاه سخن او را نپذیرفت."},{"src":"img/comic/b1p_3.webp","th":"img/comic/t/b1p_3.webp","cap":"سپاه ایران به مازندران تاخت. شبانه دیو سپید ابری از دود و قیر برآورد؛ چشم شاه و سپاهیانش تیره شد و همه به بند افتادند."},{"src":"img/comic/b1p_4.webp","th":"img/comic/t/b1p_4.webp","cap":"کاووس پیکی نزد زال فرستاد. زال رستم را خواند: دو راه هست؛ راهِ دراز، و راهِ کوتاهِ پرخطر. رستم بر رخش نشست و راه کوتاه را برگزید."}],"a":"sfx/comic_b1p.mp3"},"b1k1":{"t":"خوان یکم: شیرِ نیستان","b":1,"v":["سوی رخش رخشان برآمد دمان","چو آتش بجوشید رخش آن زمان"],"p":[{"src":"img/comic/b1k1_1.webp","th":"img/comic/t/b1k1_1.webp","cap":"رستم شب و روز تاخت. در دشتی پر از گور، گوری را با کمند گرفت، بر آتش بریان کرد و خورد."},{"src":"img/comic/b1k1_2.webp","th":"img/comic/t/b1k1_2.webp","cap":"لگام از سر رخش برداشت و در نیستان خفت؛ بی‌خبر که آن‌جا بیشه‌ی شیری درنده است."},{"src":"img/story/story1.webp","th":"img/comic/t/b1k1_3.webp","cap":"شیر نخست به رخش حمله برد. رخش دو دست برآورد، بر سرش کوفت و با دندان پشتش را درید."},{"src":"img/comic/b1k1_4.webp","th":"img/comic/t/b1k1_4.webp","cap":"رستم بیدار شد و شیر را بی‌جان دید. به رخش گفت: «چرا مرا خبر نکردی؟ اگر کشته می‌شدی، من چگونه به مازندران می‌رسیدم؟»"}],"a":"sfx/comic_b1k1.mp3"},"b1k2":{"t":"خوان دوم: بیابانِ بی‌آب","b":1,"v":["به جایی که تنگ اندر آید سخن","پناهت به جز پاک یزدان مکن"],"p":[{"src":"img/comic/b1k2_1.webp","th":"img/comic/t/b1k2_1.webp","cap":"راه به بیابانی سوزان رسید. گرما و تشنگی، رخش و سوارش را از پا انداخت."},{"src":"img/comic/b1k2_2.webp","th":"img/comic/t/b1k2_2.webp","cap":"رستم بر خاک گرم افتاد و رو به آسمان کرد: «ای داور دادگر، اگر از رنج من خشنودی، مرا زنده بدار تا شاه را برهانم.»"},{"src":"img/comic/b1k2_3.webp","th":"img/comic/t/b1k2_3.webp","cap":"ناگهان میشی فربه از برابرش گذشت. رستم با خود گفت: «آبشخورِ این میش کجاست؟ این بخشایش یزدان است.»"},{"src":"img/comic/b1k2_4.webp","th":"img/comic/t/b1k2_4.webp","cap":"شمشیر به دست برخاست و پی میش رفت تا به چشمه‌ای روشن رسید. سیراب شد، رخش را شست و میش را دعا کرد."}],"a":"sfx/comic_b1k2.mp3"},"b1k3":{"t":"خوان سوم: اژدهای شب","b":1,"v":["چنان ساخت روشن جهان‌آفرین","که پنهان نکرد اژدها را زمین"],"p":[{"src":"img/comic/b1k3_1.webp","th":"img/comic/t/b1k3_1.webp","cap":"رستم به رخش سپرد: «اگر دشمنی آمد، خود نجنگ؛ مرا خبر کن.» نیمه‌شب اژدهایی از تاریکی بیرون خزید."},{"src":"img/comic/b1k3_2.webp","th":"img/comic/t/b1k3_2.webp","cap":"رخش سم بر زمین کوبید و رستم را بیدار کرد؛ اما اژدها در تاریکی پنهان شد. دو بار چنین شد و رستم بر رخش خشم گرفت."},{"src":"img/comic/b1k3_3.webp","th":"img/comic/t/b1k3_3.webp","cap":"بار سوم رخش باز خروشید. این بار جهان‌آفرین شب را روشن کرد تا اژدها پنهان نماند."},{"src":"img/comic/b1k3_4.webp","th":"img/comic/t/b1k3_4.webp","cap":"نبردی سخت درگرفت. رخش کتف اژدها را به دندان گرفت و رستم با تیغ سرش را از تن جدا کرد."}],"a":"sfx/comic_b1k3.mp3"},"b1k4":{"t":"خوان چهارم: زنِ جادو","b":1,"v":["سیه گشت چون نام یزدان شنید","تهمتن سبک چون درو بنگرید"],"p":[{"src":"img/comic/b1k4_1.webp","th":"img/comic/t/b1k4_1.webp","cap":"رستم به چشمه‌ساری سبز رسید. خوانی آراسته و جامی زرین آن‌جا نهاده بود. تنبور برداشت و از رنج راه خواند."},{"src":"img/story/story2.webp","th":"img/comic/t/b1k4_2.webp","cap":"آوازش به گوش زن جادو رسید. خود را چون زنی زیبارو آراست و نزد رستم آمد."},{"src":"img/comic/b1k4_3.webp","th":"img/comic/t/b1k4_3.webp","cap":"رستم جامی به دستش داد و نام یزدان را بر زبان آورد. با شنیدن نام خداوند، چهره‌ی جادو سیاه شد."},{"src":"img/comic/b1k4_4.webp","th":"img/comic/t/b1k4_4.webp","cap":"رستم کمند انداخت و او را به بند آورد: پیرزنی پرنیرنگ. پهلوان با خنجر جادو را از میان برداشت."}],"a":"sfx/comic_b1k4.mp3"},"b1k5":{"t":"خوان پنجم: دشتبان و اولاد","b":1,"v":["وزانجا سوی روشنایی رسید","زمین پرنیان دید و یکسر خوید"],"p":[{"src":"img/comic/b1k5_1.webp","th":"img/comic/t/b1k5_1.webp","cap":"رستم از سرزمینی تاریک گذشت که نه خورشید داشت و نه ستاره، تا به دشتی سبز و روشن رسید."},{"src":"img/comic/b1k5_2.webp","th":"img/comic/t/b1k5_2.webp","cap":"رخش را در کشتزار رها کرد و خود خفت. دشتبان دوان آمد و با چوب بر پای پهلوان زد."},{"src":"img/comic/b1k5_3.webp","th":"img/comic/t/b1k5_3.webp","cap":"رستم از خشم دو گوش دشتبان را کند. دشتبان نالان نزد اولاد، پهلوانِ آن مرز، رفت و اولاد با سوارانش به راه افتاد."},{"src":"img/comic/b1k5_4.webp","th":"img/comic/t/b1k5_4.webp","cap":"رستم سواران را پراکند و اولاد را با کمند گرفت. گفت: «اگر راهِ دیو سپید و جای کاووس را راست بگویی، فرمانروای مازندرانت می‌کنم.»"}],"a":"sfx/comic_b1k5.mp3"},"b1k6":{"t":"خوان ششم: ارژنگِ دیو","b":1,"v":["سر و گوش بگرفت و یالش دلیر","سر از تن بکندش به کردار شیر"],"p":[{"src":"img/comic/b1k6_1.webp","th":"img/comic/t/b1k6_1.webp","cap":"اولاد راه را نشان داد. شب به کوه اسپروز رسیدند، همان‌جا که کاووس به بند افتاده بود؛ در دشت آتش لشکر دیوان می‌سوخت."},{"src":"img/comic/b1k6_2.webp","th":"img/comic/t/b1k6_2.webp","cap":"رستم اولاد را به درختی بست، بامدادان ببر بیان پوشید و با نعره‌ای به لشکرگاه ارژنگ تاخت."},{"src":"img/story/story3.webp","th":"img/comic/t/b1k6_3.webp","cap":"ارژنگ دیو از خیمه بیرون آمد. رستم سر و یالش را گرفت و سرش را از تن جدا کرد."},{"src":"img/comic/b1k6_4.webp","th":"img/comic/t/b1k6_4.webp","cap":"دیوان گریختند. رستم نزد کاووسِ نابینا رسید. شاه گفت: «درمانِ چشم ما خونِ جگرِ دیو سپید است.»"}],"a":"sfx/comic_b1k6.mp3"},"b1k7":{"t":"خوان هفتم: دیو سپید","b":1,"v":["بدو گفت اولاد چون آفتاب","شود گرم و دیو اندر آید به خواب"],"p":[{"src":"img/comic/b1k7_1.webp","th":"img/comic/t/b1k7_1.webp","cap":"اولاد گفت: «درنگ کن تا آفتاب گرم شود؛ آن‌گاه دیوان به خواب می‌روند.» رستم از هفت کوه گذشت و نگهبانان را از پا انداخت."},{"src":"img/story/story10.webp","th":"img/comic/t/b1k7_2.webp","cap":"به غاری تاریک رسید. چشم که شست، کوهی در تاریکی دید: دیو سپید خفته بود."},{"src":"img/comic/b1k7_3.webp","th":"img/comic/t/b1k7_3.webp","cap":"رستم نعره زد و دیو بیدار شد و چون کوهی به او تاخت. رستم با تیغ یک ران و پای او را انداخت، اما نبرد هنوز تمام نشده بود."},{"src":"img/comic/b1k7_4.webp","th":"img/comic/t/b1k7_4.webp","cap":"سرانجام رستم دیو را بر زمین زد و جگرش را بیرون آورد. خونش را در چشم کاووس چکاندند و چشمِ شاه و سپاه روشن شد."}],"a":"sfx/comic_b1k7.mp3"},"b1f":{"t":"پایان: شاهِ مازندران","b":1,"v":["بران گونه آن سنگ را برگرفت","کزو ماند لشکر سراسر شگفت"],"p":[{"src":"img/comic/b1f_1.webp","th":"img/comic/t/b1f_1.webp","cap":"کاووس نامه‌ای به شاه مازندران فرستاد و پاسخی گستاخانه گرفت. دو سپاه روبه‌رو شدند و رستم جویانِ گستاخ را با نیزه از زین برداشت."},{"src":"img/comic/b1f_2.webp","th":"img/comic/t/b1f_2.webp","cap":"رستم به شاه مازندران تاخت. شاهِ جادو در برابر نیزه‌ی او خود را به سنگی بزرگ بدل کرد."},{"src":"img/comic/b1f_3.webp","th":"img/comic/t/b1f_3.webp","cap":"هیچ‌کس سنگ را از جا نجنباند؛ رستم به تنهایی آن را برداشت و به لشکرگاه برد و گفت: «بیرون بیا، وگرنه سنگ را با گرز خرد می‌کنم.»"},{"src":"img/comic/b1f_4.webp","th":"img/comic/t/b1f_4.webp","cap":"شاه از سنگ بیرون آمد و به سزای بیدادش رسید. کاووس پیروز شد و رستم به پیمانش وفا کرد و فرمانروایی مازندران را به اولاد سپرد."}],"a":"sfx/comic_b1f.mp3"},"b2p":{"t":"پیش‌درآمد: خواهرانِ دربند","b":2,"v":["سه راهست ز ایدر بدان شارستان","که ارجاسپ خواندش پیکارستان"],"p":[{"src":"img/comic/b2p_1.webp","th":"img/comic/t/b2p_1.webp","cap":"ارجاسپ، شاهِ توران، بر بلخ تاخت و دو خواهرِ اسفندیار، همای و به‌آفرید، را اسیر کرد و به رویین‌دژ برد."},{"src":"img/comic/b2p_2.webp","th":"img/comic/t/b2p_2.webp","cap":"گشتاسپ‌شاه از پسرش اسفندیار خواست خواهرانش را برهاند و کین بگیرد، و به او وعده‌ی تاج و تخت داد."},{"src":"img/story/story9.webp","th":"img/comic/t/b2p_3.webp","cap":"اسفندیارِ رویین‌تن، که تیغ بر تنش کارگر نبود، با برادرش پشوتن و سپاهی گزیده راهی شد."},{"src":"img/comic/b2p_4.webp","th":"img/comic/t/b2p_4.webp","cap":"گرگسارِ تورانی، اسیری دربند، راه را می‌دانست. گفت: «سه راه هست؛ کوتاه‌ترینش هفت‌خوان است، پر از گرگ و شیر و اژدها و جادو و سیمرغ و سرما.»"}],"a":"sfx/comic_b2p.mp3"},"b2k1":{"t":"خوان یکم: دو گرگ","b":2,"v":["نخستین به پیش تو آید دو گرگ","نر و ماده هریک چو پیلی سترگ"],"p":[{"src":"img/comic/b2k1_1.webp","th":"img/comic/t/b2k1_1.webp","cap":"گرگسار گفت: «نخست دو گرگ نر و ماده پیش تو آیند، هر یک چون پیلی سترگ، با دندان‌هایی چون پیل و شاخی چون گوزن.»"},{"src":"img/comic/b2k1_2.webp","th":"img/comic/t/b2k1_2.webp","cap":"اسفندیار سپاه را به پشوتن سپرد و خود پیشاپیش رفت. دو گرگ از هامون به سوی او تاختند."},{"src":"img/comic/b2k1_3.webp","th":"img/comic/t/b2k1_3.webp","cap":"کمان را به زه کرد و تیرباران کرد. گرگ‌ها سست شدند و او با تیغ کارشان را ساخت."},{"src":"img/comic/b2k1_4.webp","th":"img/comic/t/b2k1_4.webp","cap":"از اسب فرود آمد، سلاح و تن را شست و رو به خورشید کرد: «ای داور دادگر، تو مرا هوش و زور و هنر دادی.»"}],"a":"sfx/comic_b2k1.mp3"},"b2k2":{"t":"خوان دوم: شیرِ نر و ماده","b":2,"v":["یکی بود نر و دگر ماده شیر","برفتند پرخاشجوی و دلیر"],"p":[{"src":"img/comic/b2k2_1.webp","th":"img/comic/t/b2k2_1.webp","cap":"گرگسار گفت: «در منزل دوم شیرانی‌اند که عقاب از راهشان نمی‌گذرد.» اسفندیار خندید: «فردا ببین با نره‌شیر چه می‌کنم.»"},{"src":"img/comic/b2k2_2.webp","th":"img/comic/t/b2k2_2.webp","cap":"به هامونِ شیران رسید. شیری نر و شیری ماده، پرخاشجو، به سویش آمدند."},{"src":"img/comic/b2k2_3.webp","th":"img/comic/t/b2k2_3.webp","cap":"با یک زخمِ تیغ، شیر نر را از سر تا میان دو نیم کرد؛ ماده‌شیر خشمگین پیش آمد و او نیز از پا افتاد."},{"src":"img/comic/b2k2_4.webp","th":"img/comic/t/b2k2_4.webp","cap":"سپاه رسید و پشوتن شیرانِ بی‌جان را دید. اسفندیار سر و تن را شست و یزدان را سپاس گفت."}],"a":"sfx/comic_b2k2.mp3"},"b2k3":{"t":"خوان سوم: اژدها و گردونِ تیغ‌دار","b":2,"v":["یکی نغز گردون چوبین بساخت","به گرد اندرش تیغها در نشاخت"],"p":[{"src":"img/comic/b2k3_1.webp","th":"img/comic/t/b2k3_1.webp","cap":"گرگسار گفت: «اژدهایی در پیش است که با دمش ماهی از دریا برمی‌کشد.»"},{"src":"img/comic/b2k3_2.webp","th":"img/comic/t/b2k3_2.webp","cap":"اسفندیار درودگران را خواند و گردونی چوبین ساخت که گرداگردش تیغ‌ها نشانده بودند، با صندوقی بر آن و دو اسبِ گرانمایه."},{"src":"img/comic/b2k3_3.webp","th":"img/comic/t/b2k3_3.webp","cap":"اژدها گردون و اسبان را به دم فرو کشید؛ تیغ‌ها در کامش ماند. اسفندیار از صندوق بیرون آمد و با شمشیر کارش را ساخت."},{"src":"img/comic/b2k3_4.webp","th":"img/comic/t/b2k3_4.webp","cap":"دودِ زهرِ اژدها برخاست و اسفندیار بیهوش افتاد. پشوتن رسید؛ پهلوان به هوش آمد و سر و تن را در آب شست."}],"a":"sfx/comic_b2k3.mp3"},"b2k4":{"t":"خوان چهارم: زنِ جادو","b":2,"v":["بینداخت زنجیر در گردنش","بر آن سان که نیرو ببرد از تنش"],"p":[{"src":"img/comic/b2k4_1.webp","th":"img/comic/t/b2k4_1.webp","cap":"به بیشه‌ای چون بهشت رسید. جامی زرین به دست گرفت، تنبور برداشت و خواند."},{"src":"img/comic/b2k4_2.webp","th":"img/comic/t/b2k4_2.webp","cap":"زنِ جادو آوازش را شنید و خود را به سانِ زیبارویی آراست و کنارش بر سبزه نشست."},{"src":"img/comic/b2k4_3.webp","th":"img/comic/t/b2k4_3.webp","cap":"اسفندیار زنجیرِ پولادینی داشت که زردشت به گشتاسپ داده بود. زنجیر را در گردنش انداخت؛ جادو شیر شد، اما رهایی نیافت."},{"src":"img/comic/b2k4_4.webp","th":"img/comic/t/b2k4_4.webp","cap":"در بند زنجیر، گنده‌پیری سپیدموی و سیاه‌روی شد. اسفندیار با تیغ او را کشت؛ بادی سیاه برخاست و آسمان تیره شد."}],"a":"sfx/comic_b2k4.mp3"},"b2k5":{"t":"خوان پنجم: سیمرغ","b":2,"v":["بر آن تیغها زد دو پا و دو پر","نماند ایچ سیمرغ را زیب و فر"],"p":[{"src":"img/comic/b2k5_1.webp","th":"img/comic/t/b2k5_1.webp","cap":"گرگسار گفت: «در پیش، کوهی سر به آسمان است و سیمرغ بر آن؛ چون کوهی پرنده که پیل را از زمین برمی‌دارد.»"},{"src":"img/comic/b2k5_2.webp","th":"img/comic/t/b2k5_2.webp","cap":"اسفندیار گردون و صندوق را برد و در سایه‌ی کوه نگه داشت. سپاه با بوق و کرنای از پی آمد."},{"src":"img/comic/b2k5_3.webp","th":"img/comic/t/b2k5_3.webp","cap":"سیمرغ چون ابری سیاه از کوه فرود آمد تا گردون را به چنگ بگیرد؛ پا و پرش بر تیغ‌ها خورد و توانش رفت."},{"src":"img/comic/b2k5_4.webp","th":"img/comic/t/b2k5_4.webp","cap":"بچگانِ سیمرغ گریان گریختند. اسفندیار از صندوق بیرون آمد و کار را به پایان برد و یزدان را سپاس گفت. پرهای سیمرغ دشت را پوشاند."}],"a":"sfx/comic_b2k5.mp3"},"b2k6":{"t":"خوان ششم: برف و بوران","b":2,"v":["همانگه بیامد یکی باد خوش","ببرد ابر و روی هوا گشت گَش"],"p":[{"src":"img/comic/b2k6_1.webp","th":"img/comic/t/b2k6_1.webp","cap":"گرگسار گفت: «در پیش برفی به بلندای نیزه می‌بارد.» سرداران خواستند بازگردند؛ اسفندیار گفت: «شما بازگردید؛ من جز نبرد نمی‌خواهم.»"},{"src":"img/comic/b2k6_2.webp","th":"img/comic/t/b2k6_2.webp","cap":"تندبادی از کوه برآمد و برفی سنگین بارید. سه روز و سه شب سپاه در برف ماند."},{"src":"img/comic/b2k6_3.webp","th":"img/comic/t/b2k6_3.webp","cap":"اسفندیار گفت: «همه پیش یزدان نیایش کنید.» سپاه دست به نیایش برداشت."},{"src":"img/comic/b2k6_4.webp","th":"img/comic/t/b2k6_4.webp","cap":"همان‌گاه بادی خوش آمد و ابر را برد و هوا روشن شد. سپاه دوباره به راه افتاد."}],"a":"sfx/comic_b2k6.mp3"},"b2k7":{"t":"خوان هفتم: دریای بی‌بن","b":2,"v":["سپهدار چون پیش لشکر کشید","یکی ژرف دریای بی‌بن بدید"],"p":[{"src":"img/comic/b2k7_1.webp","th":"img/comic/t/b2k7_1.webp","cap":"شبانه سپاه به آبی ژرف و بی‌بن رسید. اشترِ پیشرو در آب فرو رفت و اسفندیار با دست بیرونش کشید."},{"src":"img/comic/b2k7_2.webp","th":"img/comic/t/b2k7_2.webp","cap":"اسفندیار به گرگسار گفت: «نگفتی این‌جا آب نیست؟ می‌خواستی سپاه را نابود کنی!» و از او گذرگاه را خواست."},{"src":"img/comic/b2k7_3.webp","th":"img/comic/t/b2k7_3.webp","cap":"گرگسار راه گذر را نشان داد. مشک‌های آب را خالی کردند تا اسبان سبک شوند، و سپاه به خشکی رسید."},{"src":"img/comic/b2k7_4.webp","th":"img/comic/t/b2k7_4.webp","cap":"پیش رو رویین‌دژ پیدا شد؛ دژی آهنین و بی‌پایان. گرگسار زبان به نفرین گشود و اسفندیار او را کشت و به آب انداخت."}],"a":"sfx/comic_b2k7.mp3"},"b2f":{"t":"پایان: رویین‌دژ","b":2,"v":["چو بازارگانی بدین دژ شوم","نگویم که شیر جهان پهلوم"],"p":[{"src":"img/comic/b2f_1.webp","th":"img/comic/t/b2f_1.webp","cap":"اسفندیار جامه‌ی بازرگانان پوشید و نام خرّاد بر خود نهاد. با اشتران و صد و شصت دلاورِ پنهان در صندوق‌ها به دژ رفت."},{"src":"img/comic/b2f_2.webp","th":"img/comic/t/b2f_2.webp","cap":"دو خواهرش، برهنه‌پا و آبکش، نزد بازرگان آمدند و آوازش را شناختند."},{"src":"img/comic/b2f_3.webp","th":"img/comic/t/b2f_3.webp","cap":"شب، بر باره‌ی دژ آتشی برافروخت تا پشوتن بداند هنگام یورش است."},{"src":"img/comic/b2f_4.webp","th":"img/comic/t/b2f_4.webp","cap":"اسفندیار با دلاورانش به درگاه ارجاسپ تاخت، شاهِ توران را از پا انداخت و خواهرانش را رهانید."}],"a":"sfx/comic_b2f.mp3"}};
+const STAGES=CAMP_DATA.map(x=>({...x}));
+STAGES.forEach((st,i)=>{st.idx=i;st.win=20+i*4;st.lose=8+i;st.pool=[...new Set([...BASE_POOL,...STAGES.slice(0,i).flatMap(x=>x.unlock),...st.unlock,...st.feat])]});/*/CAMP14*/
 const MODES={
  horde:{emo:'👹',name:'یورش دیوان',desc:'موج پشت موج دیو! با ۳ قلب ببین تا موج چندم دووم میاری. هر ۵ موج یه غول.'},
  chaos:{emo:'🎲',name:'آشوب',desc:'هر دور یه قانون دیوانه‌وار: غول‌پیکرها، شیشه‌ای‌ها، خون‌آشام‌ها، بارش شهاب…'},
@@ -1450,24 +1505,17 @@ const CMDS={
  esfandiar:{name:'اسفندیار',pow:'رویین‌تنی',desc:'یاران ۳ ثانیه هیچ آسیبی نمی‌گیرن',need:9},
 };
 const CMD_CHARGE=6;
-const BOT_CMD=['kaveh','arash','kaveh','simorgh','arash','jamshid','kaveh','simorgh','jamshid','rostam'];
+/*CMD14*/const CMD_NEED={kaveh:0,arash:0,pari:6,zal:20,zahhak:8,gordafarid:13,simorgh:39,azhdaha:33,jamshid:21,esfandiar:24,rostam:22};
+for(const k in CMDS){CMDS[k].oldNeed=CMDS[k].need;if(CMD_NEED[k]!=null)CMDS[k].need=CMD_NEED[k]}
+function cmdOk(k){const C=CMDS[k];return !!C&&(C.need<=save.cleared||C.oldNeed<=((save._leg&&save._leg.cleared)||0))}/*/CMD14*/
+const BOT_CMD=STAGES.map(s=>s.bot||null);
 const LEAGUES=[[0,'مسی','#d08a5a'],[150,'برنزی','#e09a4a'],[400,'نقره‌ای','#dfe6f0'],[800,'طلایی','#ffd25a'],[1400,'زرین افسانه','#ff8bf0']];
 function leagueIdx(tr=save.trophies){let i=0;LEAGUES.forEach((l,j)=>{if(tr>=l[0])i=j});return i}
 const QPOOL={win:{t:'۲ بار ببر',g:2,r:60},play:{t:'۳ بازی کن',g:3,r:40},kills:{t:'۸۰ دشمن رو از پا دربیار',g:80,r:50},legend:{t:'با یه افسانه‌ای وارد نبرد شو',g:1,r:40},cmd:{t:'۳ بار قدرت فرمانده رو بزن',g:3,r:45},syn:{t:'یه هم‌افزایی سطح ۲ فعال کن',g:1,r:60},star3:{t:'یه مرحله رو سه‌ستاره ببر',g:1,r:70},online:{t:'یه نبرد آنلاین بکن',g:1,r:60}};
 const SKINS={gold:{name:'طلایی',c:['#fff3a0','#ffae00'],a:.5},shadow:{name:'سایه',c:['#d9a0ff','#2a0a4a'],a:.55}};
 const CHEST_PRICE=120;
 const API='https://afsaneh-online.hamed2prz.workers.dev';
-const STORY=[
- 'رستم در نیستان به خواب رفته بود که شیری ژیان از راه رسید؛ اما رخش، اسب وفادارش، بیدار بود.',
- 'در دل بیشه، زنی زیبارو جامی زرین به رستم داد؛ اما چون نام یزدان بر زبان آمد، چهره‌ی جادو آشکار شد.',
- 'سپاه دیوان راه مازندران را بسته بود و ارژنگ دیو نعره می‌کشید.',
- 'کاوه‌ی آهنگر چرم پیش‌بندش را بر نیزه کرد و مردم را به پا خیزاند. حالا تو را می‌آزماید.',
- 'اکوان دیو گردباد شد و پهلوان را با تخته‌سنگی که بر آن خفته بود به آسمان برد.',
- 'سپاه توران با فیل‌های جنگی و منجنیق‌ها از جیحون گذشت. پیران ویسه فرمان یورش داد.',
- 'جوانی دلاور به دژ سپید رسید؛ سهراب، که هنوز نمی‌دانست پدرش کیست.',
- 'بر ستیغ البرز، زال سپیدموی، پرورده‌ی سیمرغ، کمان بر دوش ایستاده بود.',
- 'اسفندیار رویین‌تن، که هیچ تیغی بر تنش کارگر نبود، پا به میدان گذاشت.',
- 'در ژرفای غار، دیو سپید خفته است. این آخرین خوان است، پهلوان!'];
+const STORY=STAGES.map(s=>s.card);
 const TERR={
  none:{name:'',desc:''},
  dark:{name:'🌑 غار تاریک',desc:'برد تیراندازها ۳۰٪ کمتر'},
@@ -1475,7 +1523,7 @@ const TERR={
  wind:{name:'🌪️ دشت گردباد',desc:'هر چند ثانیه باد همه رو جابه‌جا می‌کنه'},
  fire:{name:'🔥 بیابان سوزان',desc:'شعله‌ها از زمین بیرون می‌زنن؛ ازشون دور شو'},
  snow:{name:'❄️ برف البرز',desc:'همه ۲۰٪ کُندتر حرکت می‌کنن'}};
-const STAGE_TERR=['none','none','dark','none','wind','river','fire','snow','none','dark'];
+const STAGE_TERR=STAGES.map(s=>s.terr||'none');
 const RELICS={
  gorz:{name:'گرز گاوسر',desc:'آسیب +۴۰٪'},
  babr:{name:'ببر بیان',desc:'۳۰٪ آسیب کمتر می‌گیرن'},
@@ -1487,7 +1535,7 @@ const RELIC_ROUNDS=[3,5];
 const EMOS={afarin:'👏 آفرین!',biya:'😤 بیا جلو!',ajab:'😲 عجب!',gg:'🤝 نبرد خوبی بود!',zahhak:'😈 ها ها ها!'};
 const keyName=k=>UNITS[k]?UNITS[k].name:SPELLS[k].name;
 const keyImg=k=>UNITS[k]?`<img src="img/${k}.webp">`:`<i>${SPELLS[k].emo}</i>`;
-function unlockedSet(){const u=new Set(BASE_POOL);STAGES.slice(0,save.cleared).forEach(st=>st.unlock.forEach(k=>u.add(k)));return u}
+function unlockedSet(){const u=new Set(BASE_POOL);STAGES.slice(0,save.cleared).forEach(st=>st.unlock.forEach(k=>u.add(k)));((save.camp&&save.camp.keep)||[]).forEach(k=>{if(UNITS[k]||SPELLS[k])u.add(k)});return u}
 function unlockStage(k){if(BASE_POOL.includes(k))return -1;return STAGES.findIndex(st=>st.unlock.includes(k))}
 
 const RANKS=[[0,'تازه‌کار'],[100,'سپاهی'],[300,'پهلوان'],[600,'سردار'],[1000,'جهان‌پهلوان']];
@@ -1502,7 +1550,34 @@ const SAVE_KEY='afsane_v1';const NOW=()=>Date.now();
 let save={trophies:0,wins:0,losses:0,sound:true,tut:false,cleared:0,stars:{},sel:0,endless:0,coins:0,cmd:'kaveh',skins:{},skinSel:{},name:'',storySeen:{},coach:0,pid:''};
 try{Object.assign(save,JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'))}catch(e){}
 if(!save.pid){save.pid='p'+Math.random().toString(36).slice(2,12)+Date.now().toString(36)}
-const persist=()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}};
+/*MIG14*/
+/* v14 campaign save. Test and main share localStorage (same origin), so the legacy fields cleared/stars/sel/storySeen
+   stay exactly as the main build wrote them; the campaign lives in save.camp and is swapped in memory. Runs once (campV=2). */
+const OLD_UNL=[['shir','farr'],['jadu','pari'],['div','atash'],['kaveh','zahhak'],['akvan','simorgh'],['fil','manjaniq'],['sohrab','noshdaru'],['zal','jamshid'],['esfandiar','azhdaha'],['rostam']];
+const MIG_MAP=[0,4,7,10,13,15,17,19,20,22,23];
+const LEG_KEYS=['cleared','stars','sel','storySeen'];
+function campMigrate(sv){
+  const ob=o=>o&&typeof o==='object'?o:{};
+  const R={};LEG_KEYS.forEach(k=>{if(k in sv)R[k]=sv[k]});
+  const L={cleared:Math.max(0,Math.min(10,Math.floor(+sv.cleared||0))),stars:ob(sv.stars),sel:Math.max(0,Math.floor(+sv.sel||0)),storySeen:ob(sv.storySeen)};
+  if(sv.campV!==2||!sv.camp||typeof sv.camp!=='object'){
+    const c=L.cleared,nc=MIG_MAP[c],st={},ss={},keep=[];
+    for(let k=0;k<10;k++){const v=Math.min(3,Math.floor(+L.stars[k]||0));if(v>0){const t=MIG_MAP[k+1]-1;st[t]=Math.max(st[t]||0,v)}}
+    for(let i=0;i<nc;i++){if(!st[i])st[i]=1;ss[i]=1}
+    OLD_UNL.slice(0,c).forEach(a=>a.forEach(k=>keep.push(k)));
+    sv.camp={cleared:nc,stars:st,sel:Math.min(nc,MIG_MAP[Math.min(10,L.sel)]),storySeen:ss,keep,endless:c>=10,from:c};
+    sv.campV=2;sv._mig=1}
+  const C=sv.camp;C.keep=Array.isArray(C.keep)?C.keep:[];
+  OLD_UNL.slice(0,L.cleared).forEach(a=>a.forEach(k=>{if(!C.keep.includes(k))C.keep.push(k)}));
+  if(L.cleared>=10)C.endless=true;
+  L.raw=R;sv._leg=L;sv.cleared=Math.max(0,Math.min(STAGES.length,Math.floor(+C.cleared||0)));sv.stars=ob(C.stars);sv.storySeen=ob(C.storySeen);
+  const sl=Math.max(0,Math.floor(+C.sel||0));sv.sel=sl===STAGES.length&&(sv.cleared>=STAGES.length||C.endless)?sl:Math.min(sl,sv.cleared);
+  return sv}
+const persist=()=>{try{const o=Object.assign({},save),L=save._leg||{};delete o._leg;delete o._mig;
+  o.camp=Object.assign({},save.camp,{cleared:save.cleared,stars:save.stars,sel:save.sel,storySeen:save.storySeen});o.campV=2;
+  const R=L.raw||{};LEG_KEYS.forEach(k=>{if(k in R)o[k]=R[k];else delete o[k]});localStorage.setItem(SAVE_KEY,JSON.stringify(o))}catch(e){}};
+campMigrate(save);if(save._mig){delete save._mig;persist()}
+/*/MIG14*/
 
 /* ---------- ASSETS ---------- */
 const IMG={};
@@ -1597,7 +1672,7 @@ function startMatch(opt){
   G.me.cmd=save.cmd;$('#emoBtn').classList.toggle('hidden',!d.online);
   G.snaps=[];G.recs=0;
   if(d.pvp){G.me.pool=d.online?ALL_POOL():unlockedSet();G.op.pool=ALL_POOL();if(d.ghost){G.op.cmd=CMDS[d.ghost.cmd]?d.ghost.cmd:null;G.op.skin=d.ghost.skin||{}}}
-  else{G.me.pool=d.mePool?new Set(d.mePool):unlockedSet();G.op.pool=new Set(d.pool);G.op.feat=d.unlock;G.op.cmd=d.cmd!==undefined?d.cmd:d.idx>=STAGES.length?pick(Object.keys(CMDS)):d.idx>0?BOT_CMD[d.idx]:null}
+  else{G.me.pool=d.mePool?new Set(d.mePool):unlockedSet();G.op.pool=new Set(d.pool);G.op.feat=d.feat||d.unlock;G.op.cmd=d.cmd!==undefined?d.cmd:d.idx>=STAGES.length?pick(Object.keys(CMDS)):d.idx>0?BOT_CMD[d.idx]:null}
   G.maxH=d.hearts||HEARTS;if(d.hearts){G.me.hearts=d.hearts;G.op.hearts=d.hearts}if(d.opHearts)G.op.hearts=d.opHearts;
   if(d.manaStart){G.me.mana=d.manaStart;G.op.mana=d.manaStart}
   $('#menu').classList.add('hidden');
@@ -1606,7 +1681,7 @@ function startMatch(opt){
   $('#meName').textContent=(save.name||'تو')+' · 🏆'+fa(save.trophies);$('#meAv').src='img/'+(save.cmd||'rostam')+'.webp';
   units=[];projs=[];parts=[];texts=[];meteors=[];
   updateHUD();
-  banner(d.mode?MODES[d.mode].emo+' '+d.name:d.ghost?'نبرد با سایه':d.online?'نبرد آنلاین':d.idx<STAGES.length?'مرحله '+fa(d.idx+1):'بی‌پایان',d.op+(d.boss?' · 👹 غول مرحله':''));
+  banner(d.mode?MODES[d.mode].emo+' '+d.name:d.ghost?'نبرد با سایه':d.online?'نبرد آنلاین':d.idx<STAGES.length?d.name:'بی‌پایان',(STAGES[d.idx]===d?stShort(d)+' · ':'')+d.op+(d.boss?' · 👹 غول مرحله':''));
   const g=G;setTimeout(()=>{if(G===g)startDraft()},900);
 }
 
@@ -2043,7 +2118,7 @@ function endMatch(won,note){
     st=G.me.hearts>=4?3:G.me.hearts>=2?2:1;if(isStage&&st===3)qProg('star3');
     if(isStage){save.stars[d.idx]=Math.max(save.stars[d.idx]||0,st);
       if(save.cleared===d.idx){save.cleared=d.idx+1;
-        extra=`<p>کاراکترهای تازه باز شدن!</p><div class="newUnits">${d.unlock.map(k=>`<div>${keyImg(k)}<span>${keyName(k)}</span></div>`).join('')}</div>`}
+        extra=(d.unlock.length?`<p>کاراکترهای تازه باز شدن!</p><div class="newUnits">${d.unlock.map(k=>`<div>${keyImg(k)}<span>${keyName(k)}</span></div>`).join('')}</div>`:'')+(d.idx===BOOK_LAST(1)?`<p class="bkNew">کتاب دوم باز شد: ${BOOK_NAME[2]}</p>`:'')}
       save.sel=Math.min(save.cleared,STAGES.length);nextTxt=save.sel>=STAGES.length?'نبرد بی‌پایان':'مرحله بعد';
     }else if(d.mode){nextTxt='دوباره!'}else if(!d.online){save.endless=(save.endless||0)+1;nextTxt='نبرد بعدی'}else nextTxt='🔁 دوباره'
     if(isStage)extra=`<div class="troph">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3-st)}</div>`+extra;
@@ -2056,7 +2131,7 @@ function endMatch(won,note){
   persist();
   api('/score',{pid:save.pid,name:save.name||'پهلوان',av:save.cmd,trophies:save.trophies});
   if(d.online){const n=NET;setTimeout(()=>{if(NET===n)netClose()},5000)}
-  G.share={won,op:d.op,stage:d.mode?MODES[d.mode].emo+' '+d.name:d.online?'نبرد آنلاین':isStage?'مرحله '+fa(d.idx+1)+' · '+d.name:'نبرد بی‌پایان',st,army:JSON.parse(JSON.stringify(G.me.army))};
+  G.share={won,op:d.op,stage:d.mode?MODES[d.mode].emo+' '+d.name:d.online?'نبرد آنلاین':isStage?stShort(d)+' · '+d.name:'نبرد بی‌پایان',st,army:JSON.parse(JSON.stringify(G.me.army))};
   (won?SFX.win:SFX.lose)();setTimeout(()=>{won?VO('victory'):VO('defeat')},600);if(won)vib([40,60,40,60,120]);
   showModal(`<h2>${d.mode==='horde'?'👹 پایان یورش':won?'🏆 پیروزی!':'شکست'}</h2>
    <p>${note?note+'<br>':''}${won?'ارتشت '+esc(d.op)+' رو شکست داد!':esc(d.op)+' این بار برد. ترکیب ارتشت رو عوض کن و دوباره بجنگ.'}</p>${extra}
@@ -2065,7 +2140,7 @@ function endMatch(won,note){
   const html=$('#modal .box').innerHTML;
   const wire=()=>{$('#shareBtn').onclick=()=>shareResult();if($('#vidBtn'))$('#vidBtn').onclick=()=>shareVideo();
   $('#endStat').onclick=()=>{showStats.back=()=>{showModal(html);wire()};showStats('all')};
-  $('#againBtn').onclick=()=>{hideModal();if(d.online){toMenu();showOnline()}else if(d.ghost){toMenu();ghostFight()}else if(d.mode)startMatch({mode:d.mode});else startMatch()};
+  $('#againBtn').onclick=()=>{hideModal();if(d.online){toMenu();showOnline()}else if(d.ghost){toMenu();ghostFight()}else if(d.mode)startMatch({mode:d.mode});else playSel()};
   $('#homeBtn').onclick=()=>{hideModal();toMenu()}};wire();
 }
 function toMenu(){
@@ -2175,14 +2250,82 @@ async function shareVideo(){const b=REC.blob;if(!b)return;const ext=b.type.inclu
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='haftkhan.'+ext;document.body.appendChild(a);a.click();a.remove()}
 
 /* ---------- STORY / COACH ---------- */
-const storyBuf={};
-function playStory(n){if(!AC||!save.sound)return;if(storyBuf[n]){play('__s'+n);return}
-  fetch('sfx/story'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&new Promise((o,x)=>AC.decodeAudioData(b,o,x))).then(d=>{if(d){storyBuf[n]=d;AUD.buf['__s'+n]=d;if($('#storyBox'))play('__s'+n)}}).catch(()=>{})}
-function showStory(i,after){audioInit();const st=STAGES[i];
-  showModal(`<div id="storyBox"><div class="stImg"><img src="img/story/story${i+1}.webp"></div><h2>${fa(i+1)}. ${st.name}</h2><p class="stTx">${STORY[i]}</p>
-   <div class="row"><button class="btn" id="stGo">${after?'⚔️ به نبرد!':'بستن'}</button>${after?'<button class="btn ghost" id="stSkip">رد کردن</button>':''}</div></div>`);
-  setTimeout(()=>playStory(i+1),250);save.storySeen[i]=1;persist();
-  const go=()=>{if(AUD.buf['__s'+(i+1)]){}hideModal();if(after)after()};$('#stGo').onclick=go;if($('#stSkip'))$('#stSkip').onclick=go}
+/* ===== HK story v14 (JS) ===== */
+/* comic viewer, stage story cards, labels. Data: CAMP_DATA (stages) and COMICS (panels) are injected above STAGES. */
+const KH_ORD=['','یکم','دوم','سوم','چهارم','پنجم','ششم','هفتم'];
+const BOOK_NAME={1:'هفت‌خوان رستم',2:'هفت‌خوان اسفندیار'};
+const BOOK_ORD={1:'کتاب یکم',2:'کتاب دوم'};
+const BOOK_FIRST=b=>STAGES.findIndex(s=>s.book===b);
+const BOOK_LAST=b=>{let j=-1;STAGES.forEach((s,i)=>{if(s.book===b)j=i});return j};
+function endlessOk(){return save.cleared>=STAGES.length||!!(save.camp&&save.camp.endless)}
+function bookOpen(b){return b<=1||save.cleared>BOOK_LAST(b-1)}
+function stKh(st){return st.khan===0?'پیش‌درآمد':st.khan===8?'پایان کتاب':'خوان '+KH_ORD[st.khan]}
+function stShort(st){return st.khan===0||st.khan===8?stKh(st):`${stKh(st)} · نبرد ${fa(st.beat)} از ۳`}
+function stTag(st){return `${BOOK_ORD[st.book]} · ${stShort(st)}`}
+function cPanel(id,n){const c=COMICS[id];return c&&c.p[Math.max(0,Math.min(c.p.length-1,n))]}
+function stArt(st,full){const [id,n]=st.art.split('_');const p=cPanel(id,+n-1);return p?(full?p.src:p.th):'img/hk/stage/1.webp'}
+function comicOf(st){return 'b'+st.book+(st.khan===0?'p':st.khan===8?'f':'k'+st.khan)}
+
+/* ---- comic viewer: one overlay, images loaded only for the open comic and released on close ---- */
+let CMX=null;
+function showComic(id,after,replay){const fight=after&&!replay;const C=COMICS[id];if(!C){if(after)after();return}audioInit();
+  closeComic(true);
+  const root=$('#stage')||document.body;const ret=document.activeElement;
+  const el=document.createElement('div');el.id='cmx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','cmxT');
+  const n=C.p.length;
+  el.innerHTML=`<div class="cmxIn"><header class="cmxHd"><div class="cmxK">${esc(BOOK_ORD[C.b]+' · '+BOOK_NAME[C.b])}</div><h2 class="cmxT" id="cmxT">${esc(C.t)}</h2>
+    <button class="cmxX" id="cmxX" aria-label="بستن داستان"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+   <div class="cmxFr"><button class="cmxImg" id="cmxImg" aria-label="تصویر بعدی"><img id="cmxPic" alt="" decoding="async"></button><div class="cmxNum" aria-hidden="true"></div></div>
+   <div class="cmxCap" aria-live="polite"><p class="cmxTx" id="cmxTx"></p><div class="cmxV" id="cmxV" hidden><span>${esc(C.v[0])}</span><span>${esc(C.v[1])}</span><small>فردوسی، شاهنامه</small></div></div>
+   <div class="cmxDots" aria-hidden="true">${C.p.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</div>
+   <nav class="cmxNav"><button class="cmxB ghost" id="cmxPrev" aria-label="تصویر قبلی">${svgI('back')}<span>قبلی</span></button>
+    <button class="cmxB ghost" id="cmxSkip">${fight?'رد کردن':'بستن'}</button>
+    <button class="cmxB main" id="cmxNext"><span>بعدی</span>${svgI('chevL')}</button></nav></div>`;
+  root.appendChild(el);
+  const S={id,i:0,after,ret,el,pre:null,aud:null};CMX=S;
+  const pic=el.querySelector('#cmxPic');
+  const draw=()=>{const p=C.p[S.i];pic.classList.remove('in');pic.src=p.src;pic.alt='';
+    el.querySelector('#cmxTx').textContent=p.cap;el.querySelector('.cmxNum').textContent=fa(S.i+1)+' از '+fa(n);
+    el.querySelector('#cmxV').hidden=S.i!==n-1;
+    el.querySelectorAll('.cmxDots i').forEach((d,j)=>d.classList.toggle('on',j===S.i));
+    el.querySelector('#cmxPrev').disabled=S.i===0;
+    const last=S.i===n-1;el.querySelector('#cmxNext').innerHTML=last?`<span>${fight?'به نبرد!':'پایان'}</span>`:`<span>بعدی</span>${svgI('chevL')}`;
+    el.querySelector('#cmxNext').setAttribute('aria-label',last?(fight?'پایان داستان و رفتن به نبرد':'پایان داستان'):'تصویر بعدی');
+    el.querySelector('#cmxImg').setAttribute('aria-label',`تصویر ${fa(S.i+1)} از ${fa(n)}. ${last?'پایان':'تصویر بعدی'}`);
+    // preload only the next panel
+    if(S.pre){S.pre.src=''}S.pre=null;if(!last){S.pre=new Image();S.pre.decoding='async';S.pre.src=C.p[S.i+1].src}};
+  pic.onload=()=>pic.classList.add('in');pic.onerror=()=>pic.classList.add('in');
+  const go=d=>{const j=S.i+d;if(j<0)return;if(j>=n){finish();return}S.i=j;SFX.card&&SFX.card();draw()};
+  const finish=()=>{const a=S.after;closeComic();if(a)a()};
+  S.go=go;S.finish=finish;
+  el.querySelector('#cmxNext').onclick=()=>go(1);el.querySelector('#cmxPrev').onclick=()=>go(-1);el.querySelector('#cmxImg').onclick=()=>go(1);
+  el.querySelector('#cmxSkip').onclick=finish;el.querySelector('#cmxX').onclick=finish;
+  let sx=null;el.querySelector('.cmxFr').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  el.querySelector('.cmxFr').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50){go(dx>0?1:-1)}},{passive:true});
+  draw();try{el.querySelector('#cmxNext').focus({preventScroll:true})}catch(e){}
+  if(save.sound&&C.a){try{const a=new Audio();a.preload='auto';a.src=C.a;a.volume=.9;a.onerror=()=>{};const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{});S.aud=a}catch(e){}}
+  save.comicSeen=save.comicSeen||{};save.comicSeen[id]=1;persist()}
+function closeComic(silent){const S=CMX;if(!S)return;CMX=null;
+  try{if(S.aud){S.aud.pause();S.aud.removeAttribute('src');S.aud.load()}}catch(e){}
+  if(S.pre)S.pre.src='';S.el.querySelectorAll('img').forEach(i=>{i.removeAttribute('src')});S.el.remove();
+  if(!silent&&S.ret&&document.contains(S.ret))try{S.ret.focus({preventScroll:true})}catch(e){}}
+document.addEventListener('keydown',e=>{const S=CMX;if(!S)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();S.finish();return}
+  if(e.key==='ArrowLeft'){e.preventDefault();e.stopImmediatePropagation();S.go(1);return}
+  if(e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();S.go(-1);return}
+  if(e.key==='Tab'){e.stopImmediatePropagation();const f=[...S.el.querySelectorAll('button:not([disabled])')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!S.el.contains(document.activeElement)){e.preventDefault();a.focus()}}},true);
+
+/* ---- before a stage: the khan's comic on its first stage, otherwise a short story card ---- */
+function showStory(i,after,replay){audioInit();const st=STAGES[i];if(!st){if(after)after();return}
+  save.storySeen[i]=1;persist();
+  if(st.comic&&COMICS[st.comic]){showComic(st.comic,after,replay);return}
+  const tw=st.terr&&st.terr!=='none'&&TERR[st.terr]?`<p class="stTw">${esc(TERR[st.terr].name.replace(/^\S+\s/,''))}: ${esc(TERR[st.terr].desc)}</p>`:'';
+  showModal(`<div id="storyBox" class="sv14"><div class="stImg"><img src="${stArt(st,true)}" alt="" decoding="async"></div><div class="stK">${esc(stTag(st))}</div><h2>${esc(st.name)}</h2><p class="stTx">${esc(st.card)}</p>${tw}
+   <div class="row">${st.comic||!COMICS[comicOf(st)]?'':`<button class="btn ghost" id="stCx">داستانِ مصور</button>`}<button class="btn" id="stGo">${after&&!replay?'به نبرد!':'بازگشت'}</button>${after&&!replay?'<button class="btn ghost" id="stSkip">رد کردن</button>':''}</div></div>`);
+  const go=()=>{const im=$('#storyBox img');if(im)im.removeAttribute('src');hideModal();if(after)after()};$('#stGo').onclick=go;if($('#stSkip'))$('#stSkip').onclick=go;
+  if($('#stCx'))$('#stCx').onclick=()=>{hideModal();showComic(comicOf(st),()=>showStory(i,after,replay),1)}}
+/* ===== /HK story v14 (JS) ===== */
 const COACH={draft:['هر کارت یه قیمت 💧 داره. با مانات تا جایی که می‌خوای بخر؛ برد ۶💧 و باخت ۸💧 می‌ده و مانای خرج‌نشده می‌مونه. کارت تکراری = ارتقا ★','mid'],
  arrange:['نیروهات رو با انگشت بکش و بچین: تانک‌ها جلو، تیراندازها عقب. بعد «نبرد!» رو بزن.','mid'],
  battle:['نبرد خودکاره! وقتی دایره‌ی فرمانده (پایین سمت راست) پر شد، بزنش.','low'],
@@ -2360,21 +2503,21 @@ function refreshMenu(){
   $('#trophies').textContent=fa(save.trophies);$('#coins').textContent=fa(save.coins||0);
   const li=leagueIdx(),L=LEAGUES[li],N=LEAGUES[li+1];$('#rankName').textContent='لیگ '+L[1];$('#rankName').style.color=L[2];
   const lgP=N?clamp((save.trophies-L[0])/(N[0]-L[0])*100,0,100):100;$('#lgFill').style.width=lgP+'%';$('#lgPct').textContent=fa(Math.floor(lgP))+'٪';$('#pChip').setAttribute('aria-valuenow',Math.floor(lgP));$('#pChip').setAttribute('aria-label','لیگ '+L[1]+(N?`، ${fa(save.trophies)} از ${fa(N[0])} جام تا لیگ ${N[1]}`:''));$('#pChip').title=$('#pChip').getAttribute('aria-label');$('#lgTx').textContent=N?`${fa(save.trophies)} / ${fa(N[0])} تا لیگ ${N[1]}`:'بالاترین لیگ!';
-  if(!CMDS[save.cmd]||CMDS[save.cmd].need>save.cleared)save.cmd='kaveh';
+  if(!cmdOk(save.cmd))save.cmd='kaveh';
   const CM=CMDS[save.cmd];$('#cmdPick').innerHTML=`<div class="pwTx"><small>قدرت فعال:</small><b>${CM.pow}</b></div><div class="pwArt"><img class="hr" src="img/hk/cmd/${save.cmd}.webp" alt="" onerror="this.src='img/${save.cmd}.webp'"></div><i class="hkOrn l"></i><i class="hkOrn r"></i>`;$('#cmdPick').setAttribute('aria-label','قدرت فعال: '+CM.pow+'، '+CM.name+'. تغییر فرمانده');
   $('#pAvImg').src='img/'+save.cmd+'.webp';$('#pName').textContent=save.name||'پهلوان';
   const qr=qReady();$('#qBadge').textContent=fa(qr);$('#qBadge').classList.toggle('hidden',!qr);
   $('#sndBtn').classList.toggle('off',!save.sound);$('#sndTx').textContent=save.sound?'روشن':'خاموش';
-  if(save.sel>save.cleared)save.sel=save.cleared;
+  if(save.sel>save.cleared&&!(save.sel===STAGES.length&&endlessOk()))save.sel=save.cleared;
   const st=stageOf(save.sel);
   const sr=st?save.stars[st.idx]||0:0;
   const kName=k=>UNITS[k]?UNITS[k].name:SPELLS[k]?SPELLS[k].name:k;
   const nav=`<button class="hkMed prev scNav" data-d="-1" aria-label="مرحله‌ی قبل" ${save.sel<=0?'disabled':''}><span>‹</span></button><button class="hkMed next scNav" data-d="1" aria-label="مرحله‌ی بعد" ${save.sel>=Math.min(save.cleared,STAGES.length)?'disabled':''}><span>›</span></button>`;
-  $('#stageLbl').innerHTML=st?`${nav}<div class="scInfo"><div class="k">خوان ${fa(st.idx+1)} از ${fa(STAGES.length)}<span class="st" aria-label="${fa(sr)} ستاره">${'★'.repeat(sr)}${'<i>★</i>'.repeat(3-sr)}</span></div><div class="nm">${st.name}</div><div class="ln"></div>
+  $('#stageLbl').innerHTML=st?`${nav}<div class="scInfo"><div class="k"><span class="kT">${stKh(st)}${st.khan%8?` · نبرد ${KH_ORD[st.beat]}`:` · ${BOOK_NAME[st.book]}`}</span><span class="st" aria-label="${fa(sr)} ستاره">${'★'.repeat(sr)}${'<i>★</i>'.repeat(3-sr)}</span></div><div class="nm">${st.name}</div><div class="ln"></div>
     <div class="meta"><span>حریف: ${st.op}</span><span>جایزه: ${st.unlock.length?st.unlock.map(kName).join('، '):'سکه'}</span></div></div>
-    <div class="scArt2"><img src="img/hk/stage/${st.idx+1}.webp" alt=""><div class="scTags">${st.boss?'<span class="tg boss">غول</span>':''}${STAGE_TERR[st.idx]!=='none'?`<span class="tg">${TERR[STAGE_TERR[st.idx]].name.replace(/^\S+\s/,'')}</span>`:''}</div></div>`
+    <div class="scArt2"><img src="${stArt(st)}" alt=""><div class="scTags">${st.boss?'<span class="tg boss">غول</span>':''}${STAGE_TERR[st.idx]!=='none'?`<span class="tg">${TERR[STAGE_TERR[st.idx]].name.replace(/^\S+\s/,'')}</span>`:''}</div></div>`
    :`${nav}<div class="scInfo"><div class="k">پس از هفت‌خوان</div><div class="nm">نبرد بی‌پایان</div><div class="ln"></div><div class="meta"><span>همه‌ی افسانه‌ها باز شدن</span><span>برد پیاپی: ${fa(save.endless||0)}</span></div></div><div class="scArt2"><img src="img/hk/stage/10.webp" alt=""></div>`;
-  $('#stageLbl').setAttribute('aria-label',(st?`خوان ${fa(st.idx+1)}، ${st.name}، حریف ${st.op}`:'نبرد بی‌پایان')+'. باز کردن نقشه‌ی مراحل');
+  $('#stageLbl').setAttribute('aria-label',(st?`${stTag(st)}، ${st.name}، حریف ${st.op}`:'نبرد بی‌پایان')+'. باز کردن نقشه‌ی مراحل');
   document.querySelectorAll('.scNav').forEach(b=>b.onclick=e=>{e.stopPropagation();const n=save.sel+(+b.dataset.d);if(n<0||n>Math.min(save.cleared,STAGES.length))return;save.sel=n;persist();SFX.card();refreshMenu()});
   $('#stageLbl').onclick=()=>{audioInit();showMap()};
 }
@@ -2555,30 +2698,50 @@ document.addEventListener('keydown',e=>{const pn=$('#modal .pn');if(!pn||$('#mod
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 
 /* Stages */
-let MAP_SC=null;
+let MAP_SC=null;let MAP_BOOK=null;
 function stars3(n,max=3){let h='';for(let i=0;i<max;i++)h+=`<img src="img/hk/ui/${i<n?'star':'star-empty'}.webp" class="${i<n?'':'off'}" alt="">`;return `<div class="stars3" role="img" aria-label="${fa(n)} از ${fa(max)} ستاره">${h}</div>`}
 const SHIELD_OK='<svg class="sgOk" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1l10 4v8c0 7-5 11.5-10 14C7 24.5 2 20 2 13V5z" fill="#1f5a3c" stroke="#E5B968" stroke-width="1.6"/><path d="M7 14l3.5 3.5L17.5 10" fill="none" stroke="#d8ffe9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function showMap(){
-  const cl=Math.min(save.cleared,STAGES.length);
-  let h='<div class="sgL">';
-  STAGES.forEach((st,i)=>{const done=i<save.cleared,next=i===save.cleared,lock=i>save.cleared;const sr=save.stars[i]||0;
+function showMap(book){
+  const curB=(STAGES[Math.min(save.cleared,STAGES.length-1)]||STAGES[0]).book;
+  if(book==null)book=MAP_SC!=null&&MAP_BOOK?MAP_BOOK:curB;MAP_BOOK=book;
+  const row=(st,i)=>{const done=i<save.cleared,next=i===save.cleared,lock=i>save.cleared;const sr=save.stars[i]||0;
     const state=done?'done':next?'next':'lock';
-    const rw=st.unlock.map(k=>`<span class="rw" title="${esc(keyName(k))}" role="img" aria-label="${esc(keyName(k))}">${keyArt(k)}</span>`).join('');
-    const lbl=`خوان ${fa(i+1)}، ${st.name}، حریف ${st.op}، جایزه: ${st.unlock.map(keyName).join(' و ')}${st.boss?'، غول مرحله':''}${done?`، ${fa(sr)} ستاره`:next?'، مرحله‌ی بعدی':'، قفل'}`;
-    h+=`<div class="pnCard sgc ${state}${st.boss?' boss':''}" data-i="${i}">${st.boss?`<span class="sgBoss">${UI('demon-mask')}غول مرحله</span>`:next?'<span class="sgBoss cur">مرحله‌ی بعدی</span>':''}${done?SHIELD_OK:''}<button class="sgMain" data-i="${i}" aria-label="${esc(lbl)}" ${lock?'aria-disabled="true"':''}>
-      <div class="sgArt"><img class="env" src="img/hk/stage/${i+1}.webp" alt="" loading="lazy"><img class="op" src="img/${st.av}.webp" alt=""></div>
-      <div class="sgTx"><b>${fa(i+1)}. ${esc(st.name)}</b>${pRule()}<span class="sgOp">${esc(st.op)}</span>
+    const rw=st.unlock.length?st.unlock.map(k=>`<span class="rw" title="${esc(keyName(k))}" role="img" aria-label="${esc(keyName(k))}">${keyArt(k)}</span>`).join(''):`<span class="rw rwC">${COIN}</span>`;
+    const lbl=`${stTag(st)}، ${st.name}، حریف ${st.op}، جایزه: ${st.unlock.length?st.unlock.map(keyName).join(' و '):'سکه'}${st.boss?'، غول مرحله':''}${done?`، ${fa(sr)} ستاره`:next?'، مرحله‌ی بعدی':'، قفل'}`;
+    return `<div class="pnCard sgc ${state}${st.boss?' boss':''}" data-i="${i}">${st.boss?`<span class="sgBoss">${UI('demon-mask')}غول مرحله</span>`:next?'<span class="sgBoss cur">مرحله‌ی بعدی</span>':''}${done?SHIELD_OK:''}<button class="sgMain" data-i="${i}" aria-label="${esc(lbl)}" ${lock?'aria-disabled="true"':''}>
+      <div class="sgArt"><img class="env" src="${stArt(st)}" alt="" loading="lazy" decoding="async"><img class="op" src="img/${st.av}.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="sgTx"><small class="sgN">${esc(st.khan===0||st.khan===8?stKh(st):'نبرد '+fa(st.beat)+' از ۳')}</small><b>${esc(st.name)}</b>${pRule()}<span class="sgOp">${esc(st.op)}</span>
         <div class="sgRw"><span>جایزه:</span>${rw}</div></div></button>
-      <i class="sgSep" aria-hidden="true"></i><div class="sgSide">${stars3(done?sr:0)}${lock?`<span class="sgLock">${svgI('lock')} قفل</span>`:`<button class="sgStory" data-s="${i}" aria-label="داستان خوان ${fa(i+1)}">${UI('book')}<span>داستان</span></button>`}</div></div>`});
-  h+='</div>';const eo=save.cleared>=STAGES.length;
-  h+=`<button class="pnCard sgEnd ${eo?'':'lock'}" data-i="${STAGES.length}" aria-label="نبرد بی‌پایان. ${eo?'هر برد، حریف قوی‌تر':'قفل، بعد از مرحله‌ی ۱۰'}" ${eo?'':'aria-disabled="true"'}>
-    <span class="seSw">${UI('sword')}</span><div class="sgTx"><b>نبرد بی‌پایان</b>${pRule()}<span class="sgOp">${eo?'هر برد، حریف قوی‌تر':`${svgI('lock')} بعد از مرحله‌ی ۱۰`}</span>${eo?`<span class="sgRw">برد پیاپی: ${fa(save.endless||0)}</span>`:''}</div><span class="inf"><img src="img/hk/online.webp" alt=""></span></button>`;
-  const head=`<div class="jProg">${PDIA}<span>پیشرفت سفر:</span><div class="jBar" role="progressbar" aria-valuemin="0" aria-valuemax="${STAGES.length}" aria-valuenow="${cl}" aria-label="پیشرفت سفر"><i style="width:${cl/STAGES.length*100}%"></i></div><span class="jN">${fa(cl)} از ${fa(STAGES.length)}</span>${PDIA}</div>`;
+      <i class="sgSep" aria-hidden="true"></i><div class="sgSide">${stars3(done?sr:0)}${lock?`<span class="sgLock">${svgI('lock')} قفل</span>`:`<button class="sgStory" data-s="${i}" aria-label="داستان ${esc(st.name)}">${UI('book')}<span>داستان</span></button>`}</div></div>`};
+  let h='';
+  [1,2].forEach(b=>{const open=bookOpen(b);const f=BOOK_FIRST(b),l=BOOK_LAST(b);
+    h+=`<div class="bkSec" id="bk${b}" role="tabpanel" aria-labelledby="bkT${b}" ${b===book?'':'hidden'}>`;
+    if(!open)h+=`<div class="pnCard bkLock">${svgI('lock')}<b>${esc(BOOK_ORD[b]+': '+BOOK_NAME[b])}</b><p>پس از پیروزی در پایانِ کتابِ یکم (شاهِ مازندران) باز می‌شود.</p></div>`;
+    let k=-1;
+    for(let i=f;i<=l;i++){const st=STAGES[i];
+      if(st.khan!==k){if(k!==-1)h+='</div></section>';k=st.khan;
+        const ks=STAGES.map((s,j)=>[s,j]).filter(([s])=>s.book===b&&s.khan===k);const got=ks.reduce((a,[s,j])=>a+(save.stars[j]||0),0),max=ks.length*3;
+        const kOpen=ks[0][1]<=save.cleared;const cid=comicOf(st);
+        h+=`<section class="khS" aria-labelledby="khH${b}_${k}"><div class="khH"><span class="khN" aria-hidden="true">${k===0?'آ':k===8?'پ':fa(k)}</span><div class="khTx"><h3 id="khH${b}_${k}">${esc(st.kname)}</h3><span class="khSt">${UI('star')}<span>${fa(got)} از ${fa(max)}</span></span></div>${kOpen&&COMICS[cid]?`<button class="khCx sgComic" data-c="${cid}" aria-label="دیدن داستان مصور: ${esc(st.kname)}">${UI('book')}<span>داستان مصور</span></button>`:`<span class="khLk">${svgI('lock')}</span>`}</div><div class="sgL">`}
+      h+=row(st,i)}
+    h+='</div></section>';
+    if(b===2||(b===1&&!bookOpen(2)&&endlessOk())){const eo=endlessOk();
+      h+=`<button class="pnCard sgEnd ${eo?'':'lock'}" data-i="${STAGES.length}" aria-label="نبرد بی‌پایان. ${eo?'هر برد، حریف قوی‌تر':'قفل، بعد از پایان کتاب دوم'}" ${eo?'':'aria-disabled="true"'}>
+    <span class="seSw">${UI('sword')}</span><div class="sgTx"><b>نبرد بی‌پایان</b>${pRule()}<span class="sgOp">${eo?'هر برد، حریف قوی‌تر':`${svgI('lock')} بعد از پایان کتاب دوم`}</span>${eo?`<span class="sgRw">برد پیاپی: ${fa(save.endless||0)}</span>`:''}</div><span class="inf"><img src="img/hk/online.webp" alt="" loading="lazy"></span></button>`}
+    h+='</div>'});
+  const f=BOOK_FIRST(book),l=BOOK_LAST(book),tot=l-f+1,cl=Math.max(0,Math.min(save.cleared,l+1)-f);
+  const tabs=`<div class="bkTabs" role="tablist" aria-label="کتاب‌ها">${[1,2].map(b=>`<button class="bkT${b===book?' on':''}" id="bkT${b}" role="tab" aria-selected="${b===book}" aria-controls="bk${b}" tabindex="${b===book?0:-1}" data-b="${b}">${bookOpen(b)?'':svgI('lock')}<span><small>${BOOK_ORD[b]}</small>${BOOK_NAME[b]}</span></button>`).join('')}</div>`;
+  const head=tabs+`<div class="jProg">${PDIA}<span>پیشرفت سفر:</span><div class="jBar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${cl}" aria-label="پیشرفت ${BOOK_NAME[book]}"><i style="width:${cl/tot*100}%"></i></div><span class="jN">${fa(cl)} از ${fa(tot)}</span>${PDIA}</div>`;
   const B=openPanel({title:'مراحل',head,body:h,cls:'pnStages',banner:1});
   if(MAP_SC!=null){B.scrollTop=MAP_SC;MAP_SC=null}
-  else{const n=B.querySelector('.sgc.next');if(n)B.scrollTop=Math.max(0,n.offsetTop-B.clientHeight/3)}
-  B.querySelectorAll('.sgStory').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.s;MAP_SC=B.scrollTop;showStory(i,()=>showMap())});
+  else{const n=B.querySelector(`#bk${book} .sgc.next`);if(n){const s=n.closest('.khS')||n;B.scrollTop=Math.max(0,s.offsetTop-B.clientHeight/5)}}
+  const tb=[...document.querySelectorAll('#modal .bkT')];
+  tb.forEach(t=>{t.onclick=()=>{const b=+t.dataset.b;if(b===MAP_BOOK)return;SFX.tick&&SFX.tick();MAP_BOOK=b;MAP_SC=0;showMap(b);const nt=$('#bkT'+b);nt&&nt.focus({preventScroll:true})};
+    t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const o=tb.find(x=>x!==t);o&&o.click()}}});
+  B.querySelectorAll('.sgComic').forEach(b=>b.onclick=e=>{e.stopPropagation();SFX.pick&&SFX.pick();showComic(b.dataset.c)});
+  B.querySelectorAll('.sgStory').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.s;MAP_SC=B.scrollTop;showStory(i,()=>showMap(),1)});
   B.querySelectorAll('.sgMain,.sgEnd').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>save.cleared)return SFX.tick();save.sel=i;persist();PN.ret=null;hideModal();PN.close=null;refreshMenu();SFX.pick();playSel()});
+  B.querySelectorAll('.sgEnd').forEach(b=>b.onclick=()=>{if(!endlessOk())return SFX.tick();save.sel=STAGES.length;persist();PN.ret=null;hideModal();PN.close=null;refreshMenu();SFX.pick();playSel()});
 }
 /* Modes */
 function showModes(){let h=pRule()+'<div class="mdL">';
@@ -2634,13 +2797,13 @@ function showCmds(keepSc){const cur=CMDS[save.cmd]?save.cmd:'kaveh',C0=CMDS[cur]
   let h=`<div class="pnCard cmAct" aria-label="فرمانده‌ی فعلی: ${esc(C0.name)}، ${esc(C0.pow)}"><div class="pt">${cmdImg(cur)}</div><div class="cx"><span class="k">فرمانده‌ی انتخاب‌شده</span><b>${esc(C0.name)} · <em>${esc(C0.pow)}</em></b><p>${esc(C0.desc)}</p><span class="pbg cur">${svgI('check')} قدرت انتخاب‌شده</span></div></div>
    <div class="cmInfo"><div>${UI('fortress')}<span>با پیش رفتن توی مراحل قدرت‌های تازه باز می‌شن</span></div><i></i><div>${UI('sword')}<span>توی نبرد آنلاین خودکار</span></div><i></i><div>${UI('spark')}<span>هر نبرد یه بار قدرتش رو آزاد می‌کنی</span></div></div>
    <div class="cmL" role="radiogroup" aria-label="همه‌ی فرمانده‌ها">`;
-  for(const k in CMDS){const C=CMDS[k],L=C.need>save.cleared,on=save.cmd===k;
+  for(const k in CMDS){const C=CMDS[k],L=!cmdOk(k),on=save.cmd===k;
     h+=`<button class="pnCard cmc ${L?'lock':''}" role="radio" aria-checked="${on}" ${L?'aria-disabled="true"':''} data-k="${k}" aria-label="${esc(C.name)}، ${esc(C.pow)}: ${esc(C.desc)}${L?'، قفل، بعد از مرحله‌ی '+fa(C.need):''}"><span class="pt">${cmdImg(k)}</span><span class="cx"><b>${esc(C.name)} · <em>${esc(C.pow)}</em></b>${pRule()}<p>${esc(C.desc)}</p>${on?`<span class="st on">${svgI('check')}انتخاب‌شده</span>`:L?`<span class="st lk">${svgI('lock')}بعد از مرحله‌ی ${fa(C.need)}</span>`:''}</span><span class="rd">${on?svgI('check'):''}</span></button>`}
   h+='</div>';
   const prev=$('#pnB')&&$('#modal .pnCmd')?$('#pnB').scrollTop:0;
   const B=openPanel({title:'فرمانده و قدرت',body:h,cls:'pnCmd',onClose:refreshMenu,keepFocus:keepSc});
   if(keepSc)B.scrollTop=prev;
-  B.querySelectorAll('.cmc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(CMDS[k].need>save.cleared)return SFX.tick();save.cmd=k;persist();SFX.pick();showCmds(true);const nb=$(`#pnB .cmc[data-k="${k}"]`);nb&&nb.focus({preventScroll:true})})}
+  B.querySelectorAll('.cmc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(!cmdOk(k))return SFX.tick();save.cmd=k;persist();SFX.pick();showCmds(true);const nb=$(`#pnB .cmc[data-k="${k}"]`);nb&&nb.focus({preventScroll:true})})}
 
 /* ---------- ONLINE ---------- */
 const NET_URL=localStorage.getItem('afsane_net')||'wss://afsaneh-online.hamed2prz.workers.dev';
