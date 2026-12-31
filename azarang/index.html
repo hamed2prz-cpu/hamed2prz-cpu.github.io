@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d1a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="آذرنگ">
+<title>آذرنگ: آخرین تخم</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="bars">
+      <div class="bar" id="bar-hp"><span class="ic">❤️</span><div class="track"><i></i></div></div>
+      <div class="bar" id="bar-hunger"><span class="ic">🍖</span><div class="track"><i></i></div></div>
+      <div class="bar" id="bar-energy"><span class="ic">⚡</span><div class="track"><i></i></div></div>
+      <div class="bar" id="bar-mood"><span class="ic">😊</span><div class="track"><i></i></div></div>
+      <div id="buffs"></div>
+    </div>
+    <div id="topbtns">
+      <button class="topbtn" id="t-pause" aria-label="مکث">☰</button>
+      <button class="topbtn" id="t-journal" aria-label="دفترچه غذا">📖</button>
+      <button class="topbtn" id="t-photo" aria-label="عکس">📷</button>
+    </div>
+    <div id="dname"></div>
+    <div id="objective"></div>
+    <div id="bossbar" class="hidden"><div class="bn">گرسا، مادر گرگ‌های خاکستر</div><div class="track"><i></i></div><div class="phase"></div></div>
+    <div id="ctxbtns"></div>
+    <div id="joy"><div id="knob"></div></div>
+    <div id="btns">
+      <button class="btn" id="b-breath"><span>✦</span><small>نفس</small></button>
+      <button class="btn" id="b-bite"><span>🦷</span><small>گاز</small></button>
+      <button class="btn" id="b-jump"><span>⤒</span><small>پرش</small></button>
+      <button class="btn" id="b-sneak"><span>🐾</span><small>یواش</small></button>
+    </div>
+    <div id="joyhint">← اینجا بکش و حرکت کن</div>
+  </div>
+  <div id="bubble" class="hidden"><b>پیچک</b><span></span></div>
+  <div id="toasts"></div>
+
+  <!-- Intro -->
+  <div id="intro" class="screen">
+    <div class="rain"></div>
+    <div id="introsub" class="sub"></div>
+    <button id="tapstart" class="glass">برای شروع لمس کن 🎧</button>
+  </div>
+
+  <!-- Title -->
+  <div id="title" class="screen hidden">
+    <div class="tbg"></div>
+    <div class="tcontent">
+      <h1>آذرنگ</h1>
+      <h2>آخرین تخم</h2>
+      <div class="tmenu">
+        <button id="m-continue" class="gold hidden">ادامه</button>
+        <button id="m-new" class="gold">بازی تازه</button>
+        <button id="m-album" class="glass">آلبوم رشد</button>
+        <button id="m-sound" class="glass">صدا: روشن</button>
+      </div>
+      <p class="ver">فصل ۱ — جنگل مه‌آلود</p>
+    </div>
+  </div>
+
+  <!-- Egg UI -->
+  <div id="eggui" class="hidden">
+    <div class="eggtip">انگشتت رو روی تخم بکش تا بچرخه و گرم بشه</div>
+    <div id="heat">
+      <button data-el="fire"><i style="background:#ff6a2a"></i>سنگ گدازه</button>
+      <button data-el="ice"><i style="background:#9fd8ff"></i>چشمه‌ی ماه</button>
+      <button data-el="lightning"><i style="background:#b08aff"></i>کریستال طوفان</button>
+      <button data-el="nature"><i style="background:#8aff6a"></i>ریشه‌ی خزه‌ای</button>
+    </div>
+    <div id="warm"><span>گرما</span><div class="track"><i></i></div></div>
+  </div>
+
+  <!-- Name -->
+  <div id="nameui" class="modal hidden">
+    <div class="card">
+      <h3>اسمش رو چی می‌ذاری؟</h3>
+      <input id="nameinput" maxlength="14" placeholder="مثلاً آذرنگ" autocomplete="off">
+      <div class="sugs"><button>آذرنگ</button><button>اخگر</button><button>نیلو</button><button>تندر</button></div>
+      <button id="nameok" class="gold">نام‌گذاری</button>
+    </div>
+  </div>
+
+  <!-- Journal -->
+  <div id="journal" class="modal hidden"><div class="card wide"><button class="x">✕</button><h3>📖 دفترچه‌ی غذا</h3><p class="hint">هرچی بخوری، همون می‌شی. هر غذا رو ۳ بار بخور تا بدنت تغییر کنه.</p><div id="jlist"></div></div></div>
+
+  <!-- Album -->
+  <div id="album" class="modal hidden"><div class="card wide"><button class="x">✕</button><h3>📷 آلبوم رشد</h3><div id="agrid"></div></div></div>
+
+  <!-- Pause -->
+  <div id="pause" class="modal hidden"><div class="card">
+    <h3>مکث</h3>
+    <button id="p-resume" class="gold">ادامه</button>
+    <button id="p-photo" class="glass">حالت عکس</button>
+    <button id="p-album" class="glass">آلبوم رشد</button>
+    <button id="p-journal" class="glass">دفترچه‌ی غذا</button>
+    <button id="p-sound" class="glass">صدا</button>
+    <button id="p-title" class="glass">صفحه‌ی اصلی</button>
+    <p class="small">ذخیره خودکار روی همین دستگاه</p>
+  </div></div>
+
+  <!-- Photo mode -->
+  <div id="photoui" class="hidden">
+    <div class="ptip">بکش تا دوربین بچرخه</div>
+    <button id="ph-shot" class="shutter" aria-label="عکس بگیر"></button>
+    <button id="ph-exit" class="glass">بازگشت</button>
+  </div>
+
+  <!-- Cinematic -->
+  <div id="cine" class="hidden"><div class="lb top"></div><div class="lb bot"></div><div id="cinesub" class="sub"></div><button id="skip" class="glass">رد کردن ›</button></div>
+  <div id="flash"></div>
+  <div id="fade"></div>
+
+  <!-- End -->
+  <div id="end" class="screen hidden">
+    <div class="tbg end"></div>
+    <div class="tcontent">
+      <h2>پایان فصل ۱</h2>
+      <p id="endtxt"></p>
+      <img id="endshot" alt="">
+      <div class="tmenu">
+        <button id="e-free" class="gold">ادامه‌ی گشت در جنگل</button>
+        <button id="e-album" class="glass">آلبوم رشد</button>
+        <button id="e-title" class="glass">صفحه‌ی اصلی</button>
+      </div>
+      <p class="ver">فصل ۲ به‌زودی: کوه‌های خاکستر</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
