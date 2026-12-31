@@ -1299,7 +1299,59 @@ button,input,select,textarea{font-family:inherit;font-synthesis:none}
 /*MIN15*/#cmx .cmxCr{margin:calc(var(--U)*6) 0 0;font-family:var(--font-ui);font-weight:400;font-size:max(12px,calc(var(--U)*12));line-height:1.7;color:#BEB3CB}#cmx .cmxCr[hidden]{display:none}#cmx .cmxFr.old .cmxImg img{border-radius:calc(var(--U)*6);box-shadow:0 0 0 1px #0c0710,0 0 0 calc(var(--U)*4) #E5B968,0 0 0 calc(var(--U)*5) #5a3a14,0 calc(var(--U)*10) calc(var(--U)*28) rgba(0,0,0,.6)}
 </style>
 <script id="hkFonts">(function(){var D=document;if(D.fonts&&D.fonts.load){['800 16px Vazirmatn','700 10px Vazirmatn','1000 24px "Estedad Mad"'].forEach(function(f){D.fonts.load(f,'هفت‌خوان ۰۱۲۳۴۵۶۷۸۹').catch(function(){})})}var Q='.hxTitle,.pnTitle,.hxBig,#menu.hk .stageCard .scInfo .nm';function fitOne(e){if(!e.offsetParent)return;e.style.fontSize='';if(e.scrollWidth<=e.clientWidth+1)return;var b=parseFloat(getComputedStyle(e).fontSize),f=b;while(e.scrollWidth>e.clientWidth+1&&f>b*.82){f-=.5;e.style.fontSize=f+'px'}}var t=0;function fit(){clearTimeout(t);t=setTimeout(function(){D.querySelectorAll(Q).forEach(fitOne)},30)}function go(){var M=D.getElementById('modal'),S=D.getElementById('stageLbl');if(M)new MutationObserver(fit).observe(M,{childList:true,subtree:true});if(S)new MutationObserver(fit).observe(S,{childList:true});addEventListener('resize',fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);fit()}if(D.body)go();else D.addEventListener('DOMContentLoaded',go)})();</script>
-<link rel="stylesheet" href="royal/ui.css"><script src="royal/ui.js"></script></head>
+<link rel="stylesheet" href="royal/ui.css"><script src="royal/ui.js"></script><style id="hard17">/*HARD17*/
+.pn .hdTog{display:flex;gap:calc(var(--U)*6);margin-top:calc(var(--U)*6);padding:3px;border-radius:calc(var(--U)*14);background:rgba(0,0,0,.45);border:1px solid rgba(190,148,77,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+.pn .hdT{flex:1;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:calc(var(--U)*11);background:none;border:1px solid transparent;color:#BEB3CB;font-family:var(--font-display);font-weight:1000;font-size:max(14px,calc(var(--U)*15));line-height:1.3;padding:2px 8px}
+.pn .hdT .pic{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.pn .hdT svg{width:15px;height:15px}
+.pn .hdT.on{color:#2a1606;background:linear-gradient(180deg,#FFE7A8,#E5B968 55%,#B98336);border-color:#FFE7A8}
+.pn .hdT.hd.on{color:#FFE7C2;background:linear-gradient(180deg,#9a2a30,#5e1219 60%,#3d0a10);border-color:#E5B968;box-shadow:0 0 0 1px #2a0508,0 0 12px rgba(229,185,104,.35),inset 0 1px 0 rgba(255,231,168,.35)}
+.pn .hdT:focus-visible{outline:3px solid #86D9D5;outline-offset:2px}
+.pn .hdProg .jBar i{background:linear-gradient(90deg,#B98336,#FFE7A8 50%,#c9474f)}
+.pn .sgc.hd{background:linear-gradient(180deg,#2c1418,#160a0f) padding-box,linear-gradient(180deg,#FFE7A8,#8e2a2f 45%,#E5B968) border-box}
+.pn .sgc.hd.done{background:linear-gradient(180deg,#331a1c,#1a0c10) padding-box,linear-gradient(180deg,#FFE7A8,#B98336 50%,#E5B968) border-box}
+.pn .sgc.hd.next{background:linear-gradient(180deg,#2e1519,#170a0e) padding-box,linear-gradient(180deg,#FFE7A8,#c9474f 50%,#FFE7A8) border-box;box-shadow:0 0 0 1px #2a0508,0 0 calc(var(--U)*16) rgba(201,71,79,.45)}
+.pn .sgArt{position:relative}
+.pn .sgc.hd .hdBadge{position:absolute;top:3px;left:3px;width:30%;max-width:28px;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.pn .sgc.hd .hdBadge .pic{width:100%;height:auto;display:block}
+.pn .hdM{display:inline-flex;align-items:center;gap:4px;padding:1px 8px 1px 4px;border-radius:999px;background:rgba(94,18,25,.65);border:1px solid rgba(229,185,104,.7);font-family:var(--font-ui);font-weight:800;color:#FFE1A0;font-size:max(12px,calc(var(--U)*12.5))!important;line-height:1.6;white-space:nowrap}
+.pn .hdM .pic{width:22px;height:22px;object-fit:contain}
+.pn .hdM span{font-size:inherit!important;color:inherit}
+.pn .khH .hdKh .pic{width:30px;height:30px;object-fit:contain}
+.pn .hdIntro,.pn .hdLock{display:flex;align-items:center;gap:calc(var(--U)*10);padding:calc(var(--U)*12) calc(var(--U)*14);margin-bottom:calc(var(--U)*10);background:linear-gradient(180deg,#3a161b,#1a0a0e) padding-box,linear-gradient(180deg,#FFE7A8,#8e2a2f 50%,#E5B968) border-box;border:1px solid transparent}
+.pn .hdLock{flex-direction:column;text-align:center}
+.pn .hdIntro>.pic,.pn .hdLock>.pic{width:56px;height:56px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.pn .hdIntro b,.pn .hdLock b{font-family:var(--font-display);font-weight:1000;font-size:max(16px,calc(var(--U)*17));color:#FFE1A0;line-height:1.5}
+.pn .hdIntro p,.pn .hdLock p{margin:2px 0 0;font-family:var(--font-ui);font-weight:400;font-size:max(12.5px,calc(var(--U)*13));line-height:1.8;color:#F6EDD9}
+#storyBox.hdPre .stImg{position:relative}
+#storyBox.hdPre .stImg img{height:calc(var(--u)*190)}
+#storyBox.hdPre .hdCrest{position:absolute;left:10px;bottom:-26px;width:64px;height:64px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
+#storyBox.hdPre .hdCrest .pic{width:100%;height:100%;object-fit:contain}
+#storyBox.hdPre .stK{color:#ff9d8f}
+#storyBox.hdPre h2{font-family:var(--font-display);font-weight:1000}
+#storyBox.hdPre .hdOp{display:flex;align-items:center;gap:10px;margin:6px 0 8px;padding:6px 10px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(190,148,77,.5);text-align:right}
+#storyBox.hdPre .hdOp>img{width:48px;height:48px;object-fit:contain;flex:none;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.25),transparent 70%)}
+#storyBox.hdPre .hdOp>div{display:flex;flex-direction:column;min-width:0;flex:1}
+#storyBox.hdPre .hdOp span{font-family:var(--font-ui);font-weight:400;font-size:12.5px;color:#BEB3CB;line-height:1.5}
+#storyBox.hdPre .hdOp b{font-family:var(--font-ui);font-weight:800;font-size:15px;color:#F6EDD9;line-height:1.5}
+#storyBox.hdPre .hdOp .hdPw{flex:none;align-items:center;padding-right:10px;border-right:1px solid rgba(190,148,77,.45)}
+#storyBox.hdPre .hdOp .hdPw b{color:#ff9d8f}
+#storyBox.hdPre .hdMod{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;text-align:right;background:linear-gradient(180deg,#4a1a1f,#22090d) padding-box,linear-gradient(180deg,#FFE7A8,#8e2a2f 50%,#E5B968) border-box;border:1.5px solid transparent;box-shadow:0 0 14px rgba(201,71,79,.3)}
+#storyBox.hdPre .hdMod>.pic{width:52px;height:52px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+#storyBox.hdPre .hdMod b{display:block;font-family:var(--font-display);font-weight:1000;font-size:17px;line-height:1.5;color:#FFE1A0}
+#storyBox.hdPre .hdMod p{margin:0;font-family:var(--font-ui);font-weight:400;font-size:13px;line-height:1.75;color:#F6EDD9}
+#storyBox.hdPre .hdSt{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 2px}
+#storyBox.hdPre .hdSt .stars3 img{width:26px;height:26px}
+#storyBox.hdPre .hdSt>span{font-family:var(--font-ui);font-weight:700;font-size:12.5px;color:#BEB3CB}
+#hdTag{position:absolute;z-index:6;top:calc(var(--head,0px) + 57 * var(--u) + 14px);right:8px;display:flex;align-items:center;gap:4px;padding:2px 10px 2px 6px;min-height:30px;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,#5e1219,#2a080c) padding-box,linear-gradient(180deg,#FFE7A8,#B98336) border-box;border:1px solid transparent;box-shadow:0 2px 6px rgba(0,0,0,.5);font-family:var(--font-ui);font-weight:800;font-size:12px;line-height:1.4;color:#FFE1A0}
+#hdTag .pic{width:24px;height:24px;object-fit:contain}
+#hdTag i{width:1px;height:16px;background:rgba(229,185,104,.6);margin:0 2px}
+.hdWin{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0}
+.hdWin .pic{width:40px;height:40px;object-fit:contain}
+.hdWin b{font-family:var(--font-display);font-weight:1000;font-size:17px;color:#FFE1A0}
+@media (max-height:620px){#storyBox.hdPre .stImg img{height:calc(var(--u)*130)}#storyBox.hdPre .hdCrest{width:52px;height:52px;bottom:-20px}}
+/*/HARD17*/
+</style></head>
 <body>
 <!--SPLASH--><div id="splash" role="status" aria-live="polite" aria-label="در حال بارگذاری هفت‌خوان">
   <div class="sp-rays" aria-hidden="true"></div>
@@ -1666,7 +1718,7 @@ function startMatch(opt){
   let d;
   if(opt&&opt.online){d={idx:-1,name:'نبرد آنلاین',op:opt.peer.name||'حریف',av:UNITS[opt.peer.av]?opt.peer.av:'div',unlock:[],mul:1,noise:0,win:35,lose:15,online:true,pvp:true}}
   else if(opt&&opt.ghost){ME=0;FLIP=false;RNG=Math.random;const g=opt.ghost;d={idx:-2,name:'نبرد با سایه',op:'👻 '+(g.name||'سایه'),av:UNITS[g.av]?g.av:'div',unlock:[],mul:1,noise:0,win:30,lose:12,ghost:g,pvp:true,terr:vpick(Object.keys(TERR))}}
-  else if(opt&&opt.mode){ME=0;FLIP=false;RNG=Math.random;d=modeStage(opt.mode)}
+  else if(opt&&opt.hard!=null){ME=0;FLIP=false;RNG=Math.random;d=hardStage(opt.hard)}/*HARD17*/else if(opt&&opt.mode){ME=0;FLIP=false;RNG=Math.random;d=modeStage(opt.mode)}
   else{ME=0;FLIP=false;RNG=Math.random;d=save.sel>=STAGES.length?endlessStage():STAGES[save.sel]}
   G={round:1,pickIdx:0,picksThis:3,phase:'draft',diff:d,me:newSide(save.name||'تو',save.cmd||'rostam',false),op:newSide(d.op,d.av,!d.pvp),offer:[],timer:PICK_TIME,kills:0,introduced:{}};
   musicPlay('music_battle');REC.blob=null;$('#statBtn').classList.add('hidden');
@@ -1675,20 +1727,20 @@ function startMatch(opt){
   if(d.pvp){G.me.pool=d.online?ALL_POOL():unlockedSet();G.op.pool=ALL_POOL();if(d.ghost){G.op.cmd=CMDS[d.ghost.cmd]?d.ghost.cmd:null;G.op.skin=d.ghost.skin||{}}}
   else{G.me.pool=d.mePool?new Set(d.mePool):unlockedSet();G.op.pool=new Set(d.pool);G.op.feat=d.feat||d.unlock;G.op.cmd=d.cmd!==undefined?d.cmd:d.idx>=STAGES.length?pick(Object.keys(CMDS)):d.idx>0?BOT_CMD[d.idx]:null}
   G.maxH=d.hearts||HEARTS;if(d.hearts){G.me.hearts=d.hearts;G.op.hearts=d.hearts}if(d.opHearts)G.op.hearts=d.opHearts;
-  if(d.manaStart){G.me.mana=d.manaStart;G.op.mana=d.manaStart}
+  if(d.manaStart){G.me.mana=d.manaStart;G.op.mana=d.manaStart}if(d.hard)hardInit();else hardTag(0);
   $('#menu').classList.add('hidden');
   ['#hud','#bar','#quitBtn'].forEach(s=>$(s).classList.remove('hidden'));
   $('#opName').textContent=d.op;$('#opAv').src=foeArt(d);
   $('#meName').textContent=save.name||'شما';$('#meName').insertAdjacentHTML('beforeend',' '+jewel('@league')+fa(save.trophies));$('#meAv').src='img/'+(save.cmd||'rostam')+'.webp';
   units=[];projs=[];parts=[];texts=[];meteors=[];
   updateHUD();
-  banner(d.mode?MODES[d.mode].emo+' '+d.name:d.ghost?'نبرد با سایه':d.online?'نبرد آنلاین':d.idx<STAGES.length?d.name:'بی‌پایان',(STAGES[d.idx]===d?stShort(d)+' · ':'')+d.op+(d.boss?' · 👹 غول مرحله':''));
+  banner(d.mode?MODES[d.mode].emo+' '+d.name:d.ghost?'نبرد با سایه':d.online?'نبرد آنلاین':d.idx<STAGES.length?d.name:'بی‌پایان',(STAGES[d.idx]===d||d.hard?stShort(d)+' · ':'')+(d.hard?'پهلوانی · ':'')+d.op+(d.boss?' · 👹 غول مرحله':''));
   const g=G;setTimeout(()=>{if(G===g)startDraft()},900);
 }
 
 function updateHUD(){
-  const h=n=>jewel('heart').repeat(Math.max(0,Math.min(n,9)))+'<span class="off">'+jewel('heart').repeat(Math.max(0,(G.maxH||HEARTS)-n))+'</span>';
-  $('#meHearts').innerHTML=h(G.me.hearts);$('#opHearts').innerHTML=h(G.op.hearts);
+  const h=(n,mx)=>jewel('heart').repeat(Math.max(0,Math.min(n,9)))+'<span class="off">'+jewel('heart').repeat(Math.max(0,(mx||G.maxH||HEARTS)-n))+'</span>';
+  $('#meHearts').innerHTML=h(G.me.hearts);$('#opHearts').innerHTML=h(G.op.hearts,G.opMaxH);
   $('#roundPill').textContent=(G.diff.mode==='horde'?'موج ':'دور ')+fa(G.round);
   $('#meMana').innerHTML=jewel('mana')+fa(G.me.mana);$('#opMana').innerHTML=G.diff.online||G.diff.noShop?'':jewel('mana')+fa(G.op.mana);
   if(G.op.hearts>9)$('#opHearts').innerHTML='<span class="inf">بی‌پایان</span>';
@@ -1727,7 +1779,7 @@ function applyCard(side,c){
 
 function startDraft(){
   if($('#draft').classList.contains('fold'))$('#foldShop').click();$('#coach').classList.add('hidden');G.phase='draft';G.pickIdx=0;G.bought=0;
-  if(!G.diff.pvp&&!G.diff.noShop)botShop(G.op);updateHUD();
+  if(!G.diff.pvp&&!G.diff.noShop)botShop(G.op);if(G.diff.hard)hardRound();updateHUD();
   layoutArmies(true);updateSyn();
   if(RELIC_ROUNDS.includes(G.round)&&Object.keys(G.me.army).length){relicPick(()=>{if(G&&G.phase==='draft')nextPick()});return}
   nextPick();
@@ -1800,7 +1852,7 @@ function botChoose(offer,S=G.op,O=G.me,noise=G.diff.noise){
       if(!a)for(const f of famOf(c.key)){const n=famN(S,f);if(n+1===FAMS[f].t[0]||n+1===FAMS[f].t[1])s+=3;else if(n>0)s+=1}
       if(me.melee===0&&u.tags.includes('melee'))s+=2;if(me.aa===0&&u.tags.includes('aa'))s+=2;
     }
-    s+=rnd(-noise,noise);if(s>bs){bs=s;best=c}
+    if(G&&G.diff&&G.diff.hard&&S.isBot)s+=hardBias(c,S,O);s+=rnd(-noise,noise);if(s>bs){bs=s;best=c}
   }
   return best;
 }
@@ -1871,7 +1923,7 @@ function chooseTerrain(){if(G.diff.mode==='chaos'){G.mut=pick(Object.keys(MUTS))
 function startArrange(){
   $('#coach').classList.add('hidden');
   G.phase='arrange';G.timer=ARRANGE_TIME;chooseTerrain();
-  $('#arrangeBox .hint').textContent=(G.mut?MUTS[G.mut].name+' · '+MUTS[G.mut].desc+' | ':'')+(G.terrain!=='none'?'میدان: '+TERR[G.terrain].name+' · '+TERR[G.terrain].desc:'نیروهات رو بکش و جای‌شون رو عوض کن');coachStep('arrange');
+  $('#arrangeBox .hint').textContent=(G.diff.hard?'پهلوانی: '+HARD_MODS[G.diff.mod][0]+' | ':'')+(G.mut?MUTS[G.mut].name+' · '+MUTS[G.mut].desc+' | ':'')+(G.terrain!=='none'?'میدان: '+TERR[G.terrain].name+' · '+TERR[G.terrain].desc:'نیروهات رو بکش و جای‌شون رو عوض کن');coachStep('arrange');
   $('#pickPill').textContent='آرایش';$('#arrangeBox').classList.remove('hidden');
   $('#timerBox').classList.remove('hidden');
 }
@@ -1904,7 +1956,7 @@ function startBattle(){
   G.fires=[];G.gust=4;if(G.terrain==='fire')for(let i=0;i<3;i++)G.fires.push({x:rnd(80,280),y:rnd(290,390),t:rnd(0,3),on:0});
   units=[...spawnUnits(sideT(0),0),...spawnUnits(sideT(1),1)];
   for(const u of units){const s=sideOf(u);if(s.spells.farr)u.shield=u.maxHp*.2*s.spells.farr}
-  for(const t of [0,1]){const s=sideT(t);s.cmdUsed=false;s.rage=0;s.cmdAt=G.diff.online?CMD_CHARGE+2:s.isBot?rnd(7,13):1e9}
+  for(const t of [0,1]){const s=sideT(t);s.cmdUsed=false;s.rage=0;s.cmdAt=G.diff.online?CMD_CHARGE+2:s.isBot?rnd(7,13):1e9}if(G.diff.hard&&G.diff.mod==='haste'&&G.op.cmd)G.op.cmdAt=rnd(2.5,4);
   if(G.diff.boss)spawnBoss();
   if(G.mut)floatText(180,300,MUTS[G.mut].name,'#ffd25a',16);
   if(G.terrain!=='none'){const T=TERR[G.terrain];floatText(180,330,T.name,'#fff',15);floatText(180,350,T.desc,'#ffe9b0',10)}
@@ -2115,7 +2167,7 @@ function endMatch(won,note){
   const delta=won?d.win:-Math.min(save.trophies,d.lose);
   save.trophies+=delta;if(won)save.wins++;else save.losses++;
   let extra='',nextTxt='دوباره!';
-  const isStage=d.idx>=0&&d.idx<STAGES.length;let st=0;
+  const isStage=d.idx>=0&&d.idx<STAGES.length&&!d.hard,isHard=!!d.hard;let st=0;
   qProg('play');if(won)qProg('win');if(d.online||d.ghost)qProg('online');
   if(d.ghost)api('/ghostresult',{gid:d.ghost.gid,pid:save.pid,name:save.name||'بازیکن',won});
   if(won&&!d.ghost&&!d.mode&&G.snaps.length)api('/ghost',{pid:save.pid,name:save.name||'پهلوان',av:save.cmd,trophies:save.trophies+(won?d.win:0),league:leagueIdx(),rounds:G.snaps.slice(0,7),army:G.me.army,spells:G.me.spells,slot:G.me.slot,skin:save.skinSel,cmd:save.cmd});if(G.kills)qProg('kills',G.kills);
@@ -2125,11 +2177,11 @@ function endMatch(won,note){
       if(save.cleared===d.idx){save.cleared=d.idx+1;
         extra=(d.unlock.length?`<p>کاراکترهای تازه باز شدن!</p><div class="newUnits">${d.unlock.map(k=>`<div>${keyImg(k)}<span>${keyName(k)}</span></div>`).join('')}</div>`:'')+(d.idx===BOOK_LAST(1)?`<p class="bkNew">کتاب دوم باز شد: ${BOOK_NAME[2]}</p>`:'')}
       save.sel=Math.min(save.cleared,STAGES.length);nextTxt=save.sel>=STAGES.length?'نبرد بی‌پایان':'مرحله بعد';
-    }else if(d.mode){nextTxt='دوباره!'}else if(!d.online){save.endless=(save.endless||0)+1;nextTxt='نبرد بعدی'}else nextTxt='🔁 دوباره'
+    }else if(isHard){extra=hardWin(d,st)+`<div class="troph">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3-st)}</div>`+extra;nextTxt=hardNextTxt(d)}else if(d.mode){nextTxt='دوباره!'}else if(!d.online){save.endless=(save.endless||0)+1;nextTxt='نبرد بعدی'}else nextTxt='🔁 دوباره'
     if(isStage)extra=`<div class="troph">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3-st)}</div>`+extra;
   }
   if(!won&&d.online)nextTxt='🔁 دوباره';if(d.ghost)nextTxt='👻 سایه‌ی بعدی';
-  let coins=won?(isStage?25+st*10:d.online?40:35):10;
+  let coins=won?((isStage||isHard)?25+st*10:d.online?40:35):10;
   if(d.mode==='horde'){const wv=G.round-1;coins=10+wv*6;save.best=save.best||{};const nb=wv>(save.best.horde||0);if(nb)save.best.horde=wv;note=(note?note+'<br>':'')+'👹 به موج '+fa(G.round)+' رسیدی'+(nb?' · 🎉 رکورد تازه!':'');nextTxt='دوباره!'}
   if(d.mode==='daily'&&won&&save.dailyDone!==dayKey()){save.dailyDone=dayKey();coins+=60}save.coins=(save.coins||0)+coins;
   const lg1=leagueIdx();if(lg1>lg0){save.coins+=100;extra+=`<div class="lgUp" style="color:${LEAGUES[lg1][2]}">🎉 به لیگ ${LEAGUES[lg1][1]} رسیدی! +🪙${fa(100)}</div>`}
@@ -2145,10 +2197,10 @@ function endMatch(won,note){
   const html=$('#modal .box').innerHTML;
   const wire=()=>{$('#shareBtn').onclick=()=>shareResult();if($('#vidBtn'))$('#vidBtn').onclick=()=>shareVideo();
   $('#endStat').onclick=()=>{showStats.back=()=>{showModal(html);wire()};showStats('all')};
-  $('#againBtn').onclick=()=>{hideModal();if(d.online){toMenu();showOnline()}else if(d.ghost){toMenu();ghostFight()}else if(d.mode)startMatch({mode:d.mode});else playSel()};
+  $('#againBtn').onclick=()=>{hideModal();if(d.online){toMenu();showOnline()}else if(d.ghost){toMenu();ghostFight()}else if(d.mode)startMatch({mode:d.mode});else if(d.hard)hardGo(d._next!=null?d._next:d.idx);else playSel()};
   $('#homeBtn').onclick=()=>{hideModal();toMenu()}};wire();
 }
-function toMenu(){
+function toMenu(){hardTag(0);
   G=null;units=[];projs=[];parts=[];texts=[];ME=0;FLIP=false;RNG=Math.random;netClose();musicPlay('music_menu');$('#cmdBtn').classList.add('hidden');$('#synBar').innerHTML='';CAM.tx=180;CAM.ty=340;CAM.tz=1;
   ['#hud','#bar','#quitBtn','#draft','#arrangeBox'].forEach(s=>$(s).classList.add('hidden'));
   $('#menu').classList.remove('hidden');refreshMenu();$('#emoBtn').classList.add('hidden');$('#statBtn').classList.add('hidden');$('#emoBox').classList.add('hidden');$('#coach').classList.add('hidden');setTimeout(checkNotices,1500);
@@ -2898,6 +2950,96 @@ $('#cmdBtn').onclick=()=>{if(G&&G.phase==='battle'&&!G.diff.online&&!G.me.cmdUse
 $('#autoBtn').onclick=()=>{if(!G)return;autoSlots(G.me);relayoutMine();SFX.pick()};
 $('#goBtn').onclick=()=>finishArrange();
 function playSel(){audioInit();if(!save.tut){save.tut=true;persist()}const i=save.sel;if(i<STAGES.length&&!save.storySeen[i])showStory(i,()=>startMatch());else startMatch()}
+/*HARD17*/
+/* Pahlavani (hard) mode v17. A second pass over the 46 campaign stages. Unlocks per book after that book's finale is cleared on normal.
+   Progress lives ONLY in save.camp.hard.stars (stage index -> 0..3). campV, save.stars/cleared/sel and legacy fields are never written here.
+   Rewards: the same per-stage coins (25+stars*10) and the stage's own trophy win/lose values; nothing new. Comics are not replayed. */
+const HARD_MODS={"vanguard": ["پیش‌قراول", "حریف از آغاز یک دسته نیروی اضافه دارد."], "star": ["ستاره‌ی اهریمن", "نیروی اصلی حریف از دور یکم یک ستاره بالاتر است."], "lean": ["توشه‌ی اندک", "در دور یکم ۳ مانا کمتر داری؛ یعنی یک کارت کمتر."], "five": ["پنج جان", "حریف به جای ۴ قلب، ۵ قلب دارد."], "wrath": ["زمین خشمگین", "هر دور میدان یک زمین سخت تازه است: تاریکی، آتش، باد، برف یا رود."], "haste": ["فرمانده‌ی شتابان", "فرمانده‌ی حریف در همان ثانیه‌های نخست نبرد قدرتش را می‌زند."]};
+const HARD_MOD=["wrath", "vanguard", "wrath", "star", "wrath", "lean", "haste", "vanguard", "haste", "five", "lean", "star", "haste", "wrath", "vanguard", "star", "haste", "vanguard", "five", "wrath", "lean", "five", "star", "wrath", "vanguard", "wrath", "star", "wrath", "haste", "haste", "lean", "haste", "five", "wrath", "lean", "haste", "wrath", "vanguard", "five", "wrath", "haste", "wrath", "haste", "vanguard", "wrath", "star"],HARD_MUL=[0.79, 0.805, 0.88, 0.844, 1.06, 0.933, 1.009, 1.0, 1.157, 1.105, 1.059, 1.049, 1.164, 1.256, 0.969, 0.948, 1.053, 0.958, 0.935, 1.047, 1.011, 0.929, 1.042, 0.991, 1.15, 1.073, 1.018, 1.06, 1.112, 1.046, 1.19, 1.39, 1.091, 1.084, 1.135, 1.193, 1.254, 1.196, 1.058, 1.26, 1.149, 1.086, 1.397, 1.177, 1.187, 1.196],HARD_NOISE=[3.25, 3.12, 3.02, 2.92, 2.84, 2.76, 2.68, 2.6, 2.54, 2.46, 2.4, 2.33, 2.26, 2.19, 2.13, 2.06, 2.0, 1.94, 1.88, 1.82, 1.76, 1.7, 1.64, 1.58, 1.52, 1.47, 1.41, 1.35, 1.3, 1.25, 1.19, 1.14, 1.08, 1.02, 0.97, 0.92, 0.86, 0.81, 0.76, 0.71, 0.66, 0.6, 0.6, 0.6, 0.6, 0.6];
+const HARD_TERR=['dark','fire','wind','snow','river'];
+let MAP_HARD=false;
+function hardOk(b){return save.cleared>BOOK_LAST(b)}
+function hardSave(){const C=save.camp&&typeof save.camp==='object'?save.camp:(save.camp={});
+  if(!C.hard||typeof C.hard!=='object'||Array.isArray(C.hard))C.hard={};const H=C.hard;if(!H.stars||typeof H.stars!=='object'||Array.isArray(H.stars))H.stars={};return H}
+function hardStars(i){return Math.max(0,Math.min(3,Math.floor(+hardSave().stars[i]||0)))}
+function hardOpenStage(i){const st=STAGES[i];if(!st||!hardOk(st.book))return false;return i===BOOK_FIRST(st.book)||hardStars(i-1)>0}
+function hardBookStars(b){let n=0;for(let i=BOOK_FIRST(b);i<=BOOK_LAST(b);i++)n+=hardStars(i);return n}
+function hardPow(i){return Math.round((HARD_MUL[i]/STAGES[i].mul-1)*100)}
+function hardStage(i){const s=STAGES[i];const nx=STAGES.slice(i+1,i+4).flatMap(x=>x.unlock);
+  const feat=[...new Set([...s.feat,...nx.filter(k=>UNITS[k])])],pool=[...new Set([...s.pool,...nx])];
+  return Object.assign({},s,{hard:true,mod:HARD_MOD[i],mul:HARD_MUL[i],noise:HARD_NOISE[i],feat,pool,cmd:s.bot||BOT_CMD[i]||'kaveh'})}
+/* smarter, more synergistic bot picks (Pahlavani bot only) */
+function hardBias(c,S,O){if(c.kind==='spell')return 0;const a=S.army[c.key];let s=0;
+  if(a&&a.lvl===MAX_LVL-1)s+=2;
+  if(!a)for(const f of famOf(c.key)){const n=famN(S,f);if(n+1===FAMS[f].t[0]||n+1===FAMS[f].t[1])s+=2.5}
+  if(S.feat.includes(c.key))s+=1.5;return s}
+function hardInit(){const d=G.diff;G._hardInit=0;G.opMaxH=null;
+  if(d.mod==='five'){G.op.hearts=5;G.opMaxH=5}
+  if(d.mod==='lean')G.me.mana=Math.max(0,G.me.mana-3);
+  hardTag(1)}
+function hardRound(){const d=G.diff;if(!d.hard)return;
+  if(d.mod==='wrath')d.terr=HARD_TERR[(G.round-1+d.idx)%HARD_TERR.length];
+  if(G.round!==1||G._hardInit)return;G._hardInit=1;const S=G.op;
+  if(d.mod==='vanguard'&&unitCount(S)<MAX_UNITS){const cand=[...d.feat,...d.pool].filter(k=>UNITS[k]&&UNITS[k].rar!=='l'&&!S.army[k]);
+    const k=cand[0]||[...d.pool].filter(k=>UNITS[k]&&UNITS[k].rar!=='l').sort((x,y)=>UNITS[y].val-UNITS[x].val)[0];if(k){applyCard(S,{kind:'unit',key:k,rar:UNITS[k].rar});G._hardExtra=k}}
+  if(d.mod==='star'){const k=Object.keys(S.army).filter(k=>S.army[k].lvl<MAX_LVL).sort((x,y)=>UNITS[y].val*S.army[y].count-UNITS[x].val*S.army[x].count)[0];if(k){applyCard(S,{kind:'unit',key:k,rar:UNITS[k].rar});G._hardExtra=k}}}
+function hardTag(on){let t=$('#hdTag');if(!on){if(t)t.classList.add('hidden');return}const d=G&&G.diff;if(!d||!d.hard)return;
+  if(!t){t=document.createElement('div');t.id='hdTag';t.setAttribute('aria-hidden','true');($('#stage')||document.body).appendChild(t)}
+  t.innerHTML=`${UI('pahlavani')}<span>پهلوانی</span><i></i>${UI('mod-'+d.mod)}<span>${esc(HARD_MODS[d.mod][0])}</span>`;t.classList.remove('hidden')}
+function hardWin(d,st){const H=hardSave(),i=d.idx;const first=!H.stars[i];H.stars[i]=Math.max(hardStars(i),st);
+  const nx=i+1<=BOOK_LAST(d.book)?i+1:null;d._next=nx!=null?nx:i;
+  const all=hardBookStars(d.book)>0&&STAGES.every((s,j)=>s.book!==d.book||hardStars(j)>0);
+  return `<div class="hdWin">${UI('pahlavani')}<b>${all&&first&&i===BOOK_LAST(d.book)?'نشان پهلوانی '+esc(BOOK_ORD[d.book]):'پیروزی پهلوانی'}</b></div>`}
+function hardNextTxt(d){return d._next!=null&&d._next!==d.idx?'مرحله‌ی بعد':'دوباره!'}
+function hardModHTML(i,big){const k=HARD_MOD[i],M=HARD_MODS[k];return big?`<div class="hdMod">${UI('mod-'+k)}<div><b>${esc(M[0])}</b><p>${esc(M[1])}</p></div></div>`:`<span class="hdM">${UI('mod-'+k)}<span>${esc(M[0])}</span></span>`}
+/* pre-battle screen */
+function hardGo(i){audioInit();const st=STAGES[i];if(!st||!hardOpenStage(i)){SFX.tick();return}MAP_HARD=true;MAP_BOOK=st.book;const sr=hardStars(i),pw=hardPow(i);
+  PN.close=null;
+  showModal(`<div id="storyBox" class="sv14 hdPre"><div class="stImg"><img src="${stArt(st,true)}" alt="" decoding="async"><span class="hdCrest">${UI('pahlavani')}</span></div>
+   <div class="stK">حالت پهلوانی · ${esc(stTag(st))}</div><h2>${esc(st.name)}</h2>
+   <div class="hdOp"><img src="${foeArt(st)}" alt=""><div><span>حریف</span><b>${esc(st.op)}</b></div><div class="hdPw"><span>توان حریف</span><b>${pw>0?fa(pw)+'٪ بیشتر':'برابر'}</b></div></div>
+   ${hardModHTML(i,1)}
+   <div class="hdSt">${stars3(sr)}<span>${sr?'بهترین نتیجه‌ی پهلوانی':'هنوز در پهلوانی برده نشده'}</span></div>
+   <div class="row"><button class="btn" id="hdGo">به نبرد!</button><button class="btn ghost" id="hdBack">بازگشت</button></div></div>`);
+  $('#hdGo').onclick=()=>{const im=$('#storyBox img');if(im)im.removeAttribute('src');hideModal();SFX.pick();startMatch({hard:i})};
+  $('#hdBack').onclick=()=>{hideModal();showMap(st.book)}}
+/* stages screen: normal / Pahlavani toggle */
+function hardToggle(book){const ok=hardOk(book);return `<div class="hdTog" role="tablist" aria-label="حالت مراحل"><button class="hdT${MAP_HARD?'':' on'}" role="tab" aria-selected="${!MAP_HARD}" data-h="0"><span>عادی</span></button><button class="hdT hd${MAP_HARD?' on':''}" role="tab" aria-selected="${MAP_HARD}" data-h="1" aria-label="حالت پهلوانی${ok?'':'، قفل'}">${UI('pahlavani')}<span>پهلوانی</span>${ok?'':svgI('lock')}</button></div>`}
+function hardWireToggle(book){document.querySelectorAll('#modal .hdT').forEach(b=>b.onclick=()=>{const h=b.dataset.h==='1';if(h===MAP_HARD)return;SFX.tick&&SFX.tick();MAP_HARD=h;MAP_SC=0;showMap(MAP_BOOK||book);const n=$('#modal .hdT.on');n&&n.focus({preventScroll:true})})}
+const showMapN=showMap;
+showMap=function(book){if(MAP_HARD)return showHardMap(book);showMapN(book);const t=$('#modal .pnStages .bkTabs');if(t){t.insertAdjacentHTML('afterend',hardToggle(MAP_BOOK));hardWireToggle(MAP_BOOK)}};
+function showHardMap(book){
+  const curB=hardOk(2)?2:1;if(book==null)book=MAP_BOOK||curB;MAP_BOOK=book;const ok=hardOk(book),f=BOOK_FIRST(book),l=BOOK_LAST(book);
+  const row=(st,i)=>{const sr=hardStars(i),open=hardOpenStage(i),done=sr>0,next=open&&!done,state=done?'done':next?'next':'lock';const M=HARD_MODS[HARD_MOD[i]];
+    const lbl=`پهلوانی، ${stTag(st)}، ${st.name}، حریف ${st.op}، قانون ویژه: ${M[0]}${st.boss?'، غول مرحله':''}${done?`، ${fa(sr)} ستاره`:next?'، مرحله‌ی بعدی':'، قفل'}`;
+    return `<div class="pnCard sgc hd ${state}${st.boss?' boss':''}" data-i="${i}">${st.boss?`<span class="sgBoss">${UI('demon-mask')}غول مرحله</span>`:next?'<span class="sgBoss cur">مرحله‌ی بعدی</span>':''}${done?SHIELD_OK:''}<button class="sgMain hdMain" data-i="${i}" aria-label="${esc(lbl)}" ${open?'':'aria-disabled="true"'}>
+      <div class="sgArt"><img class="env" src="${stArt(st)}" alt="" loading="lazy" decoding="async"><img class="op" src="${foeArt(st)}" alt="" loading="lazy" decoding="async"><span class="hdBadge">${UI('pahlavani')}</span></div>
+      <div class="sgTx"><small class="sgN">${esc(st.khan===0||st.khan===8?stKh(st):'نبرد '+fa(st.beat)+' از ۳')}</small><b>${esc(st.name)}</b>${pRule()}<span class="sgOp">${esc(st.op)}</span>
+        <div class="sgRw">${hardModHTML(i)}</div></div></button>
+      <i class="sgSep" aria-hidden="true"></i><div class="sgSide">${stars3(sr)}${open?`<button class="sgStory" data-s="${i}" aria-label="داستان ${esc(st.name)}">${UI('book')}<span>داستان</span></button>`:`<span class="sgLock">${svgI('lock')} قفل</span>`}</div></div>`};
+  let h=`<div class="bkSec hdSec" id="bk${book}" role="tabpanel" aria-labelledby="bkT${book}">`;
+  h+=ok?`<div class="pnCard hdIntro">${UI('pahlavani')}<div><b>حالت پهلوانی</b><p>حریف‌ها قوی‌ترند و هر مرحله یک قانون ویژه دارد. ستاره‌های پهلوانی جدا ثبت می‌شوند.</p></div></div>`
+    :`<div class="pnCard bkLock hdLock">${UI('pahlavani')}<b>${esc('پهلوانیِ '+BOOK_ORD[book]+': '+BOOK_NAME[book])}</b><p>پس از پیروزی در پایانِ ${esc(BOOK_ORD[book])} (${esc(STAGES[l].name)}) در حالت عادی باز می‌شود.</p></div>`;
+  let k=-1;
+  for(let i=f;i<=l;i++){const st=STAGES[i];
+    if(st.khan!==k){if(k!==-1)h+='</div></section>';k=st.khan;
+      const ks=STAGES.map((s,j)=>[s,j]).filter(([s])=>s.book===book&&s.khan===k);const got=ks.reduce((a,[s,j])=>a+hardStars(j),0),max=ks.length*3;
+      h+=`<section class="khS" aria-labelledby="khH${book}_${k}"><div class="khH"><span class="khN" aria-hidden="true">${k===0?'آ':k===8?'پ':fa(k)}</span><div class="khTx"><h3 id="khH${book}_${k}">${esc(st.kname)}</h3><span class="khSt">${UI('star')}<span>${fa(got)} از ${fa(max)}</span></span></div><span class="khLk hdKh">${UI('pahlavani')}</span></div><div class="sgL">`}
+    h+=row(st,i)}
+  h+='</div></section></div>';
+  const tot=l-f+1;let cl=0;for(let i=f;i<=l;i++)if(hardStars(i))cl++;
+  const tabs=`<div class="bkTabs" role="tablist" aria-label="کتاب‌ها">${[1,2].map(b=>`<button class="bkT${b===book?' on':''}" id="bkT${b}" role="tab" aria-selected="${b===book}" aria-controls="bk${b}" tabindex="${b===book?0:-1}" data-b="${b}">${hardOk(b)?'':svgI('lock')}<span><small>${BOOK_ORD[b]}</small>${BOOK_NAME[b]}</span></button>`).join('')}</div>`;
+  const head=tabs+hardToggle(book)+`<div class="jProg hdProg">${PDIA}<span>پیشرفت پهلوانی:</span><div class="jBar" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${cl}" aria-label="پیشرفت پهلوانی ${BOOK_NAME[book]}"><i style="width:${cl/tot*100}%"></i></div><span class="jN">${fa(cl)} از ${fa(tot)}</span>${PDIA}</div>`;
+  const B=openPanel({title:'مراحل',head,body:h,cls:'pnStages hdMap',banner:1});
+  if(MAP_SC!=null){B.scrollTop=MAP_SC;MAP_SC=null}else{const n=B.querySelector('.sgc.next');if(n){const s=n.closest('.khS')||n;B.scrollTop=Math.max(0,s.offsetTop-B.clientHeight/5)}}
+  const tb=[...document.querySelectorAll('#modal .bkT')];
+  tb.forEach(t=>{t.onclick=()=>{const b=+t.dataset.b;if(b===MAP_BOOK)return;SFX.tick&&SFX.tick();MAP_BOOK=b;MAP_SC=0;showMap(b);const nt=$('#bkT'+b);nt&&nt.focus({preventScroll:true})};
+    t.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const o=tb.find(x=>x!==t);o&&o.click()}}});
+  hardWireToggle(book);
+  B.querySelectorAll('.sgStory').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.s;MAP_SC=B.scrollTop;showStory(i,()=>showMap(),1)});
+  B.querySelectorAll('.hdMain').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!hardOpenStage(i))return SFX.tick();MAP_SC=B.scrollTop;PN.ret=null;PN.close=null;hideModal();SFX.pick();hardGo(i)});
+}
+/*/HARD17*/
 $('#stagesBtn').onclick=()=>{audioInit();showMap()};
 $('#topBtn').onclick=()=>{audioInit();showTop()};
 $('#modesBtn').onclick=()=>{audioInit();showModes()};
