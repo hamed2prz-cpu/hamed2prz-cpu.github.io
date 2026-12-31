@@ -1,4 +1,4 @@
-const CACHE = 'azarang-v1';
+const CACHE = 'azarang-v2';
 const CORE = ['./', 'index.html', 'css/style.css', 'manifest.webmanifest', 'fonts/Vazirmatn.woff2',
   'vendor/three.module.min.js', 'vendor/addons/loaders/GLTFLoader.js', 'vendor/addons/utils/BufferGeometryUtils.js',
   'js/main.js', 'js/config.js', 'js/save.js', 'js/audio.js', 'js/input.js', 'js/mats.js', 'js/dragon.js', 'js/creatures.js', 'js/world.js', 'js/fx.js', 'js/ui.js',
